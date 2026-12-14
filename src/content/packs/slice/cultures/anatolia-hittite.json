@@ -16,6 +16,14 @@
       {
         "character": "char.carchemish.tiwata",
         "reason": "Tiwata is a Luwian name, and Luwian names are common in the Hittite province."
+      },
+      {
+        "character": "char.tarsus.tuwatta",
+        "reason": "Tuwatta is an authored Luwian-style name for the Kizzuwatna plain; the shipped stem stock is court Hittite and carries no plain name for a weighing clerk."
+      },
+      {
+        "character": "char.tarsus.hapala",
+        "reason": "Hapala is an authored Luwian-style name for the same plain; the stock list is short, not closed, and the plain is Luwian country as much as Hittite."
       }
     ]
   },

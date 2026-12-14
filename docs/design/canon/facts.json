@@ -111,6 +111,10 @@
       ]
     },
     {
+      "id": "dest.tarsus.control",
+      "taughtBy": []
+    },
+    {
       "id": "dest.ugarit.control",
       "taughtBy": [
         "dlg.ugarit.gate-queue:gate"
@@ -243,6 +247,18 @@
       "id": "sibtu.lives-in-workshop-quarter",
       "taughtBy": [
         "dlg.ugarit.amnit.meeting:sibtu"
+      ]
+    },
+    {
+      "id": "tarsus.horses-of-the-plain",
+      "taughtBy": [
+        "dlg.tarsus.hapala.market:horses"
+      ]
+    },
+    {
+      "id": "tarsus.tin-comes-from-the-east",
+      "taughtBy": [
+        "dlg.tarsus.tuwatta.yard:origin"
       ]
     },
     {

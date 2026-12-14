@@ -1,0 +1,14 @@
+{
+  "id": "dest.tarsus.control",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.tarsus",
+  "predicate": "answers-to-hattusa",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "The Cilician plain was administered for the Hittite king in this period; the town's officials are authored."
+  }
+}

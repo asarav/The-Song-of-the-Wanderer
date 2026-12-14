@@ -1,0 +1,13 @@
+{
+  "id": "journal.tarsus.tin",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Where the tin comes from",
+  "text": "Tuwatta at the weighing yard says the tin comes from the far east, over the Assyrian road, and crosses at Carchemish before it comes down to Tarsus. He weighs every sack twice, once for the sender and once for the receiver, and calls the difference his work.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The tin trade through the Levant and Anatolia is documented in general terms; Tuwatta and the yard are authored."
+  },
+  "beatArt": ["art.tarsus.yard"]
+}

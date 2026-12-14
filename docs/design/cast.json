@@ -1160,6 +1160,107 @@
       "appearances": []
     },
     {
+      "id": "char.tarsus.hapala",
+      "name": "Hapala",
+      "tier": "local",
+      "dialogue": "dlg.tarsus.hapala.market",
+      "wants": [
+        {
+          "id": "horses-counted-at-both-ends",
+          "text": "Her horses counted at both ends of the road",
+          "stake": "Whether a lamed animal is charged to her or to the man who hired it",
+          "scene": "dlg.tarsus.hapala.market"
+        },
+        {
+          "id": "a-dry-place-to-wait",
+          "text": "A dry place to wait out the rain under the wall",
+          "stake": "Whether the plain's work can start on time after a wet night",
+          "scene": "dlg.tarsus.hapala.market"
+        }
+      ],
+      "voice": {
+        "register": "Short and dry, with the weather in every answer.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "running a hand down a horse's leg while she talks",
+          "looking at the sky instead of the road"
+        ],
+        "avoid": [
+          "complaint",
+          "apology"
+        ],
+        "maxSentenceWords": 22,
+        "sampleLines": [
+          "A horse that is counted at one end is a horse that is lost at the other.",
+          "The plain is good grass and bad water. That is why we are all thin.",
+          "If the rain comes before the barley, the road will be mud by the gates."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "tarsus.horses-of-the-plain"
+        }
+      ],
+      "appearances": [
+        "dlg.tarsus.hapala.market"
+      ]
+    },
+    {
+      "id": "char.tarsus.tuwatta",
+      "name": "Tuwatta",
+      "tier": "local",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "wants": [
+        {
+          "id": "the-sample-weighed",
+          "text": "The tin sample weighed and sealed before it leaves his yard",
+          "stake": "Whether the court's count or his own reaches Carchemish first",
+          "scene": "dlg.tarsus.tuwatta.yard"
+        },
+        {
+          "id": "a-price-named-first",
+          "text": "A buyer who names a price before the sack is opened",
+          "stake": "What the plain gets for what the far road brings",
+          "scene": "dlg.tarsus.tuwatta.yard"
+        }
+      ],
+      "voice": {
+        "register": "Quiet and exact, with the numbers always in the sentence.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "touching the seal on the sack while he talks",
+          "saying a weight twice, once to you and once to himself"
+        ],
+        "avoid": [
+          "haste",
+          "praise"
+        ],
+        "maxSentenceWords": 24,
+        "sampleLines": [
+          "The tin comes from the far east, over the Assyrian road.",
+          "It crosses at Carchemish, and the court there takes its share before it comes to me.",
+          "A sack is a promise. The weight is what the promise is worth."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "tarsus.tin-comes-from-the-east"
+        },
+        {
+          "fact": "dest.tarsus.control"
+        }
+      ],
+      "appearances": [
+        "dlg.tarsus.tuwatta.yard"
+      ]
+    },
+    {
       "id": "char.ugarit.amnit",
       "name": "Amnit",
       "tier": "recurring",

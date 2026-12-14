@@ -27,7 +27,7 @@
           "intent": "probe"
         },
         {
-          "text": "Stand a moment, and name what I am here for.",
+          "text": "Choose what you came for.",
           "next": "aim",
           "id": "name-what-i-came-for",
           "intent": "reveal"
@@ -46,7 +46,7 @@
           "intent": "reveal"
         },
         {
-          "text": "Stand a moment, and name what I am here for.",
+          "text": "Choose what you came for.",
           "next": "aim",
           "id": "name-what-i-came-for-after-price",
           "intent": "reveal"
@@ -55,7 +55,7 @@
       "nextDialogue": "dlg.ugarit.arrival"
     },
     "aim": {
-      "text": "Before the gate, you make yourself say it plainly. You crossed a sea to move. There is room in a life for one direction before the harbor starts spending it for you.",
+      "text": "Before the gate, you make yourself say it plainly. You crossed a sea to move. There is room for one direction to begin with, and you have to choose it before the harbor starts spending the day for you.",
       "beatArt": ["art.prologue.purse"],
       "choices": [
         {
@@ -111,7 +111,7 @@
       ]
     },
     "aim-second": {
-      "text": "One direction is a beginning, not a whole life. There is room for one more, if you are honest about it. Or the first can stand alone.\n\nWhatever you choose, the morning is already moving: the porter takes your answer down the steps toward the workshops, and the looms are loud before the sun is high.",
+      "text": "Your first choice is a beginning, not a whole life. You can name one more direction here, or stop at one; either is enough.\n\nWhatever you choose, the morning is already moving: the porter takes your answer down the steps toward the workshops, and the looms are loud before the sun is high.",
       "beatArt": ["art.ugarit.harbour", "art.ugarit.workshops"],
       "choices": [
         {

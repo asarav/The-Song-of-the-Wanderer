@@ -1,0 +1,36 @@
+{
+  "id": "evt.tarsus.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The weighing yard",
+  "description": "The gate sends every load to the yard before it goes into the town. A clerk sets a bronze weight on the balance and waits for you to unload.",
+  "scope": {
+    "destinations": ["dest.tarsus"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "tarsus.seen.arrival"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "place": "act.tarsus.caravan-yard",
+  "scene": "dlg.tarsus.tuwatta.yard",
+  "effects": [
+    {
+      "flag": "tarsus.seen.arrival"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The plain, the river and the Hittite province are documented in general terms; the yard, the clerk and the weighing are authored."
+  },
+  "pool": "arrival",
+  "tags": ["act1", "tarsus", "arrival"]
+}

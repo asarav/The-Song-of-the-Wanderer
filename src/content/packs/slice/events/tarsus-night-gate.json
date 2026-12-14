@@ -1,0 +1,33 @@
+{
+  "id": "evt.tarsus.night-gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "The last count at the gate",
+  "description": "A lamp burns at the east gate while the gate crew counts the horse lines a last time. A carter with a lame horse waits outside the bar and argues that one horse is one horse, counted once.",
+  "scope": {
+    "destinations": ["dest.tarsus"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "tarsus.seen.night-gate"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "place": "act.tarsus.gate",
+  "effects": [
+    {
+      "flag": "tarsus.seen.night-gate"
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "The horse census and gate bar are documented in general terms; the carter and the argument are authored."
+  }
+}

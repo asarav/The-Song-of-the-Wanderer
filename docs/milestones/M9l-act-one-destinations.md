@@ -21,7 +21,7 @@ rumors and market goods.
       `docs/design/dossiers/carchemish.md`, statuses and sources on every claim; `docs:check` passes.
 - [ ] **Aleppo:** the vassal kingdom of Halab with its own king, the storm god's temple, and
       the Orontes road between Ugarit and Emar.
-- [ ] **Tarsus:** the Cilician plain, the Kizzuwatna road between Anatolia and Syria, and a
+- [x] **Tarsus:** the Cilician plain, the Kizzuwatna road between Anatolia and Syria, and a
       town that answers to Hattusa and trades with Cyprus.
 - [ ] **Miletus (Millawanda):** a Mycenaean-contact town on the Anatolian coast, named in
       Hittite complaints; the seam between the Aegean and the Hittite world.
@@ -198,7 +198,15 @@ These need a person, not a gate:
 
 ## Open work (authorable, not blocked)
 
-**Drafted, not shipped (2026-12-14).** All four cities are authored on the local branch
+**Tarsus is shipped (2026-12-14).** Tarsus landed on `main` as the twelfth destination, with its
+nine plates sealed and its gates recorded in `WORKLOG.md`. It carries the dossier, the two legs
+(Hattusa→Tarsus and Tarsus→Ugarit) with trimmed five-archetype decks, two recurring people, two
+dialogues, the five pools (arrival, market, harbour, temple, evening) plus a night pool, a codex
+page, a journal pair, a contract, a rumour, eight day and night ambient beats and the tin thread
+that answers Carchemish's seed. Six plates carry a named residual in `ASSETS.md` §2.12.3; the four
+shared boxes below stay open until the other three cities land, so they are not ticked here.
+
+**Drafted, not shipped (2026-12-14).** The other three cities are authored on the local branch
 `act1-m9l-cities` (`ea2d1c1`): dossier, places, market, two routes, two characters, dialogues, five
 events, codex, journal, facts, a rumour and a side thread each, plus Carchemish's temple-measure
 contract, its ferry-count situation and the tin thread that Tarsus answers. The draft is not

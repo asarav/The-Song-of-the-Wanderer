@@ -119,6 +119,17 @@ Every bed is mixed to the same loudness target and measured. The four Carchemish
 and Cyprus beds (−24.7 LUFS), and each mix fades 160 ms at both ends so the loop seam is a
 crossing, not a cut.
 
+**Tarsus has no beds of its own yet, and that is a named residual.** The town in use borrows
+`audio.ambient.carchemish.gate` for the destination, the gate and the river landing,
+`audio.ambient.carchemish.market` for the market and the weighing yard,
+`audio.ambient.carchemish.temple` and `audio.ambient.carchemish.night`, with the pieces
+`audio.music.register` (town and yard), `audio.music.road`, `audio.music.market` and
+`audio.music.temple`. No gate ties an `audio.*` id to a destination, so nothing fails while the
+plain sounds like the Euphrates crossing, and it does sound wrong: the Cilician plain has reeds
+and horses, not a river toll. Authoring the four Tarsus beds the way this section describes, and
+deciding whether the weighing yard keeps the register or takes a piece of its own, is the open
+human action. The same residual is listed in `docs/ASSETS.md` §2.12.3.
+
 A bed that renders silent is a valid MP3 of the right length, so `audio:check` has no reason to
 object. The build therefore measures every bed it mixes and refuses one below −50 dBFS
 (`node tools/build-audio.mjs --audible <file>` runs the same guard on any file). The same rule

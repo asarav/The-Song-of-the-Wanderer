@@ -1,0 +1,27 @@
+{
+  "id": "rumor.tarsus.tin-from-the-east",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "aboutKind": "fact",
+  "about": "tarsus.tin-comes-from-the-east",
+  "variants": [
+    {
+      "text": "A carter at Tarsus says, \"The tin comes from the far east, over the Assyrian road, and it is counted at Carchemish before we ever see it.\"",
+      "distortion": 0.1
+    },
+    {
+      "text": "A carter at Tarsus says, \"The tin is mined in the hills behind the town and the court does not want anyone to say so.\"",
+      "distortion": 0.6
+    }
+  ],
+  "baseDelayDays": 2,
+  "hops": [
+    { "destination": "dest.ugarit", "delayDays": 4 },
+    { "destination": "dest.kadesh", "delayDays": 6 }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Tin trade through the Levant, general"],
+    "notes": "The speakers and the second (wrong) version are invented for play."
+  }
+}

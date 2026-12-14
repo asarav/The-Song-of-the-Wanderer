@@ -1,0 +1,52 @@
+{
+  "id": "scenario.m9l.tarsus-market",
+  "seed": "m9l-tarsus-market",
+  "start": {
+    "date": "1230-04-18",
+    "location": "dest.tarsus",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.hittite": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "knownDestinations": ["dest.tarsus", "dest.hattusa"]
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.tarsus.hapala"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-gates-road",
+      "dialogue": "dlg.tarsus.hapala.market",
+      "node": "market"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-post-charges",
+      "dialogue": "dlg.tarsus.hapala.market",
+      "node": "gates"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-post-talk",
+      "dialogue": "dlg.tarsus.hapala.market",
+      "node": "post"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "player.location",
+      "equals": "dest.tarsus"
+    }
+  ]
+}

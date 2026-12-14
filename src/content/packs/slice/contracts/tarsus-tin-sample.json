@@ -1,0 +1,23 @@
+{
+  "id": "contract.tarsus.tin-sample",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The sealed sample",
+  "issuer": { "kind": "character", "id": "char.tarsus.tuwatta" },
+  "kind": "delivery",
+  "summary": "Carry one sealed measure of tin from the Tarsus yard to the river gate at Carchemish, so the clerk there can weigh it against Tuwatta's count.",
+  "goal": {
+    "goods": [{ "item": "good.tin", "quantity": 1 }],
+    "destination": "dest.carchemish",
+    "recipient": "char.carchemish.zida"
+  },
+  "terms": [{ "reward": 20, "deadlineDays": 14, "penalty": 5 }],
+  "onComplete": [
+    { "relationship": { "character": "char.tarsus.tuwatta", "dimension": "trust", "delta": 1 } }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Tin trade through the Levant, general"],
+    "notes": "The sample, its seal and the payment are invented; the practice of the court weighing tin on the crossing is authored from the documented trade."
+  }
+}

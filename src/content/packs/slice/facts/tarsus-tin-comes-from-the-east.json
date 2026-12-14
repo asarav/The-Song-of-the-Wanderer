@@ -1,0 +1,14 @@
+{
+  "id": "tarsus.tin-comes-from-the-east",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.tarsus",
+  "predicate": "tin-comes-from-the-far-east",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Kuhrt, The Ancient Near East (1995)", "Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "Tin reached the eastern Mediterranean from the east through Assyria and the Levant crossings; the wording of the yard's account is authored."
+  }
+}

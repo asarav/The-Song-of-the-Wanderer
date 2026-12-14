@@ -103,7 +103,7 @@
       "beatArt": ["art.rhodes.hero"],
       "choices": [
         {
-          "text": "Choose the harbor that writes the receipt.",
+          "text": "Ask which harbor keeps the record.",
           "next": "dues",
           "id": "choose-the-receipt",
           "intent": "probe"

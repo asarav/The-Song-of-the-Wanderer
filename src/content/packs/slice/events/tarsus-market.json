@@ -1,0 +1,23 @@
+{
+  "id": "evt.tarsus.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The barley price",
+  "description": "A carter and a grain seller argue over a measure that was struck twice, and the crowd takes sides by whose cart is nearer the shade.",
+  "scope": { "destinations": ["dest.tarsus"] },
+  "conditions": {
+    "all": [{ "not": { "flag": "tarsus.seen.market" } }]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "market",
+  "tags": ["act1", "tarsus", "market"],
+  "cooldownDays": 4,
+  "effects": [{ "flag": "tarsus.seen.market" }],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Grain and horse trading on the Cilician plain are documented in general terms; the scene is authored."
+  }
+}

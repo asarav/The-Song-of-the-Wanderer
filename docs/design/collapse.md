@@ -91,7 +91,8 @@ collapse with no fate is a content bug.
       "contract.ugarit.grain-palace": "kept",
       "contract.ugarit.grain-share": "kept",
       "contract.ugarit.letter-shipti": "kept",
-      "contract.emar.feast-measure": "changed"
+      "contract.emar.feast-measure": "changed",
+      "contract.tarsus.tin-sample": "kept"
     }
   }
 }

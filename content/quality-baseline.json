@@ -4789,6 +4789,231 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "far-end/ask-if-she-has-lost-one",
+      "message": "answer \"ask-if-she-has-lost-one\" at node \"far-end\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "far-end/leave-the-horse-talk",
+      "message": "answer \"leave-the-horse-talk\" at node \"far-end\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "gates/ask-about-the-plain-next",
+      "message": "answer \"ask-about-the-plain-next\" at node \"gates\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "gates/leave-the-gates-talk",
+      "message": "answer \"leave-the-gates-talk\" at node \"gates\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "horses/ask-about-the-gates-road-again",
+      "message": "answer \"ask-about-the-gates-road-again\" at node \"horses\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "horses/ask-who-counts-at-the-far-end",
+      "message": "answer \"ask-who-counts-at-the-far-end\" at node \"horses\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "horses/go-back-to-the-market",
+      "message": "answer \"go-back-to-the-market\" at node \"horses\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "lost/ask-about-the-gates-road-once-more",
+      "message": "answer \"ask-about-the-gates-road-once-more\" at node \"lost\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "lost/leave-the-lost-talk",
+      "message": "answer \"leave-the-lost-talk\" at node \"lost\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "market/ask-about-the-horses",
+      "message": "answer \"ask-about-the-horses\" at node \"market\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "market/ask-about-the-plain",
+      "message": "answer \"ask-about-the-plain\" at node \"market\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "market/leave-the-market",
+      "message": "answer \"leave-the-market\" at node \"market\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "plain/ask-about-the-horses-once-more",
+      "message": "answer \"ask-about-the-horses-once-more\" at node \"plain\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.hapala.market",
+      "node": "plain/leave-the-plain-talk",
+      "message": "answer \"leave-the-plain-talk\" at node \"plain\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "court/go-back-to-the-balance",
+      "message": "answer \"go-back-to-the-balance\" at node \"court\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "differ/leave-the-differ-talk",
+      "message": "answer \"leave-the-differ-talk\" at node \"differ\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "origin/ask-what-he-needs-carried-again",
+      "message": "answer \"ask-what-he-needs-carried-again\" at node \"origin\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "reasons/leave-the-sacks",
+      "message": "answer \"leave-the-sacks\" at node \"reasons\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "sacks/say-you-have-no-reason",
+      "message": "answer \"say-you-have-no-reason\" at node \"sacks\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "sample/leave-the-sample",
+      "message": "answer \"leave-the-sample\" at node \"sample\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "sample/take-the-tin-sample",
+      "message": "answer \"take-the-tin-sample\" at node \"sample\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "west/leave-the-court-talk",
+      "message": "answer \"leave-the-court-talk\" at node \"west\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "worth/ask-what-he-needs-carried-at-a-price",
+      "message": "answer \"ask-what-he-needs-carried-at-a-price\" at node \"worth\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "yard/ask-what-he-needs-carried",
+      "message": "answer \"ask-what-he-needs-carried\" at node \"yard\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.tarsus.tuwatta.yard",
+      "node": "yard/leave-the-yard",
+      "message": "answer \"leave-the-yard\" at node \"yard\" is never chosen by a scenario",
+      "reason": "The Tarsus walks take the carried-sample path and the refuse path; the remaining leave-the-* answers are the scene's terminal exits at those nodes and a second walk adds no new node.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.ugarit.amnit.meeting",
       "node": "advice-board/counsel-again-board",
       "message": "answer \"counsel-again-board\" at node \"advice-board\" is never chosen by a scenario",

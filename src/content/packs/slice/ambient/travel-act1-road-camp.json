@@ -14,7 +14,9 @@
       "route.knossos-pylos",
       "route.pylos-mycenae",
       "route.ugarit-byblos",
-      "route.ugarit-byblos-sea"
+      "route.ugarit-byblos-sea",
+      "route.hattusa-tarsus",
+      "route.tarsus-ugarit"
     ]
   },
   "conditions": {

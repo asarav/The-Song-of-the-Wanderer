@@ -1,0 +1,22 @@
+{
+  "id": "ambient.tarsus.day.river-reeds",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.tarsus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "tarsus", "day", "river-reeds"],
+  "text": "Reeds are cut on the Cydnus bank and laid in bundles to roof the yard sheds.",
+  "beatArt": ["art.tarsus.landing"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Tarsus ambient detail. The people are invented; the activity is the shipped ambient idiom."
+  }
+}

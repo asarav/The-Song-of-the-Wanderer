@@ -11,7 +11,9 @@ read yet, so no part of the story is silently dropped.
 **Design:** `docs/design/storyline-review-2026-12-13.md` holds every finding and the written
 replacement for each line; `docs/design/clarity-review-2026-12-13.md` holds the line-level reading
 and the 91 replacements T19 applies; `docs/design/act-one-threads-rebuilt.md` holds the rebuilt spine and
-choice set for each of the seven unsound threads, and the sweep of negative-action lines. The tasks
+choice set for each of the seven unsound threads, and the sweep of negative-action lines;
+`docs/design/clarity-review-2026-12-14.md` holds the second reading, the nine edits T20 applies, and
+repeats none of the first page's rows. The tasks
 below name the files that change and the finding ids they answer. The shape gates are described in
 the review, once.
 
@@ -260,6 +262,21 @@ the shrine at Cyprus, is now posed in the scene's third beat.
 - [x] Re-run `prose:lint`, `clarity:audit` and `prose:beats`; re-seal every plate review whose
       passage changed against its recorded depiction, and open a picture where the new beat names
       something the contract does not. The shrine shelf was opened and read again.
+
+### M9o-T20 — Plain where the player must act
+
+**Done.** `docs/design/clarity-review-2026-12-14.md` holds the record: nine edits in six files, five
+dismissed rows, and no row of the 2026-12-13 page repeated.
+
+- [x] Give the second hour a plain gloss where the player reads it before deciding —
+      `journal.slice.letter` and `evt.ugarit.letter-followup` — and leave Hannu's spoken phrase alone,
+      because the card names his indirection.
+- [x] Make the three labels that hid their own action say what the traveller does:
+      `slice-opening:shore`, `slice-opening:price`, `rhodes-arrival:read`.
+- [x] Say the aim's choice in the beat that poses it, and say the second aim is optional.
+- [x] Give the passing pun its information half, and say a seal is a token rather than a letter.
+- [x] Re-pin the six plate reviews whose passage changed, after reading each against its recorded
+      depiction; keep `clarity.allowlist.json` empty.
 
 ## Acceptance
 

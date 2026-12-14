@@ -1,0 +1,63 @@
+{
+  "id": "char.tarsus.tuwatta",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Tuwatta",
+  "culture": "culture.anatolia.hittite",
+  "languages": ["lang.hittite", "lang.akkadian"],
+  "home": "dest.tarsus",
+  "tier": "local",
+  "roles": ["weighing clerk", "keeper of the tin shed"],
+  "dialogue": "dlg.tarsus.tuwatta.yard",
+  "wants": [
+    {
+      "id": "the-sample-weighed",
+      "text": "The tin sample weighed and sealed before it leaves his yard",
+      "stake": "Whether the court's count or his own reaches Carchemish first",
+      "scene": "dlg.tarsus.tuwatta.yard"
+    },
+    {
+      "id": "a-price-named-first",
+      "text": "A buyer who names a price before the sack is opened",
+      "stake": "What the plain gets for what the far road brings",
+      "scene": "dlg.tarsus.tuwatta.yard"
+    }
+  ],
+  "fears": [
+    "a seal sack opened on the road and weighed short at the other end",
+    "the court valuing his tin for him and calling it a fair count"
+  ],
+  "contradiction": "He sells tin from the far road and has never seen the country it comes from.",
+  "voice": {
+    "register": "Quiet and exact, with the numbers always in the sentence.",
+    "address": ["you"],
+    "tics": [
+      "touching the seal on the sack while he talks",
+      "saying a weight twice, once to you and once to himself"
+    ],
+    "avoid": ["haste", "praise"],
+    "sampleLines": [
+      "The tin comes from the far east, over the Assyrian road.",
+      "It crosses at Carchemish, and the court there takes its share before it comes to me.",
+      "A sack is a promise. The weight is what the promise is worth."
+    ],
+    "maxSentenceWords": 24
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The tin trade reaching the Mediterranean through the Levant and Anatolia is documented in general terms; Tuwatta, his yard and the prices are authored."
+  },
+  "presence": ["dest.tarsus"],
+  "appearances": ["dlg.tarsus.tuwatta.yard"],
+  "knowledge": [
+    {
+      "fact": "tarsus.tin-comes-from-the-east"
+    },
+    {
+      "fact": "dest.tarsus.control"
+    }
+  ],
+  "appearance": "A lean man in his fifties with a shaved chin and a close-cropped gray head, a knee-length undyed wool tunic belted with a braided cord, a striped shoulder-cloth pinned with a bone toggle, a small bronze weight in one hand and a clay tag in the other, standing beside a stone balance with seal sacks behind him.",
+  "art": "art.tarsus.tuwatta"
+}

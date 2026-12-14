@@ -1,0 +1,14 @@
+{
+  "id": "tarsus.horses-of-the-plain",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.tarsus",
+  "predicate": "plain-raises-horses",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "Horse raising in Kizzuwatna and the Cilician plain is documented in general terms; the counts and the carter are authored."
+  }
+}

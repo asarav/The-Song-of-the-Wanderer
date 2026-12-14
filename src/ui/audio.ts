@@ -78,6 +78,11 @@ const PLACE_AMBIENCE: Record<string, string> = {
   'act.carchemish.market': 'audio.ambient.carchemish.market',
   'act.carchemish.citadel': 'audio.ambient.carchemish.gate',
   'act.carchemish.temple': 'audio.ambient.carchemish.temple',
+  'act.tarsus.gate': 'audio.ambient.carchemish.gate',
+  'act.tarsus.market': 'audio.ambient.carchemish.market',
+  'act.tarsus.temple': 'audio.ambient.carchemish.temple',
+  'act.tarsus.harbour': 'audio.ambient.carchemish.gate',
+  'act.tarsus.caravan-yard': 'audio.ambient.carchemish.market',
 }
 
 /** The bed a port uses when no finer place sound applies. */
@@ -85,12 +90,14 @@ const DESTINATION_AMBIENCE: Record<string, string> = {
   'dest.ugarit': 'audio.ambient.ugarit.harbour',
   'dest.cyprus': 'audio.ambient.cyprus.yard',
   'dest.carchemish': 'audio.ambient.carchemish.gate',
+  'dest.tarsus': 'audio.ambient.carchemish.gate',
 }
 
 const NIGHT_AMBIENCE: Record<string, string> = {
   'dest.ugarit': 'audio.ambient.ugarit.night',
   'dest.cyprus': 'audio.ambient.cyprus.night',
   'dest.carchemish': 'audio.ambient.carchemish.night',
+  'dest.tarsus': 'audio.ambient.carchemish.night',
 }
 
 const PREGAME_SCREENS = new Set(['title', 'new', 'prologue', 'world', 'credits'])
@@ -119,6 +126,13 @@ const PLACE_MUSIC: Record<string, string> = {
   'act.carchemish.market': 'audio.music.market',
   'act.carchemish.citadel': 'audio.music.register',
   'act.carchemish.temple': 'audio.music.temple',
+
+  // Tarsus: a gate that counts, a plain market, a temple and a weighing yard.
+  'act.tarsus.gate': 'audio.music.road',
+  'act.tarsus.market': 'audio.music.market',
+  'act.tarsus.temple': 'audio.music.temple',
+  'act.tarsus.harbour': 'audio.music.road',
+  'act.tarsus.caravan-yard': 'audio.music.register',
 
   // Cyprus: copper, the smithy and the inn.
   'act.cyprus.market': 'audio.music.market',
@@ -184,6 +198,7 @@ const PLACE_MUSIC: Record<string, string> = {
 const DESTINATION_MUSIC: Record<string, string> = {
   'dest.byblos': 'audio.music.market',
   'dest.carchemish': 'audio.music.register',
+  'dest.tarsus': 'audio.music.register',
   'dest.cyprus': 'audio.music.market',
   'dest.emar': 'audio.music.temple',
   'dest.hattusa': 'audio.music.register',

@@ -1,0 +1,22 @@
+{
+  "id": "ambient.tarsus.day.gate-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.tarsus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "tarsus", "day", "gate-count"],
+  "text": "At the east gate a guard counts horses with a handful of pebbles and lets the people walk past.",
+  "beatArt": ["art.tarsus.gate"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Tarsus ambient detail. The people are invented; the activity is the shipped ambient idiom."
+  }
+}

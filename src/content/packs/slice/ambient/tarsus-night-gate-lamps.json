@@ -1,0 +1,22 @@
+{
+  "id": "ambient.tarsus.night.gate-lamps",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.tarsus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "tarsus", "night", "gate-lamps"],
+  "text": "The lamps at the east gate are trimmed, and a cart outside is made to wait for the morning count.",
+  "beatArt": ["art.tarsus.night"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Tarsus ambient detail. The people are invented; the activity is the shipped ambient idiom."
+  }
+}

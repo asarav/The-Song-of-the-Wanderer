@@ -58,5 +58,9 @@
   {
     "place": "dlg.ugarit.tiro.passage:price",
     "reason": "Tiro quotes both fares and both crossings; the player pays when booking the passage, not in this scene."
+  },
+  {
+    "place": "dlg.tarsus.tuwatta.yard:sample",
+    "reason": "Tuwatta quotes the delivery rate of contract.tarsus.tin-sample; completeContract pays it, not this node."
   }
 ]

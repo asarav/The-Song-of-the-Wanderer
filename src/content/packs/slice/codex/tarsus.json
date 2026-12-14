@@ -1,0 +1,17 @@
+{
+  "id": "codex.tarsus",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Tarsus",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "dest.tarsus.control"
+  },
+  "text": "Tarsus sits in the middle of the Cilician plain, where the Cydnus slows and two roads meet: the road down from the gates and the coast road to the Levant. The plain raises barley and horses, the mountains behind it give copper, and the river carries what the roads bring to the sea.\n\nThe town answers to the Hittite king at Hattusa. A court official takes the king's share of what crosses the plain, and the temple gate carries the king's name cut in stone so that no one has to be told.\n\nThe tin is brought in from the far east, over the Assyrian road, and passes Carchemish before it reaches the Tarsus yard. Every sack is weighed when it arrives and weighed again when it leaves, and the two counts are meant to agree.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The plain, the Hittite province and the tin trade through the Levant are documented in general terms; the yard, the counts and the people are authored."
+  },
+  "beatArt": ["art.tarsus.hero", "art.tarsus.temple", "art.tarsus.yard"]
+}

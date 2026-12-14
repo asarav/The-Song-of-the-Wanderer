@@ -1,0 +1,168 @@
+{
+  "id": "dlg.tarsus.hapala.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.tarsus.hapala",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Horse raising on the Cilician plain is documented in general terms; Hapala and the market are authored."
+  },
+  "start": "market",
+  "nodes": {
+    "market": {
+      "text": "Hapala is working a bay horse's foreleg with her hand, feeling for heat. \"The barley is early,\" she says, to the horse. \"The road is late. That is the whole market.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-horses",
+          "intent": "probe",
+          "text": "Ask about the horses by the gate.",
+          "next": "horses"
+        },
+        {
+          "id": "ask-about-the-gates-road",
+          "intent": "probe",
+          "text": "Ask about the road through the gates.",
+          "next": "gates"
+        },
+        {
+          "id": "ask-about-the-plain",
+          "intent": "probe",
+          "text": "Ask what the plain is like in this season.",
+          "next": "plain"
+        },
+        {
+          "id": "leave-the-market",
+          "intent": "help",
+          "text": "Let her get on with the horse.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.market"]
+    },
+    "horses": {
+      "text": "\"Plain-bred,\" she says. \"Not the big plateau horses. Ours are smaller and they last longer in the heat, and the court takes a share of every one that is sold.\" She lets the leg down. \"A horse is counted at the gate and counted again at the other end. If the counts differ, the carter pays. That is me.\"",
+      "choices": [
+        {
+          "id": "ask-who-counts-at-the-far-end",
+          "intent": "probe",
+          "text": "Ask who counts the horses at the far end.",
+          "next": "far-end",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "tarsus.horses-of-the-plain",
+                "source": "told",
+                "reliability": 0.9
+              }
+            }
+          ],
+          "journal": "journal.tarsus.road"
+        },
+        {
+          "id": "ask-about-the-gates-road-again",
+          "intent": "probe",
+          "text": "Ask about the road through the gates.",
+          "next": "gates"
+        },
+        {
+          "id": "go-back-to-the-market",
+          "text": "Let her get back to the horse.",
+          "next": "market"
+        }
+      ],
+      "beatArt": ["art.tarsus.hapala"]
+    },
+    "far-end": {
+      "text": "\"Whoever the load was sold to, and he counts with his own hand and his own interest,\" she says. \"The court's count is the one that matters. The court's count is written by a man who has never seen the horse.\"",
+      "choices": [
+        {
+          "id": "ask-if-she-has-lost-one",
+          "intent": "probe",
+          "text": "Ask whether she has ever lost one.",
+          "next": "lost"
+        },
+        {
+          "id": "leave-the-horse-talk",
+          "intent": "help",
+          "text": "Leave her to the horse.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.gate"]
+    },
+    "lost": {
+      "text": "\"Once, on the gates road, in the rain,\" she says. \"The count said one more than the line. I paid for a horse I had walked past the whole day.\" She looks at the sky. \"I count them myself now. Twice. Anyone who wants to argue can count with me.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-gates-road-once-more",
+          "intent": "probe",
+          "text": "Ask about the road through the gates.",
+          "next": "gates"
+        },
+        {
+          "id": "leave-the-lost-talk",
+          "intent": "help",
+          "text": "Leave it there.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.hapala"]
+    },
+    "gates": {
+      "text": "\"Two days up, if the road is dry,\" she says. \"The post at the top has a fire and a jar. The wind comes down through the cut in the afternoon and the carts have to be led one at a time.\" She wipes her hand on her apron. \"A caravan that starts late sleeps on the plain and pays for the water.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-post-charges",
+          "intent": "probe",
+          "text": "Ask what the post charges.",
+          "next": "post"
+        },
+        {
+          "id": "ask-about-the-plain-next",
+          "intent": "probe",
+          "text": "Ask what the plain is like in this season.",
+          "next": "plain"
+        },
+        {
+          "id": "leave-the-gates-talk",
+          "intent": "help",
+          "text": "Thank her for the road.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.gate"]
+    },
+    "post": {
+      "text": "\"A jug of water and a place by the fire, if the guard likes your face,\" she says. \"He is not a hard man. He is a bored one, which is worse.\"",
+      "choices": [
+        {
+          "id": "leave-the-post-talk",
+          "intent": "help",
+          "text": "Leave her to the horse.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.gate"]
+    },
+    "plain": {
+      "text": "\"Barley, horses, and water that has to be led to the fields,\" she says. \"The river is high in the spring and the plain is mud. In the summer the river is low and the plain is dust. There is a month in between when it is neither, and that month is why anyone lives here.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-horses-once-more",
+          "intent": "probe",
+          "text": "Ask about the horses by the gate.",
+          "next": "horses"
+        },
+        {
+          "id": "leave-the-plain-talk",
+          "intent": "help",
+          "text": "Leave the market.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.hero"]
+    }
+  },
+  "entries": []
+}

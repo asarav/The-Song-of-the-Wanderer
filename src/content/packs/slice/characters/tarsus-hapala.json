@@ -1,0 +1,60 @@
+{
+  "id": "char.tarsus.hapala",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Hapala",
+  "culture": "culture.anatolia.hittite",
+  "languages": ["lang.hittite", "lang.akkadian"],
+  "home": "dest.tarsus",
+  "tier": "local",
+  "roles": ["carter", "keeper of the horse lines"],
+  "dialogue": "dlg.tarsus.hapala.market",
+  "wants": [
+    {
+      "id": "horses-counted-at-both-ends",
+      "text": "Her horses counted at both ends of the road",
+      "stake": "Whether a lamed animal is charged to her or to the man who hired it",
+      "scene": "dlg.tarsus.hapala.market"
+    },
+    {
+      "id": "a-dry-place-to-wait",
+      "text": "A dry place to wait out the rain under the wall",
+      "stake": "Whether the plain's work can start on time after a wet night",
+      "scene": "dlg.tarsus.hapala.market"
+    }
+  ],
+  "fears": [
+    "a horse lamed on the gates road and charged to her",
+    "a load left in the open overnight and rained on"
+  ],
+  "contradiction": "She talks to the horses all day and will not talk to the men who own them.",
+  "voice": {
+    "register": "Short and dry, with the weather in every answer.",
+    "address": ["you"],
+    "tics": [
+      "running a hand down a horse's leg while she talks",
+      "looking at the sky instead of the road"
+    ],
+    "avoid": ["complaint", "apology"],
+    "sampleLines": [
+      "A horse that is counted at one end is a horse that is lost at the other.",
+      "The plain is good grass and bad water. That is why we are all thin.",
+      "If the rain comes before the barley, the road will be mud by the gates."
+    ],
+    "maxSentenceWords": 22
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Horse raising on the Cilician plain is documented in general terms; Hapala, her carting work and her prices are authored."
+  },
+  "presence": ["dest.tarsus"],
+  "appearances": ["dlg.tarsus.hapala.market"],
+  "knowledge": [
+    {
+      "fact": "tarsus.horses-of-the-plain"
+    }
+  ],
+  "appearance": "A broad woman in her forties with sun-darkened arms and a faded madder-red wool cloak wrapped and pinned at the shoulder over a pale linen shift, a leather apron and a short whip coiled at her belt, one hand on a bay horse's foreleg, the horse lines and the barley stubble behind her.",
+  "art": "art.tarsus.hapala"
+}

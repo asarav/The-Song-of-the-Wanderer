@@ -1,0 +1,146 @@
+{
+  "id": "route.tarsus-ugarit",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The Issus shore road",
+  "kind": "road",
+  "from": "dest.tarsus",
+  "to": "dest.ugarit",
+  "risk": "moderate",
+  "distance": 24,
+  "segments": [
+    {
+      "id": "leg.cydna-delta",
+      "name": "The delta",
+      "kind": "road",
+      "days": 2,
+      "notes": "Down the Cydnus to the sea, where the river spreads into marsh and the road takes the raised bank."
+    },
+    {
+      "id": "leg.issus-coast",
+      "name": "The narrow shore",
+      "kind": "road",
+      "days": 3,
+      "notes": "A shelf of road between the sea and the mountain, with the surf on one hand and pine roots on the other."
+    },
+    {
+      "id": "leg.levant-shore",
+      "name": "The Levant shore",
+      "kind": "road",
+      "days": 4,
+      "notes": "The coast turns south and the road passes salt pans, fishing beaches and villages that pay the king of Ugarit."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 9,
+      "baseCost": 9,
+      "capacity": 20,
+      "exertion": 3,
+      "hazardModifier": 2,
+      "description": "A coast caravan with bales of cloth and a driver who knows where the water is paid for.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 13,
+      "baseCost": 3,
+      "capacity": 12,
+      "exertion": 4,
+      "hazardModifier": 6,
+      "description": "Walk the shore alone. Villages are close, but the narrow shore is watched by people who are paid to watch it.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 6,
+      "baseCost": 8,
+      "capacity": 8,
+      "exertion": 3,
+      "hazardModifier": 3,
+      "description": "Ride the shore road. Quick along the flats and slow where the mountain comes down to the water.",
+      "supplies": {
+        "food": 1,
+        "water": 3
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service.tarsus.ugarit-caravan",
+      "name": "The shore caravan",
+      "mode": "mode.caravan",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.ugarit.merchants"
+      },
+      "capacity": 20,
+      "fare": 9,
+      "every": 1,
+      "offset": 0,
+      "description": "A merchant caravan leaves the weighing yard for Ugarit every other morning, with cloth going south and tin coming north."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.people.mule-train",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.lost-child",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.spilled-grain",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.water.river-ford",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "waypoints": [
+    {
+      "id": "way.tarsus-ugarit.issus",
+      "name": "The narrow shore",
+      "kind": "calm",
+      "afterDays": 4,
+      "geo": {
+        "lon": 36.2,
+        "lat": 36.6
+      },
+      "description": "A shingle beach under the mountain, where the road widens enough for carts to pass and the sea is loud on both sides of a spit."
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The coast road between Cilicia and the Levant is documented in general terms; the stages, fares and villages are authored for play."
+  }
+}

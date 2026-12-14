@@ -1,0 +1,114 @@
+{
+  "id": "scenario.m9l.tarsus-yard",
+  "seed": "m9l-tarsus-yard",
+  "start": {
+    "date": "1230-04-19",
+    "location": "dest.tarsus",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.hittite": { "xp": 25, "tier": "basic" },
+      "lang.akkadian": { "xp": 25, "tier": "basic" }
+    },
+    "knownDestinations": ["dest.tarsus", "dest.hattusa"]
+  },
+  "commands": [
+    { "type": "talkTo", "character": "char.tarsus.tuwatta" },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-where-the-tin-comes-from",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-court-takes",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "origin"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-plain-sends",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "court"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-back-to-the-balance-again",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "west"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-seal-sacks",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-who-else-has-a-reason",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "sacks"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-court-count",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "reasons"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-he-needs-carried-here",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "court"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-if-the-counts-differ",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "sample"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-sample-after-all",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "differ"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-sack",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "accepted"
+    },
+    { "type": "talkTo", "character": "char.tarsus.tuwatta" },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-where-the-tin-comes-from",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "yard"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-it-is-worth-here",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "origin"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-you-are-not-carrying",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "worth"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-worth-talk",
+      "dialogue": "dlg.tarsus.tuwatta.yard",
+      "node": "not-carrying"
+    }
+  ],
+  "assert": [
+    { "path": "narrative.pending", "equals": null },
+    { "path": "player.location", "equals": "dest.tarsus" }
+  ]
+}

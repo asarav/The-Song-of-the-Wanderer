@@ -383,7 +383,7 @@
     },
     "passing": {
       "beatArt": ["art.ugarit.hannu-baskets"],
-      "text": "\"Everyone is passing. Some of them are passing through my ledger.\" He turns the board a little, and the lamp smokes.",
+      "text": "\"Everyone is passing. Some of them are passing through my ledger. You are in it now.\" He turns the board a little, and the lamp smokes.",
       "choices": [
         {
           "text": "Leave him to it.",

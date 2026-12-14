@@ -9167,3 +9167,59 @@ open question about more escorts stays with the user.
   before it measures, and still fails if the picture never arrives (`naturalWidth` 0). `ui:check`
   alone reads 0 problems. The run after the fix passed **53/53 gates in 347.2 s at `b479750`**,
   exit 0, with `ui:check` at 22.7 s.
+
+## 2026-12-14 — M9o-T20 — Plain where the player must act
+
+- The second clarity reading: nine edits in six files, recorded in `docs/design/clarity-review-2026-12-14.md`,
+  which repeats no row of the 2026-12-13 page. The second hour now carries a plain gloss in
+  `journal.slice.letter` and `evt.ugarit.letter-followup`, and Hannu keeps his phrase.
+- Three labels now say what the traveller does (`slice-opening:shore`, `:price`, `rhodes-arrival:read`);
+  the aim beats state that a choice follows and that a second aim is optional; the passing pun gets its
+  information half; the palace seal is named a token, not a letter.
+- Six plate reviews re-pinned after reading each against its recorded depiction; `clarity.allowlist.json` stays empty.
+- Verification: `prose:lint` 0, `clarity:audit` 0 errors and 1 pre-existing warning, `card:check` 0,
+  `copy:check` 0, `art:ledger --check` 0, `art:review --strict` 341/341, then one full `pnpm check`.
+
+## 2026-12-14 — Tarsus ships as the twelfth destination, on its own plates
+
+- **The wall was art, and the wall was answerable.** Last turn I stopped because a new town
+  needed plates and I would not seal a picture I never made. The repo's own path settles it:
+  `pnpm art:prompt` builds the prompt from the locked style v7 block and the regional profile,
+  the JPEG lands in `public/art/`, `src/ui/art.ts` registers it with an `alt`,
+  `content/art-scene-types.json` classifies it, `content/art-reviews.json` records
+  `depicts`/`excludes`/`reviewedAgainst`/verdict, and `pnpm art:ownership:derive` re-derives the
+  bands from the pixels now shipped. Nothing was widened or suppressed.
+- **Nine plates, looked at before they were sealed.** `art.tarsus.hero`, `.gate`, `.market`,
+  `.temple`, `.landing`, `.yard`, `.tuwatta`, `.hapala`, `.night`, all 1184×880, 160–300 KB. I
+  read them on one contact sheet and wrote each `alt` from what the picture shows. Six carry a
+  named residual in `ASSETS.md` §2.12.3 (dressed stone at the gate, thatch reading, a classical
+  cornice on the temple porch, lettering on a sack, a modern polish on one face); hero, landing
+  and night pass. Those six are the hand-paint or human-sign-off items, and they are recorded,
+  not hidden.
+- **The seal is 31 distinct passages (34 entries).** `pnpm art:review --hash` printed a hash for every passage that
+  names a Tarsus plate, and those pairs went into the plate's `reviewedAgainst`. When prose moved
+  after a seal, the hash moved with it and the ledger said so; the ledger now reads
+  **341 reviewed, 0 problems, 1307 beats, 0 missing, 0 stale, debt 79 (cap 257)**.
+- **The content is the shipped standard.** Dossier, two legs (Hattusa→Tarsus, Tarsus→Ugarit) with
+  five-archetype decks, two recurring people with portraits and appearance briefs, two dialogues
+  (18 nodes), the five pools plus a night pool, a codex page, a journal pair, a contract, a rumour,
+  eight day and night ambient beats and the tin seed that answers Carchemish. The repairs I had
+  already diagnosed are in: Anatolian price bands, the projected map mark (33.0625, 34.619), the
+  trimmed decks, the dropped help `counsel`, the probe node's way back, and the two prose findings.
+- **Two scenarios walk the town.** `m9l-tarsus-market` and `m9l-tarsus-yard` reach both dialogues;
+  `tools/simulate.test.ts` reads **245 passed**.
+- **Registration was the rest of the gate.** Landing a destination makes every map that keys off
+  ids speak: character portraits, audio beds and pieces, the naming convention (two reasoned
+  exceptions in `culture.anatolia.hittite`, in the culture's own style), the arrival storylet pool,
+  the collapse thread table, the price allowlist, the contract count, the referenced-art count,
+  the ownership count, and the locale keys. Two sample marks in `tools/explore-quote.test.ts`
+  moved because the new Cilician roads now draw a nearer landfall than the old marks assumed; the
+  rule each one tests is unchanged.
+- **Result:** `pnpm check` **53/53 gates, exit 0, 503.0 s** at this HEAD (the host ran 1.64×
+  slower than the reference, and the tier still read inside its 340 s budget at reference speed).
+  `art:ledger 0 problems`, `art:ownership 341/341 pass`, `docs:check 0 problems`,
+  `escort:gate 5/5 in 2.7 s`, `escort:gate:fast 1/1 in 2.1 s`.
+- **Still open, by name:** the six residual plates above need a human or a repaint; Tarsus borrows
+  Carchemish's ambient and music beds until its own audio is authored; Carchemish still shows
+  `art.emar.night`; and Miletus, Wilusa and Aleppo remain on `act1-m9l-cities`. The method is now
+  written in `ASSETS.md` §2.12.3, so each of those three is a mechanical pass.

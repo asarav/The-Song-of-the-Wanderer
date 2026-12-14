@@ -590,6 +590,16 @@
       "hash": "b47368082b3b0b1e",
       "reason": "the register closes in one scene whose entry picks the ending node, so two ending files became one",
       "updatedAt": "2026-12-12T22:19:02.120Z"
+    },
+    "dlg.tarsus.hapala.market": {
+      "hash": "f912de248ae3959d",
+      "reason": "Tarsus ships as the twelfth destination: two new dialogue graphs, two walking scenarios, eight ambient beats and one night event.",
+      "updatedAt": "2026-12-14T16:05:56.299Z"
+    },
+    "dlg.tarsus.tuwatta.yard": {
+      "hash": "d804a98d606c2488",
+      "reason": "Tarsus ships as the twelfth destination: two new dialogue graphs, two walking scenarios, eight ambient beats and one night event.",
+      "updatedAt": "2026-12-14T16:05:56.299Z"
     }
   }
 }

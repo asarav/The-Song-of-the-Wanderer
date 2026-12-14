@@ -1,0 +1,23 @@
+{
+  "id": "evt.tarsus.temple",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The king's name on the gate",
+  "description": "A priest reads the royal name cut above the temple gate to a boy who is learning it, and makes him say it three times before the fire is fed.",
+  "scope": { "destinations": ["dest.tarsus"] },
+  "conditions": {
+    "all": [{ "not": { "flag": "tarsus.seen.temple" } }]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "temple",
+  "tags": ["act1", "tarsus", "temple"],
+  "cooldownDays": 4,
+  "effects": [{ "flag": "tarsus.seen.temple" }],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Hittite royal inscription and temple practice are documented in general terms; the priest and the boy are authored."
+  }
+}

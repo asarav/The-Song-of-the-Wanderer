@@ -1,11 +1,12 @@
 # Status
 
-**Act I ships eleven destinations and the whole act can be played now.** The M9q playtest queue is
-worked through and the 53-gate check is green. The rest of M9l is drafted on the local branch
-`act1-m9l-cities` and is **not on `main`**: Aleppo, Tarsus, Miletus and Wilusa have dossier, places,
-routes, cast and a side thread each, but the draft fails 44 model and 29 prose findings, four road
-deck rules, reaches fifteen dialogues from no scenario, and has no plate for any new beat, so it
-cannot ship yet. Carchemish's night plate is still `art.emar.night`. See
+**Act I ships twelve destinations and the whole act can be played now.** The M9q playtest queue is
+worked through and the gate check is green. **Tarsus landed on `main` on 2026-12-14** with its own
+nine sealed plates (`art.tarsus.*`), so it is a complete destination: dossier, two roads, two
+recurring people, two dialogues, five event pools, a codex page, a journal pair, a contract, a
+rumour, eight ambient beats and the tin thread. Six of its plates carry a named residual, listed in
+`ASSETS.md` §2.12.3. Aleppo, Miletus and Wilusa remain drafted on the local branch
+`act1-m9l-cities` and are **not on `main`**. Carchemish's night plate is still `art.emar.night`. See
 `M9l-act-one-destinations.md` §"Open work".
 
 **The M9q playtest queue is worked through (2026-12-14):** every finding from the 2026-12-13

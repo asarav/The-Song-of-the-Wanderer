@@ -1,0 +1,23 @@
+{
+  "id": "evt.tarsus.evening",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The horse lines at dusk",
+  "description": "The horses are brought in and counted aloud at the east gate, and a carter walks down the line with a lamp, touching each animal in turn.",
+  "scope": { "destinations": ["dest.tarsus"] },
+  "conditions": {
+    "all": [{ "not": { "flag": "tarsus.seen.evening" } }]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "evening",
+  "tags": ["act1", "tarsus", "evening"],
+  "cooldownDays": 3,
+  "effects": [{ "flag": "tarsus.seen.evening" }],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Horse keeping on the Cilician plain is documented in general terms; the count and the carter are authored."
+  }
+}

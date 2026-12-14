@@ -15,11 +15,13 @@ import { loadContent } from './simulate'
  */
 // Marks are lon/lat projected by the same sheet the chart draws, so a wider sheet does
 // not move the test's points off the ground they were chosen for.
-const SEA_NEAR_CYPRUS = project({ lon: 32.8, lat: 37.2 })
+// Open water south-west of Cyprus, clear of the Cilician coast road that Tarsus draws.
+const SEA_NEAR_CYPRUS = project({ lon: 32.2, lat: 35.9 })
 const INLAND_NEAR_EMAR = project({ lon: 37.92, lat: 35.28 })
 const BYBLOS_MARK = project({ lon: 36, lat: 34 })
 const UGARIT_MARK = project({ lon: 35.78, lat: 35.6 })
-const HIGH_GROUND = project({ lon: 32.16, lat: 36.88 })
+// The same Taurus wall, one range west of the Cilician gates and off every drawn road.
+const HIGH_GROUND = project({ lon: 32, lat: 36 })
 
 let index: ContentIndex
 let state: GameState

@@ -1,0 +1,150 @@
+{
+  "id": "route.hattusa-tarsus",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The Kizzuwatna road",
+  "kind": "road",
+  "from": "dest.hattusa",
+  "to": "dest.tarsus",
+  "risk": "moderate",
+  "distance": 22,
+  "segments": [
+    {
+      "id": "leg.hattusa-south",
+      "name": "The plateau road",
+      "kind": "road",
+      "days": 4,
+      "notes": "Barley stubble and dry streams, with the Hittite road running south in long straight lengths."
+    },
+    {
+      "id": "leg.cilician-gates",
+      "name": "The gates",
+      "kind": "pass",
+      "days": 2,
+      "notes": "A cut between rock walls where the road narrows to a cart's width and the wind comes down cold."
+    },
+    {
+      "id": "leg.cydna-plain",
+      "name": "The Cilician plain",
+      "kind": "road",
+      "days": 2,
+      "notes": "Flat country of barley, horse pasture and irrigation ditches, with Tarsus ahead and the river carrying the sound of water."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 8,
+      "baseCost": 10,
+      "capacity": 20,
+      "exertion": 3,
+      "hazardModifier": 2,
+      "description": "Join a caravan on the royal road south. The gates are patrolled and the stages are known.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 11,
+      "baseCost": 4,
+      "capacity": 12,
+      "exertion": 4,
+      "hazardModifier": 5,
+      "description": "Walk it yourself. The gates are a long day and the plain has few wells.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 5,
+      "baseCost": 9,
+      "capacity": 8,
+      "exertion": 3,
+      "hazardModifier": 3,
+      "description": "Hire a horse at the royal post. Fast through the gates, and hard on the animal in the heat.",
+      "supplies": {
+        "food": 1,
+        "water": 3
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service.hattusa.tarsus-post",
+      "name": "The south road post",
+      "mode": "mode.caravan",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.hattusa.court"
+      },
+      "capacity": 20,
+      "fare": 10,
+      "every": 2,
+      "offset": 0,
+      "description": "The court's carrier leaves the south gate with letters and a place for one passenger who pays the post."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.people.starving-family",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.cargo.broken-axle",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.cargo.shifted-load",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.water.muddy-spring",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "waypoints": [
+    {
+      "id": "way.hattusa-tarsus.gates",
+      "name": "The gates post",
+      "kind": "pass",
+      "afterDays": 4,
+      "geo": {
+        "lon": 34.78,
+        "lat": 37.9
+      },
+      "description": "A guard post at the top of the pass, with a fire, a water jar and a wall of dressed stone on either hand."
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The Cilician gates and the road from the plateau to the plain are documented in general terms; the stages, fares and guards are authored for play."
+  }
+}

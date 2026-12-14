@@ -12,16 +12,17 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
   reviewed for period detail. They are not final art and they are not in the M18
   manifest.
 - Content references `art.*` and `audio.*` IDs, never file paths. The slice's art IDs
-  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 331 files the
+  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 341 files the
   catalog serves. `assets/exploratory/` keeps the generation record and superseded
   takes, not a duplicate of every served plate.
-- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 331 current
+- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 341 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 332 verdicts: **222 pass, 110 residual, 184 named
+- `content/art-reviews.json` records all 341 verdicts: **225 pass, 116 residual, 190 named
   residual notes** (read 2026-12-14; the 2026-12-07 audit, the nineteen conflict and traveller
   plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3, the
-  in-game look in §1.4, the breadth pass in §1.5 and the smithy repaint of 2026-12-14). A
+  in-game look in §1.4, the breadth pass in §1.5, the smithy repaint of 2026-12-14 and the
+  nine Tarsus plates of §2.12.3). A
   residual is not a pass; the ledger names what still needs M18 regeneration or human sign-off.
   The verdict counts inside §1.1 and §1.2 are those passes' snapshots, not the current reading.
 - Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, **eight named
@@ -661,6 +662,65 @@ value and accepted range, fails an extra or missing image in `public/art`, and f
 quarantined candidate that unexpectedly passes. A shipped plate that fails its own band is
 a derivation bug; correct the classification or measurement and re-derive with
 `pnpm art:ownership:derive`. It is never a reason to widen the gate to nothing.
+
+### 2.12.3 A new destination's plates, as proved on Tarsus (2026-12-14)
+
+A new town needs nine plates, and they are made exactly the way the rest of the set was made.
+Nothing about the ledger is bent to fit them.
+
+1. **Build the prompt from the locked style block.** `pnpm art:prompt --region-key <key> --type
+day|water|night|portrait --subject "..." [--people "..."]` prints the prompt: style v7, the
+   regional ground, foliage and materials, the sex and dress rules, and the avoid list. Tarsus used
+   `--region-key hattusa`. Do not hand-write a prompt; the style block is the style.
+2. **Render and look.** Render the prompt, save the JPEG into `public/art/<city>-<slug>.jpg` at
+   1184×880, then open the plate itself before writing anything about it. The Tarsus set was
+   judged on one contact sheet and each plate was then described from the picture.
+3. **Register the plate.** Add the `ArtAsset` to `src/ui/art.ts` (`kind` place or portrait,
+   `horizon: 'A'`, `src` and an `alt` that says what the picture shows), and classify it in
+   `content/art-scene-types.json` as `day`, `water`, `night`, `interior`, `portrait` or `good`.
+4. **Give every beat one of them.** `beatArt` is one plate per beat, the same plate never twice in
+   one passage, and `content:lint` fails a passage whose length disagrees. The destination's place
+   art and its `night` passage take the same treatment, and the `night` passage needs a night event
+   or `ambient:check` fails.
+5. **Seal the look.** `pnpm art:review --hash <passage keys>` prints the hash of each passage; put
+   those `{passage, hash}` pairs in the plate's `reviewedAgainst`, with `depicts`, `excludes`, a
+   `verdict` and a named residual for anything the picture gets wrong. A seal is only honest for
+   prose you had in front of you when you looked at the plate.
+6. **Re-derive the bands.** `pnpm art:ownership:derive` rewrites `content/art-ownership.json` from
+   the pixels now in `public/art`; `pnpm art:ownership` then fails any plate outside its type's
+   measured band and any file that has no plate.
+
+Nine plates cover a city of this size: hero, gate, market, temple, harbour or landing, and a trade
+or workshop yard for the six scenes, plus one portrait per recurring character and one night plate.
+Tarsus ships `art.tarsus.hero`, `.gate`, `.market`, `.temple`, `.landing`, `.yard`, `.tuwatta`,
+`.hapala` and `.night`, sealed against 31 distinct passages (34 seal entries; the destination
+introduction carries two plates and so is sealed on both).
+
+| Plate                | Why (the beats it is sealed against)                                                                                                                                                                             | Residual, and what a repaint must show                                                                              | Verdict  |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------- |
+| `art.tarsus.gate`    | The east gate is the town's counting post: `place:dest.tarsus`, `dialogue:…tuwatta.yard:origin/court/west`, `dialogue:…hapala.market:gates/post/far-end`, `journal.tarsus.road`, `ambient.tarsus.day.gate-count` | The gatehouse is laid in dressed square stone; a repaint carries coursed mudbrick on a stone socle only.            | residual |
+| `art.tarsus.market`  | The plain market: `dialogue:…hapala.market:market`, `dialogue:…tuwatta.yard:worth`, `ambient.tarsus.day.market-fleeces`                                                                                          | The roofs carry a straw fringe that reads as thatch; they should be flat reed and packed earth.                     | residual |
+| `art.tarsus.temple`  | The temple forecourt, beat 2 of `codex.tarsus` (the court and the king's name cut on the gate)                                                                                                                   | The porch pillars carry a cornice and capital that read classical; a repaint removes the capital.                   | residual |
+| `art.tarsus.yard`    | The weighing yard: `dialogue:…tuwatta.yard:yard/sacks/sample/accepted`, `codex.tarsus` beat 3, `journal.tarsus.tin`, `ambient.tarsus.day.yard-scale`                                                             | The storehouse roof carries the same thatch reading as the market; it should be flat reed and packed earth.         | residual |
+| `art.tarsus.tuwatta` | Portrait of the weighing clerk: `dialogue:…tuwatta.yard:reasons/not-carrying/differ`                                                                                                                             | Faint marks on a seal sack read as lettering, which the style block forbids; the sack should be plain.              | residual |
+| `art.tarsus.hapala`  | Portrait of the horse carter: `dialogue:…hapala.market:horses/lost`                                                                                                                                              | The face carries a modern photographic polish; a repaint keeps the plane-breaking brushwork of the other portraits. | residual |
+
+`art.tarsus.hero`, `art.tarsus.landing` and `art.tarsus.night` pass with no residual. A human look
+is still the only promotion from residual to pass, so these six are the named hand-painted work the
+Tarsus landing leaves open. They are recorded the way the ledger reads a known-imperfect plate: a
+`residual` verdict with a non-empty `residuals` array, which `pnpm art:ledger --check` reports and
+`--strict` enforces. The ledger has no second debt list for plates; its `debt` line counts beats
+with no plate at all, and that number did not move (79 of 257).
+
+**Audio for Tarsus is borrowed, and that is a recorded residual.** No gate ties an `audio.*` id to a
+destination, so `pnpm audio:check` passes while the town still sounds like Carchemish. The six ids
+in use are `audio.ambient.carchemish.gate` (destination bed, gate and river landing),
+`audio.ambient.carchemish.market` (market and weighing yard), `audio.ambient.carchemish.temple`,
+`audio.ambient.carchemish.night`, and the pieces `audio.music.register` (the town and the yard),
+`audio.music.road`, `audio.music.market` and `audio.music.temple`. The human action is to author the
+four Tarsus beds the same way §5 of `docs/design/audio.md` describes, and to decide whether the
+weighing yard wants its own piece or keeps the register; until then the borrowing stands named here
+and in `docs/design/audio.md` §5.
 
 The four repaint candidates are retained only under
 `tools/fixtures/art-ownership/quarantine/`, with their signature, metal hinges, teapot lamp,

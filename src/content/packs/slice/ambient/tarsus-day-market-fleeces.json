@@ -1,0 +1,22 @@
+{
+  "id": "ambient.tarsus.day.market-fleeces",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.tarsus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "tarsus", "day", "market-fleeces"],
+  "text": "Gray fleeces are heaped on the market ground and a woman beats the dust out of one with a stick.",
+  "beatArt": ["art.tarsus.market"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Tarsus ambient detail. The people are invented; the activity is the shipped ambient idiom."
+  }
+}

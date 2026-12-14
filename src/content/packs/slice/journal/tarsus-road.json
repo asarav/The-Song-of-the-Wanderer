@@ -1,0 +1,13 @@
+{
+  "id": "journal.tarsus.road",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The plain and its counts",
+  "text": "Hapala counts her horses at the gate and again at the far end, because a count that is short once will be short every time. The plain raises the horses and the barley, the court takes a share of both, and the tin goes west while the cloth and oil go east.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Horse and grain raising on the Cilician plain is documented in general terms; Hapala and her counts are authored."
+  },
+  "beatArt": ["art.tarsus.gate"]
+}

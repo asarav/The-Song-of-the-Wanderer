@@ -1,0 +1,286 @@
+{
+  "id": "dlg.tarsus.tuwatta.yard",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.tarsus.tuwatta",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The tin trade through the Levant and Anatolia is documented in general terms; Tuwatta, the yard and the sums are authored."
+  },
+  "start": "yard",
+  "nodes": {
+    "yard": {
+      "text": "Tuwatta sets a bronze weight on the stone balance and keeps his eyes on the pans. \"Every sack in this yard is weighed twice,\" he says. \"Once for the man who sent it and once for the man who will receive it. The difference is my work.\"",
+      "choices": [
+        {
+          "id": "ask-where-the-tin-comes-from",
+          "intent": "probe",
+          "text": "Ask where the tin comes from.",
+          "next": "origin"
+        },
+        {
+          "id": "ask-about-the-seal-sacks",
+          "intent": "probe",
+          "text": "Ask what is in the seal sacks behind him.",
+          "next": "sacks"
+        },
+        {
+          "id": "ask-what-he-needs-carried",
+          "intent": "help",
+          "text": "Ask whether anything needs carrying.",
+          "next": "sample"
+        },
+        {
+          "id": "leave-the-yard",
+          "intent": "help",
+          "text": "Leave him to his weights.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.yard"]
+    },
+    "origin": {
+      "text": "\"The tin comes from the far east, over the Assyrian road,\" he says. \"It crosses at Carchemish, and the court there takes its share before it ever comes to me. Then it comes down here, and I weigh it, and the boats take it west.\" He turns the weight over in his hand. \"Four counts between the mine and the sea. Mine is the third.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-court-takes",
+          "intent": "probe",
+          "text": "Ask what the court at Carchemish takes.",
+          "next": "court",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "tarsus.tin-comes-from-the-east",
+                "source": "told",
+                "reliability": 0.9
+              }
+            }
+          ],
+          "journal": "journal.tarsus.tin"
+        },
+        {
+          "id": "ask-what-it-is-worth-here",
+          "intent": "probe",
+          "text": "Ask what tin is worth at this yard.",
+          "next": "worth",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "tarsus.tin-comes-from-the-east",
+                "source": "told",
+                "reliability": 0.9
+              }
+            }
+          ],
+          "journal": "journal.tarsus.tin"
+        },
+        {
+          "id": "ask-what-he-needs-carried-again",
+          "intent": "help",
+          "text": "Ask whether anything needs carrying.",
+          "next": "sample"
+        }
+      ],
+      "beatArt": ["art.tarsus.gate"]
+    },
+    "sacks": {
+      "text": "\"Tin, under the court's mark,\" he says. \"A sack that is opened here is a sack that is opened for a reason. If you have a reason, say it before I break the seal.\" He puts his hand flat on the nearest sack and waits.",
+      "choices": [
+        {
+          "id": "say-you-have-no-reason",
+          "intent": "deflect",
+          "text": "Say you have no reason.",
+          "next": "yard"
+        },
+        {
+          "id": "ask-who-else-has-a-reason",
+          "intent": "probe",
+          "text": "Ask who else has a reason to open one.",
+          "next": "reasons"
+        }
+      ],
+      "beatArt": ["art.tarsus.yard"]
+    },
+    "reasons": {
+      "text": "\"The court, when it doubts the count,\" he says. \"A buyer, when the price is named after the seal. And a man who has been sold a sack of stones and does not know it yet.\" He smiles without pleasure. \"That last one is the reason I weigh twice.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-court-count",
+          "intent": "probe",
+          "text": "Ask what happens when the court doubts the count.",
+          "next": "court"
+        },
+        {
+          "id": "leave-the-sacks",
+          "intent": "help",
+          "text": "Leave the sacks sealed.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.tuwatta"]
+    },
+    "court": {
+      "text": "\"A share of what crosses,\" he says. \"The court at Carchemish calls it a toll. The court here calls it a due. The plain calls it the reason we are all thin.\" He sets the weight down. \"The king in Hattusa does not call it anything. He is told what it came to.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-plain-sends",
+          "intent": "probe",
+          "text": "Ask what the plain sends back east.",
+          "next": "west",
+          "journal": "journal.tarsus.road"
+        },
+        {
+          "id": "ask-what-he-needs-carried-here",
+          "intent": "help",
+          "text": "Ask whether anything needs carrying.",
+          "next": "sample"
+        },
+        {
+          "id": "go-back-to-the-balance",
+          "intent": "help",
+          "text": "Go back to the balance.",
+          "next": "yard"
+        }
+      ],
+      "beatArt": ["art.tarsus.gate"]
+    },
+    "west": {
+      "text": "\"Cloth, oil, horses, and men who know how to work bronze,\" he says. \"The tin comes down and the rest goes up, and only the toll goes both ways.\" He tips his head at the gate. \"The horse lines by the east gate are the plain's answer. Hapala counts them twice a day and the court counts them once.\"",
+      "choices": [
+        {
+          "id": "go-back-to-the-balance-again",
+          "intent": "help",
+          "text": "Go back to the balance.",
+          "next": "yard"
+        },
+        {
+          "id": "leave-the-court-talk",
+          "intent": "help",
+          "text": "Thank him and go.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.gate"]
+    },
+    "worth": {
+      "text": "\"Nineteen shekels for a measure, and more when the road east is closed,\" he says. \"The price is not the metal. The price is the four counts and the men who make them.\" He looks at you for the first time. \"You are carrying, or you would not ask.\"",
+      "choices": [
+        {
+          "id": "ask-what-he-needs-carried-at-a-price",
+          "intent": "bargain",
+          "text": "Ask what he needs carried, and what it pays.",
+          "next": "sample"
+        },
+        {
+          "id": "say-you-are-not-carrying",
+          "intent": "deflect",
+          "text": "Say you are not carrying anything.",
+          "next": "not-carrying"
+        }
+      ],
+      "beatArt": ["art.tarsus.market"]
+    },
+    "not-carrying": {
+      "text": "\"Then you are the first man through this yard this week who is not,\" he says, and goes back to the weights.",
+      "choices": [
+        {
+          "id": "leave-the-worth-talk",
+          "intent": "help",
+          "text": "Leave him to it.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.tuwatta"]
+    },
+    "sample": {
+      "text": "\"One measure of tin, sealed with the court's mark, to the river gate at Carchemish,\" he says. \"Twenty shekels on delivery. The clerk there will weigh it against my count. If the counts agree, the tin is honestly come by. If they do not, I would rather hear it from a man who walked it than from a tablet.\"",
+      "choices": [
+        {
+          "id": "take-the-tin-sample",
+          "intent": "help",
+          "text": "I will carry the sample to Carchemish.",
+          "next": "accepted",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.tarsus.tin-sample",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "The sample is already sealed for the road.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.tarsus.tin-sample"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ask-what-if-the-counts-differ",
+          "intent": "probe",
+          "text": "Ask what happens if the counts differ.",
+          "next": "differ"
+        },
+        {
+          "id": "leave-the-sample",
+          "intent": "deflect",
+          "text": "Say you will think about it.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.yard"]
+    },
+    "accepted": {
+      "text": "He breaks the seal on a small sack, pours a measure onto the scale, and seals it again with the court's mark pressed into the clay. \"Walk it to the gate at Carchemish and say my name to the clerk. He will know the count before you speak.\"",
+      "choices": [
+        {
+          "id": "take-the-sack",
+          "intent": "help",
+          "text": "Take the sealed sack.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.yard"]
+    },
+    "differ": {
+      "text": "\"Then one of us is a liar and the other is a fool,\" he says. \"The court will decide which. I would rather be the fool.\"",
+      "choices": [
+        {
+          "id": "take-the-sample-after-all",
+          "intent": "help",
+          "text": "Take the sample anyway.",
+          "next": "accepted",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.tarsus.tin-sample",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "The sample is already sealed for the road.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.tarsus.tin-sample"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-the-differ-talk",
+          "intent": "help",
+          "text": "Leave it with the court.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.tarsus.tuwatta"]
+    }
+  },
+  "entries": []
+}

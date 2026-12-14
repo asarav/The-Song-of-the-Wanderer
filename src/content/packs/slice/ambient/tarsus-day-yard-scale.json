@@ -1,0 +1,22 @@
+{
+  "id": "ambient.tarsus.day.yard-scale",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.tarsus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "tarsus", "day", "yard-scale"],
+  "text": "In the weighing yard a clerk sets a bronze weight against a sack and writes the count on a pot shard.",
+  "beatArt": ["art.tarsus.yard"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Tarsus ambient detail. The people are invented; the activity is the shipped ambient idiom."
+  }
+}

@@ -7,7 +7,7 @@
   "cultures": ["culture.anatolia.hittite"],
   "languages": ["lang.hittite", "lang.akkadian"],
   "tradeLanguage": "lang.akkadian",
-  "destinations": ["dest.hattusa"],
+  "destinations": ["dest.hattusa", "dest.tarsus"],
   "routes": ["route.kadesh-hattusa", "route.hattusa-rhodes"],
   "mapPosition": {
     "x": 32.5,

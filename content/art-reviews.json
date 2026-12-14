@@ -5,6 +5,83 @@
   "backlogSeal": "e3b0c44298fc1c14",
   "backlog": [],
   "reviews": {
+    "art.act1.bag-carried": {
+      "depicts": "A traveler seen from behind on a reed-bordered lane with a heavy leather bag on the shoulder, reed-roofed mudbrick houses and olive trees beyond.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a second traveler"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.act1.dying-man:carried-refused",
+          "hash": "112cd1017a6d67bd"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.act1.gate-guard-bag": {
+      "depicts": "A guard seated at a gate writing on a clay tablet, a spear against the wall, a traveler standing before him with a leather bag.",
+      "excludes": [
+        "lettering or a signature",
+        "a horse or cart",
+        "tiled roofs or classical columns",
+        "a second guard"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.act1.dying-man:carried-refused",
+          "hash": "112cd1017a6d67bd"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A painted signature is baked into the bottom-right corner, on the open ground at the gate."
+      ],
+      "date": "2026-12-13"
+    },
+    "art.act1.road-empty-hands": {
+      "depicts": "A traveler walking a village lane with empty hands, tall reeds and reed-roofed mudbrick houses either side.",
+      "excludes": [
+        "lettering or a signature",
+        "a bag or bundle",
+        "a cart or horse",
+        "tiled roofs or classical columns"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.act1.dying-man:left",
+          "hash": "db163ab880fc1d36"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A painted signature is baked into the bottom-right corner, on the open ground of the lane."
+      ],
+      "date": "2026-12-13"
+    },
+    "art.act1.road-unfound": {
+      "depicts": "An empty lane at dusk with a flattened patch in the grass where someone lay, no people in the frame.",
+      "excludes": [
+        "lettering or a signature",
+        "a body or a person",
+        "a cart or horse",
+        "tiled roofs or classical columns"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.act1.dying-man:left",
+          "hash": "db163ab880fc1d36"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A painted signature is baked into the bottom-right corner, among the reeds and grass."
+      ],
+      "date": "2026-12-13"
+    },
     "art.byblos.abiram": {
       "depicts": "A gray-bearded cedar broker in a twisted linen head-band, sleeveless fringed tunic and striped shawl, counting knots on a short cord in both hands before stacks of squared cedar logs.",
       "excludes": [
@@ -39,6 +116,114 @@
       "residuals": [],
       "date": "2026-12-05"
     },
+    "art.byblos.abiram-finger": {
+      "depicts": "Close view of a hand with one finger pressed on the clay seal of a tablet on a desk, a tally stick beside it, a plastered yard wall and a lane behind.",
+      "excludes": [
+        "lettering or a signature",
+        "a face in the frame",
+        "a book or paper",
+        "a modern tool"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.meet:letter",
+          "hash": "02b65cc94b381864"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.byblos.abiram-letter": {
+      "depicts": "A merchant with a dark beard sits at a wooden desk in an open yard, a clay tablet in one hand and a notched tally stick on the desk, an oil lamp burning at his elbow, reed-roofed houses and a lane behind.",
+      "excludes": [
+        "lettering or a signature",
+        "a second person",
+        "tiled roofs or classical columns",
+        "a book or paper"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.meet:letter",
+          "hash": "02b65cc94b381864"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.byblos.abiram-tablet-lines": {
+      "depicts": "A clay tablet turned to face the viewer with rows of incised marks, a hand flat on the desk beside it.",
+      "excludes": [
+        "lettering or a signature",
+        "a book or paper",
+        "a modern tool",
+        "a second tablet"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.meet:read-it",
+          "hash": "08e6cde6ef90dc19"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The incised marks read as Latin-looking letters rather than a Bronze Age hand; the same reading as art.ugarit.yada-signs."
+      ],
+      "date": "2026-12-13"
+    },
+    "art.byblos.abiram-tablet-read": {
+      "depicts": "A traveler reading a clay tablet by a narrow window in a plastered room, a lamp on the sill.",
+      "excludes": [
+        "lettering or a signature",
+        "a book or paper",
+        "a modern tool",
+        "a second person"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.meet:read-it",
+          "hash": "08e6cde6ef90dc19"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.byblos.abiram-tally-corner": {
+      "depicts": "Close view of a notched tally stick on a desk with a fingertip on its corner.",
+      "excludes": [
+        "lettering or a signature",
+        "a second tally",
+        "a book or paper",
+        "a modern tool"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.meet:left-tally",
+          "hash": "968786ff79ada8f5"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A painted signature is baked into the bottom-right corner, across the dark cloak."
+      ],
+      "date": "2026-12-13"
+    },
+    "art.byblos.abiram-tally-returned": {
+      "depicts": "Two men at a desk with a notched tally stick between them, a fingertip on its corner, doorways and a plastered wall behind.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a book or paper"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.meet:left-tally",
+          "hash": "968786ff79ada8f5"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
     "art.byblos.baal-yaton": {
       "depicts": "Portrait of an old bald doorkeeper with a long white beard, a white knotted tunic and a striped red-and-green shawl over one shoulder, holding a tall wooden staff, seen from slightly below at a plastered doorway at dusk.",
       "excludes": [
@@ -56,6 +241,60 @@
       "verdict": "pass",
       "residuals": [],
       "date": "2026-12-12"
+    },
+    "art.byblos.cedar-road": {
+      "depicts": "A quiet lane leaving a walled town, stacked cedar logs and a saw pit at the gate behind, cypress and olive trees.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.settled:close",
+          "hash": "9a553a0d297dc558"
+        },
+        {
+          "passage": "dialogue:dlg.byblos.abiram.meet:escort-teshub-lost",
+          "hash": "e53e9ee08d19d0f8"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.byblos.harbour": {
+      "depicts": "A stone quay under a reed-matting awning, stacked cedar logs lashed with rope, porters carrying a pole load, a rope coil and an anchor on a stone block, with ships at anchor in a green bay below wooded hills.",
+      "excludes": [
+        "a dressed-stone or Roman concrete breakwater",
+        "an iron-stocked anchor with chain cable",
+        "lettering on crates or jars",
+        "a galley with two banks of oars"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.refused:after",
+          "hash": "ac051bf87051ad44"
+        },
+        {
+          "passage": "dialogue:dlg.byblos.abiram.settled:after",
+          "hash": "b4062adc6cc2d4f5"
+        },
+        {
+          "passage": "journal:journal.slice.byblos-arrival",
+          "hash": "1a00d17b5274f26b"
+        },
+        {
+          "passage": "plate:art.byblos.harbour",
+          "hash": "b8baa97719663f85"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the moored ship the alt names is only in the bay, not at the quay",
+        "the anchor on the stone block reads as a metal stock anchor, later than the Bronze Age"
+      ],
+      "date": "2026-12-08"
     },
     "art.byblos.hero": {
       "depicts": "A wide harbor painting: two round-hulled boats with brailed square sails at a stone quay, flat-roofed mudbrick and timber houses climbing the slopes, a small timber stack and green hills behind.",
@@ -229,6 +468,43 @@
       "residuals": [],
       "date": "2026-12-12"
     },
+    "art.byblos.tally-brazier": {
+      "depicts": "A merchant dropping two broken pieces of a notched tally into a bronze brazier, smoke rising in a courtyard.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a modern tool"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.settled:returned",
+          "hash": "8e7d73737b701999"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A painted signature is baked into the bottom-right corner, on the ground of the courtyard."
+      ],
+      "date": "2026-12-13"
+    },
+    "art.byblos.tally-sleeve": {
+      "depicts": "A traveler in a lane holding a torn notched tally stick, stacked cedar logs and a saw pit beyond the wall.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a modern tool"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.byblos.abiram.settled:close",
+          "hash": "9a553a0d297dc558"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
     "art.byblos.temple": {
       "depicts": "A temple forecourt at Byblos: an old bald white-bearded doorkeeper with a striped shawl leaning on a staff in the doorway, a servant pouring at a blazing stone altar, a woman holding barley cakes, a sleeping dog by a grain bowl, offerings and sandals on swept paving.",
       "excludes": [
@@ -265,6 +541,869 @@
         "the servant's pouring vessel may be water rather than the oil the alt names"
       ],
       "date": "2026-12-13"
+    },
+    "art.carchemish.citadel": {
+      "depicts": "The citadel of Carchemish: a mudbrick palace on a stepped platform with timber columns on stone bases, a wide stair to a doorway, a guard with a bronze-tipped spear and a plumed helmet in the doorway, two scribes seated on rugs writing on wooden boards, flat-roofed houses and the river below, dry hills.",
+      "excludes": [
+        "iron tools or weapons",
+        "a horse with a stirrup or a wheeled vehicle with iron tyres",
+        "lettering or a painted sign",
+        "glass in a window",
+        "any modern object or garment"
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.carchemish.citadel",
+          "hash": "be32332838c459ff"
+        }
+      ]
+    },
+    "art.carchemish.gate": {
+      "depicts": "The river gate of Carchemish: a treaded mudbrick wall with two plain flat-topped towers and timber gate leaves on wooden pivots, a seated clerk in a linen tunic writing with a reed pen on a wooden writing board, a guard with a bronze-tipped spear and a plumed bronze helmet holding a counting rod, two carts roped with hide-wrapped bales, barley at the wall foot.",
+      "excludes": [
+        "iron tools or weapons",
+        "a horse with a stirrup or a wheeled vehicle with iron tyres",
+        "lettering or a painted sign",
+        "glass in a window",
+        "any modern object or garment"
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.carchemish.gate",
+          "hash": "2f18baed63e62843"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:gate",
+          "hash": "c783814a23c17d90"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:register",
+          "hash": "2faafb8ddc585154"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:readers",
+          "hash": "97c30dbc0082c960"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:paid",
+          "hash": "a1a612c38fa7a806"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:wanted",
+          "hash": "7b2e72ab89103377"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:given",
+          "hash": "98732c66ee375b14"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:plain",
+          "hash": "c64cb6044e31ccc3"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:decides",
+          "hash": "70559236bbacf6ae"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:trade",
+          "hash": "26d6b9f8abdb0620"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:taken-back",
+          "hash": "36eba45c523ae309"
+        },
+        {
+          "passage": "journal:journal.carchemish.gate",
+          "hash": "859ffcf939d1d508"
+        },
+        {
+          "passage": "codex:codex.carchemish",
+          "hash": "f1a04d5d9d6e1bc4"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.day.gate-loads",
+          "hash": "287b5af3349005bd"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:stop",
+          "hash": "44fa344805e6162c"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:register",
+          "hash": "42a49dba878c02bd"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:naming",
+          "hash": "f43851dcd3eda3f2"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.end:settled",
+          "hash": "ae4d5e66214bb97c"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.end:stayed",
+          "hash": "5faf3dd075ee6f32"
+        }
+      ],
+      "date": "2026-12-13"
+    },
+    "art.carchemish.hero": {
+      "depicts": "The gate street of Carchemish: pale plastered mudbrick houses with reed awnings, a stacked pile of rough logs, jars, baskets and a fallen pomegranate, a solid-wheeled cart loaded with hide-wrapped bales, a woman carrying a jar, a guard with a bronze-tipped spear and a plumed bronze helmet, two horses with hide saddles, a tall gateway arch in the mudbrick wall, dusty ochre ground and a pale sky.",
+      "excludes": [
+        "iron tools or weapons",
+        "a horse with a stirrup or a wheeled vehicle with iron tyres",
+        "lettering or a painted sign",
+        "glass in a window",
+        "any modern object or garment"
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.carchemish.hero",
+          "hash": "85839845b5448692"
+        },
+        {
+          "passage": "place:dest.carchemish",
+          "hash": "ccf989a84ca0e51d"
+        },
+        {
+          "passage": "codex:codex.carchemish",
+          "hash": "f1a04d5d9d6e1bc4"
+        }
+      ]
+    },
+    "art.carchemish.landing": {
+      "depicts": "The landing at Carchemish: a flat timber raft on a wide slow green river carrying a two-wheeled cart and its driver, a woman ferry pilot in a sleeveless wool tunic pushing a long pole, a mudbrick wall with a battlemented tower on the far bank, reed beds, wet quay blocks, coiled rope, jars and a grain basket on the near bank.",
+      "excludes": [
+        "iron tools or weapons",
+        "a horse with a stirrup or a wheeled vehicle with iron tyres",
+        "lettering or a painted sign",
+        "glass in a window",
+        "any modern object or garment"
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.carchemish.landing",
+          "hash": "aaed1660b76b0cb0"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:landing",
+          "hash": "5765e251a13a4965"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:toll",
+          "hash": "8a938d0f51c65179"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:count",
+          "hash": "ec0bcafca891f3c6"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:paid",
+          "hash": "018c4b245b7492b7"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:helping",
+          "hash": "fca4a5d0c8bdc46d"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:far-bank",
+          "hash": "e4fe9532e0b9b084"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:queue",
+          "hash": "350f07f454465f8b"
+        },
+        {
+          "passage": "journal:journal.carchemish.ferry",
+          "hash": "5aa640c3fac1ab25"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.day.quay-ferry",
+          "hash": "c07125e05f38d85e"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:register",
+          "hash": "42a49dba878c02bd"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:tiwata-home",
+          "hash": "9bc0f3073c9cae25"
+        }
+      ],
+      "date": "2026-12-13"
+    },
+    "art.carchemish.market": {
+      "depicts": "The market street of Carchemish: mudbrick walls with reed awnings, a stack of sawn cedar planks, baskets of grain, a wooden balance with hanging pans on a table beside jars of oil and wine, a man writing on a board, two men in linen tunics talking, a dog asleep in the shade, a chicken in the distance.",
+      "excludes": [
+        "iron tools or weapons",
+        "a horse with a stirrup or a wheeled vehicle with iron tyres",
+        "lettering or a painted sign",
+        "glass in a window",
+        "any modern object or garment"
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.carchemish.market",
+          "hash": "92abca10e8a7133b"
+        },
+        {
+          "passage": "codex:codex.carchemish",
+          "hash": "f1a04d5d9d6e1bc4"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.day.market-weights",
+          "hash": "547426acfc900dfc"
+        }
+      ]
+    },
+    "art.carchemish.temple": {
+      "depicts": "The courtyard of the storm god at Carchemish: a stone-walled court with a plain standing stone on a step, a bronze bowl brazier burning on three legs, a boy holding a writing board, an older scribe writing on a board beside loaves and a jar on a bench, a carved stone relief of a bearded god with an axe set in the wall.",
+      "excludes": [
+        "iron tools or weapons",
+        "a horse with a stirrup or a wheeled vehicle with iron tyres",
+        "lettering or a painted sign",
+        "glass in a window",
+        "any modern object or garment"
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.carchemish.temple",
+          "hash": "87334e659569afea"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.day.temple-smoke",
+          "hash": "c2648d18c9bdc13a"
+        }
+      ],
+      "date": "2026-12-13"
+    },
+    "art.carchemish.tiwata": {
+      "depicts": "Chest-up portrait of Tiwata: dark braids under a plain linen head-cloth, a sleeveless madder-red wool tunic over a pale linen shift with an apron hem, a coil of pale rope over one shoulder, a bone pin at the other, both hands on a long wooden boat pole, reed thatch at the corner.",
+      "excludes": [
+        "iron tools or weapons",
+        "a horse with a stirrup or a wheeled vehicle with iron tyres",
+        "lettering or a painted sign",
+        "glass in a window",
+        "any modern object or garment"
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.carchemish.tiwata",
+          "hash": "a2f2d279c3155cc6"
+        }
+      ]
+    },
+    "art.carchemish.zida": {
+      "depicts": "Chest-up portrait of Zida: close-cropped dark hair and a short gray-flecked beard, a plain linen tunic with a knotted cord at the neck and waist, a short olive-brown wool cloak fastened at the shoulder, a reed stylus in one hand and a wooden writing board in the other, a barred timber gate and a wooden stool behind him.",
+      "excludes": [
+        "iron tools or weapons",
+        "a horse with a stirrup or a wheeled vehicle with iron tyres",
+        "lettering or a painted sign",
+        "glass in a window",
+        "any modern object or garment"
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.carchemish.zida",
+          "hash": "f80055ef7aa8b4da"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:stop",
+          "hash": "44fa344805e6162c"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:register",
+          "hash": "42a49dba878c02bd"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:naming",
+          "hash": "f43851dcd3eda3f2"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.end:settled",
+          "hash": "ae4d5e66214bb97c"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.end:stayed",
+          "hash": "5faf3dd075ee6f32"
+        }
+      ]
+    },
+    "art.conflict.bandits.aftermath": {
+      "depicts": "The empty track after the road watch has gone: a dropped spear, a torn cloth head wrap, a heel mark and a trodden piece of flatbread in the dust.",
+      "excludes": [
+        "a person in the plate",
+        "blood",
+        "lettering or a maker’s mark",
+        "iron weapons or tools"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.bandits.aftermath",
+          "hash": "0599f3c7b4b3b8dd"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the spearhead reads dark iron rather than bronze",
+        "the track is paved with regular cut slabs rather than worn earth"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.bandits.collapse": {
+      "depicts": "Two road-watch men with bronze-tipped spears standing behind a heap of fallen limestone blocks that blocks a dusty track in the hills above Mycenae, one holding a torn piece of flatbread.",
+      "excludes": [
+        "iron weapons or tools",
+        "classical Greek dress or a crested helmet",
+        "lettering or a maker’s mark",
+        "a traveler standing in the plate"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.bandits.collapse",
+          "hash": "b5802ac09a343547"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the kilt hems read as sewn and the belts carry buckles",
+        "the scrub on the far hills reads as evenly dotted bushes"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.bandits.collapse.aftermath": {
+      "depicts": "The empty pass after the fight: a spear lying against the fallen limestone, a torn linen strip flat in the dust, a heel mark, scrub and pale hills.",
+      "excludes": [
+        "a person in the plate",
+        "a severed head or any body part",
+        "blood",
+        "lettering or a maker’s mark"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.bandits.collapse.aftermath",
+          "hash": "dd9d5b1a55061df7"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the spearhead reads gray rather than bronze",
+        "the fallen stone is cut into regular blocks rather than quarry rubble"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.bandits.collapse.fight": {
+      "depicts": "The end of a road ambush: a barefoot bandit in a ragged knee-length tunic kneels clutching his shoulder with his bronze-tipped spear on the ground, a traveler in a dust-colored cloak stands over him with a broken staff, a second bandit runs for the scrub, a bundle spills grain.",
+      "excludes": [
+        "a figure standing on water",
+        "text or lettering",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.bandits.collapse.fight",
+          "hash": "9d32cc6a7ed10f36"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.bandits.fight": {
+      "depicts": "A road ambush in the dry Levantine hills: two bare-headed, barefoot bandits in ragged knee-length woollen tunics with rope belts close in with bronze-tipped spears, a traveler braces a wooden staff, a loaded donkey pulls away, thorn scrub and a low dry stone wall.",
+      "excludes": [
+        "a figure standing on water",
+        "text or lettering",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.bandits.fight",
+          "hash": "5cd3f32c4a27c8e7"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.bandits.parley": {
+      "depicts": "Two road-watch men at a low stone wall in a dry Argolid pass, each with a bronze-tipped spear and a piece of flatbread, seen from where the traveler stands.",
+      "excludes": [
+        "iron weapons or tools",
+        "classical Greek dress or a crested helmet",
+        "lettering or a maker’s mark",
+        "a horse or a wheeled cart"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.bandits.parley",
+          "hash": "8a8d329f0cf17ca3"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-10"
+    },
+    "art.conflict.bandits.portrait": {
+      "depicts": "Chest-up portrait of a bare-headed road bandit with short dusty hair and stubble, a coarse cloth loose at his neck, a ragged knee-length wool tunic with a plaited rope belt and a bronze dagger, a bronze-tipped spear rising behind his shoulder against thorn scrub and a fire's glow.",
+      "excludes": [
+        "a bandolier or chest strap",
+        "buttons or buckles",
+        "glass or glazing",
+        "a figure standing on water",
+        "text or lettering",
+        "an artist signature",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.bandits.portrait",
+          "hash": "8bf5ea7312cfb094"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.guards.aftermath": {
+      "depicts": "After a scuffle at a Levantine gate, seen low: a bronze-tipped spear across sun-baked paving, a cracked coarse clay jar spilling lentils, a torn strip of undyed linen, a bare foot and tunic hem entering the frame, a mudbrick wall and a barred timber door.",
+      "excludes": [
+        "a figure standing on water",
+        "text or lettering",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.guards.aftermath",
+          "hash": "93424908b47fd93f"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.guards.fight": {
+      "depicts": "A scuffle at a Levantine town gate: two bare-headed guards in knee-length fringed linen tunics and leather belts with bronze-tipped spears close on a traveler in a dust-colored cloak who shields his head, a clay jar knocked over and spilling and dust in the lantern light.",
+      "excludes": [
+        "a figure standing on water",
+        "text or lettering",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.guards.fight",
+          "hash": "18333cb827a6bfe5"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.guards.gate": {
+      "depicts": "A bare-headed guard in a knee-length fringed linen tunic and leather belt beside a plank door in a mudbrick gateway at night, a bronze-tipped spear upright in his hand, a clay oil lamp on a wall bracket, a dog asleep on the threshold and the moon above the wall.",
+      "excludes": [
+        "sheet metal or corrugated roofing",
+        "glass or glazing",
+        "iron fittings",
+        "a figure standing on water",
+        "text or lettering",
+        "an artist signature",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.guards.gate",
+          "hash": "75e254cb65d08ccb"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.guards.gate.aftermath": {
+      "depicts": "The gate passage after the fight, wide from the street: a bare-headed, barefoot guard in a fringed linen tunic sits on the threshold with his head in one hand, his bronze-tipped spear against the plastered wall, a torn bundle and scattered lentils, a barred timber door and a clay lamp burning.",
+      "excludes": [
+        "a figure standing on water",
+        "text or lettering",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.guards.gate.aftermath",
+          "hash": "63049ea011e626a0"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.guards.gate.fight": {
+      "depicts": "A fight inside a Levantine gate passage at night: two bare-headed guards in fringed linen tunics and rope belts brace bronze-tipped spears across the doorway, a traveler crouches behind his raised forearm, a clay lamp on the wall throws their shadows on plaster and a basket of onions is spilled.",
+      "excludes": [
+        "a figure standing on water",
+        "text or lettering",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.guards.gate.fight",
+          "hash": "fb592c189f3b23bb"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.guards.harbour": {
+      "depicts": "Two bare-headed, barefoot harbor guards in fringed knee-length linen tunics with bronze-tipped spears on a wet stone mole at dawn, one pointing out to a distant round-hulled trader showing a bare mast and an empty yard, a coiled mooring rope in the near corner.",
+      "excludes": [
+        "a gaff or lateen sail",
+        "a second mast",
+        "cast iron fittings",
+        "a figure standing on water",
+        "text or lettering",
+        "an artist signature",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.guards.harbour",
+          "hash": "271c3c02b915fcea"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.halys-ford": {
+      "depicts": "A river ford at dusk: two robed travelers and a loaded donkey on a stone-paved crossing with shallow brown-green water running over their feet, reeds and willows on both banks, a broken cart pole at the water edge, a dry hill beyond under low sun.",
+      "excludes": [
+        "a figure standing on open water",
+        "a floating figure or animal",
+        "an iron tool",
+        "text or lettering"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.halys-ford",
+          "hash": "88eb89a06af793c2"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": ["The broken cart pole reads as a plank ramp laid in the water."],
+      "date": "2026-12-12"
+    },
+    "art.conflict.halys-spate": {
+      "depicts": "The Halys ford in spate: fast brown water over the stones, spray hiding the far bank, willows bending in the wind and a snag of driftwood turning in the current.",
+      "excludes": [
+        "a boat or a raft",
+        "a stone bridge",
+        "a person in the plate",
+        "lettering or a maker’s mark"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.halys-spate",
+          "hash": "d8d5f2597821e165"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the flood hides most of the ford stones, so the crossing reads as open river",
+        "the near bank is flat and gives the water no clear edge"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.lion.aftermath": {
+      "depicts": "After a lion on a Levantine road: the tawny lion lies still in tall dry grass, two barefoot travelers in knee-length linen tunics stand back with bronze-tipped spears lowered, one with his arm bound in cloth, a shivering donkey behind and a torn cloak over a thorn bush.",
+      "excludes": [
+        "a figure standing on water",
+        "text or lettering",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.lion.aftermath",
+          "hash": "de215ab6afb93e6d"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.lion.fight": {
+      "depicts": "A lion coming along a dry scrub track toward the viewer in low sun, dust and grit around its paws, its mane and shoulders filling the middle of the frame.",
+      "excludes": [
+        "a person in the plate",
+        "agave or other New World succulents",
+        "blood",
+        "lettering or a maker’s mark"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.lion.fight",
+          "hash": "e4bc5696ea05ae86"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the lion walks forward rather than charging; the frame reads as the moment before",
+        "the cypress behind it are taller and more regular than the scrub the scene describes"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.lion.parley": {
+      "depicts": "A tawny lion with a dark mane standing on a dry scrub track in the hills at dusk, olive and oak scrub and pale limestone rocks around it.",
+      "excludes": [
+        "a harness, collar or chain on the animal",
+        "a hunter or a spear in the plate",
+        "lettering or a maker’s mark",
+        "a snow-capped alpine background"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.lion.parley",
+          "hash": "07d50c5c84370007"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-10"
+    },
+    "art.conflict.lion.spring": {
+      "depicts": "A thin lion in early spring walking a stony track in the hills above Mycenae, fresh green scrub and flowering plants around pale limestone rocks.",
+      "excludes": [
+        "a person in the plate",
+        "a boat or a building",
+        "agave or other New World succulents",
+        "lettering or a maker’s mark"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.lion.spring",
+          "hash": "0b4bd56ed9cf5537"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the lion is well fed; the spring thinness of the prose does not show",
+        "the flowering spikes read as lavender rather than thyme"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.lion.spring.aftermath": {
+      "depicts": "The empty spring track after the lion has gone: paw and drag marks in the red dust, a broken wooden staff across them, white flowering scrub either side.",
+      "excludes": [
+        "a person in the plate",
+        "blood",
+        "agave or other New World succulents",
+        "lettering or a maker’s mark"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.lion.spring.aftermath",
+          "hash": "fead9ac0e4948538"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the staff reads as a clean cut log rather than a broken stick",
+        "the paw marks are large and evenly pressed"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.lion.spring.fight": {
+      "depicts": "A thin spring lion coming along a green scrub track toward the viewer in low sun, dust around its paws, flowering thyme and pale rocks either side.",
+      "excludes": [
+        "a person in the plate",
+        "agave or other New World succulents",
+        "blood",
+        "lettering or a maker’s mark"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.lion.spring.fight",
+          "hash": "088e0092369db2db"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the lion reads well fed rather than thin from winter",
+        "the flowering plants read as lavender rather than thyme"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.traders.aftermath": {
+      "depicts": "The empty road after the fight: a dropped carrying pole with the copper ingot, a split bale of red wool, an overturned jar and a head wrap in the dust.",
+      "excludes": ["a person in the plate", "blood", "lettering or a maker’s mark"],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.traders.aftermath",
+          "hash": "ad0d07085bdd50d9"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the jar carries a painted band the Levant wares of the slice do not have",
+        "the sun sits low in the frame, so the time of day is clearer than the fight plate suggests"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.traders.fight": {
+      "depicts": "Two drivers turned on the viewer, one shouting with a raised fist and the other holding a staff low, donkeys pulling back behind them.",
+      "excludes": ["swords or iron weapons", "graphic gore", "lettering or a maker’s mark"],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.traders.fight",
+          "hash": "2517edfddfafa79e"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the tunic on the shouting man closes with a placket that could read as buttons",
+        "the donkeys are harnessed like pack animals of a later period"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.traders.meet": {
+      "depicts": "Two travelling drivers in wrapped linen and cloth head wraps on a dusty road, four loaded donkeys behind them, one man raising an open hand.",
+      "excludes": [
+        "a traveler standing in the plate",
+        "lettering or a maker’s mark",
+        "iron or steel",
+        "collared shirts, buttons or chest pockets"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.road.merchant:errand",
+          "hash": "254d676061147b52"
+        },
+        {
+          "passage": "dialogue:dlg.road.merchant:meet",
+          "hash": "4e3988bedaa891d1"
+        },
+        {
+          "passage": "dialogue:dlg.road.people:passing-messenger",
+          "hash": "abab7329a5be996b"
+        },
+        {
+          "passage": "plate:art.conflict.traders.meet",
+          "hash": "fe87bf7b1247d570"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the donkeys wear fitted halters with metal rings",
+        "the sky behind the men is a bright glow, so the light direction reads late afternoon"
+      ],
+      "date": "2026-12-12"
+    },
+    "art.conflict.traders.portrait": {
+      "depicts": "Waist-up portrait of a road trader: a broad middle-aged woman in a dusty striped wool cloak, a bronze armlet, a cloth head-wrap with a silver pin, one hand on a bale of cloth, a loaded donkey and a dry road behind her.",
+      "excludes": [
+        "a figure standing on water",
+        "text or lettering",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.traders.portrait",
+          "hash": "7477b26b0a40c9d8"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.conflict.traders.spring": {
+      "depicts": "Two drivers side by side on a green spring road, one raising a hand, donkeys with a lamb in a sling and red wool bales behind them.",
+      "excludes": [
+        "a traveler standing in the plate",
+        "lettering or a maker’s mark",
+        "iron or steel",
+        "graphic gore"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.traders.spring",
+          "hash": "92b8e4ec6a9878a2"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the lamb sits on the donkey like a pack, not in a sling",
+        "the men wear sewn tunics rather than wrapped cloth"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.traders.spring.aftermath": {
+      "depicts": "The empty spring road: a dropped staff, a cut tether, a burst red wool bale, an overturned jar and hoof prints in the grass.",
+      "excludes": [
+        "a traveler standing in the plate",
+        "lettering or a maker’s mark",
+        "iron or steel",
+        "graphic gore"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.traders.spring.aftermath",
+          "hash": "5d599e0ee812ca25"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the tether is bright red and reads as a ribbon",
+        "the road is very green for the Levant in spring"
+      ],
+      "date": "2026-12-10"
+    },
+    "art.conflict.traders.spring.fight": {
+      "depicts": "Two drivers turned on the viewer on a green road, one with a staff across the body, the other shouting with a tether, donkeys shying back.",
+      "excludes": [
+        "a traveler standing in the plate",
+        "lettering or a maker’s mark",
+        "iron or steel",
+        "graphic gore"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.conflict.traders.spring.fight",
+          "hash": "98b436b13956d341"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the shouting man’s tunic has a placket that could read as buttons",
+        "the staff is a forked branch, which reads as a tool rather than a weapon"
+      ],
+      "date": "2026-12-10"
     },
     "art.cyprus.ada": {
       "depicts": "A soot-smudged Cypriot woman smith in a patterned head-cloth holding a hammered bronze bowl in both hands, a fringed wool work tunic, the forge fire, a stone anvil and stacked copper oxide behind her, smoke and warm rim light on her shoulder.",
@@ -343,6 +1482,78 @@
       "verdict": "pass",
       "residuals": [],
       "date": "2026-12-12"
+    },
+    "art.cyprus.amnit-board-again": {
+      "depicts": "A woman lifting a wooden weighing board from a crate in a copper yard, a boy watching from a doorway.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.cyprus.amnit:answer-wedding",
+          "hash": "abe4f0b7729049bd"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.cyprus.amnit-boy-board": {
+      "depicts": "A woman handing a wooden weighing board to a boy in a copper yard, copper blocks and baskets behind.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.cyprus.amnit:said-crossing",
+          "hash": "4bdf01ad1fb8e157"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.cyprus.amnit-cheap-boat": {
+      "depicts": "A woman with a weighing board on a shingle beach between a small fishing boat and a moored round-hulled ship under one square sail.",
+      "excludes": [
+        "lettering or a signature",
+        "a lateen sail or second mast",
+        "tiled roofs or classical columns",
+        "a modern boat"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.cyprus.amnit:said-crossing",
+          "hash": "4bdf01ad1fb8e157"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.cyprus.amnit-wedding": {
+      "depicts": "A woman with a weighing board in a copper yard, a younger woman in a plain dress behind her, stacked copper blocks and a crate with a cup and ribbon.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.cyprus.amnit:answer-wedding",
+          "hash": "abe4f0b7729049bd"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A painted monogram ('/123?C-') is baked into the bottom-right corner, on the open ground.",
+        "The object in Amnit's hands reads as a flat plank or a lute, with no beam, pan or weights; it does not read as the weighing board the arc turns on."
+      ],
+      "date": "2026-12-13"
     },
     "art.cyprus.arrival": {
       "depicts": "From the shingle of a Cyprus beach: two round-hulled boats hauled up with one bare mast and an empty yard, no sail set, their strakes, thwarts and stern posts in frame, a yoke of oxen with wicker panniers and a dog at the left, two men rolling netted oxhide bundles of copper down a plank, wet rope on the stones, the sea and a dry headland beyond.",
@@ -981,6 +2192,101 @@
       "verdict": "pass",
       "residuals": [],
       "date": "2026-12-12"
+    },
+    "art.cyprus.kinyras-board-down": {
+      "depicts": "A copper broker with both hands flat on a writing board turned face down, a boy and a partner watching.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.cyprus.kinyras.settled:told",
+          "hash": "3be27786e76c3a60"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.cyprus.kinyras-boy-reads": {
+      "depicts": "A boy reading aloud from a writing board held by a copper broker, a balance and copper blocks on the table.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.cyprus.kinyras.meeting:share-done",
+          "hash": "8d2d266f9b9ba968"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.cyprus.kinyras-manifest": {
+      "depicts": "A copper broker at a beam balance with a boy beside him holding a cup, copper blocks stacked behind.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.cyprus.kinyras.meeting:share-done",
+          "hash": "8d2d266f9b9ba968"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A painted signature is baked into the bottom-right corner, on the ground beside the olive tree."
+      ],
+      "date": "2026-12-13"
+    },
+    "art.cyprus.kinyras-margin": {
+      "depicts": "Two men at a table in a copper yard with a writing board between them, one pointing at its margin.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.cyprus.kinyras.settled:close",
+          "hash": "e973ef09cd74e932"
+        },
+        {
+          "passage": "dialogue:dlg.cyprus.kinyras.meeting:share",
+          "hash": "6a1c8cd244bfd272"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.cyprus.kinyras-seal-open": {
+      "depicts": "A busy copper yard with a broker holding an opened clay seal and a partner counting copper blocks at a table.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.cyprus.kinyras.settled:close",
+          "hash": "e973ef09cd74e932"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A painted signature is baked into the bottom-right corner, on the open ground of the yard."
+      ],
+      "date": "2026-12-13"
     },
     "art.cyprus.kinyras.portrait": {
       "depicts": "A gray-bearded broker in his fifties in a long-sleeved linen tunic tied at the neck with a cord, holding a green-patinated oxhide ingot, with two box balances on the table beside him.",
@@ -2486,7 +3792,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.faction-request:ask",
-          "hash": "80f1aa7056e54cbe"
+          "hash": "85acf0316999609e"
         },
         {
           "passage": "dialogue:dlg.ugarit.letter:letter",
@@ -2498,7 +3804,7 @@
         },
         {
           "passage": "journal:journal.slice.letter",
-          "hash": "06bc50df28b569f4"
+          "hash": "7ef4d1bef9ca737b"
         },
         {
           "passage": "plate:art.good.palace-seal",
@@ -3073,6 +4379,23 @@
       "residuals": [],
       "date": "2026-12-09"
     },
+    "art.kadesh.ford-without": {
+      "depicts": "A wide shallow ford with a timber raft carrying a cart across, a traveler standing apart on the bank.",
+      "excludes": [
+        "lettering or a signature",
+        "a bridge",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:declined",
+          "hash": "78a16d2635f130ec"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
     "art.kadesh.gate": {
       "depicts": "From just inside the Hittite camp a timber lintel frames a bright slice of the Orontes valley where one envoy walks in from the light; a bare-headed guard in a short linen tunic and sandals stands at the right jamb beside a clay jar on a stone bench, coursed mudbrick with timber string courses on both sides.",
       "excludes": [
@@ -3187,6 +4510,40 @@
       "residuals": ["the animal is a loose cow, not the tethered donkey the alt names"],
       "date": "2026-12-05"
     },
+    "art.kadesh.morning-cost": {
+      "depicts": "A scribe-judge turning a clay tablet on a table at a river ford, a queue of travelers and a cart on the bank.",
+      "excludes": [
+        "lettering or a signature",
+        "a bridge",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:fee",
+          "hash": "d3e326db17a1891f"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
+    "art.kadesh.paid-by-road": {
+      "depicts": "A scribe-judge at a ford holding up a clay tablet, a toll basket and tally on his table, a rider waiting at the water.",
+      "excludes": [
+        "lettering or a signature",
+        "a bridge",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:fee",
+          "hash": "d3e326db17a1891f"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
+    },
     "art.kadesh.shapshu": {
       "depicts": "A young woman scribe with a high-necked fringed tunic and heavy cloak, a basket of clay tablets at her hand, standing on a dusty road below dry cliffs and a wadi; no ships, sea or water.",
       "excludes": [
@@ -3203,6 +4560,23 @@
       "verdict": "pass",
       "residuals": [],
       "date": "2026-12-05"
+    },
+    "art.kadesh.tablet-closed": {
+      "depicts": "A scribe-judge at a table by a river ford closing a clay tablet, a stylus across it, two waiting parties behind.",
+      "excludes": [
+        "lettering or a signature",
+        "a cart or horse",
+        "tiled roofs or classical columns",
+        "a ship"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:declined",
+          "hash": "78a16d2635f130ec"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": []
     },
     "art.kadesh.teshub-milku": {
       "depicts": "A Hittite officer in profile, a felt cap with a plain hammered bronze band and a wrapped oxblood wool tunic belted at the waist, a bronze seal disc on a braided cord wound around his fingers, a painted plaster wall with a lapis band and a bright doorway at the right.",
@@ -3881,6 +5255,46 @@
       ],
       "date": "2026-12-13"
     },
+    "art.mycena.alkemene": {
+      "depicts": "A Mycenaean household woman of fifty, gray coming in at both temples under a plain linen head-cloth, an undyed wool tunic closed at each shoulder with a short bone toggle and a heavy wool skirt, her red hearth hands cupping a clay cup of oil, a burning hearth and a plastered stone wall behind her.",
+      "excludes": [
+        "a tiled or classical doorway",
+        "lettering, a painted sign or a seal",
+        "a metal brooch, ring or necklace",
+        "a modern apron or dress"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.mycena.alkemene",
+          "hash": "d29e4cdcdf150680"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the shoulder fastenings read as short toggle pegs rather than the brief’s bone pins, though they are bone and at the shoulder"
+      ],
+      "date": "2026-12-12"
+    },
+    "art.mycena.alkimos": {
+      "depicts": "A young Mycenaean man of twenty-six with a short black beard and dust in his dark hair, a torn undyed wool tunic tied at the shoulder with a cord, a worn leather strap across his chest under one split hand, a dirt road through dry hills and a small walled house behind him.",
+      "excludes": [
+        "iron weapons or armor",
+        "a modern shirt collar or buttons",
+        "a knife or sword in frame",
+        "lettering or a painted sign"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.mycena.alkimos",
+          "hash": "22504ff2f9f7b8cb"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the bag strap carries rivets and a buckle keeper, which the brief did not ask for"
+      ],
+      "date": "2026-12-12"
+    },
     "art.mycena.court": {
       "depicts": "An emptied stone court under thatched roofs: packed earth, a stone bench with a dog asleep beneath it, rolls of straw matting stacked by a doorway, a woven mat with a red cloth on the ground, crows on the thatch and bare hills beyond.",
       "excludes": [
@@ -4265,6 +5679,28 @@
       ],
       "date": "2026-12-05"
     },
+    "art.mycena.kleitos": {
+      "depicts": "A Mycenaean gate runner of twenty-four, short dark hair and a scar through one eyebrow, a short wool kilt and an undyed tunic closed with a bronze pin at the shoulder, a plain leather strap across the chest, a wooden tally board under one arm and the other hand free, standing stones, dry grass and hills at dusk.",
+      "excludes": [
+        "iron armor or a helmet",
+        "a printed or dyed pattern",
+        "a modern buckle or strap fittings",
+        "legible writing on the board"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.mycena.kleitos",
+          "hash": "eb4aa858e6c821da"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the jaw carries dark stubble where the brief says a shaved jaw",
+        "the tally board’s marks read as lettering, and the strap ends in a buckle keeper",
+        "the gate behind him is a pair of standing stones, not the Lion Gate"
+      ],
+      "date": "2026-12-12"
+    },
     "art.mycena.klymenos": {
       "depicts": "Klymenos beside a stone doorway, holding a bowl of clay tablets, with a braided belt and a plain tunic.",
       "excludes": ["a second person", "modern objects", "legible writing"],
@@ -4365,6 +5801,49 @@
         "the journal's line about the sea beyond the plain is prose only; the plate is the market ground it is seen from"
       ],
       "date": "2026-12-13"
+    },
+    "art.mycena.theano": {
+      "depicts": "A very old Mycenaean woman propped against a bolster on a low bed, white hair in one thin braid, a heavy undyed wool blanket drawn to her shoulders and closed with a bone pin, her hands at rest on the blanket, a burning clay lamp on a wooden stool beside her, a cracked plaster wall behind.",
+      "excludes": [
+        "a crucifix or a Christian object",
+        "a metal bed frame or modern bedding",
+        "lettering or an embroidered motto",
+        "a glass or metal vessel"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.mycena.theano",
+          "hash": "39b54440faaef6ac"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the bolster reads as a stuffed cushion, and the braid is tied with a dark band"
+      ],
+      "date": "2026-12-12"
+    },
+    "art.mycena.thrason": {
+      "depicts": "Chest-up portrait of Thrason, a Mycenaean elder with white hair and beard, in a plain dark wool tunic tied at the shoulder with a knot of cord, a painted plaster wall behind him and hard side light across his face.",
+      "excludes": [
+        "a later-period head covering or footwear",
+        "a sailing rig or spar in frame",
+        "tiled or chimneyed roofs",
+        "glass or glazing",
+        "a figure standing on water",
+        "text or lettering",
+        "an artist signature",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.mycena.thrason",
+          "hash": "d6a2b9591b7b0132"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
     },
     "art.mycena.workshop": {
       "depicts": "A smith in a stone workshop draws a short bronze blade over a wooden bench with a hammer, wearing a knee-length undyed wool tunic, a twisted-cord belt, a narrow woven wool head-band and thonged leather sandals, beside a small furnace under a stone hood, clay jars, a wooden rake, a stone anvil on a block and hammered bronze vessels.",
@@ -4567,7 +6046,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:aim",
-          "hash": "24c11ff78cf59f36"
+          "hash": "6331e6a03a66be6a"
         },
         {
           "passage": "dialogue:dlg.ugarit.faction-request:what",
@@ -4672,6 +6151,49 @@
       "verdict": "pass",
       "residuals": [],
       "date": "2026-12-09"
+    },
+    "art.pylos.harbour": {
+      "depicts": "A calm bay at Pylos: one round-hulled ship with a single square sail at a stone quay, two fishermen kneeling to mend a net on the quay, a boy with a wicker basket, wool bales and clay jars under a reed awning, low stone houses with reed roofs on dry olive terraces, morning light on calm water.",
+      "excludes": [
+        "a lateen or triangular sail",
+        "a figure or a boat crewman in the water",
+        "a T-shirt or modern trousers",
+        "a signature in the corner",
+        "a tiled roof or glass window"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.pylos.arrival:correct",
+          "hash": "3e640461be47a495"
+        },
+        {
+          "passage": "dialogue:dlg.pylos.arrival:landing",
+          "hash": "c208972d7dcc6b04"
+        },
+        {
+          "passage": "dialogue:dlg.pylos.arrival:list",
+          "hash": "a81602f544d52e24"
+        },
+        {
+          "passage": "dialogue:dlg.pylos.arrival:record",
+          "hash": "5d159dd177dfbf9e"
+        },
+        {
+          "passage": "dialogue:dlg.pylos.arrival:silence",
+          "hash": "00fad65262d03176"
+        },
+        {
+          "passage": "journal:journal.slice.pylos-arrival",
+          "hash": "a2f9aad003106e4a"
+        },
+        {
+          "passage": "plate:art.pylos.harbour",
+          "hash": "7bbbb7a84d5bc2b0"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
     },
     "art.pylos.hero": {
       "depicts": "A flat-roofed Mycenaean palace of pale rubble stone and mudbrick above a wide empty bay, timber pergola, olive terraces, cypress and dry scrub; no classical temple or columns.",
@@ -4873,6 +6395,47 @@
         "he holds a flask in his left hand where the alt names a clay lamp"
       ],
       "date": "2026-12-05"
+    },
+    "art.rhodes.harbour": {
+      "depicts": "Boats drawn up on a pebble beach and moored along a stone quay, nets spread and hauled by men, reed awnings on poles, low stone houses with reed-thatch roofs, a stone tower and dry hills.",
+      "excludes": [
+        "a three-masted or gaff-rigged ship",
+        "a tiled roof across the whole town",
+        "lettering on a hull",
+        "an iron anchor or chain"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.rhodes.arrival:dues",
+          "hash": "633a2ced85c176ee"
+        },
+        {
+          "passage": "dialogue:dlg.rhodes.arrival:quay",
+          "hash": "b766b37e79df869c"
+        },
+        {
+          "passage": "dialogue:dlg.rhodes.arrival:waiting",
+          "hash": "97cda961b4ee85b2"
+        },
+        {
+          "passage": "journal:journal.slice.rhodes-arrival",
+          "hash": "8e0a60a609e24100"
+        },
+        {
+          "passage": "plate:art.rhodes.harbour",
+          "hash": "008ee1551f0677c2"
+        },
+        {
+          "passage": "codex:codex.rhodes",
+          "hash": "708c0f1d39a4f179"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "a couple of roofs read as laid tile rather than reed thatch",
+        "the hulls' very tall masts and long yards read as larger ships than the boats the alt names"
+      ],
+      "date": "2026-12-09"
     },
     "art.rhodes.hero": {
       "depicts": "Two sheltered inlets divided by a low stone neck, round-hulled boats moored on both sides under reed awnings, cedar bales on the quay, flat-roofed stone houses and a road winding up between dry hills.",
@@ -5104,6 +6667,307 @@
       ],
       "date": "2026-12-05"
     },
+    "art.tarsus.gate": {
+      "depicts": "The east gate of Tarsus: a gatehouse of square stone blocks with a heavy cedar lintel and a dark rectangular doorway, a guard with a spear at the gate in a knee-length tunic and a conical bronze cap, a laden two-wheeled cart passing through under a hooded load, a carter at the horse head, beaten earth and hoof prints in the foreground.",
+      "excludes": [
+        "iron tools or weapons",
+        "glass in a window",
+        "lettering or a painted sign",
+        "a tiled roof, a classical column or a Roman arch",
+        "any modern object or garment"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.tarsus.day.gate-count",
+          "hash": "fbfec56e75ac5434"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.hapala.market:far-end",
+          "hash": "022f2cdbc14a6d35"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.hapala.market:gates",
+          "hash": "3eef165391654840"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.hapala.market:post",
+          "hash": "81e0ad3a071cc9dd"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:court",
+          "hash": "a4c9ce583eeed01f"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:origin",
+          "hash": "c6fdb61f1233d6f3"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:west",
+          "hash": "2df2f3aecd41cc2d"
+        },
+        {
+          "passage": "journal:journal.tarsus.road",
+          "hash": "69f42dd5455c0092"
+        },
+        {
+          "passage": "place:dest.tarsus",
+          "hash": "b1fe04a4726ab854"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The gatehouse is laid in dressed square stone blocks rather than the mudbrick and reed courses the other wall plates use; a repaint should carry coursed mudbrick with a stone socle only."
+      ],
+      "date": "2026-12-14"
+    },
+    "art.tarsus.hapala": {
+      "depicts": "Hapala, the horse carter of Tarsus: a broad, sun-darkened woman in a faded madder-red wool wrap over a pale linen shift and a leather apron, a coiled whip at her belt, her hand on a bay horse shoulder, barley stubble and low hills behind her.",
+      "excludes": [
+        "iron tools or weapons",
+        "glass in a window",
+        "lettering or a painted sign",
+        "a tiled roof, a classical column or a Roman arch",
+        "any modern object or garment"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.tarsus.hapala.market:horses",
+          "hash": "9e324864e010e543"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.hapala.market:lost",
+          "hash": "03e7121e18fe0cf6"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The face is drawn with a modern photographic polish that sits outside the painted plate style; a repaint should keep the plane-breaking brushwork of the other portraits."
+      ],
+      "date": "2026-12-14"
+    },
+    "art.tarsus.hero": {
+      "depicts": "Tarsus on the Cilician plain: flat-roofed mudbrick houses with reed-and-earth roofs packed inside a long earthen rampart, a pale river with reed beds below the west wall, a beaten road leaving the town past a low gate, carts waiting on the road, barley stubble and low hills beyond under a hard midday sun.",
+      "excludes": [
+        "iron tools or weapons",
+        "glass in a window",
+        "lettering or a painted sign",
+        "a tiled roof, a classical column or a Roman arch",
+        "any modern object or garment"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "codex:codex.tarsus",
+          "hash": "741e3b93c9085ede"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.hapala.market:plain",
+          "hash": "1ad4b47ee677fd18"
+        },
+        {
+          "passage": "place:dest.tarsus",
+          "hash": "b1fe04a4726ab854"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-14"
+    },
+    "art.tarsus.landing": {
+      "depicts": "The river landing at Tarsus: two flat-bottomed plank boats moored at a mud bank among tall reeds, a pole and a gangplank of planks, bales and three clay jars stacked on the bank, two boatmen standing in a boat with poles in their hands, pale green water and a reed bank behind.",
+      "excludes": [
+        "iron tools or weapons",
+        "glass in a window",
+        "lettering or a painted sign",
+        "a tiled roof, a classical column or a Roman arch",
+        "any modern object or garment"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.tarsus.day.river-reeds",
+          "hash": "697977d1b67ebe6a"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-14"
+    },
+    "art.tarsus.market": {
+      "depicts": "The market yard of Tarsus: mudbrick walls and flat roofs with a fringe of straw, heaps of gray wool fleeces and squat barley sacks, a stall of coarse cloth, three clay jars on the ground, two men weighing grain with a beam balance, a third carrying a sack, a bay horse tied at the wall.",
+      "excludes": [
+        "iron tools or weapons",
+        "glass in a window",
+        "lettering or a painted sign",
+        "a tiled roof, a classical column or a Roman arch",
+        "any modern object or garment"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.tarsus.day.market-fleeces",
+          "hash": "96f51293ee322e1f"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.hapala.market:market",
+          "hash": "194d40a74aac79c2"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:worth",
+          "hash": "3e272b972612c12b"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The roofs carry a straw fringe that reads as thatch; the town needs the flat reed-and-earth roofs the other Anatolian plates show."
+      ],
+      "date": "2026-12-14"
+    },
+    "art.tarsus.night": {
+      "depicts": "The wall of Tarsus at night: a mudbrick gate tower and rampart under stars, two clay lamps burning at the gate and one in a doorway inside the wall, a cart halted outside the gate, the river and reeds dark beyond the wall.",
+      "excludes": [
+        "iron tools or weapons",
+        "glass in a window",
+        "lettering or a painted sign",
+        "a tiled roof, a classical column or a Roman arch",
+        "any modern object or garment"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.tarsus.night.gate-lamps",
+          "hash": "e2fe453322afa774"
+        },
+        {
+          "passage": "ambient:ambient.tarsus.night.landing-watch",
+          "hash": "f9559ce98555978c"
+        },
+        {
+          "passage": "ambient:ambient.tarsus.night.temple-fire",
+          "hash": "e2a0c302b2b2b384"
+        },
+        {
+          "passage": "ambient:ambient.tarsus.night.yard-dog",
+          "hash": "11886b9c7d90cfc2"
+        },
+        {
+          "passage": "night:dest.tarsus",
+          "hash": "c910ef8315ca4337"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-14"
+    },
+    "art.tarsus.temple": {
+      "depicts": "The temple of Tarsus: a pale cella on a stone platform fronted by two square pillars under a plain cornice and a wide dark doorway, a low stone basin in the forecourt, a priest in a long pale tunic pouring from a jar while a child holds a bowl, packed earth and stubble beyond.",
+      "excludes": [
+        "iron tools or weapons",
+        "glass in a window",
+        "lettering or a painted sign",
+        "a tiled roof, a classical column or a Roman arch",
+        "any modern object or garment"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "codex:codex.tarsus",
+          "hash": "741e3b93c9085ede"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The two porch pillars carry a cornice and capital that read closer to a classical order than to the plain square mudbrick porch of a Hittite-period cella; a repaint should remove the capital."
+      ],
+      "date": "2026-12-14"
+    },
+    "art.tarsus.tuwatta": {
+      "depicts": "Tuwatta, the weighing clerk of Tarsus: a lean gray-haired man with a shaved chin in an undyed wool tunic and a striped shoulder-cloth, a bronze pan balance in one hand and a clay tag in the other, sealed sacks behind him in a dim storeroom.",
+      "excludes": [
+        "iron tools or weapons",
+        "glass in a window",
+        "lettering or a painted sign",
+        "a tiled roof, a classical column or a Roman arch",
+        "any modern object or garment"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:differ",
+          "hash": "dc837ffdc989f89b"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:not-carrying",
+          "hash": "6957a3ff03750e60"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:reasons",
+          "hash": "99f56feacb2d212b"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "Faint marks painted on a seal sack behind him read as lettering, which the style block forbids; a repaint should leave the sack plain."
+      ],
+      "date": "2026-12-14"
+    },
+    "art.tarsus.yard": {
+      "depicts": "A caravan yard at Tarsus: a mudbrick storehouse with a straw-fringed flat roof and a dark doorway, roped seal sacks stacked to either side, a tall wooden balance with a stone counterweight, a low table with three gray oxhide-shaped ingots and a clay tablet, a laden donkey at the rail.",
+      "excludes": [
+        "iron tools or weapons",
+        "glass in a window",
+        "lettering or a painted sign",
+        "a tiled roof, a classical column or a Roman arch",
+        "any modern object or garment"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.tarsus.day.yard-scale",
+          "hash": "1d31d60e25674c97"
+        },
+        {
+          "passage": "codex:codex.tarsus",
+          "hash": "741e3b93c9085ede"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:accepted",
+          "hash": "425ee9e79809d143"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:sacks",
+          "hash": "d261a1fb93c4e02e"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:sample",
+          "hash": "e1ad052b86606b35"
+        },
+        {
+          "passage": "dialogue:dlg.tarsus.tuwatta.yard:yard",
+          "hash": "214ca225616efac2"
+        },
+        {
+          "passage": "journal:journal.tarsus.tin",
+          "hash": "13ed48b3a42e5165"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The storehouse roof carries the same straw fringe that reads as thatch rather than flat reed and packed earth."
+      ],
+      "date": "2026-12-14"
+    },
+    "art.title.gate-arrival": {
+      "depicts": "A caravan of loaded pack animals and porters entering a monumental mudbrick gate between two plain square towers with lime-washed plaster, a reed awning over the passage, market stalls and a crowded street within, a child and a dog at the gate, dry ochre hills beyond.",
+      "excludes": [
+        "a figure standing on water",
+        "classical columns or a round arch",
+        "tiled roofs",
+        "text or lettering"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "plate:art.title.gate-arrival",
+          "hash": "848d46dab8f2032d"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": ["The gate passage is barrel-vaulted and the awning reads as loose straw."],
+      "date": "2026-12-12"
+    },
     "art.title.harvest-road": {
       "depicts": "A pair of horned oxen carrying pack frames on a dirt road through ripe wheat, robed travelers walking behind, green irrigated fields and a blue river and sea, olive and cypress, warm limestone hills and blue-gray mountains under a pale sky. The left third is open for the title.",
       "excludes": [
@@ -5124,24 +6988,6 @@
         "the field boundaries are more regular than a Bronze Age landscape"
       ],
       "date": "2026-12-07"
-    },
-    "art.title.gate-arrival": {
-      "depicts": "A caravan of loaded pack animals and porters entering a monumental mudbrick gate between two plain square towers with lime-washed plaster, a reed awning over the passage, market stalls and a crowded street within, a child and a dog at the gate, dry ochre hills beyond.",
-      "excludes": [
-        "a figure standing on water",
-        "classical columns or a round arch",
-        "tiled roofs",
-        "text or lettering"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.title.gate-arrival",
-          "hash": "848d46dab8f2032d"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": ["The gate passage is barrel-vaulted and the awning reads as loose straw."],
-      "date": "2026-12-12"
     },
     "art.title.river-wonder": {
       "depicts": "A planked Nile boat with one bare mast and oars, rowers carrying three people past mudbrick buildings and reeds; three pyramids and a small sphinx on the desert bank, herons in the foreground; no sail, lateen or topsail.",
@@ -5409,6 +7255,47 @@
         "the deck carries ropes and a mooring post but no cargo, so the trader under sail reads as a posed group rather than a working watch"
       ],
       "date": "2026-12-11"
+    },
+    "art.travel.dying-man": {
+      "depicts": "A dying man sits propped against a pale rock face beside a dusty road out of a mudbrick town: a bearded man in a wrapped linen tunic with his palms bound in a stained cloth and one leg wet, a rope-tied cloth bag at his knee. Two barefoot travellers in plain tunics stand over him, one crouching, with a clay water jar and a folded cloak on the ground, a round stone cistern and an olive tree down the road, flat roofs and dry hills beyond.",
+      "excludes": [
+        "a later-period head covering or footwear",
+        "tiled or chimneyed roofs",
+        "glass or glazing",
+        "iron strap hinges or metal fittings",
+        "text or lettering",
+        "an artist signature",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.act1.dying-man:rock",
+          "hash": "f7596f290145b5bc"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:meet",
+          "hash": "e53b98a67203a226"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:names",
+          "hash": "bced774d1d99b1cb"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:promise",
+          "hash": "8d8dbf93b20bd522"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:dies",
+          "hash": "17c143c49cb1166b"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the wound reads heavier than the words need: the blood on the leg and palms is more visible than \"hands split across the palms, one leg wet\"",
+        "the stone reads as a rock face rather than a shoulder of rock beside a walled road, and the cistern is closer than \"a little further down the road\""
+      ],
+      "date": "2026-12-14"
     },
     "art.travel.empty-sea": {
       "depicts": "Open water at first light: a broken spar and trailing weed ride a green swell in the foreground, gulls wheel above, and a low sun lays a bright path under gray cloud with no land or boat in sight.",
@@ -7398,7 +9285,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:passing",
-          "hash": "71d7895e820590e5"
+          "hash": "990b894c4ed4c094"
         },
         {
           "passage": "plate:art.ugarit.hannu-baskets",
@@ -7717,6 +9604,77 @@
         {
           "passage": "plate:art.ugarit.hannu-tablet",
           "hash": "16810ecece61de74"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-12"
+    },
+    "art.ugarit.harbour": {
+      "depicts": "The Ugarit mole from the sea side: two round-hulled boats moored bow-on to the wet stone, their masts cut off by the top edge of the plate, one man coiling rope and another steadying a bale, the open bay and a low headland beyond, whitewashed houses flat along the shore.",
+      "excludes": [
+        "a later-period head covering or footwear",
+        "a sailing rig or spar in frame",
+        "tiled or chimneyed roofs",
+        "glass or glazing",
+        "a figure standing on water",
+        "text or lettering",
+        "an artist signature",
+        "a modern object",
+        "a photographic or 3D render look"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "codex:codex.power.yam",
+          "hash": "bb41bcd7f60d2de0"
+        },
+        {
+          "passage": "dialogue:dlg.act1.bag:porter",
+          "hash": "0d3f4380db223abf"
+        },
+        {
+          "passage": "dialogue:dlg.act1.curtain:kept",
+          "hash": "588d49cf188186f7"
+        },
+        {
+          "passage": "dialogue:dlg.journey.exhaustion:stock",
+          "hash": "af3fbf1451751a42"
+        },
+        {
+          "passage": "dialogue:dlg.slice.opening:aim-second",
+          "hash": "7bf603301a33e397"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.letter:burn",
+          "hash": "2739bb9667eadb14"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.shipti-brother:harbor",
+          "hash": "d73b2c3172abd62e"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.tiro.passage:advice-work",
+          "hash": "89dfbc3fc5d4cce1"
+        },
+        {
+          "passage": "journal:journal.act1.curtain-people",
+          "hash": "3a29d41d7533cb48"
+        },
+        {
+          "passage": "journal:journal.slice.rumour",
+          "hash": "1cb32f4afbd7b246"
+        },
+        {
+          "passage": "place:dest.ugarit",
+          "hash": "3c5afc14e7141d5f"
+        },
+        {
+          "passage": "plate:art.ugarit.harbour",
+          "hash": "a957ba80e9d34c25"
+        },
+        {
+          "passage": "codex:codex.carchemish",
+          "hash": "f1a04d5d9d6e1bc4"
         }
       ],
       "verdict": "pass",
@@ -8148,7 +10106,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.faction-request:ask",
-          "hash": "80f1aa7056e54cbe"
+          "hash": "85acf0316999609e"
         },
         {
           "passage": "dialogue:dlg.ugarit.faction-request:what",
@@ -8796,7 +10754,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.slice.opening:aim-second",
-          "hash": "0ba4a77ccbcff253"
+          "hash": "7bf603301a33e397"
         },
         {
           "passage": "dialogue:dlg.ugarit.hospitality:roof",
@@ -9457,1681 +11415,6 @@
         "The gate mouth reads closer to a barrow entrance than a citadel gate, though the lion relief and Cyclopean jambs are present."
       ],
       "date": "2026-12-12"
-    },
-    "art.conflict.bandits.parley": {
-      "depicts": "Two road-watch men at a low stone wall in a dry Argolid pass, each with a bronze-tipped spear and a piece of flatbread, seen from where the traveler stands.",
-      "excludes": [
-        "iron weapons or tools",
-        "classical Greek dress or a crested helmet",
-        "lettering or a maker’s mark",
-        "a horse or a wheeled cart"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.bandits.parley",
-          "hash": "8a8d329f0cf17ca3"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-10"
-    },
-    "art.conflict.bandits.portrait": {
-      "depicts": "Chest-up portrait of a bare-headed road bandit with short dusty hair and stubble, a coarse cloth loose at his neck, a ragged knee-length wool tunic with a plaited rope belt and a bronze dagger, a bronze-tipped spear rising behind his shoulder against thorn scrub and a fire's glow.",
-      "excludes": [
-        "a bandolier or chest strap",
-        "buttons or buckles",
-        "glass or glazing",
-        "a figure standing on water",
-        "text or lettering",
-        "an artist signature",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.bandits.portrait",
-          "hash": "8bf5ea7312cfb094"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.guards.gate": {
-      "depicts": "A bare-headed guard in a knee-length fringed linen tunic and leather belt beside a plank door in a mudbrick gateway at night, a bronze-tipped spear upright in his hand, a clay oil lamp on a wall bracket, a dog asleep on the threshold and the moon above the wall.",
-      "excludes": [
-        "sheet metal or corrugated roofing",
-        "glass or glazing",
-        "iron fittings",
-        "a figure standing on water",
-        "text or lettering",
-        "an artist signature",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.guards.gate",
-          "hash": "75e254cb65d08ccb"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.lion.parley": {
-      "depicts": "A tawny lion with a dark mane standing on a dry scrub track in the hills at dusk, olive and oak scrub and pale limestone rocks around it.",
-      "excludes": [
-        "a harness, collar or chain on the animal",
-        "a hunter or a spear in the plate",
-        "lettering or a maker’s mark",
-        "a snow-capped alpine background"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.lion.parley",
-          "hash": "07d50c5c84370007"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-10"
-    },
-    "art.conflict.halys-ford": {
-      "depicts": "A river ford at dusk: two robed travelers and a loaded donkey on a stone-paved crossing with shallow brown-green water running over their feet, reeds and willows on both banks, a broken cart pole at the water edge, a dry hill beyond under low sun.",
-      "excludes": [
-        "a figure standing on open water",
-        "a floating figure or animal",
-        "an iron tool",
-        "text or lettering"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.halys-ford",
-          "hash": "88eb89a06af793c2"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": ["The broken cart pole reads as a plank ramp laid in the water."],
-      "date": "2026-12-12"
-    },
-    "art.conflict.bandits.collapse": {
-      "depicts": "Two road-watch men with bronze-tipped spears standing behind a heap of fallen limestone blocks that blocks a dusty track in the hills above Mycenae, one holding a torn piece of flatbread.",
-      "excludes": [
-        "iron weapons or tools",
-        "classical Greek dress or a crested helmet",
-        "lettering or a maker’s mark",
-        "a traveler standing in the plate"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.bandits.collapse",
-          "hash": "b5802ac09a343547"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the kilt hems read as sewn and the belts carry buckles",
-        "the scrub on the far hills reads as evenly dotted bushes"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.bandits.fight": {
-      "depicts": "A road ambush in the dry Levantine hills: two bare-headed, barefoot bandits in ragged knee-length woollen tunics with rope belts close in with bronze-tipped spears, a traveler braces a wooden staff, a loaded donkey pulls away, thorn scrub and a low dry stone wall.",
-      "excludes": [
-        "a figure standing on water",
-        "text or lettering",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.bandits.fight",
-          "hash": "5cd3f32c4a27c8e7"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.bandits.aftermath": {
-      "depicts": "The empty track after the road watch has gone: a dropped spear, a torn cloth head wrap, a heel mark and a trodden piece of flatbread in the dust.",
-      "excludes": [
-        "a person in the plate",
-        "blood",
-        "lettering or a maker’s mark",
-        "iron weapons or tools"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.bandits.aftermath",
-          "hash": "0599f3c7b4b3b8dd"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the spearhead reads dark iron rather than bronze",
-        "the track is paved with regular cut slabs rather than worn earth"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.guards.fight": {
-      "depicts": "A scuffle at a Levantine town gate: two bare-headed guards in knee-length fringed linen tunics and leather belts with bronze-tipped spears close on a traveler in a dust-colored cloak who shields his head, a clay jar knocked over and spilling and dust in the lantern light.",
-      "excludes": [
-        "a figure standing on water",
-        "text or lettering",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.guards.fight",
-          "hash": "18333cb827a6bfe5"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.guards.aftermath": {
-      "depicts": "After a scuffle at a Levantine gate, seen low: a bronze-tipped spear across sun-baked paving, a cracked coarse clay jar spilling lentils, a torn strip of undyed linen, a bare foot and tunic hem entering the frame, a mudbrick wall and a barred timber door.",
-      "excludes": [
-        "a figure standing on water",
-        "text or lettering",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.guards.aftermath",
-          "hash": "93424908b47fd93f"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.lion.spring": {
-      "depicts": "A thin lion in early spring walking a stony track in the hills above Mycenae, fresh green scrub and flowering plants around pale limestone rocks.",
-      "excludes": [
-        "a person in the plate",
-        "a boat or a building",
-        "agave or other New World succulents",
-        "lettering or a maker’s mark"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.lion.spring",
-          "hash": "0b4bd56ed9cf5537"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the lion is well fed; the spring thinness of the prose does not show",
-        "the flowering spikes read as lavender rather than thyme"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.lion.fight": {
-      "depicts": "A lion coming along a dry scrub track toward the viewer in low sun, dust and grit around its paws, its mane and shoulders filling the middle of the frame.",
-      "excludes": [
-        "a person in the plate",
-        "agave or other New World succulents",
-        "blood",
-        "lettering or a maker’s mark"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.lion.fight",
-          "hash": "e4bc5696ea05ae86"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the lion walks forward rather than charging; the frame reads as the moment before",
-        "the cypress behind it are taller and more regular than the scrub the scene describes"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.lion.aftermath": {
-      "depicts": "After a lion on a Levantine road: the tawny lion lies still in tall dry grass, two barefoot travelers in knee-length linen tunics stand back with bronze-tipped spears lowered, one with his arm bound in cloth, a shivering donkey behind and a torn cloak over a thorn bush.",
-      "excludes": [
-        "a figure standing on water",
-        "text or lettering",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.lion.aftermath",
-          "hash": "de215ab6afb93e6d"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.halys-spate": {
-      "depicts": "The Halys ford in spate: fast brown water over the stones, spray hiding the far bank, willows bending in the wind and a snag of driftwood turning in the current.",
-      "excludes": [
-        "a boat or a raft",
-        "a stone bridge",
-        "a person in the plate",
-        "lettering or a maker’s mark"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.halys-spate",
-          "hash": "d8d5f2597821e165"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the flood hides most of the ford stones, so the crossing reads as open river",
-        "the near bank is flat and gives the water no clear edge"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.bandits.collapse.fight": {
-      "depicts": "The end of a road ambush: a barefoot bandit in a ragged knee-length tunic kneels clutching his shoulder with his bronze-tipped spear on the ground, a traveler in a dust-colored cloak stands over him with a broken staff, a second bandit runs for the scrub, a bundle spills grain.",
-      "excludes": [
-        "a figure standing on water",
-        "text or lettering",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.bandits.collapse.fight",
-          "hash": "9d32cc6a7ed10f36"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.bandits.collapse.aftermath": {
-      "depicts": "The empty pass after the fight: a spear lying against the fallen limestone, a torn linen strip flat in the dust, a heel mark, scrub and pale hills.",
-      "excludes": [
-        "a person in the plate",
-        "a severed head or any body part",
-        "blood",
-        "lettering or a maker’s mark"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.bandits.collapse.aftermath",
-          "hash": "dd9d5b1a55061df7"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the spearhead reads gray rather than bronze",
-        "the fallen stone is cut into regular blocks rather than quarry rubble"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.guards.gate.fight": {
-      "depicts": "A fight inside a Levantine gate passage at night: two bare-headed guards in fringed linen tunics and rope belts brace bronze-tipped spears across the doorway, a traveler crouches behind his raised forearm, a clay lamp on the wall throws their shadows on plaster and a basket of onions is spilled.",
-      "excludes": [
-        "a figure standing on water",
-        "text or lettering",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.guards.gate.fight",
-          "hash": "fb592c189f3b23bb"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.guards.gate.aftermath": {
-      "depicts": "The gate passage after the fight, wide from the street: a bare-headed, barefoot guard in a fringed linen tunic sits on the threshold with his head in one hand, his bronze-tipped spear against the plastered wall, a torn bundle and scattered lentils, a barred timber door and a clay lamp burning.",
-      "excludes": [
-        "a figure standing on water",
-        "text or lettering",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.guards.gate.aftermath",
-          "hash": "63049ea011e626a0"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.lion.spring.fight": {
-      "depicts": "A thin spring lion coming along a green scrub track toward the viewer in low sun, dust around its paws, flowering thyme and pale rocks either side.",
-      "excludes": [
-        "a person in the plate",
-        "agave or other New World succulents",
-        "blood",
-        "lettering or a maker’s mark"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.lion.spring.fight",
-          "hash": "088e0092369db2db"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the lion reads well fed rather than thin from winter",
-        "the flowering plants read as lavender rather than thyme"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.lion.spring.aftermath": {
-      "depicts": "The empty spring track after the lion has gone: paw and drag marks in the red dust, a broken wooden staff across them, white flowering scrub either side.",
-      "excludes": [
-        "a person in the plate",
-        "blood",
-        "agave or other New World succulents",
-        "lettering or a maker’s mark"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.lion.spring.aftermath",
-          "hash": "fead9ac0e4948538"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the staff reads as a clean cut log rather than a broken stick",
-        "the paw marks are large and evenly pressed"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.traders.meet": {
-      "depicts": "Two travelling drivers in wrapped linen and cloth head wraps on a dusty road, four loaded donkeys behind them, one man raising an open hand.",
-      "excludes": [
-        "a traveler standing in the plate",
-        "lettering or a maker’s mark",
-        "iron or steel",
-        "collared shirts, buttons or chest pockets"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.road.merchant:errand",
-          "hash": "254d676061147b52"
-        },
-        {
-          "passage": "dialogue:dlg.road.merchant:meet",
-          "hash": "4e3988bedaa891d1"
-        },
-        {
-          "passage": "dialogue:dlg.road.people:passing-messenger",
-          "hash": "abab7329a5be996b"
-        },
-        {
-          "passage": "plate:art.conflict.traders.meet",
-          "hash": "fe87bf7b1247d570"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the donkeys wear fitted halters with metal rings",
-        "the sky behind the men is a bright glow, so the light direction reads late afternoon"
-      ],
-      "date": "2026-12-12"
-    },
-    "art.conflict.traders.fight": {
-      "depicts": "Two drivers turned on the viewer, one shouting with a raised fist and the other holding a staff low, donkeys pulling back behind them.",
-      "excludes": ["swords or iron weapons", "graphic gore", "lettering or a maker’s mark"],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.traders.fight",
-          "hash": "2517edfddfafa79e"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the tunic on the shouting man closes with a placket that could read as buttons",
-        "the donkeys are harnessed like pack animals of a later period"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.traders.aftermath": {
-      "depicts": "The empty road after the fight: a dropped carrying pole with the copper ingot, a split bale of red wool, an overturned jar and a head wrap in the dust.",
-      "excludes": ["a person in the plate", "blood", "lettering or a maker’s mark"],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.traders.aftermath",
-          "hash": "ad0d07085bdd50d9"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the jar carries a painted band the Levant wares of the slice do not have",
-        "the sun sits low in the frame, so the time of day is clearer than the fight plate suggests"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.traders.portrait": {
-      "depicts": "Waist-up portrait of a road trader: a broad middle-aged woman in a dusty striped wool cloak, a bronze armlet, a cloth head-wrap with a silver pin, one hand on a bale of cloth, a loaded donkey and a dry road behind her.",
-      "excludes": [
-        "a figure standing on water",
-        "text or lettering",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.traders.portrait",
-          "hash": "7477b26b0a40c9d8"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.traders.spring": {
-      "depicts": "Two drivers side by side on a green spring road, one raising a hand, donkeys with a lamb in a sling and red wool bales behind them.",
-      "excludes": [
-        "a traveler standing in the plate",
-        "lettering or a maker’s mark",
-        "iron or steel",
-        "graphic gore"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.traders.spring",
-          "hash": "92b8e4ec6a9878a2"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the lamb sits on the donkey like a pack, not in a sling",
-        "the men wear sewn tunics rather than wrapped cloth"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.traders.spring.fight": {
-      "depicts": "Two drivers turned on the viewer on a green road, one with a staff across the body, the other shouting with a tether, donkeys shying back.",
-      "excludes": [
-        "a traveler standing in the plate",
-        "lettering or a maker’s mark",
-        "iron or steel",
-        "graphic gore"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.traders.spring.fight",
-          "hash": "98b436b13956d341"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the shouting man’s tunic has a placket that could read as buttons",
-        "the staff is a forked branch, which reads as a tool rather than a weapon"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.conflict.traders.spring.aftermath": {
-      "depicts": "The empty spring road: a dropped staff, a cut tether, a burst red wool bale, an overturned jar and hoof prints in the grass.",
-      "excludes": [
-        "a traveler standing in the plate",
-        "lettering or a maker’s mark",
-        "iron or steel",
-        "graphic gore"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.traders.spring.aftermath",
-          "hash": "5d599e0ee812ca25"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the tether is bright red and reads as a ribbon",
-        "the road is very green for the Levant in spring"
-      ],
-      "date": "2026-12-10"
-    },
-    "art.mycena.thrason": {
-      "depicts": "Chest-up portrait of Thrason, a Mycenaean elder with white hair and beard, in a plain dark wool tunic tied at the shoulder with a knot of cord, a painted plaster wall behind him and hard side light across his face.",
-      "excludes": [
-        "a later-period head covering or footwear",
-        "a sailing rig or spar in frame",
-        "tiled or chimneyed roofs",
-        "glass or glazing",
-        "a figure standing on water",
-        "text or lettering",
-        "an artist signature",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.mycena.thrason",
-          "hash": "d6a2b9591b7b0132"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.ugarit.harbour": {
-      "depicts": "The Ugarit mole from the sea side: two round-hulled boats moored bow-on to the wet stone, their masts cut off by the top edge of the plate, one man coiling rope and another steadying a bale, the open bay and a low headland beyond, whitewashed houses flat along the shore.",
-      "excludes": [
-        "a later-period head covering or footwear",
-        "a sailing rig or spar in frame",
-        "tiled or chimneyed roofs",
-        "glass or glazing",
-        "a figure standing on water",
-        "text or lettering",
-        "an artist signature",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "codex:codex.power.yam",
-          "hash": "bb41bcd7f60d2de0"
-        },
-        {
-          "passage": "dialogue:dlg.act1.bag:porter",
-          "hash": "0d3f4380db223abf"
-        },
-        {
-          "passage": "dialogue:dlg.act1.curtain:kept",
-          "hash": "588d49cf188186f7"
-        },
-        {
-          "passage": "dialogue:dlg.journey.exhaustion:stock",
-          "hash": "af3fbf1451751a42"
-        },
-        {
-          "passage": "dialogue:dlg.slice.opening:aim-second",
-          "hash": "0ba4a77ccbcff253"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.letter:burn",
-          "hash": "2739bb9667eadb14"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.shipti-brother:harbor",
-          "hash": "d73b2c3172abd62e"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.tiro.passage:advice-work",
-          "hash": "89dfbc3fc5d4cce1"
-        },
-        {
-          "passage": "journal:journal.act1.curtain-people",
-          "hash": "3a29d41d7533cb48"
-        },
-        {
-          "passage": "journal:journal.slice.rumour",
-          "hash": "1cb32f4afbd7b246"
-        },
-        {
-          "passage": "place:dest.ugarit",
-          "hash": "3c5afc14e7141d5f"
-        },
-        {
-          "passage": "plate:art.ugarit.harbour",
-          "hash": "a957ba80e9d34c25"
-        },
-        {
-          "passage": "codex:codex.carchemish",
-          "hash": "f1a04d5d9d6e1bc4"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.byblos.harbour": {
-      "depicts": "A stone quay under a reed-matting awning, stacked cedar logs lashed with rope, porters carrying a pole load, a rope coil and an anchor on a stone block, with ships at anchor in a green bay below wooded hills.",
-      "excludes": [
-        "a dressed-stone or Roman concrete breakwater",
-        "an iron-stocked anchor with chain cable",
-        "lettering on crates or jars",
-        "a galley with two banks of oars"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.refused:after",
-          "hash": "ac051bf87051ad44"
-        },
-        {
-          "passage": "dialogue:dlg.byblos.abiram.settled:after",
-          "hash": "b4062adc6cc2d4f5"
-        },
-        {
-          "passage": "journal:journal.slice.byblos-arrival",
-          "hash": "1a00d17b5274f26b"
-        },
-        {
-          "passage": "plate:art.byblos.harbour",
-          "hash": "b8baa97719663f85"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the moored ship the alt names is only in the bay, not at the quay",
-        "the anchor on the stone block reads as a metal stock anchor, later than the Bronze Age"
-      ],
-      "date": "2026-12-08"
-    },
-    "art.rhodes.harbour": {
-      "depicts": "Boats drawn up on a pebble beach and moored along a stone quay, nets spread and hauled by men, reed awnings on poles, low stone houses with reed-thatch roofs, a stone tower and dry hills.",
-      "excludes": [
-        "a three-masted or gaff-rigged ship",
-        "a tiled roof across the whole town",
-        "lettering on a hull",
-        "an iron anchor or chain"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.rhodes.arrival:dues",
-          "hash": "633a2ced85c176ee"
-        },
-        {
-          "passage": "dialogue:dlg.rhodes.arrival:quay",
-          "hash": "b766b37e79df869c"
-        },
-        {
-          "passage": "dialogue:dlg.rhodes.arrival:waiting",
-          "hash": "97cda961b4ee85b2"
-        },
-        {
-          "passage": "journal:journal.slice.rhodes-arrival",
-          "hash": "8e0a60a609e24100"
-        },
-        {
-          "passage": "plate:art.rhodes.harbour",
-          "hash": "008ee1551f0677c2"
-        },
-        {
-          "passage": "codex:codex.rhodes",
-          "hash": "708c0f1d39a4f179"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "a couple of roofs read as laid tile rather than reed thatch",
-        "the hulls' very tall masts and long yards read as larger ships than the boats the alt names"
-      ],
-      "date": "2026-12-09"
-    },
-    "art.pylos.harbour": {
-      "depicts": "A calm bay at Pylos: one round-hulled ship with a single square sail at a stone quay, two fishermen kneeling to mend a net on the quay, a boy with a wicker basket, wool bales and clay jars under a reed awning, low stone houses with reed roofs on dry olive terraces, morning light on calm water.",
-      "excludes": [
-        "a lateen or triangular sail",
-        "a figure or a boat crewman in the water",
-        "a T-shirt or modern trousers",
-        "a signature in the corner",
-        "a tiled roof or glass window"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.pylos.arrival:correct",
-          "hash": "3e640461be47a495"
-        },
-        {
-          "passage": "dialogue:dlg.pylos.arrival:landing",
-          "hash": "c208972d7dcc6b04"
-        },
-        {
-          "passage": "dialogue:dlg.pylos.arrival:list",
-          "hash": "a81602f544d52e24"
-        },
-        {
-          "passage": "dialogue:dlg.pylos.arrival:record",
-          "hash": "5d159dd177dfbf9e"
-        },
-        {
-          "passage": "dialogue:dlg.pylos.arrival:silence",
-          "hash": "00fad65262d03176"
-        },
-        {
-          "passage": "journal:journal.slice.pylos-arrival",
-          "hash": "a2f9aad003106e4a"
-        },
-        {
-          "passage": "plate:art.pylos.harbour",
-          "hash": "7bbbb7a84d5bc2b0"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.conflict.guards.harbour": {
-      "depicts": "Two bare-headed, barefoot harbor guards in fringed knee-length linen tunics with bronze-tipped spears on a wet stone mole at dawn, one pointing out to a distant round-hulled trader showing a bare mast and an empty yard, a coiled mooring rope in the near corner.",
-      "excludes": [
-        "a gaff or lateen sail",
-        "a second mast",
-        "cast iron fittings",
-        "a figure standing on water",
-        "text or lettering",
-        "an artist signature",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.conflict.guards.harbour",
-          "hash": "271c3c02b915fcea"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
-    },
-    "art.mycena.alkemene": {
-      "depicts": "A Mycenaean household woman of fifty, gray coming in at both temples under a plain linen head-cloth, an undyed wool tunic closed at each shoulder with a short bone toggle and a heavy wool skirt, her red hearth hands cupping a clay cup of oil, a burning hearth and a plastered stone wall behind her.",
-      "excludes": [
-        "a tiled or classical doorway",
-        "lettering, a painted sign or a seal",
-        "a metal brooch, ring or necklace",
-        "a modern apron or dress"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.mycena.alkemene",
-          "hash": "d29e4cdcdf150680"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the shoulder fastenings read as short toggle pegs rather than the brief’s bone pins, though they are bone and at the shoulder"
-      ],
-      "date": "2026-12-12"
-    },
-    "art.mycena.kleitos": {
-      "depicts": "A Mycenaean gate runner of twenty-four, short dark hair and a scar through one eyebrow, a short wool kilt and an undyed tunic closed with a bronze pin at the shoulder, a plain leather strap across the chest, a wooden tally board under one arm and the other hand free, standing stones, dry grass and hills at dusk.",
-      "excludes": [
-        "iron armor or a helmet",
-        "a printed or dyed pattern",
-        "a modern buckle or strap fittings",
-        "legible writing on the board"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.mycena.kleitos",
-          "hash": "eb4aa858e6c821da"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the jaw carries dark stubble where the brief says a shaved jaw",
-        "the tally board’s marks read as lettering, and the strap ends in a buckle keeper",
-        "the gate behind him is a pair of standing stones, not the Lion Gate"
-      ],
-      "date": "2026-12-12"
-    },
-    "art.mycena.theano": {
-      "depicts": "A very old Mycenaean woman propped against a bolster on a low bed, white hair in one thin braid, a heavy undyed wool blanket drawn to her shoulders and closed with a bone pin, her hands at rest on the blanket, a burning clay lamp on a wooden stool beside her, a cracked plaster wall behind.",
-      "excludes": [
-        "a crucifix or a Christian object",
-        "a metal bed frame or modern bedding",
-        "lettering or an embroidered motto",
-        "a glass or metal vessel"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.mycena.theano",
-          "hash": "39b54440faaef6ac"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the bolster reads as a stuffed cushion, and the braid is tied with a dark band"
-      ],
-      "date": "2026-12-12"
-    },
-    "art.mycena.alkimos": {
-      "depicts": "A young Mycenaean man of twenty-six with a short black beard and dust in his dark hair, a torn undyed wool tunic tied at the shoulder with a cord, a worn leather strap across his chest under one split hand, a dirt road through dry hills and a small walled house behind him.",
-      "excludes": [
-        "iron weapons or armor",
-        "a modern shirt collar or buttons",
-        "a knife or sword in frame",
-        "lettering or a painted sign"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.mycena.alkimos",
-          "hash": "22504ff2f9f7b8cb"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the bag strap carries rivets and a buckle keeper, which the brief did not ask for"
-      ],
-      "date": "2026-12-12"
-    },
-    "art.carchemish.hero": {
-      "depicts": "The gate street of Carchemish: pale plastered mudbrick houses with reed awnings, a stacked pile of rough logs, jars, baskets and a fallen pomegranate, a solid-wheeled cart loaded with hide-wrapped bales, a woman carrying a jar, a guard with a bronze-tipped spear and a plumed bronze helmet, two horses with hide saddles, a tall gateway arch in the mudbrick wall, dusty ochre ground and a pale sky.",
-      "excludes": [
-        "iron tools or weapons",
-        "a horse with a stirrup or a wheeled vehicle with iron tyres",
-        "lettering or a painted sign",
-        "glass in a window",
-        "any modern object or garment"
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.hero",
-          "hash": "85839845b5448692"
-        },
-        {
-          "passage": "place:dest.carchemish",
-          "hash": "ccf989a84ca0e51d"
-        },
-        {
-          "passage": "codex:codex.carchemish",
-          "hash": "f1a04d5d9d6e1bc4"
-        }
-      ]
-    },
-    "art.carchemish.gate": {
-      "depicts": "The river gate of Carchemish: a treaded mudbrick wall with two plain flat-topped towers and timber gate leaves on wooden pivots, a seated clerk in a linen tunic writing with a reed pen on a wooden writing board, a guard with a bronze-tipped spear and a plumed bronze helmet holding a counting rod, two carts roped with hide-wrapped bales, barley at the wall foot.",
-      "excludes": [
-        "iron tools or weapons",
-        "a horse with a stirrup or a wheeled vehicle with iron tyres",
-        "lettering or a painted sign",
-        "glass in a window",
-        "any modern object or garment"
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.gate",
-          "hash": "2f18baed63e62843"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:gate",
-          "hash": "c783814a23c17d90"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:register",
-          "hash": "2faafb8ddc585154"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:readers",
-          "hash": "97c30dbc0082c960"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:paid",
-          "hash": "a1a612c38fa7a806"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:wanted",
-          "hash": "7b2e72ab89103377"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:given",
-          "hash": "98732c66ee375b14"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:plain",
-          "hash": "c64cb6044e31ccc3"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:decides",
-          "hash": "70559236bbacf6ae"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:trade",
-          "hash": "26d6b9f8abdb0620"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:taken-back",
-          "hash": "36eba45c523ae309"
-        },
-        {
-          "passage": "journal:journal.carchemish.gate",
-          "hash": "859ffcf939d1d508"
-        },
-        {
-          "passage": "codex:codex.carchemish",
-          "hash": "f1a04d5d9d6e1bc4"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.day.gate-loads",
-          "hash": "287b5af3349005bd"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:stop",
-          "hash": "44fa344805e6162c"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:register",
-          "hash": "42a49dba878c02bd"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:naming",
-          "hash": "f43851dcd3eda3f2"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.end:settled",
-          "hash": "ae4d5e66214bb97c"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.end:stayed",
-          "hash": "5faf3dd075ee6f32"
-        }
-      ],
-      "date": "2026-12-13"
-    },
-    "art.carchemish.landing": {
-      "depicts": "The landing at Carchemish: a flat timber raft on a wide slow green river carrying a two-wheeled cart and its driver, a woman ferry pilot in a sleeveless wool tunic pushing a long pole, a mudbrick wall with a battlemented tower on the far bank, reed beds, wet quay blocks, coiled rope, jars and a grain basket on the near bank.",
-      "excludes": [
-        "iron tools or weapons",
-        "a horse with a stirrup or a wheeled vehicle with iron tyres",
-        "lettering or a painted sign",
-        "glass in a window",
-        "any modern object or garment"
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.landing",
-          "hash": "aaed1660b76b0cb0"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:landing",
-          "hash": "5765e251a13a4965"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:toll",
-          "hash": "8a938d0f51c65179"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:count",
-          "hash": "ec0bcafca891f3c6"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:paid",
-          "hash": "018c4b245b7492b7"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:helping",
-          "hash": "fca4a5d0c8bdc46d"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:far-bank",
-          "hash": "e4fe9532e0b9b084"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:queue",
-          "hash": "350f07f454465f8b"
-        },
-        {
-          "passage": "journal:journal.carchemish.ferry",
-          "hash": "5aa640c3fac1ab25"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.day.quay-ferry",
-          "hash": "c07125e05f38d85e"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:register",
-          "hash": "42a49dba878c02bd"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:tiwata-home",
-          "hash": "9bc0f3073c9cae25"
-        }
-      ],
-      "date": "2026-12-13"
-    },
-    "art.carchemish.market": {
-      "depicts": "The market street of Carchemish: mudbrick walls with reed awnings, a stack of sawn cedar planks, baskets of grain, a wooden balance with hanging pans on a table beside jars of oil and wine, a man writing on a board, two men in linen tunics talking, a dog asleep in the shade, a chicken in the distance.",
-      "excludes": [
-        "iron tools or weapons",
-        "a horse with a stirrup or a wheeled vehicle with iron tyres",
-        "lettering or a painted sign",
-        "glass in a window",
-        "any modern object or garment"
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.market",
-          "hash": "92abca10e8a7133b"
-        },
-        {
-          "passage": "codex:codex.carchemish",
-          "hash": "f1a04d5d9d6e1bc4"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.day.market-weights",
-          "hash": "547426acfc900dfc"
-        }
-      ]
-    },
-    "art.carchemish.citadel": {
-      "depicts": "The citadel of Carchemish: a mudbrick palace on a stepped platform with timber columns on stone bases, a wide stair to a doorway, a guard with a bronze-tipped spear and a plumed helmet in the doorway, two scribes seated on rugs writing on wooden boards, flat-roofed houses and the river below, dry hills.",
-      "excludes": [
-        "iron tools or weapons",
-        "a horse with a stirrup or a wheeled vehicle with iron tyres",
-        "lettering or a painted sign",
-        "glass in a window",
-        "any modern object or garment"
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.citadel",
-          "hash": "be32332838c459ff"
-        }
-      ]
-    },
-    "art.carchemish.temple": {
-      "depicts": "The courtyard of the storm god at Carchemish: a stone-walled court with a plain standing stone on a step, a bronze bowl brazier burning on three legs, a boy holding a writing board, an older scribe writing on a board beside loaves and a jar on a bench, a carved stone relief of a bearded god with an axe set in the wall.",
-      "excludes": [
-        "iron tools or weapons",
-        "a horse with a stirrup or a wheeled vehicle with iron tyres",
-        "lettering or a painted sign",
-        "glass in a window",
-        "any modern object or garment"
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.temple",
-          "hash": "87334e659569afea"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.day.temple-smoke",
-          "hash": "c2648d18c9bdc13a"
-        }
-      ],
-      "date": "2026-12-13"
-    },
-    "art.carchemish.zida": {
-      "depicts": "Chest-up portrait of Zida: close-cropped dark hair and a short gray-flecked beard, a plain linen tunic with a knotted cord at the neck and waist, a short olive-brown wool cloak fastened at the shoulder, a reed stylus in one hand and a wooden writing board in the other, a barred timber gate and a wooden stool behind him.",
-      "excludes": [
-        "iron tools or weapons",
-        "a horse with a stirrup or a wheeled vehicle with iron tyres",
-        "lettering or a painted sign",
-        "glass in a window",
-        "any modern object or garment"
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.zida",
-          "hash": "f80055ef7aa8b4da"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:stop",
-          "hash": "44fa344805e6162c"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:register",
-          "hash": "42a49dba878c02bd"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:naming",
-          "hash": "f43851dcd3eda3f2"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.end:settled",
-          "hash": "ae4d5e66214bb97c"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.end:stayed",
-          "hash": "5faf3dd075ee6f32"
-        }
-      ]
-    },
-    "art.carchemish.tiwata": {
-      "depicts": "Chest-up portrait of Tiwata: dark braids under a plain linen head-cloth, a sleeveless madder-red wool tunic over a pale linen shift with an apron hem, a coil of pale rope over one shoulder, a bone pin at the other, both hands on a long wooden boat pole, reed thatch at the corner.",
-      "excludes": [
-        "iron tools or weapons",
-        "a horse with a stirrup or a wheeled vehicle with iron tyres",
-        "lettering or a painted sign",
-        "glass in a window",
-        "any modern object or garment"
-      ],
-      "verdict": "pass",
-      "residuals": [],
-      "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.tiwata",
-          "hash": "a2f2d279c3155cc6"
-        }
-      ]
-    },
-    "art.act1.bag-carried": {
-      "depicts": "A traveler seen from behind on a reed-bordered lane with a heavy leather bag on the shoulder, reed-roofed mudbrick houses and olive trees beyond.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a second traveler"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.act1.dying-man:carried-refused",
-          "hash": "112cd1017a6d67bd"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.act1.gate-guard-bag": {
-      "depicts": "A guard seated at a gate writing on a clay tablet, a spear against the wall, a traveler standing before him with a leather bag.",
-      "excludes": [
-        "lettering or a signature",
-        "a horse or cart",
-        "tiled roofs or classical columns",
-        "a second guard"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.act1.dying-man:carried-refused",
-          "hash": "112cd1017a6d67bd"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "A painted signature is baked into the bottom-right corner, on the open ground at the gate."
-      ],
-      "date": "2026-12-13"
-    },
-    "art.act1.road-empty-hands": {
-      "depicts": "A traveler walking a village lane with empty hands, tall reeds and reed-roofed mudbrick houses either side.",
-      "excludes": [
-        "lettering or a signature",
-        "a bag or bundle",
-        "a cart or horse",
-        "tiled roofs or classical columns"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.act1.dying-man:left",
-          "hash": "db163ab880fc1d36"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "A painted signature is baked into the bottom-right corner, on the open ground of the lane."
-      ],
-      "date": "2026-12-13"
-    },
-    "art.act1.road-unfound": {
-      "depicts": "An empty lane at dusk with a flattened patch in the grass where someone lay, no people in the frame.",
-      "excludes": [
-        "lettering or a signature",
-        "a body or a person",
-        "a cart or horse",
-        "tiled roofs or classical columns"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.act1.dying-man:left",
-          "hash": "db163ab880fc1d36"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "A painted signature is baked into the bottom-right corner, among the reeds and grass."
-      ],
-      "date": "2026-12-13"
-    },
-    "art.byblos.abiram-letter": {
-      "depicts": "A merchant with a dark beard sits at a wooden desk in an open yard, a clay tablet in one hand and a notched tally stick on the desk, an oil lamp burning at his elbow, reed-roofed houses and a lane behind.",
-      "excludes": [
-        "lettering or a signature",
-        "a second person",
-        "tiled roofs or classical columns",
-        "a book or paper"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:letter",
-          "hash": "02b65cc94b381864"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.byblos.abiram-finger": {
-      "depicts": "Close view of a hand with one finger pressed on the clay seal of a tablet on a desk, a tally stick beside it, a plastered yard wall and a lane behind.",
-      "excludes": [
-        "lettering or a signature",
-        "a face in the frame",
-        "a book or paper",
-        "a modern tool"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:letter",
-          "hash": "02b65cc94b381864"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.byblos.abiram-tally-returned": {
-      "depicts": "Two men at a desk with a notched tally stick between them, a fingertip on its corner, doorways and a plastered wall behind.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a book or paper"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:left-tally",
-          "hash": "968786ff79ada8f5"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.byblos.abiram-tally-corner": {
-      "depicts": "Close view of a notched tally stick on a desk with a fingertip on its corner.",
-      "excludes": [
-        "lettering or a signature",
-        "a second tally",
-        "a book or paper",
-        "a modern tool"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:left-tally",
-          "hash": "968786ff79ada8f5"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "A painted signature is baked into the bottom-right corner, across the dark cloak."
-      ],
-      "date": "2026-12-13"
-    },
-    "art.byblos.abiram-tablet-lines": {
-      "depicts": "A clay tablet turned to face the viewer with rows of incised marks, a hand flat on the desk beside it.",
-      "excludes": [
-        "lettering or a signature",
-        "a book or paper",
-        "a modern tool",
-        "a second tablet"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:read-it",
-          "hash": "08e6cde6ef90dc19"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "The incised marks read as Latin-looking letters rather than a Bronze Age hand; the same reading as art.ugarit.yada-signs."
-      ],
-      "date": "2026-12-13"
-    },
-    "art.byblos.abiram-tablet-read": {
-      "depicts": "A traveler reading a clay tablet by a narrow window in a plastered room, a lamp on the sill.",
-      "excludes": [
-        "lettering or a signature",
-        "a book or paper",
-        "a modern tool",
-        "a second person"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:read-it",
-          "hash": "08e6cde6ef90dc19"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.byblos.tally-sleeve": {
-      "depicts": "A traveler in a lane holding a torn notched tally stick, stacked cedar logs and a saw pit beyond the wall.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a modern tool"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.settled:close",
-          "hash": "9a553a0d297dc558"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.byblos.cedar-road": {
-      "depicts": "A quiet lane leaving a walled town, stacked cedar logs and a saw pit at the gate behind, cypress and olive trees.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.settled:close",
-          "hash": "9a553a0d297dc558"
-        },
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:escort-teshub-lost",
-          "hash": "e53e9ee08d19d0f8"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.byblos.tally-brazier": {
-      "depicts": "A merchant dropping two broken pieces of a notched tally into a bronze brazier, smoke rising in a courtyard.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a modern tool"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.byblos.abiram.settled:returned",
-          "hash": "8e7d73737b701999"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "A painted signature is baked into the bottom-right corner, on the ground of the courtyard."
-      ],
-      "date": "2026-12-13"
-    },
-    "art.cyprus.amnit-wedding": {
-      "depicts": "A woman with a weighing board in a copper yard, a younger woman in a plain dress behind her, stacked copper blocks and a crate with a cup and ribbon.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.cyprus.amnit:answer-wedding",
-          "hash": "abe4f0b7729049bd"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "A painted monogram ('/123?C-') is baked into the bottom-right corner, on the open ground.",
-        "The object in Amnit's hands reads as a flat plank or a lute, with no beam, pan or weights; it does not read as the weighing board the arc turns on."
-      ],
-      "date": "2026-12-13"
-    },
-    "art.cyprus.amnit-board-again": {
-      "depicts": "A woman lifting a wooden weighing board from a crate in a copper yard, a boy watching from a doorway.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.cyprus.amnit:answer-wedding",
-          "hash": "abe4f0b7729049bd"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.cyprus.amnit-cheap-boat": {
-      "depicts": "A woman with a weighing board on a shingle beach between a small fishing boat and a moored round-hulled ship under one square sail.",
-      "excludes": [
-        "lettering or a signature",
-        "a lateen sail or second mast",
-        "tiled roofs or classical columns",
-        "a modern boat"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.cyprus.amnit:said-crossing",
-          "hash": "4bdf01ad1fb8e157"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.cyprus.amnit-boy-board": {
-      "depicts": "A woman handing a wooden weighing board to a boy in a copper yard, copper blocks and baskets behind.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.cyprus.amnit:said-crossing",
-          "hash": "4bdf01ad1fb8e157"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.cyprus.kinyras-manifest": {
-      "depicts": "A copper broker at a beam balance with a boy beside him holding a cup, copper blocks stacked behind.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.cyprus.kinyras.meeting:share-done",
-          "hash": "8d2d266f9b9ba968"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "A painted signature is baked into the bottom-right corner, on the ground beside the olive tree."
-      ],
-      "date": "2026-12-13"
-    },
-    "art.cyprus.kinyras-boy-reads": {
-      "depicts": "A boy reading aloud from a writing board held by a copper broker, a balance and copper blocks on the table.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.cyprus.kinyras.meeting:share-done",
-          "hash": "8d2d266f9b9ba968"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.cyprus.kinyras-seal-open": {
-      "depicts": "A busy copper yard with a broker holding an opened clay seal and a partner counting copper blocks at a table.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.cyprus.kinyras.settled:close",
-          "hash": "e973ef09cd74e932"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "A painted signature is baked into the bottom-right corner, on the open ground of the yard."
-      ],
-      "date": "2026-12-13"
-    },
-    "art.cyprus.kinyras-margin": {
-      "depicts": "Two men at a table in a copper yard with a writing board between them, one pointing at its margin.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.cyprus.kinyras.settled:close",
-          "hash": "e973ef09cd74e932"
-        },
-        {
-          "passage": "dialogue:dlg.cyprus.kinyras.meeting:share",
-          "hash": "6a1c8cd244bfd272"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.cyprus.kinyras-board-down": {
-      "depicts": "A copper broker with both hands flat on a writing board turned face down, a boy and a partner watching.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.cyprus.kinyras.settled:told",
-          "hash": "3be27786e76c3a60"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.kadesh.tablet-closed": {
-      "depicts": "A scribe-judge at a table by a river ford closing a clay tablet, a stylus across it, two waiting parties behind.",
-      "excludes": [
-        "lettering or a signature",
-        "a cart or horse",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:declined",
-          "hash": "78a16d2635f130ec"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.kadesh.ford-without": {
-      "depicts": "A wide shallow ford with a timber raft carrying a cart across, a traveler standing apart on the bank.",
-      "excludes": [
-        "lettering or a signature",
-        "a bridge",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:declined",
-          "hash": "78a16d2635f130ec"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.kadesh.paid-by-road": {
-      "depicts": "A scribe-judge at a ford holding up a clay tablet, a toll basket and tally on his table, a rider waiting at the water.",
-      "excludes": [
-        "lettering or a signature",
-        "a bridge",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:fee",
-          "hash": "d3e326db17a1891f"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.kadesh.morning-cost": {
-      "depicts": "A scribe-judge turning a clay tablet on a table at a river ford, a queue of travelers and a cart on the bank.",
-      "excludes": [
-        "lettering or a signature",
-        "a bridge",
-        "tiled roofs or classical columns",
-        "a ship"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:fee",
-          "hash": "d3e326db17a1891f"
-        }
-      ],
-      "verdict": "pass",
-      "residuals": []
-    },
-    "art.travel.dying-man": {
-      "depicts": "A dying man sits propped against a pale rock face beside a dusty road out of a mudbrick town: a bearded man in a wrapped linen tunic with his palms bound in a stained cloth and one leg wet, a rope-tied cloth bag at his knee. Two barefoot travellers in plain tunics stand over him, one crouching, with a clay water jar and a folded cloak on the ground, a round stone cistern and an olive tree down the road, flat roofs and dry hills beyond.",
-      "excludes": [
-        "a later-period head covering or footwear",
-        "tiled or chimneyed roofs",
-        "glass or glazing",
-        "iron strap hinges or metal fittings",
-        "text or lettering",
-        "an artist signature",
-        "a modern object",
-        "a photographic or 3D render look"
-      ],
-      "reviewedAgainst": [
-        {
-          "passage": "dialogue:dlg.act1.dying-man:rock",
-          "hash": "f7596f290145b5bc"
-        },
-        {
-          "passage": "dialogue:dlg.act1.dying-man:meet",
-          "hash": "e53b98a67203a226"
-        },
-        {
-          "passage": "dialogue:dlg.act1.dying-man:names",
-          "hash": "bced774d1d99b1cb"
-        },
-        {
-          "passage": "dialogue:dlg.act1.dying-man:promise",
-          "hash": "8d8dbf93b20bd522"
-        },
-        {
-          "passage": "dialogue:dlg.act1.dying-man:dies",
-          "hash": "17c143c49cb1166b"
-        }
-      ],
-      "verdict": "residual",
-      "residuals": [
-        "the wound reads heavier than the words need: the blood on the leg and palms is more visible than \"hands split across the palms, one leg wet\"",
-        "the stone reads as a rock face rather than a shoulder of rock beside a walled road, and the cistern is closer than \"a little further down the road\""
-      ],
-      "date": "2026-12-14"
     }
   }
 }

@@ -1,0 +1,316 @@
+{
+  "id": "dest.tarsus",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Tarsus",
+  "kind": "city",
+  "size": "large",
+  "region": "region.anatolia",
+  "intro": "The Cilician plain opens out below the pass in one long sweep of barley and horse pasture, and Tarsus sits in the middle of it where the Cydnus slows and turns. The road from the north comes down through the gates, the road from the Levant comes along the coast, and the river carries what both roads bring to the sea.\n\nEverything here is loaded twice. A sack is weighed at the yard, sealed, and weighed again at the water, and the two counts are expected to agree. The court in Hattusa takes its share of what the plain raises, and the horse lines by the east gate are counted every morning by people who do not smile at travelers.",
+  "cultures": ["culture.anatolia.hittite"],
+  "waterAccess": {
+    "kind": "river",
+    "name": "the Cydnus"
+  },
+  "languages": ["lang.hittite", "lang.akkadian"],
+  "currency": "currency.silver-levant",
+  "mapPosition": {
+    "x": 33.0625,
+    "y": 34.61904761904761
+  },
+  "geo": {
+    "lon": 34.9,
+    "lat": 36.92
+  },
+  "localMap": {
+    "water": {
+      "kind": "river",
+      "name": "The Cydnus",
+      "shape": [
+        {
+          "x": 0,
+          "y": 78
+        },
+        {
+          "x": 24,
+          "y": 74
+        },
+        {
+          "x": 48,
+          "y": 79
+        },
+        {
+          "x": 72,
+          "y": 75
+        },
+        {
+          "x": 96,
+          "y": 81
+        },
+        {
+          "x": 122,
+          "y": 77
+        },
+        {
+          "x": 150,
+          "y": 82
+        },
+        {
+          "x": 150,
+          "y": 100
+        },
+        {
+          "x": 0,
+          "y": 100
+        }
+      ]
+    }
+  },
+  "localPlan": {
+    "note": "The town on the flat between the river and the horse pasture, with the mound above the crossing.",
+    "wall": [
+      {
+        "x": 14,
+        "y": 62
+      },
+      {
+        "x": 12,
+        "y": 40
+      },
+      {
+        "x": 22,
+        "y": 24
+      },
+      {
+        "x": 44,
+        "y": 16
+      },
+      {
+        "x": 68,
+        "y": 18
+      },
+      {
+        "x": 82,
+        "y": 32
+      },
+      {
+        "x": 86,
+        "y": 52
+      },
+      {
+        "x": 78,
+        "y": 68
+      },
+      {
+        "x": 56,
+        "y": 72
+      },
+      {
+        "x": 32,
+        "y": 70
+      },
+      {
+        "x": 18,
+        "y": 66
+      }
+    ],
+    "citadel": [
+      {
+        "x": 34,
+        "y": 30
+      },
+      {
+        "x": 50,
+        "y": 26
+      },
+      {
+        "x": 62,
+        "y": 32
+      },
+      {
+        "x": 60,
+        "y": 44
+      },
+      {
+        "x": 46,
+        "y": 46
+      },
+      {
+        "x": 34,
+        "y": 40
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 48,
+          "y": 66
+        },
+        {
+          "x": 42,
+          "y": 54
+        },
+        {
+          "x": 40,
+          "y": 42
+        }
+      ],
+      [
+        {
+          "x": 48,
+          "y": 66
+        },
+        {
+          "x": 62,
+          "y": 56
+        },
+        {
+          "x": 72,
+          "y": 44
+        }
+      ],
+      [
+        {
+          "x": 30,
+          "y": 52
+        },
+        {
+          "x": 50,
+          "y": 50
+        },
+        {
+          "x": 70,
+          "y": 48
+        }
+      ]
+    ],
+    "towers": 10
+  },
+  "cast": ["char.tarsus.tuwatta", "char.tarsus.hapala"],
+  "places": [
+    {
+      "id": "act.tarsus.gate",
+      "name": "The east gate",
+      "kind": "quarter",
+      "description": "A road gate with a writing board, a line of carts, and a guard who counts horses before he counts people.",
+      "actions": ["passage"],
+      "mapPosition": {
+        "x": 72,
+        "y": 34
+      },
+      "cast": [],
+      "art": "art.tarsus.gate"
+    },
+    {
+      "id": "act.tarsus.market",
+      "name": "The plain market",
+      "kind": "market",
+      "description": "Barley, cloth, copper and pottery, sold by people who also sell the horses the road needs.",
+      "actions": ["trade"],
+      "mapPosition": {
+        "x": 40,
+        "y": 54
+      },
+      "cast": ["char.tarsus.hapala"],
+      "art": "art.tarsus.market"
+    },
+    {
+      "id": "act.tarsus.temple",
+      "name": "The temple of the storm god",
+      "kind": "temple",
+      "description": "A wide court with a standing stone and a fire kept by people paid in barley. The Hittite king's name is cut on the gate.",
+      "mapPosition": {
+        "x": 64,
+        "y": 24
+      },
+      "cast": [],
+      "art": "art.tarsus.temple"
+    },
+    {
+      "id": "act.tarsus.harbour",
+      "name": "The river landing",
+      "kind": "harbour",
+      "description": "Boats that go down the Cydnus to the sea, a rope walk, and a weigher who keeps the court's scale under a mat.",
+      "actions": ["passage"],
+      "mapPosition": {
+        "x": 60,
+        "y": 86
+      },
+      "cast": [],
+      "art": "art.tarsus.landing"
+    },
+    {
+      "id": "act.tarsus.caravan-yard",
+      "name": "The weighing yard",
+      "kind": "quarter",
+      "description": "A walled yard of bales, seal sacks and a stone balance, with a shed where tin is kept under the court's mark.",
+      "mapPosition": {
+        "x": 30,
+        "y": 44
+      },
+      "cast": ["char.tarsus.tuwatta"],
+      "art": "art.tarsus.yard"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.grain",
+        "basePrice": 4,
+        "stock": 26
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 7,
+        "stock": 10
+      },
+      {
+        "item": "good.copper",
+        "basePrice": 13,
+        "stock": 4
+      },
+      {
+        "item": "good.tin",
+        "basePrice": 19,
+        "stock": 3
+      }
+    ]
+  },
+  "day": {
+    "events": [
+      {
+        "event": "evt.tarsus.market",
+        "weight": 2
+      },
+      {
+        "event": "evt.tarsus.harbour",
+        "weight": 2
+      },
+      {
+        "event": "evt.tarsus.temple",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "art": "art.tarsus.night",
+    "text": "The lamps at the east gate are lit and the gate crew counts the horse lines a last time before the bar goes across. The river is a line of dark reeds, and one lamp burns in the temple forecourt until morning.",
+    "events": [
+      {
+        "event": "evt.tarsus.night-gate",
+        "weight": 1
+      }
+    ],
+    "beatArt": ["art.tarsus.night"]
+  },
+  "routes": ["route.hattusa-tarsus", "route.tarsus-ugarit"],
+  "onArrival": "evt.tarsus.arrival",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Tarsus on the Cilician plain and the Hittite province of Kizzuwatna are documented in general terms; the people, prices and buildings-as-activity are authored."
+  },
+  "art": "art.tarsus.hero",
+  "beatArt": ["art.tarsus.hero", "art.tarsus.gate"]
+}

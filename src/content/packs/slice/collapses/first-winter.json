@@ -98,6 +98,11 @@
       "thread": "contract.kadesh.escort-tiwata",
       "fate": "changed",
       "note": "The northern road holds, but a new court counts the toll."
+    },
+    {
+      "thread": "contract.tarsus.tin-sample",
+      "fate": "kept",
+      "note": "The tin sample still goes down the Cydnus; the yard keeps its count after the reset."
     }
   ],
   "provenance": {
