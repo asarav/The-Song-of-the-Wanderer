@@ -1,0 +1,29 @@
+{
+  "id": "evt.road.departure.sea-short-b",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Sea-short, second berth",
+  "description": "You come aboard last, and the crew are already pulling.",
+  "archetype": "archetype.departure",
+  "variant": "sea-short-b",
+  "ground": ["coast", "approach"],
+  "conditions": {
+    "all": []
+  },
+  "priority": 10,
+  "major": false,
+  "cooldownDays": 1,
+  "pool": "road",
+  "tags": ["departure", "short"],
+  "scene": "dlg.road.departure",
+  "sceneNode": "sea-short-b",
+  "place": "anywhere",
+  "placeReason": "The moment of setting out belongs to every road and every harbor.",
+  "effects": [],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": [],
+    "notes": "A crossing that loads after the jars leaves with the crew already rowing; invented for M9q-T14 so two short sea legs do not open on the same words."
+  }
+}

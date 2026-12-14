@@ -18,6 +18,7 @@ import {
 import { useGameStore } from '@store/gameStore'
 import { artFor } from './art'
 import { ArtPlate } from './ArtPlate'
+import { BookingNotice } from './BookingNotice'
 import { Dialog } from './Dialog'
 import { exploreQuoteLine, placeKindLabel, wildActionLabel, wildKindLabel } from './labels'
 import {
@@ -969,6 +970,7 @@ export function Map({ active }: { active: boolean }) {
           ) : null}
           {scale === 'local' ? <span className="map-kind-legend">{localKey}</span> : null}
         </div>
+        <BookingNotice />
         <p className="map-caption">
           {scale === 'local'
             ? `${local?.plan?.note ?? 'Every named shape is a place.'} Choose a mark to read it.`
@@ -991,8 +993,8 @@ export function Map({ active }: { active: boolean }) {
                 threads closed or failed.
               </p>
               <p className="note">
-                The Nile is M10 work. The roads you know stay open, and the act does not take them
-                back.
+                What you carried and what you learned go with you. The roads you know stay open, and
+                the act does not take them back.
               </p>
               <button type="button" className="btn small" onClick={dismissActCard}>
                 Keep walking
@@ -1032,7 +1034,9 @@ export function Map({ active }: { active: boolean }) {
           {inspection.trade ? <p className="map-inspector-trade">{inspection.trade}</p> : null}
           <p className="map-inspector-hint">
             {scale === 'local'
-              ? 'Choose a mark to enter it.'
+              ? chosen
+                ? 'The card is open: Go in takes you there.'
+                : 'Choose a mark to enter it.'
               : readWild
                 ? 'Wild ground is walked to, not entered from the chart.'
                 : 'Choose a mark to read its roads.'}

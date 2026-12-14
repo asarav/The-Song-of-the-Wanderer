@@ -73,6 +73,9 @@ breaking waves across regions; it does not invent the world.
   and no others.
 - Between acts **time passes in a visible skip**: the calendar moves, the journal records
   the gap, and no scene pretends the traveller waited through it.
+- The skip is shown on an **act break**: a read-only passage in the prologue's form that
+  says what the traveller did, what they carry, what changed in the skip, and the land, ruler
+  and quarrel the next act turns to (`act-break.md`, ADR-0102). It offers no choice.
 - A **quest line may depend on a quest line in a prior act**: what was dropped closes
   the later line, and what was kept opens it.
 - **Threads and morals run across acts.** A thread is presented in Act I, complicated

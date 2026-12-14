@@ -1,6 +1,11 @@
-# Playtest report — P6 Tomas, the surveyor, 2026-12-13
+# Supplementary walk — Tomas, the surveyor, 2026-12-13
 
-- **Persona:** Tomas, 47, caravan master. Twenty years on the Levant roads. Plays for maps, distances, tolls and the feel of a route. Wants to know what a road costs, how long it takes, what waits on it, and whether the place at the end was worth the walk.
+**Session type: agent session (not human evidence). This is a supplementary walk, not a sixth
+persona.** It covers the act-1 legs the five planned players did not reach. Its observations are
+folded into `00-index.md` and `06-act-as-a-whole.md`; it is not counted among the five and is not
+quoted as a player type.
+
+- **Who:** Tomas, 47, caravan master. Twenty years on the Levant roads. Plays for maps, distances, tolls and the feel of a route. Wants to know what a road costs, how long it takes, what waits on it, and whether the place at the end was worth the walk.
 - **Knows:** roads, mules, tolls, harbours, weather. Does not know code, does not read design docs, has not played this build before.
 - **Checkpoints used:** `byblos-road-present`, `kadesh-arrival`, `hattusa-arrival`, `rhodes-arrival`, `knossos-arrival`, `road-conflict` (Pylos), `carchemish-arrival`.
 - **Build:** HEAD `715c32a`, dirty tree. Dev server `http://127.0.0.1:5173`, Chromium at 1280×800, incognito tab.

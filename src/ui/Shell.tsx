@@ -173,8 +173,9 @@ export function Sidebar({
           </p>
         ) : null}
         <p className="vitals" aria-label="Health, Food and Water">
-          Health {state.player.health}/{HEALTH_MAX} · Food {state.player.food} days · Water{' '}
-          {state.player.water} days
+          Health {state.player.health}/{HEALTH_MAX} · Food {state.player.food}{' '}
+          {state.player.food === 1 ? 'day' : 'days'} · Water {state.player.water}{' '}
+          {state.player.water === 1 ? 'day' : 'days'}
         </p>
         {(state.player.food === 0 || state.player.water === 0) && (
           <p className="survival-condition" role="status" aria-live="polite">

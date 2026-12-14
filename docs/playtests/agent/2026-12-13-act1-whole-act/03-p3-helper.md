@@ -435,3 +435,23 @@ I did not screenshot the Mycenae door or the curtain pictures, so I make no clai
 ## What I would fix first
 
 Make the most helpful answer in Sibtu's scene lead to her offer. It is the first place the act tests whether being kind works, and it currently closes the door on the player who is trying hardest.
+
+## After Kadesh: the rest of the spine, read from the content
+
+Steps 65–81 in `10-spine-after-kadesh.md` hold the walk. Ruth's question is whether anyone is helped.
+
+### Step 68a — Kadesh, the finding · node `settled`
+
+Saw: the porter speaks first, because the list was read where he could hear his own name.
+What it means: the help here is not charity; it is being heard in the right room.
+Objection: none — this is the best moment in the act for someone who wants to be useful.
+Care: 3. Feeling: needed, briefly.
+
+### Step 80a — Mycenae, the blank tag · node `account`
+
+Saw: two tags, one blank, one cut with a house's mark he will not name.
+What it means: a name can be cut into a tag, and a tag tied to a gate; that is all being remembered is.
+What I want: to know whose name the blank tag was going to carry.
+Objection: **let me ask who the blank one was for.** The scene withholds it and the choice set does not
+have a question in it.
+Care: 3. Confusion: 1. Feeling: sorry for a tag.

@@ -151,7 +151,9 @@
           save.savedAt = new Date().toISOString()
           localStorage.setItem(SAVE_KEY, JSON.stringify(save))
           localStorage.removeItem(AUTOSAVE_KEY)
-          window.location.assign('./')
+          // `?resume=1` asks the game to open the save it just wrote, so the checkpoint
+          // lands on the moment it promises instead of the title.
+          window.location.assign('./?resume=1')
         } catch (error) {
           status.textContent = `Could not load ${checkpoint.id}: ${error.message}`
           status.className = 'error'

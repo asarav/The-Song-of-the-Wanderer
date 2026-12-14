@@ -26,6 +26,22 @@
           "intent": "bargain",
           "text": "Say you are not a name for hire.",
           "next": "price"
+        },
+        {
+          "id": "ask-about-the-officer",
+          "intent": "probe",
+          "text": "Does the officer need an escort?",
+          "next": "escort-teshub",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.byblos.escort-teshub",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "The officer has no road out of Byblos."
         }
       ]
     },
@@ -164,6 +180,22 @@
           "intent": "refuse",
           "text": "Leave the tally on the shed floor.",
           "next": "left-tally"
+        },
+        {
+          "id": "ask-about-the-officer",
+          "intent": "probe",
+          "text": "Does the officer need an escort?",
+          "next": "escort-teshub",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.byblos.escort-teshub",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "The officer has no road out of Byblos."
         }
       ],
       "beatArt": ["art.cyprus.inn-interior", "art.ugarit.amnit"]
@@ -288,6 +320,123 @@
         }
       ],
       "beatArt": ["art.byblos.abiram-tablet-lines", "art.byblos.abiram-tablet-read"]
+    },
+    "escort-teshub": {
+      "beatArt": ["art.byblos.abiram"],
+      "text": "The officer stands with the cedar count under his arm, looking past the saws at the road. \"He came down for the count and he must be back at the ford before the hearing,\" Abiram says. \"Eleven days to Kadesh. Sixteen shekels, and five of them back to me if he is not at his own ford.\"",
+      "choices": [
+        {
+          "id": "take-the-teshub-escort",
+          "intent": "help",
+          "text": "I will see him to Kadesh.",
+          "next": null,
+          "outcome": "Abiram seals the terms with a thumbprint and sets the tally where the officer can read it.",
+          "conditions": {
+            "characterAlive": "char.kadesh.teshub-milku"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "He is lost on the road.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.byblos.escort-teshub"
+              }
+            }
+          ]
+        },
+        {
+          "id": "take-the-lost-officer",
+          "intent": "help",
+          "text": "He never reached the ford. I will find him.",
+          "next": "escort-teshub-lost",
+          "conditions": {
+            "not": {
+              "characterAlive": "char.kadesh.teshub-milku"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.byblos.escort-teshub"
+              }
+            }
+          ],
+          "outcome": "Abiram writes the day and the forfeit with his eyes on the board."
+        },
+        {
+          "id": "ask-why-the-officer",
+          "intent": "probe",
+          "text": "Why does a cedar broker care?",
+          "next": "escort-teshub-why"
+        },
+        {
+          "id": "refuse-the-teshub-escort",
+          "intent": "deflect",
+          "text": "Not my road.",
+          "next": null,
+          "outcome": "He puts the tally under the seal weight. \"Then the officer waits, and the count waits with him.\""
+        }
+      ]
+    },
+    "escort-teshub-why": {
+      "beatArt": ["art.byblos.abiram"],
+      "text": "\"A road with a dead officer on it is a road with a garrison on it,\" he says. \"Then every load is opened, and every count is short, and I am the man who is short.\" He turns the tally so the cedar marks face you. \"I want him at his ford with the count in his hand, and I want it to be nobody's fault.\"",
+      "choices": [
+        {
+          "id": "take-the-teshub-escort-anyway",
+          "intent": "help",
+          "text": "Then I will put him at his ford.",
+          "next": null,
+          "outcome": "He adds his own name under the terms and sets the seal beside it.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.byblos.escort-teshub"
+              }
+            }
+          ],
+          "conditions": {
+            "characterAlive": "char.kadesh.teshub-milku"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "He is lost on the road."
+        },
+        {
+          "id": "leave-the-officer",
+          "intent": "deflect",
+          "text": "Settle it without me.",
+          "next": null,
+          "outcome": "He sets the tally face down and calls the saws back in."
+        }
+      ]
+    },
+    "escort-teshub-lost": {
+      "beatArt": ["art.byblos.cedar-road"],
+      "text": "\"Nothing since he left the yard,\" Abiram says. \"The garrison has not written, which means the garrison does not know either.\" He weighs the seal in his hand. \"Find him and the terms stand. Sixteen, five back to me.\"",
+      "choices": [
+        {
+          "id": "take-the-officer-search",
+          "intent": "help",
+          "text": "I will find him and put him at his ford.",
+          "next": null,
+          "outcome": "He writes the day beside the name and presses the seal into the wax.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.byblos.escort-teshub"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-the-officer-search",
+          "intent": "deflect",
+          "text": "The road has him.",
+          "next": null,
+          "outcome": "He puts the seal away. \"Then the road keeps him.\""
+        }
+      ]
     }
   },
   "scene": {

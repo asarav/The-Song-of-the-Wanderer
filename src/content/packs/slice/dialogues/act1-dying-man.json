@@ -11,7 +11,7 @@
   },
   "nodes": {
     "rock": {
-      "text": "The path bends around a long shoulder of rock, and a voice comes from the shade on the far side of it — a man praying out loud to be saved, who stops when he hears footsteps.\n\nHe lies with his back against the stone and a rope-tied bag beside him. His hands are split across the palms, and one leg is wet to the knee. Your waterskin is empty, and the cistern is below the bend.",
+      "text": "The road out of town narrows between a wall and a shoulder of rock, and a voice comes from the shade on the far side of it — a man praying out loud to be saved, who stops when he hears footsteps.\n\nHe lies with his back against the stone and a rope-tied bag beside him. His hands are split across the palms, and one leg is wet to the knee. The cistern is a little further down the road, where the town keeps it.",
       "beatArt": ["art.travel.harbor-prayer", "art.travel.passenger"],
       "choices": [
         {
@@ -67,7 +67,7 @@
       ]
     },
     "promise": {
-      "text": "\"Take the bag to my mother's house. The lowest gate; the house below it, with the olive press in the yard.\" He says the way twice, and the second time he is slower.\n\nHe asks for water. There is none in the skin. \"It is nothing,\" he says, and after that he stops talking.",
+      "text": "\"Take the bag to my mother's house. The lowest gate; the house below it, with the olive press in the yard.\" He says the way twice, and the second time he is slower.\n\nHe asks for water. You hold the skin to his mouth and give him what it holds. \"That is enough,\" he says, and after that he stops talking.",
       "beatArt": ["art.travel.passenger", "art.land.reeds"],
       "choices": [
         {
@@ -91,15 +91,10 @@
         {
           "id": "go-on-toward-mycenae",
           "intent": "reveal",
-          "text": "Go on toward Mycenae.",
+          "text": "Walk on into town.",
           "next": null,
-          "outcome": "You carry a dead man's bag toward a house you have never seen.",
+          "outcome": "You carry a dead man's bag back toward the gate you came through.",
           "effects": [
-            {
-              "advanceTime": {
-                "days": 2
-              }
-            },
             {
               "schedule": {
                 "event": "evt.act1.bag",

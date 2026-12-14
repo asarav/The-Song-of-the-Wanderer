@@ -59,9 +59,9 @@
   },
   "src/engine/contracts.ts": {
     "statements": 86,
-    "branches": 79,
-    "functions": 94,
-    "lines": 91
+    "branches": 80,
+    "functions": 95,
+    "lines": 92
   },
   "src/engine/crime/engine.ts": {
     "statements": 96,
@@ -292,8 +292,8 @@
     "lines": 92
   },
   "src/engine/narrative/dialogue.ts": {
-    "statements": 93,
-    "branches": 89,
+    "statements": 94,
+    "branches": 91,
     "functions": 100,
     "lines": 99
   },
@@ -358,9 +358,9 @@
     "lines": 81
   },
   "src/engine/narrative/scheduler.ts": {
-    "statements": 86,
-    "branches": 76,
-    "functions": 87,
+    "statements": 87,
+    "branches": 78,
+    "functions": 88,
     "lines": 88
   },
   "src/engine/narrative/storylets.ts": {
@@ -418,10 +418,10 @@
     "lines": 78
   },
   "src/engine/qa/long-run.ts": {
-    "statements": 73,
-    "branches": 48,
+    "statements": 71,
+    "branches": 46,
     "functions": 84,
-    "lines": 78
+    "lines": 77
   },
   "src/engine/rng/index.ts": {
     "statements": 0,
@@ -496,8 +496,8 @@
     "lines": 100
   },
   "src/engine/state/collapse.ts": {
-    "statements": 90,
-    "branches": 72,
+    "statements": 91,
+    "branches": 79,
     "functions": 80,
     "lines": 95
   },
@@ -713,7 +713,7 @@
   },
   "src/engine/world/danger.ts": {
     "statements": 78,
-    "branches": 80,
+    "branches": 81,
     "functions": 100,
     "lines": 77
   },

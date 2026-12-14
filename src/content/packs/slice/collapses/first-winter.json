@@ -83,6 +83,21 @@
       "thread": "contract.road.courier-tablet",
       "fate": "lost",
       "note": "No raft comes in off the closed coast with a tablet to carry."
+    },
+    {
+      "thread": "contract.ugarit.escort-nebet",
+      "fate": "kept",
+      "note": "The coast road still runs; the clerk still carries the tally home."
+    },
+    {
+      "thread": "contract.byblos.escort-teshub",
+      "fate": "kept",
+      "note": "The cedar road is still walked, and the officer still needs it."
+    },
+    {
+      "thread": "contract.kadesh.escort-tiwata",
+      "fate": "changed",
+      "note": "The northern road holds, but a new court counts the toll."
     }
   ],
   "provenance": {

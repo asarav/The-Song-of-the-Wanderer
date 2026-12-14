@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "Road-long",
-  "description": "You buy bread for more days than you can hold in one hand.",
+  "description": "You buy bread for two days at the gate.",
   "archetype": "archetype.departure",
   "variant": "road-long",
   "ground": ["road", "river", "pass"],

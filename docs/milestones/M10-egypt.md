@@ -13,6 +13,9 @@ or a fogged point, an authored landfall and a first Egyptian scene.
 
 - [ ] Author the bridge route and its decks; the Act I curtain's promise of the Nile must
       resolve into a crossing, not a menu choice.
+- [ ] Author the Act I → Act II act break from this region's dossiers: what the traveller
+      did, what they carry, what changed in the skip, and the land, ruler and quarrel of
+      Act II, each with provenance (`docs/design/act-break.md`, ADR-0102).
 - [ ] The first scene names a person, a stake and one thing that can only be learned in
       Egypt.
 - [ ] If the name was taken in Act I, the traveller sails under the dead son's name. An early

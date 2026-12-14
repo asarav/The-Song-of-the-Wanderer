@@ -39,6 +39,9 @@ export function Market({ onClose }: { onClose: () => void }) {
   const water = view.waterAccess
   // A dry stop has only a seller: the daily free skin is a source rule, not a market rule.
   const freeFill = water.kind !== 'dry' && freeWaterReady(state)
+  // A traveller who has traded anywhere has a price of their own to compare with. The old
+  // line said they could not judge a price, which read as a refusal (G8).
+  const tradedBefore = state.player.deeds.some((deed) => deed.kind === 'traded')
   // Trade is a sheet inside the cockpit, opened from the building's own card. A market
   // the palace has shut must refuse here too, with the gate's own sentence.
   const shut = actionClosedNote(state, state.player.location, 'trade', index)
@@ -137,7 +140,9 @@ export function Market({ onClose }: { onClose: () => void }) {
         Prices are in shekels of silver, per unit. Your purse is silver by weight, so it spends at
         every harbor; only the asking price changes. {view.currencyNote ?? ''}
         {view.estimated
-          ? ' You can count the silver, but not yet judge whether the price is fair.'
+          ? tradedBefore
+            ? ' You have traded in a market before, so each row shows what you paid and what it would bring today.'
+            : ' These are the prices the stalls ask today. Buy once, and the row remembers what you paid.'
           : ''}
       </p>
 
@@ -190,7 +195,9 @@ export function Market({ onClose }: { onClose: () => void }) {
                             : offer.maxBuy <= 0
                               ? cargoWeight(state, index) >= state.player.capacity
                                 ? ' · hold full'
-                                : ' · purse short'
+                                : state.player.money < offer.unitPrice
+                                  ? ' · purse short'
+                                  : ` · the stall holds ${offer.maxBuy}`
                               : offer.maxBuy < offer.stock
                                 ? ` · your hold fits ${offer.maxBuy} more`
                                 : ''

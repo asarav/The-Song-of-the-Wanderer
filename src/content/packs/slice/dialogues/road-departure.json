@@ -113,7 +113,7 @@
       ]
     },
     "road-long": {
-      "text": "You buy bread for more days than you can carry in one hand and stow it in the pack. The gate guard asks where the road ends and writes the answer down. Outside, the road runs straight for a while, then bends out of sight behind a hill.",
+      "text": "You buy bread for two days and stow it in the pack. The gate guard asks where the road ends and writes the answer down. Outside, the road runs straight for a while, then bends out of sight behind a hill.",
       "beatArt": ["art.travel.master-pays"],
       "choices": [
         {
@@ -153,6 +153,39 @@
           "id": "departure-road-long-take-cart",
           "intent": "help",
           "outcome": "You ride with the carter until the road turns, and walk the rest."
+        }
+      ]
+    },
+    "sea-short-b": {
+      "text": "You come aboard last, after the jars. The crew have the sail half up and no one turns to show you where to sit. The master counts the rowers twice, then points at a place between two men who are already pulling.",
+      "beatArt": ["art.travel.crew-bow"],
+      "choices": [
+        {
+          "id": "departure-sea-short-b-take-oar",
+          "intent": "help",
+          "text": "Take the oar the man beside you hands over.",
+          "next": "sea-short-b-after",
+          "outcome": "The oar is heavier than it looks, and the man shows you the angle with one hand."
+        },
+        {
+          "id": "departure-sea-short-b-ask-cargo",
+          "intent": "probe",
+          "text": "Ask where the cargo is stowed.",
+          "next": "sea-short-b-after",
+          "outcome": "\"Under the benches, lashed twice,\" he says, and goes back to his oar."
+        }
+      ]
+    },
+    "sea-short-b-after": {
+      "text": "The land runs out behind the oars, brown and then blue. The man beside you says one word for the swell and uses it for the rest of the morning.",
+      "beatArt": ["art.travel.fishing-hull"],
+      "choices": [
+        {
+          "id": "departure-sea-short-b-learn-word",
+          "intent": "reveal",
+          "text": "Learn the word for the swell.",
+          "next": null,
+          "outcome": "By noon you use the word yourself, and he corrects your accent once."
         }
       ]
     }

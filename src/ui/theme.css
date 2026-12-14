@@ -387,9 +387,23 @@ code {
 }
 
 .art-plate-place,
-.art-plate-portrait,
 .art-plate-good {
   width: 100%;
+}
+
+/*
+ * A portrait is a portrait. A chest-up picture shown at the full width of a reading
+ * column becomes a 1,600 px band of one face with two empty thirds either side of it
+ * (G19, 2026-12-14), so a portrait keeps its own ratio and is centred at a column's
+ * width instead of being blown up to the frame.
+ */
+
+.art-plate-portrait {
+  width: auto;
+  max-width: min(100%, 26rem);
+  max-height: 62vh;
+  margin-inline: auto;
+  object-fit: contain;
 }
 
 /*

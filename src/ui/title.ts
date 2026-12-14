@@ -202,6 +202,11 @@ export function titleBackdropAt(index: number): string {
   return TITLE_BACKDROPS[position] ?? 'art.land.levant'
 }
 
+/**
+ * Two pages of world, then the shore (M9q-T08, G12). The courts and lands beyond the
+ * eastern Mediterranean are not read on the way in: they stand in the world gallery and
+ * wait to be learned from the people who have been there.
+ */
 export const PROLOGUE_BEATS = [
   {
     art: 'art.prologue.gate',
@@ -210,38 +215,6 @@ export const PROLOGUE_BEATS = [
   {
     art: 'art.prologue.bronze',
     text: '**Bronze** holds it together. **Copper** comes from Cyprus and **tin** from the ends of the earth, and every palace on the coast counts the ingots as carefully as its people. The chariots, the scribes, the harbors and the gods rest on that one arrangement. No one alive has seen it fail.',
-  },
-  {
-    art: 'art.ugarit.temple',
-    text: 'Every city keeps its gods at the center of its life. A household sets bread and oil before small figures; a temple feeds a god who owns the fields; a king asks a diviner to read a sheep’s liver or heated bone before he moves an army. The names change from city to city: a mother in one is a warrior in the next; learn which one is listening.',
-  },
-  {
-    art: 'art.world.karnak',
-    text: '**Egypt** is the oldest thing you know. At **Thebes** the temple of Amun grows a forest of painted columns and obelisks; downriver, the pyramids at **Giza** have stood a thousand years, and farmers still time their fields to the **Nile** flood. Between desert and river lies a green ribbon of fields, palms and canals, and priests, scribes and grain-sellers live from the temple’s stores.',
-  },
-  {
-    art: 'art.world.abu-simbel',
-    text: 'South of the first cataract, **Ramesses II** has cut a temple into the Nubian cliff, four colossi seated at its door. **Nubia** sends gold, cattle and archers north; the river is the road, and the desert on either side belongs to no one who can hold it.',
-  },
-  {
-    art: 'art.world.hattusa',
-    text: 'North, the **Hittite** king rules from **Hattusa** — cyclopean walls, a Lion Gate, temples and tablet rooms above oak and pine woodland. His chariots and grain feed a court that writes in cuneiform, keeps its treaties, and treats with Egypt as an equal.',
-  },
-  {
-    art: 'art.mycenae.megaron',
-    text: 'Across the Aegean, **Mycenae** is a hill of walls and gold: the Lion Gate, shaft graves and beehive tombs above a plain of barley and olive. Its ships carry oil, cloth and painted pots to every coast, and its kings are lately more interested in trade than tribute.',
-  },
-  {
-    art: 'art.world.chogha-zanbil',
-    text: 'East, between the rivers, **Dur-Kurigalzu** raises a Kassite ziggurat over canals and barley; farther east in **Elam**, the sacred city of **Chogha Zanbil** climbs five terraces of mud brick banded with blue glaze. Its stairways are for gods, and the people who feed the temple live inside the wall.',
-  },
-  {
-    art: 'art.world.anyang',
-    text: 'Farther than any of these, the **Shang** king keeps his court at **Anyang**: rammed-earth platforms, bronze foundries, chariots, and diviners reading cracks in heated bone. Millet farmers and reed-cutters work the river plain, and the king’s bronze vessels are like nothing on the Mediterranean.',
-  },
-  {
-    art: 'art.world.mohenjo-daro',
-    text: 'And in the south-east, on the **Indus**, **Mohenjo-daro** is already a ruin — straight brick streets, covered drains, a great bath, and nobody left who can say whose city it was. The world is older than its oldest stories.',
   },
   {
     art: 'art.prologue.arrival',
@@ -258,7 +231,7 @@ export const PROLOGUE_BEATS = [
 ] as const satisfies readonly [PrologueBeat, ...PrologueBeat[]]
 
 /** What the traveller notices first: one early prologue choice, used by one later line. */
-export const PROLOGUE_CHOICE_AT = 4
+export const PROLOGUE_CHOICE_AT = 1
 /** The beat that carries the arrival line the early choice changes. */
 export const PROLOGUE_ARRIVAL_AT = PROLOGUE_BEATS.findIndex(
   (beat) => beat.art === 'art.prologue.arrival',

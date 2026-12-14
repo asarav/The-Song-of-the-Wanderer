@@ -881,6 +881,30 @@ export const useGameStore = create<GameStore>((set, get) => ({
  *   &know=dest.hattusa                       a port only heard of
  *   &food=0&water=0                          a load too small for the plan it quotes
  */
+/**
+ * Dev-only resume, read from the query string: `?resume=1`.
+ *
+ * The checkpoint page (`playtest.html`) writes a normal save and opens the game. Without
+ * this the game opened on the title, so a reviewer had to press Continue and the checkpoint
+ * did not land on the moment it promised. Off in a build, inert without the parameter, and
+ * it loads only a save that `hasSavedJourney` accepts.
+ */
+export function resumeFromQuery(params?: URLSearchParams): boolean {
+  if (!import.meta.env.DEV) return false
+  const search = params ?? new URLSearchParams(globalThis.location?.search ?? '')
+  if (!search.has('resume')) return false
+  if (!hasSavedJourney()) return false
+  useGameStore.getState().load()
+  // Drop the parameter, so a later reload does not resume over a run that has moved on.
+  try {
+    globalThis.history?.replaceState?.(null, '', globalThis.location?.pathname ?? '/')
+  } catch {
+    // A history that refuses the rewrite leaves the parameter in place; the worst case is
+    // that a reload resumes the same save the reviewer just loaded.
+  }
+  return true
+}
+
 function devMapStage(): URLSearchParams | null {
   if (!import.meta.env.DEV) return null
   const search = globalThis.location?.search ?? ''
@@ -998,6 +1022,8 @@ function stageDevMap(params: URLSearchParams): void {
     staging = false
   }
 }
+
+resumeFromQuery()
 
 const staged = devMapStage()
 if (staged) {

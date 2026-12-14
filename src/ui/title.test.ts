@@ -53,12 +53,14 @@ describe('the menu and its prologue', () => {
     expect(prologueBeatAt(PROLOGUE_BEATS.length - 1).text).toMatch(/trader/i)
   })
 
-  it('keeps all thirteen beats inside the word and choice budget', () => {
-    expect(PROLOGUE_BEATS).toHaveLength(13)
+  it('keeps the prologue to two world pages and the shore, inside its word budget', () => {
+    // M9q-T08 (G12): the courts and lands beyond the two shores are not read on the way
+    // in; they wait in the world gallery and in the Codex as they are learned.
+    expect(PROLOGUE_BEATS).toHaveLength(5)
     const words = PROLOGUE_BEATS.flatMap((beat) => beat.text.trim().split(/\s+/)).length
-    expect(words).toBeGreaterThanOrEqual(650)
-    expect(words).toBeLessThanOrEqual(720)
-    expect(PROLOGUE_CHOICE_AT).toBeGreaterThan(1)
+    expect(words).toBeGreaterThanOrEqual(280)
+    expect(words).toBeLessThanOrEqual(340)
+    expect(PROLOGUE_CHOICE_AT).toBeGreaterThanOrEqual(1)
     expect(PROLOGUE_CHOICE_AT).toBeLessThan(PROLOGUE_BEATS.length - 1)
     expect(PROLOGUE_NOTICES).toHaveLength(2)
     expect(new Set(PROLOGUE_NOTICES.map((notice) => notice.id)).size).toBe(2)

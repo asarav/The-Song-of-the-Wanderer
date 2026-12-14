@@ -1,5 +1,57 @@
 # Status
 
+**The M9q playtest queue is worked through (2026-12-14):** every finding from the 2026-12-13
+whole-act pass now has a real repair in the game, not a tick on paper — the wreckage endings keep the
+oar or the bale that was taken, Sibtu can be helped on the day, the crossing sheet quotes one
+passage's days and fares, a booking survives a resume, the Cypriot inn sells a bed, the way in sits
+above the difficulty cards, the prologue is five beats, one press gives one outcome, Kinyras' nine
+can be bought, Kadesh work is reachable from its own place card, and six plates were repainted or
+unsealed with their captions. Two rows are closed as not reproducible (the Kadesh market and the
+stealth encounter) and one is withdrawn by the owner (the Rhodes stop length). **T01 is untouched
+and waits on the clarity record's R4 decision.** T14 is closed: a route may name its
+`departureVariant`, and the coast crossing now opens on its own scene (`sea-short-b`) instead of
+repeating the Cyprus opening. Health for this work: `pnpm check:dev` 7/7 gates and
+the full suite in about a minute; the full 53-gate `pnpm check` last passed before this pass.
+
+**Escort work now repeats without becoming a tap (2026-12-14):** a contract definition can
+carry `repeatable: true`, and acceptance clears the closed row first, so the ledger keeps one
+row per job (ADR-0103). Three land escorts use it: Nebet on the coast road to Byblos (14
+shekels, 9 days, 4 back), Teshub-milku on the cedar road to Kadesh (16, 11, 5) and Tiwata
+on the northern road to Carchemish (28, 30, 8, two legs through Hattusa). Each is a person who lives at the destination and has
+an errand that comes round with the season; the offers sit with Amnit, Abiram and Ahat-milku,
+and each turn-in is the traveller's own scene. Failing one charges the forfeit and sets the
+traveller to `missing`, so the destination has no one to meet; the next acceptance is the
+search that finds them, and the engine brings a missing person back to `alive` and onto the
+road. No new status, save field, board or generator. `src/content/slice-escort-land.test.ts`
+walks all three from offer to payment, loss and re-signing (18 cases), and the engine holds
+the reopen rule in `src/engine/contracts.test.ts`.
+
+**Two plates answer the breadth question (2026-12-14):** every plate was read again on 21
+contact sheets, and the ledger's descriptions were counted by subject. The owner's impression is
+born out: 83 plates name a man against 53 for a woman and 19 for a child, and 81 name a man and
+no woman or girl; 29 name a spear against 5 for a bow, 2 for a sling, 2 for a shield and 4 for an
+axe, with no sword; eating, cooking, chatting, herding and begging are almost absent; nobles
+appear on 4 plates and the poor on 1. Two plates were repainted where the prose already held the
+scene: `art.ugarit.workshops` now shows a potter, a weaver and a boy with bread, and
+`art.kadesh.barracks` shows a muster with a spear line, an archer, a slinger and a shield. Both
+are residual with named notes; the ledger reads 222 pass and 109 residual. `docs/ASSETS.md` §1.5
+holds the count, the two defects left open (`rhodes.ropewalk` has a wooden cross in the sand and
+`yada-shelves` reads as books on a modern shelf) and the ranked next batch. No character was
+added: a noble or a temple singer the player can talk to is content work and needs a decision.
+
+**The shipped escort is walked end to end (2026-12-13):** Sibtu's crossing now has a content
+
+test beside the engine tests, `src/content/slice-escort.test.ts` (7 cases): it takes Amnit's
+offer, writes the record at 20 shekels with 8 days and a 5-shekel forfeit, marks Sibtu
+travelling, pays at the Cypriot yard, puts her ashore, and brings her home with the forfeit
+when the contract is set down or the deadline passes. Two gaps were closed. The offer stayed
+in Amnit's Ugarit dialogue for ever, so a player who had finished the crossing could ask
+again and press a button that changed nothing; it now closes as soon as any record exists.
+The Cypriot turn-in moved Sibtu with its own effect before the engine paid, so a refused
+completion would still have moved her; the effect is gone, `completeContract` moves her when
+it pays, and the turn-in waits on her being alive. No engine change, no save change, no new
+contract and no repeatable job.
+
 **A tinted word is drawn a little heavier (2026-12-13):** a place in bronze and a person in
 ink-blue read thin at play size, so every tinted run that is read as words now carries one hairline
 of its own colour: the names in prose, the answer line under a scene, the line an exit card carries,
@@ -930,6 +982,18 @@ on this tree:
 
 ## Open work
 
+- **Escort work** — designed, waiting on a shape (`docs/design/escort-work.md`). The slice
+  has one escort (Sibtu, Ugarit to Cyprus) and no repeatables. Three shapes are costed: a
+  repeatable job (cheap, and the grind Spec §21 forbids), a family of authored escorts (the
+  recommendation), or generated escorts (a new mechanic with its own milestone). Nothing is
+  built and no canon is written.
+- **The act break** — designed, not built (`docs/design/act-break.md`, ADR-0102). Every
+  act will close on a read-only passage in the prologue's form: what the traveller did, what
+  they carry, what changed in the skip, and the land, ruler and quarrel the next act turns
+  to. Act I → Act II is M9 work and waits for M10's dossiers; M15, M16, M16b and M17 each
+  owe the act break that follows them. The Act I closing card moves into the act break, not
+  beside it. No code, content or save field exists yet. "Act break" is the new name: the
+  Act I curtain is the main thread's closing scene and keeps its name.
 - **M10** — Egypt. M9i is closed; its strictness, access, save-hop, capture and
   tracked-source items landed.
 - **Art review** — the map and the six real UI sessions (three runs at each width) have
@@ -944,6 +1008,10 @@ on this tree:
 
 ## Blocked on the user
 
+- **The shape of escort work.** Which towns, whether a failed escort can hurt the person,
+  and whether a repeatable job is acceptable at all (`docs/design/escort-work.md`
+  §"Open questions"). The answer decides whether the work is one flag or three authored
+  escorts.
 - **Carchemish night plate (M9l-T05, box 1).** Parked: the city still shows `art.emar.night`,
   and the six recorded attempts leave it open for a hand-painted plate or an art-direction call.
   No generator run closes it, and no Emar plate is relabelled.

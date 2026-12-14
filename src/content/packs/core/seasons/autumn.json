@@ -15,26 +15,30 @@
       "kind": "rain",
       "weight": 140,
       "marketMultiplier": 1.02,
-      "riskDelta": 1
+      "riskDelta": 1,
+      "regions": ["region.levant"]
     },
     {
       "id": "harvest",
       "text": "The harvest is in and the carts are heavy.",
       "kind": "sun",
-      "weight": 100
+      "weight": 100,
+      "regions": ["region.levant"]
     },
     {
       "id": "returning-green",
       "text": "Green is coming back into the fields.",
       "kind": "cloud",
-      "weight": 80
+      "weight": 80,
+      "regions": ["region.levant"]
     },
     {
       "id": "gray-sea",
       "text": "The sea is gray and the wind has not decided.",
       "kind": "cloud",
       "weight": 60,
-      "riskDelta": 1
+      "riskDelta": 1,
+      "regions": ["region.levant"]
     },
     {
       "id": "first-gale",
@@ -54,6 +58,27 @@
       "regions": ["region.anatolia", "region.aegean"],
       "marketMultiplier": 1.1,
       "riskDelta": 8
+    },
+    {
+      "id": "autumn-anatolia",
+      "text": "The passes are open for another month and the carts go through in lines.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.anatolia"]
+    },
+    {
+      "id": "autumn-aegean",
+      "text": "The islands are green again and the last boats are coming in.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.aegean"]
+    },
+    {
+      "id": "autumn-cyprus",
+      "text": "The carob pods are drying on the roofs and the evenings are cool.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.cyprus"]
     }
   ],
   "provenance": {

@@ -40,6 +40,12 @@
       "text": "He holds up two tags: one blank, one cut with the mark of a house he will not name. \"A house name is a promise,\" he says. \"If I write one and the caravan steals, the gate pays.\"\n\n\"If you stand for them, stand until they are through,\" he says. \"The gate will remember your face. That is the price.\"\n\nThe caravan master waits at the foot of the ramp with his hands open.",
       "choices": [
         {
+          "id": "ask-whose-name",
+          "intent": "probe",
+          "text": "Ask whose name the blank tag is waiting for.",
+          "next": "blank-tag"
+        },
+        {
           "id": "name-a-price",
           "intent": "bargain",
           "text": "Name the fee for standing behind them.",
@@ -128,6 +134,26 @@
         }
       ],
       "beatArt": ["art.mycena.gate", "art.mycena.klymenos"]
+    },
+    "blank-tag": {
+      "beatArt": ["art.mycena.klymenos"],
+      "text": "\"That one is mine to leave blank,\" he says. \"A house with no name still needs a tag. The gate writes the load and leaves the name for later. If the caravan pays, the name goes on. If it does not, the tag comes down.\" He turns the blank tag over. \"A blank tag is a promise the gate has not made yet.\"",
+      "choices": [
+        {
+          "id": "ask-what-a-tag-costs",
+          "intent": "probe",
+          "text": "Ask what a tag costs a house.",
+          "next": null,
+          "outcome": "He says, \"Less than a name it cannot take back,\" and sets the tag against the gate."
+        },
+        {
+          "id": "leave-the-blank-tag",
+          "intent": "deflect",
+          "text": "Leave him to the gate.",
+          "next": null,
+          "outcome": "He touches the tags once and turns to the caravan master."
+        }
+      ]
     }
   },
   "provenance": {

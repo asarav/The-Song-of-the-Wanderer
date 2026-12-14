@@ -2,6 +2,7 @@ import { deriveAmbient, derivePlace, type AmbientView } from '@engine/views'
 import { useGameStore } from '@store/gameStore'
 import { artFor } from './art'
 import { ArtPlate } from './ArtPlate'
+import { BookingNotice } from './BookingNotice'
 import { placeKindLabel } from './labels'
 import { LOCAL_MARK_KEY } from './MapSketch'
 import { interpreterLine } from './PeopleScreen'
@@ -9,6 +10,14 @@ import { gateNotes, placeActionFor } from './place'
 import { Rich } from './reading'
 
 // --- place reading surface ---
+
+/**
+ * The place kinds that hire a day's labour. The engine's `work` command allows exactly
+ * these (a quay, a market or a workshop), so the button must appear wherever the rule
+ * holds: an inland traveller with an empty purse used to see no work at all, because the
+ * card offered it only on a harbour.
+ */
+const WORK_PLACES = ['harbour', 'market', 'workshop']
 
 function DropCapText({ text }: { text: string }) {
   const match = text.match(/^(\P{L}*)(\p{L})([\s\S]*)$/u)
@@ -102,14 +111,32 @@ export function PlaceCard({
             </section>
           ) : null}
 
-          {view.kind === 'harbour' ? (
+          {view.kind === 'harbour' ? <BookingNotice /> : null}
+
+          {WORK_PLACES.includes(view.kind) ? (
             <button
               type="button"
               className="btn small"
               title="Three shekels for a day's labor, and one health spent."
               onClick={() => dispatch({ type: 'work', days: 1 })}
             >
-              Work a day on the quay
+              {view.kind === 'harbour' ? 'Work a day on the quay' : 'Work a day here'}
+            </button>
+          ) : null}
+
+          {view.gates.some((gate) => gate.kind === 'lodging' && gate.open) ? (
+            <button
+              type="button"
+              className="btn small"
+              disabled={state.player.food < 1 || state.player.water < 1}
+              title={
+                state.player.food < 1 || state.player.water < 1
+                  ? 'A night here spends a day of food and a day of water.'
+                  : 'A bed for the night: one day of food and water, and health comes back.'
+              }
+              onClick={() => dispatch({ type: 'rest', days: 1 })}
+            >
+              Take a bed for the night
             </button>
           ) : null}
 

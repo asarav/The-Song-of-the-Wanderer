@@ -183,7 +183,7 @@ describe('the first ten minutes', () => {
         dialogue: 'dlg.knossos.arrival',
         node: 'gate',
         location: 'dest.knossos',
-        prose: 'The road up from the harbor ends at a gate',
+        prose: 'The road up from the harbor ends at a wall',
       },
       {
         dialogue: 'dlg.pylos.arrival',

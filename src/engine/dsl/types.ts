@@ -118,6 +118,8 @@ interface ContractRuleBase {
   pointOfNoReturnDays?: number | undefined
   /** How it comes out of the collapse (ADR-0056). */
   postCollapseFate?: 'kept' | 'lost' | 'changed' | undefined
+  /** A job that may be signed again once its record is closed (ADR-0103). */
+  repeatable?: boolean | undefined
   terms: readonly ContractTermRule[]
   onAccept?: readonly Effect[] | undefined
   onComplete?: readonly Effect[] | undefined

@@ -143,7 +143,7 @@
             {
               "languageXp": {
                 "language": "lang.ugaritic",
-                "amount": 15
+                "amount": 20
               }
             }
           ],
@@ -218,7 +218,7 @@
             {
               "languageXp": {
                 "language": "lang.ugaritic",
-                "amount": 15
+                "amount": 20
               }
             }
           ],
@@ -291,7 +291,7 @@
             {
               "languageXp": {
                 "language": "lang.ugaritic",
-                "amount": 15
+                "amount": 20
               }
             }
           ],
@@ -355,7 +355,7 @@
       "text": "\"The palace keeps more copyists than it needs. They eat, they make a mess, and every so often one carries something worth reading.\"\n\nHe taps the board. \"A copyist who can read the alphabet and keep his mouth shut is worth more than one who can do neither.\" Then, quieter: \"If you are ever offered a basket of tablets to carry, **look at the seal before you say yes**.\"",
       "choices": [
         {
-          "text": "Remember it.",
+          "text": "Look at the seal before you say yes.",
           "next": null,
           "id": "remember-it",
           "intent": "reveal"

@@ -24,8 +24,9 @@ what a region is like over a generation; the act is the part of it the player li
 ## 2. The skips
 
 - A skip goes forward only. No act begins before the one before it ends.
-- A skip is visible. The map, the people and the news have changed, and the game says so in a
-  line or two, not a wall of text.
+- A skip is visible. The map, the people and the news have changed. The act break between
+  acts says what changed, one beat at a time, and the map afterwards shows it
+  (`act-break.md`, ADR-0102).
 - The traveller does not age on screen, and the game never states their age. The mystery
   depends on that (`02-protagonist.md`).
 - A returning character carries the years they should: a child is grown, a soldier is old, a

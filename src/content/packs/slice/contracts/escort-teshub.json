@@ -1,0 +1,54 @@
+{
+  "id": "contract.byblos.escort-teshub",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "See the officer back to Kadesh",
+  "issuer": {
+    "kind": "character",
+    "id": "char.byblos.abiram"
+  },
+  "kind": "escort",
+  "summary": "Take the Hittite officer Teshub-milku up the road to his ford at Kadesh with his cedar count.",
+  "repeatable": true,
+  "goal": {
+    "character": "char.kadesh.teshub-milku",
+    "destination": "dest.kadesh"
+  },
+  "terms": [
+    {
+      "reward": 16,
+      "deadlineDays": 11,
+      "penalty": 5
+    }
+  ],
+  "onAccept": [
+    {
+      "moveCharacter": {
+        "character": "char.kadesh.teshub-milku",
+        "to": "travelling"
+      }
+    }
+  ],
+  "onComplete": [
+    {
+      "moveCharacter": {
+        "character": "char.kadesh.teshub-milku",
+        "to": "dest.kadesh"
+      }
+    }
+  ],
+  "onFail": [
+    {
+      "characterStatus": {
+        "character": "char.kadesh.teshub-milku",
+        "status": "missing"
+      }
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "A garrison officer rides down for the cedar count each season. The man and the errand are invented; the cedar road is authored."
+  },
+  "postCollapseFate": "lost"
+}

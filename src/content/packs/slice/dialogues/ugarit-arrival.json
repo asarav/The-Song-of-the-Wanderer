@@ -135,7 +135,7 @@
       "text": "\"Work is the **harbor**, or the market, or the loom. If you can write, the scribes at the gate will fight over you and then underpay you.\" He picks up the bread, looks at it, and puts it down again. \"They always underpay you.\"",
       "choices": [
         {
-          "text": "Remember it.",
+          "text": "Say you will remember it.",
           "next": null,
           "id": "remember-it",
           "intent": "reveal"

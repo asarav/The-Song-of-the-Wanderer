@@ -57,7 +57,12 @@ export const PICTURE_DECLARATIONS: Record<string, Record<string, string>> = {
     height: 'auto',
   },
   '.art-plate-place': { width: '100%' },
-  '.art-plate-portrait': { width: '100%' },
+  '.art-plate-portrait': {
+    width: 'auto',
+    'max-width': 'min(100%, 26rem)',
+    'max-height': '62vh',
+    'object-fit': 'contain',
+  },
   '.art-plate-good': { width: '100%' },
   '.portrait': { width: '2.9rem', height: '2.9rem', 'object-fit': 'cover' },
   '.speaker-portrait': { width: '4.2rem', height: '4.2rem' },

@@ -18,10 +18,10 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 - Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 331 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 331 verdicts: **222 pass, 109 residual, 180 named
-  residual notes** (read 2026-12-13; the 2026-12-07 audit, the nineteen conflict and traveller
-  plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3 and the
-  in-game look in §1.4). A
+- `content/art-reviews.json` records all 331 verdicts: **222 pass, 109 residual, 182 named
+  residual notes** (read 2026-12-14; the 2026-12-07 audit, the nineteen conflict and traveller
+  plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3, the
+  in-game look in §1.4 and the breadth pass in §1.5). A
   residual is not a pass; the ledger names what still needs M18 regeneration or human sign-off.
   The verdict counts inside §1.1 and §1.2 are those passes' snapshots, not the current reading.
 - Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, **eight named
@@ -249,6 +249,80 @@ column without a bad crop.
 The generator signing a composition is a known class, recorded in §1.2 under "Where the pen
 slips" as six rolls caught in time. D-1 above is the eight plates that got through; it does not
 restate how the pen slips.
+
+### 1.5 Breadth audit — 2026-12-14
+
+All 331 plates were read again on 21 contact sheets. The ledger's descriptions and the
+`alt` lines were then counted by subject, because a count of recorded sentences is the
+only count this set supports without a model of the pixels. The owner asked five
+questions: too many men, too many spears, too little daily life, too little social
+range, and too few animals and carts. The answer is that the tilt is real, that part of
+it is a record problem, and that two plates were repainted.
+
+**The count.** 90 day, 48 water, 115 interior, 54 portrait, 20 good, 4 night. A plate
+counts once per word, however many people it shows, and `alt` repeats `depicts`.
+
+| Group      | Reading                                                                                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| People     | men 83, women 53, children 19, a crowd on 12; **81 plates name a man and no woman or girl**                                                                                                 |
+| Weapons    | spear 29, dagger or knife 8, bow 5, axe 4, armour 4, sling 2, shield 2, **sword 0**                                                                                                         |
+| Daily life | weaving and tailoring 91, carpentry 47, sleeping 31, dying 17, cleaning 15, praying 12, cooking 5, eating 4, chatting 4, playing 3, herding 0, hunting 0, begging 0, starving 0, swimming 0 |
+| Rank       | clergy 21, workers 18, nobles 4, poor 1                                                                                                                                                     |
+| Beasts     | donkey 17, dog 17, sheep 7, ox 6, horse 4, fish 4, bird 1, pig 0, camel 0                                                                                                                   |
+| Vehicles   | boat 49, cart 11                                                                                                                                                                            |
+
+**What the look found.**
+
+- **The tilt is real.** Most plates are one man, upright, in the same undyed tunic, in one
+  warm ochre register. Women cluster in the loom and shrine rooms; children appear on 19
+  plates, mostly as one boy. Elderly figures and a working household are rarer than the
+  town should have.
+- **Weaponry is a spear and little else.** The spear is the only weapon on most martial
+  plates; a bow appears twice as an actual weapon (`kadesh.barracks`, below), a sling
+  twice, a round shield twice. `hattusa.tudhaliya` is the one plate with a helmet and a
+  shield together, and no plate shows rank in armour: there is no officer's dress, no
+  archer's kit, no garrison's own look.
+- **Daily life is uneven, not absent.** Weaving, mending, hauling and sleeping are
+  plentiful. Eating, cooking, talking, playing, herding, hunting and begging are almost
+  absent, and no plate shows farming work in a field.
+- **Rank is thin.** Clergy appear as shrine rooms that a priest crosses; nobles appear on
+  four plates and always as a distant figure at a gate or a court. No plate puts a palace
+  official or a temple singer in the foreground with a commoner beside them.
+- **Carts exist.** Eleven plates carry a wheeled vehicle, and the ox and donkey carts on
+  `carchemish.hero`, `title.gate-arrival` and `travel.cargo-over-side` are the model the
+  rest can follow. Beasts of burden are the donkey; mules, oxen and horses are rare.
+
+**Repainted in this pass.** The two plates were made from the same v7 style block and
+regional contract, read at full size, and re-sealed to the prose they already served.
+
+| Plate                  | Why                                                                                          | What the new plate shows                                                                                                  | Verdict  |
+| ---------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `art.ugarit.workshops` | The yard had two workmen and no household, though it illustrates the opening and Sibtu's arc | A potter at a low turntable, a woman weaving at a warp-weighted loom, a boy pressing loaves by a domed oven, stacked jars | residual |
+| `art.kadesh.barracks`  | The yard was empty, though one of the ambients it serves is a muster that is counted         | Five spearmen, an archer drawing a composite bow, a slinger, a round hide shield, a scribe with a board                   | residual |
+
+Both are residual and say why: the new ashlar is cleaner than mudbrick, the loom frame is
+planed timber, the bread oven's mouth is an arch, and the muster is a day scene serving two
+night ambients. The superseded takes are in
+`assets/exploratory/superseded/2026-12-14-art-breadth/`.
+
+**Named and not done.** This pass changed two plates; it did not change the set's balance,
+which is a sequence of passes and content work, not one audit.
+
+| Plate                                             | Defect or gap                                                                                                    | Next step                                                       |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `art.rhodes.ropewalk`                             | A tall wooden cross stands in the shingle behind the rope-twisters: a later religious object, not a mooring post | Repaint; the generator refused four rolls                       |
+| `art.ugarit.yada-shelves`                         | Rows of upright tablets read as bound books on a modern shelf, and the `alt` says baskets                        | Repaint as baskets and tablet stacks; alt follows               |
+| `art.ugarit.market`                               | The ledger already names it: no clerk, no woman levelling a basket, no boy copying her                           | Repaint the grain-weighing beat                                 |
+| `art.conflict.*`                                  | Every fighter carries a spear; no club, axe, sling or shield in a fight                                          | Repaint two fight plates with mixed kit                         |
+| `art.ugarit.palace-hall`, `art.emar.elders-court` | A noble or an elder is present but never speaks to a commoner in the frame                                       | New noble and clergy characters first; that is content, not art |
+| `art.title.harvest-road`                          | The one field plate, with oxen; no other plate shows farm work                                                   | Add a harvest and a herding plate at the beats that need them   |
+
+**Two design questions this look raises, and does not answer.** A beggar, a starving family
+and a slave are absent from the art because they are absent from the content: no scene in
+the slice stages them, and inventing one is a story decision. A noble or a temple singer
+the player can talk to needs a character, an arc and a knowledge entry, which is content
+work with its own milestone. Neither belongs to an art pass, and both are named here so the
+gap is not lost.
 
 ## 2. Art direction: one unified visual language
 

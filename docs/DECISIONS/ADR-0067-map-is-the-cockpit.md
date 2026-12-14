@@ -30,3 +30,11 @@ current place the way to move inside a town.
 - The map carries more responsibility: labels, fog, scale and the place card must all
   read at 1280 and 768.
 - A future full-page interlude needs a new ADR and a named reason.
+
+## Amendment — the act break (ADR-0102, 2026-12-13)
+
+A scene is no longer the only full-stage interlude. An act closes on an **act break**: a
+read-only passage in the prologue's form, which covers the chart because it is a narrative
+cut. Its ADR and its named reason are
+[ADR-0102](ADR-0102-an-act-break-hands-over-to-the-next-act.md). The rest of this decision
+stands.

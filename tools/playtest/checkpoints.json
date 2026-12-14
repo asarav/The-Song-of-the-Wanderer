@@ -179,7 +179,7 @@
     "title": "Ugarit — Sibtu’s cloth settled",
     "description": "Resumed after Sibtu’s cloth account is settled.",
     "scenario": "m9-arc-sibtu-settled",
-    "steps": 10
+    "steps": 9
   },
   {
     "id": "teshub-settled",

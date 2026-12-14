@@ -15,26 +15,30 @@
       "kind": "rain",
       "weight": 180,
       "marketMultiplier": 1.02,
-      "riskDelta": 1
+      "riskDelta": 1,
+      "regions": ["region.levant"]
     },
     {
       "id": "cloud",
       "text": "The sky is low and the light is flat.",
       "kind": "cloud",
-      "weight": 120
+      "weight": 120,
+      "regions": ["region.levant"]
     },
     {
       "id": "cold-wind",
       "text": "A cold wind works through the streets.",
       "kind": "wind",
       "weight": 100,
-      "riskDelta": 1
+      "riskDelta": 1,
+      "regions": ["region.levant"]
     },
     {
       "id": "clear-cold",
       "text": "The sky clears and the air is sharp enough to see a long way.",
       "kind": "sun",
-      "weight": 80
+      "weight": 80,
+      "regions": ["region.levant"]
     },
     {
       "id": "coastal-gale",
@@ -63,6 +67,27 @@
       "regions": ["region.anatolia", "region.aegean"],
       "marketMultiplier": 1.1,
       "riskDelta": 8
+    },
+    {
+      "id": "winter-anatolia",
+      "text": "The high villages are cut off and the valley road is the only one.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.anatolia"]
+    },
+    {
+      "id": "winter-aegean",
+      "text": "The islands are gray and the sea between them is white.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.aegean"]
+    },
+    {
+      "id": "winter-cyprus",
+      "text": "The lane to the gate is mud to the ankle and the barley is up under the wall.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.cyprus"]
     }
   ],
   "provenance": {

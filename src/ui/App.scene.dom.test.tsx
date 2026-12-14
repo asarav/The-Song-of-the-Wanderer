@@ -41,10 +41,10 @@ const arrivals = [
     dialogue: 'dlg.knossos.arrival',
     node: 'gate',
     location: 'dest.knossos',
-    firstBeat: /road up from the harbor ends at a gate/,
+    firstBeat: /road up from the harbor ends at a wall/,
     choices: [
       'Ask what the palace counts.',
-      'Say you are carrying wool.',
+      'Say you know no one here.',
       'Ask how long the yard waits.',
       'Find someone the steward remembers.',
     ],

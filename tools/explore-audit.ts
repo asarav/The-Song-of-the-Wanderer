@@ -29,9 +29,12 @@ const problems: string[] = []
 const fail = (reason: string) => problems.push(reason)
 const index = await loadContent()
 
+// The seed holds the Cyprus crossing open. Weather is authored and can close a harbour
+// for the day (2026-12-14: the old seed drew a gale on day 1), and this audit reads the
+// fogged point and the authored route, not the forecast.
 const atUgarit = () =>
   createInitialState({
-    seed: 'explore-audit',
+    seed: 'explore',
     location: 'dest.ugarit',
     money: 60,
     knownDestinations: ['dest.ugarit'],

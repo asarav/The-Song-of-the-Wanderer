@@ -12,7 +12,9 @@ page is retired and the document is stale.
 The chart is not a screen about the world. It is the world, represented: where the
 traveller stands, what is known, what can be carried, and what road or sea crossing is
 possible. It fills the window and persists while the traveller reads their own ledgers.
-A scene is the only full-stage interlude.
+A scene is the only full-stage interlude during play. An act closes on an act break, a
+read-only passage in the prologue's form
+([ADR-0102](DECISIONS/ADR-0102-an-act-break-hands-over-to-the-next-act.md)).
 
 - One chart at two depths: **World Map** and **Here**, named in the tab for the place
   underfoot. The map zooms around the traveller instead of opening a coast depth.

@@ -277,3 +277,21 @@ Feeling: invested. Learned: the act has a mystery with a person's name on it. Ca
 **Yes — but not because of the first twenty-five minutes.** At the market he had decided the game was "a reading game with a shop", and he would have closed the tab. The turn is Step 36: the letter that stops mid-line and "Tell her I tried." He said he wanted to know who scraped the letter, and he pressed on to the harbor to find out. The second reason is that saying no was never offered, so he wants to see what the game does with the promise it forced on him.
 
 **First thing to fix:** the first click on a map mark must open the place. A newcomer meets that click before he meets any character, and a click that does nothing is the moment he decides the game is broken.
+
+## After Kadesh: the rest of the spine, read from the content
+
+Steps 65–81 in `10-spine-after-kadesh.md` are the walk. Kai reads speed and clarity, nothing else.
+
+### Step 72a — Rhodes, two harbors · node `quay`
+
+Saw: a wall of rope and noise on the north side; a quiet quay on the south.
+What it means: pick a door, any door, both work.
+Timing: this is the first screen after Kadesh where I do not have to read to act. Good.
+Confusion: 0. Feeling: relief.
+
+### Step 75a — Knossos, the gate · node `gate`
+
+Saw: a wall, a road, a woman with a board, no gatehouse.
+Bored: mildly — it is the fourth arrival in a row where a person with a tablet asks what I carry.
+Objection: **vary the arrival.** By the fourth one I am pressing the first option to get to the good part.
+Confusion: 0. Feeling: routine.

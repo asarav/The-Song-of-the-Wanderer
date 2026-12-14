@@ -47,6 +47,14 @@ const escort: ContractDef = {
   provenance,
 }
 
+const repeatableEscort: ContractDef = {
+  ...escort,
+  id: 'contract.test.repeatable-escort',
+  name: 'See her home again',
+  repeatable: true,
+  onFail: [{ characterStatus: { character: 'char.ugarit.sibtu', status: 'missing' } }],
+}
+
 const letter: ContractDef = {
   id: 'contract.test.letter',
   name: 'Carry the sealed letter',
@@ -90,6 +98,7 @@ function index() {
   index.contracts.set(delivery.id, delivery as never)
   index.contracts.set(escort.id, escort as never)
   index.contracts.set(letter.id, letter as never)
+  index.contracts.set(repeatableEscort.id, repeatableEscort as never)
   index.contracts.set(negotiated.id, negotiated as never)
   return index
 }
@@ -247,6 +256,40 @@ describe('contract lifecycle', () => {
     const again = apply([{ abandonContract: { contract: escort.id } }], abandoned.state)
     expect(again.events).toEqual([])
     expect(again.state.narrative.relationships['char.ugarit.sibtu']?.trust).toBe(-1)
+  })
+
+  it('signs a repeatable job again only once its row is closed, and keeps one row', () => {
+    const id = repeatableEscort.id
+    const accepted = apply([{ acceptContract: { contract: id } }], state())
+    expect(contractStatus(accepted.state, id, 'open')).toBe(true)
+
+    const twice = apply([{ acceptContract: { contract: id } }], accepted.state)
+    expect(twice.events).toEqual([])
+    expect(twice.state.narrative.contracts.filter((entry) => entry.contract === id)).toHaveLength(1)
+
+    const arrived = apply([{ completeContract: { contract: id } }], {
+      ...accepted.state,
+      player: { ...accepted.state.player, location: 'dest.cyprus' },
+    })
+    expect(findContract(arrived.state, id)?.status).toBe('completed')
+
+    const again = apply([{ acceptContract: { contract: id } }], arrived.state)
+    expect(contractStatus(again.state, id, 'open')).toBe(true)
+    expect(again.state.narrative.contracts.filter((entry) => entry.contract === id)).toHaveLength(1)
+    expect(findContract(again.state, id)?.closedDay).toBeUndefined()
+  })
+
+  it('leaves the traveller missing when the road takes them, and finds them again', () => {
+    const id = repeatableEscort.id
+    const accepted = apply([{ acceptContract: { contract: id } }], state())
+    const lost = apply([{ abandonContract: { contract: id } }], accepted.state)
+    expect(lost.state.narrative.characterStates['char.ugarit.sibtu']?.status).toBe('missing')
+
+    const found = apply([{ acceptContract: { contract: id } }], lost.state)
+    expect(found.state.narrative.characterStates['char.ugarit.sibtu']).toMatchObject({
+      status: 'alive',
+      location: 'travelling',
+    })
   })
 
   it('grants a letter on acceptance and revokes it on delivery or failure', () => {

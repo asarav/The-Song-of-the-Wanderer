@@ -135,6 +135,33 @@
         }
       ],
       "beatArt": ["art.byblos.temple", "art.byblos.nebet"]
+    },
+    "nebet-home": {
+      "beatArt": ["art.byblos.nebet"],
+      "text": "Nebet sets the tablet box down inside her own door and keeps one hand on the lid. \"The copy is here,\" she says. \"The audit can come.\"",
+      "choices": [
+        {
+          "id": "count-the-nebet-escort",
+          "intent": "help",
+          "text": "She is home. Take the escort pay.",
+          "next": null,
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ],
+          "outcome": "The tally is paid at the gate, and Amnit's hand is on it."
+        },
+        {
+          "id": "ask-what-the-copy-says",
+          "intent": "probe",
+          "text": "Ask what the copy says.",
+          "next": null,
+          "outcome": "She says, \"It says the same as the first one,\" and sets the box on the shelf."
+        }
+      ]
     }
   },
   "provenance": {
@@ -143,6 +170,22 @@
     "notes": "Invented recurring Nebet at byblos; supports a destination-specific first meeting."
   },
   "entries": [
+    {
+      "when": {
+        "all": [
+          {
+            "contractStatus": {
+              "contract": "contract.ugarit.escort-nebet",
+              "status": "open"
+            }
+          },
+          {
+            "characterAlive": "char.byblos.nebet"
+          }
+        ]
+      },
+      "node": "nebet-home"
+    },
     {
       "when": {
         "flag": "byblos.temple-tally.met"

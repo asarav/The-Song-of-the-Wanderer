@@ -55,7 +55,7 @@ function assertJournal(ctx: KernelContext, entry: string): void {
 describe('slice breadth', () => {
   it('authors one contract of every kind and schedules the merchant follow-up', () => {
     const contracts = [...index.contracts.values()]
-    expect(contracts).toHaveLength(13)
+    expect(contracts).toHaveLength(16)
     expect(new Set(contracts.map((contract) => contract.kind))).toEqual(
       new Set(['delivery', 'escort', 'find-buyer', 'letter', 'procurement']),
     )

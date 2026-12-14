@@ -327,6 +327,45 @@ async function measureScreen(cdp: Cdp, screen: string, width: number): Promise<n
     )
   }
 
+  if (screen === 'scene') {
+    // M9q-T21 (G34): a plate must be a picture, not a strip, and it must be fetched.
+    // At HEAD `a98731d` a lazy plate had no height, so the browser never fetched it and
+    // the scene showed nothing; this is the measurement that would have caught it.
+    const plate = await cdp.evaluate<{
+      count: number
+      allComplete: boolean
+      shortest: number
+      natural: number
+    }>(
+      `(() => {
+        const images = [...document.querySelectorAll('.stage-scene img.art-plate')];
+        const heights = images.map((image) =>
+          image instanceof HTMLElement ? image.getBoundingClientRect().height : 0,
+        );
+        return {
+          count: images.length,
+          allComplete: images.length > 0 && images.every(
+            (image) => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
+          ),
+          shortest: heights.length > 0 ? Math.min(...heights) : 0,
+          natural: images.length > 0 && images[0] instanceof HTMLImageElement ? images[0].naturalHeight : 0,
+        };
+      })()`,
+    )
+    if (plate.count === 0) {
+      throw new Error(`screen scene at ${width} drew no plate`)
+    }
+    if (!plate.allComplete) {
+      throw new Error(`screen scene at ${width} has a plate that was never fetched`)
+    }
+    if (plate.natural <= 40 || plate.shortest <= 40) {
+      throw new Error(
+        `screen scene at ${width} laid the plate out at ${plate.shortest}px tall ` +
+          `(natural ${plate.natural}px); a plate is a picture, not a strip`,
+      )
+    }
+  }
+
   const measured = await cdp.evaluate<{ scroll: number; viewport: number }>(
     `(() => {
       const root = document.documentElement;

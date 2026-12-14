@@ -63,7 +63,9 @@ in this list wins.
 ## Systems that shape writing
 
 - `afflictions-and-road-hazards.md` — what can go wrong on the road, and how it reads.
-- `contracts.md` — the six slice contracts, their parties and the merchant/palace tension.
+- `contracts.md` — the nine slice contracts, their parties, the repeatable land escorts and
+  the merchant/palace tension.
+- `escort-work.md` — escort work: the four escorts, the repeatable rule and what failing costs.
 - `clarity-rubric.md` — the seven rules a scene has to pass before a reader sees it.
 - `writing-guardrails.md` — the rules our design added: no ledger framing, history does not
   bend, short Act I lines, earned access, one voice, and the four proof lines on a scene card.

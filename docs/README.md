@@ -33,8 +33,10 @@ place control; hover or focus gives a short reading in the margin, and choosing 
 with an open road opens a reading over the chart. The map zooms instead of opening a
 coast depth.
 The rail's **Caravan · People · Journal · Settings** are dedicated screens, not sheets
-over the chart. A scene is the only other full-stage interlude. There is no Port page, no
-Place page and no second list of places beside the map. The viewport contract is
+over the chart. A scene is the only other full-stage interlude during play, and an act
+closes on an act break
+([ADR-0102](DECISIONS/ADR-0102-an-act-break-hands-over-to-the-next-act.md)). There is no
+Port page, no Place page and no second list of places beside the map. The viewport contract is
 [design/08-interface](design/08-interface.md).
 
 Travel is generated. A route's distance, mode pace and ground derive its days and

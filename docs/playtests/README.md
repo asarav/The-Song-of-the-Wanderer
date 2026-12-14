@@ -52,6 +52,22 @@ the other destinations, the crimes and contracts, and a visual pass at any width
 the unopened checkpoint families as unvisited with reasons in `00-index.md`. The pass added
 three data-only checkpoints: `mycena-door`, `carchemish-arrival` and `carchemish-register`.
 
+## Act I whole-act pass — `docs/playtests/agent/2026-12-13-act1-whole-act/`
+
+The 2026-12-13 whole-act pass played Act I at HEAD `715c32a` on a 507-path dirty tree, as the
+plan's five people: a curious traveller through the opening, the Emar count and the kept curtain; a
+trader through two markets and Yada's alphabet; a helper through Sibtu, the night watch, the Cyprus
+inn and the borrowed life; a newcomer's first hour and the letter that stopped mid-line; and a
+time-poor player's booking and next-evening resume. One supplementary walk, labelled as such and not
+counted as a persona, covered Byblos, Kadesh, Hattusa, Rhodes, Knossos, Pylos and Carchemish. Every
+leg was entered at least once; Emar and both curtain endings were played. The pass routes 34 findings
+in `07-issues.md`, each to one owner — the clarity record, an M9o task, or the new milestone
+`docs/milestones/M9q-act-one-playtest-repairs.md`, where the repairs are written once.
+`06-act-as-a-whole.md` is the cross-persona reading, `09-image-log.md` the plates each player met
+against the art ledger, and `08-validity.md` the jumps, a later unbroken run that stopped at Byblos,
+the harness defects (including a `playtest:build` step-count failure) and what the pass cannot say.
+No content was changed.
+
 ## Human sessions — `docs/playtests/human/`
 
 These are the sessions M4-T01 asks for: three recorded playthroughs (trader, curious

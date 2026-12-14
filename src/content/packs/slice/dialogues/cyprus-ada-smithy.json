@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "speaker": "char.cyprus.ada",
   "counsel": {
-    "ask": "Ask what the morning she named actually is.",
+    "ask": "Ask what the bench needs before the morning is out.",
     "node": "advice"
   },
   "start": "light",

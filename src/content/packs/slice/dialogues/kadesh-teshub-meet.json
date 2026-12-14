@@ -271,6 +271,33 @@
         }
       ],
       "beatArt": ["art.kadesh.paid-by-road", "art.kadesh.morning-cost"]
+    },
+    "teshub-home": {
+      "beatArt": ["art.kadesh.gate"],
+      "text": "Teshub-milku comes up the bank with the cedar count still under his arm and stops where the ford stones show. \"The count came with me,\" he says. \"That is more than the saws expected.\"",
+      "choices": [
+        {
+          "id": "count-the-officer-escort",
+          "intent": "help",
+          "text": "He is at his ford. Ask for the escort pay.",
+          "next": null,
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.byblos.escort-teshub"
+              }
+            }
+          ],
+          "outcome": "He counts the silver into your hand before he reads the count again."
+        },
+        {
+          "id": "ask-what-the-count-says",
+          "intent": "probe",
+          "text": "Ask what the count says.",
+          "next": null,
+          "outcome": "He reads the total aloud and rolls the tablet closed."
+        }
+      ]
     }
   },
   "scene": {
@@ -286,6 +313,22 @@
     "notes": "First Teshub-milku scene; the ford hearing is invented for M9."
   },
   "entries": [
+    {
+      "when": {
+        "all": [
+          {
+            "contractStatus": {
+              "contract": "contract.byblos.escort-teshub",
+              "status": "open"
+            }
+          },
+          {
+            "characterAlive": "char.kadesh.teshub-milku"
+          }
+        ]
+      },
+      "node": "teshub-home"
+    },
     {
       "when": {
         "flag": "teshub.met"

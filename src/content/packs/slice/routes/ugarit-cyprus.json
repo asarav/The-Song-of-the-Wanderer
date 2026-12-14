@@ -285,5 +285,6 @@
     "confidence": "strongly-supported",
     "sources": ["Late Bronze Age eastern Mediterranean maritime exchange, general"],
     "notes": "A sea crossing between the Levantine coast and Cyprus is plausible and well attested in general terms. The specific route, timings, and fares are game abstraction."
-  }
+  },
+  "departureVariant": "sea-short"
 }

@@ -5,11 +5,11 @@
   "start": "gate",
   "nodes": {
     "gate": {
-      "text": "The road up from the harbor ends at a gate with no gatehouse, only a wall and a woman with a seal box. Behind her, porters move oil jars into a storeroom and come back empty. None of them speaks.\n\n\"What do you carry, and who will speak for it?\" She has already opened the box.",
+      "text": "The road up from the harbor ends at a wall, not a gatehouse. A woman sits on a stool with a seal box shut beside her and a tablet on her knee. Porters carry oil jars past and none of them stops.\n\nShe keeps her eyes on the tablet. \"Give me a name the steward knows,\" she says. \"The cargo can wait. The name cannot.\"",
       "beatArt": ["art.knossos.hero", "art.knossos.palace"],
       "choices": [
         {
-          "text": "Wool, and no one will speak for me.",
+          "text": "Say you know no one in the palace.",
           "next": "wool",
           "id": "wool-and-no-one",
           "intent": "reveal"
@@ -29,7 +29,7 @@
       ]
     },
     "wool": {
-      "text": "She writes one word where the cargo goes, and it is not wool. \"Then you will wait in the yard with the others who have no one. When the steward has time, he will decide whether your word is enough.\" The seal box closes. \"It usually is not.\"",
+      "text": "She sets the stylus down without writing. \"Then you will wait in the yard with the others who have no one. When the steward has time, he will decide whether your word is enough.\" The seal box stays shut. \"It usually is not.\"",
       "beatArt": ["art.knossos.palace"],
       "choices": [
         {
@@ -52,7 +52,7 @@
       "beatArt": ["art.knossos.palace", "art.knossos.hero"],
       "choices": [
         {
-          "text": "Say you are carrying wool.",
+          "text": "Say you know no one here.",
           "next": "wool",
           "id": "say-wool",
           "intent": "reveal"
@@ -82,7 +82,7 @@
       "beatArt": ["art.knossos.hero"],
       "choices": [
         {
-          "text": "State your cargo.",
+          "text": "Give her the only name you have.",
           "next": "wool",
           "id": "state-your-cargo",
           "intent": "reveal"

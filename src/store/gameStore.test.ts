@@ -211,7 +211,12 @@ describe('game store', () => {
       ? useGameStore.getState().index.dialogues.get(pending.dialogue)?.nodes[pending.node]
       : undefined
     expect(node?.choices.length).toBeGreaterThan(0)
-    const answer = (node?.choices.length ?? 1) - 1
+    // A closing answer is one with no scene behind it; the offer answers lead elsewhere.
+    const closing = [...(node?.choices ?? [])]
+      .map((choice, index) => ({ choice, index }))
+      .filter((entry) => entry.choice.next === null)
+    expect(closing.length).toBeGreaterThan(0)
+    const answer = closing[closing.length - 1]!.index
     useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: answer })
 
     const exit = useGameStore.getState().sceneExit

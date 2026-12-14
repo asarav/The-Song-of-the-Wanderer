@@ -146,7 +146,51 @@
           "next": null
         }
       ]
+    },
+    "tiwata-home": {
+      "beatArt": ["art.carchemish.landing"],
+      "text": "Tiwata is on the bank before the raft is, the pole across her shoulders, looking at the water rather than at you. \"The toll is argued,\" she says. \"The crossing is mine again.\"",
+      "choices": [
+        {
+          "id": "count-the-pilot-escort",
+          "intent": "help",
+          "text": "She is home. Take the escort pay.",
+          "next": null,
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ],
+          "outcome": "Ahat-milku's tally is honoured at the landing without a word about the road."
+        },
+        {
+          "id": "ask-about-the-toll",
+          "intent": "probe",
+          "text": "Ask how the toll was argued.",
+          "next": null,
+          "outcome": "She says, \"It was not. It was counted,\" and steps onto the raft."
+        }
+      ]
     }
   },
-  "entries": []
+  "entries": [
+    {
+      "when": {
+        "all": [
+          {
+            "contractStatus": {
+              "contract": "contract.kadesh.escort-tiwata",
+              "status": "open"
+            }
+          },
+          {
+            "characterAlive": "char.carchemish.tiwata"
+          }
+        ]
+      },
+      "node": "tiwata-home"
+    }
+  ]
 }

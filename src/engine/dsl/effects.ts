@@ -11,7 +11,7 @@ import { z } from 'zod'
 import type { DomainEvent } from '../kernel'
 import { addLanguageXp } from '../culture'
 import { openObligation, settleObligation } from '../society/obligations'
-import { abandonContract, acceptContract, completeContract } from '../contracts'
+import { abandonContract, acceptContract, completeContract, reopenContract } from '../contracts'
 import { collapseCame } from '../state'
 import { takePower } from '../power'
 import { openConflict } from '../conflict'
@@ -926,6 +926,8 @@ export const EFFECT_ATOMS: Record<string, EffectAtom> = {
       const { contract } = payload as { contract: string }
       const def = ctx.content.contract(contract)
       if (!def) return
+      // A repeatable job clears its own closed row before it is signed again (ADR-0103).
+      if (def.repeatable === true) reopenContract(ctx, contract)
       const terms = contractTerms(def, ctx)
       if (!terms) return
       const snapshot = {

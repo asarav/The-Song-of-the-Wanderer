@@ -21,6 +21,9 @@ for Late Bronze Age Ugarit and are marked `fictional` in the JSON.
 | See Sibtu to the island     | escort      | the merchant house | Sibtu herself            | the Cypriot harbour        |
 | A letter for Shipti         | letter      | Hannu              | the palace's sealed pass | Shipti's inn in Cyprus     |
 | Find the yard a buyer       | find-buyer  | Kinyras            | 2 copper                 | Ada's smithy in Cyprus     |
+| See Nebet home              | escort      | Amnit              | Nebet                    | the Byblos stair           |
+| See the officer back        | escort      | Abiram             | Teshub-milku             | his ford at Kadesh         |
+| See the pilot home          | escort      | Ahat-milku         | Tiwata                   | the Carchemish landing     |
 
 ## What each kind asks
 
@@ -52,7 +55,15 @@ more at Cypriot `conversational`.
 
 Acceptance snapshots the reward, penalty and deadline into the contract record. The due day
 is `acceptedDay + deadlineDays`; later reputation or language changes cannot alter a signed
-deal. There is one record per definition and no repeatables.
+deal. There is one record per definition. A definition may carry `repeatable: true`, and
+then acceptance clears the closed row first, so the job can be signed again and the ledger
+keeps one row for it (ADR-0103). An open record is never cleared.
+
+The three land escorts are repeatable work: Nebet on the coast road, Teshub-milku on the
+cedar road and Tiwata on the northern road. Each is a person with an errand that comes
+round with the season. Failing one charges the forfeit and sets the traveller to `missing`
+rather than returning them home, so the destination has no one to meet; the next
+acceptance is the search that finds them again.
 
 A contract is `open` until it is completed, failed at its deadline, or abandoned. Expiry
 runs when time advances past the due day: the penalty is charged once, clamped at zero, and
@@ -61,7 +72,11 @@ the same `onFail` once. Completion pays the reward once, applies `onComplete`, a
 the record; a completed or failed contract is never paid or penalised again.
 
 Escorting Sibtu marks her `travelling` when the contract is accepted, puts her in Cyprus on
-completion, and returns her to Ugarit through `onFail`. A letter is a pass, not an object:
+completion, and returns her to Ugarit through `onFail`. The offer in Amnit's Ugarit
+dialogue closes once any record exists for the contract, so a finished or failed crossing
+cannot be offered twice; the Cypriot turn-in opens only while the record is open and Sibtu
+is alive, and the engine moves her when it pays rather than a second authored effect. A
+letter is a pass, not an object:
 acceptance grants `pass.ugarit.shipti-letter`, delivery revokes it in Shipti's hand, and
 failure revokes it through `onFail`. Neither has a follower or object system behind it; no
 companion system exists in the milestone, and letters remain passes. T07 adds schedules,

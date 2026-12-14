@@ -198,6 +198,18 @@ export function completeContract(
   return true
 }
 
+/**
+ * Clear a closed record so a repeatable definition can be signed again (ADR-0103).
+ * An open record is never cleared: one job cannot be run twice at once. Returns true
+ * when a record was removed.
+ */
+export function reopenContract(ctx: ContractContext, id: string): boolean {
+  const record = findContract(ctx.state, id)
+  if (!record || record.status === 'open') return false
+  ctx.state.narrative.contracts = ctx.state.narrative.contracts.filter((entry) => entry !== record)
+  return true
+}
+
 /** Give up an open contract. The effect layer applies its authored failure consequences. */
 export function abandonContract(ctx: ContractContext, id: string): boolean {
   const record = findContract(ctx.state, id)

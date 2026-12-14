@@ -570,6 +570,12 @@
       "beatArt": ["art.ugarit.sibtu-need-loom", "art.ugarit.sibtu-need-warp"],
       "choices": [
         {
+          "id": "need-offer-now",
+          "intent": "help",
+          "text": "Say you have hands now, not tomorrow.",
+          "next": "need-now"
+        },
+        {
           "text": "Tomorrow, then.",
           "effects": [
             {
@@ -583,6 +589,48 @@
           "id": "tomorrow-then",
           "intent": "reveal",
           "outcome": "You agree to come back in the morning."
+        }
+      ]
+    },
+    "need-now": {
+      "beatArt": ["art.ugarit.cloth-table", "art.ugarit.sibtu-need-loom"],
+      "text": "\"Now, then.\" She sets the shuttle down and lifts a bundle from under the loom.\n\n\"Sell it at the market. What it fetches is what I am owed, and the rest is yours for the carrying. Do not tell the quarter I gave it to you easy.\"",
+      "choices": [
+        {
+          "id": "take-the-bundle-now",
+          "intent": "help",
+          "text": "Take the bundle and say you will sell it.",
+          "next": null,
+          "outcome": "The bundle is warm from the loom and heavier than it looks.",
+          "effects": [
+            {
+              "flag": "carries.sibtu-cloth"
+            },
+            {
+              "flag": "sibtu.cloth-taken"
+            },
+            {
+              "items": {
+                "item": "good.sibtu-cloth",
+                "quantity": 1
+              }
+            },
+            {
+              "schedule": {
+                "event": "evt.cyprus.arrival-news",
+                "inDays": 8
+              }
+            },
+            {
+              "promise": {
+                "id": "promise.sibtu.cloth",
+                "character": "char.ugarit.sibtu",
+                "kind": "debt",
+                "text": "Five shekels for Sibtu’s cloth, once it is sold",
+                "owedBy": "player"
+              }
+            }
+          ]
         }
       ]
     }

@@ -64,6 +64,29 @@ Every region milestone delivers its **full chronology**, not just an opening sta
 Exceeding the budget is allowed only with a written reason in the milestone file and a
 corresponding cut elsewhere.
 
+## The act break
+
+Every act hands over to the next on an **act break**: a read-only passage in the prologue's
+form, one beat beside its own plate, with a Continue control and dots, and no new choice.
+`docs/design/act-break.md` holds the shape and
+[ADR-0102](../DECISIONS/ADR-0102-an-act-break-hands-over-to-the-next-act.md) the decision.
+The act break says four things in order: what the traveller did, what they carry, what the
+world did in the skip, and the land, ruler and quarrel the next act turns to. It reads
+knowledge only and claims no future, and its historical lines carry provenance.
+
+| Act break        | Authored in                 | Owes                                                           |
+| ---------------- | --------------------------- | -------------------------------------------------------------- |
+| Prologue → Act I | shipped (`src/ui/title.ts`) | —                                                              |
+| Act I → Act II   | M9, with M10's dossiers     | the Nile, the Hittite court and the war east of the Levant     |
+| Act II → Act III | M15                         | the courts' standing after the cargo, and the roads still open |
+| Act III → Act IV | M16                         | what stands after the collapse, region by region               |
+| Act IV → Act V   | M16b                        | the smaller world and the generations that carry it            |
+| Act V → epilogue | M17                         | what the traveller leaves                                      |
+
+An act break is written after the next act's dossiers exist and before that act is
+playable. No act opens on a summary of the act the player just played, and the act break is
+the only handover: the act's closing card moves into it.
+
 ---
 
 ## M9 — Act I: The Connected World (Eastern Mediterranean)
@@ -102,6 +125,11 @@ traveller; none may stand in for it.
 noble's claim, or the reason a toll or border exists — in one or two lines from a speaker who
 cares (`docs/design/act-one-dossier.md` §"Who rules, and what people remember"). Scoped as
 **M9k**. No narrator, no lecture, no hindsight.
+
+**Act I → Act II act break:** the act closes on the act break that hands Act II its world
+(`docs/design/act-break.md`, ADR-0102). It lands with M10's dossiers, because its cards
+name Egypt's court, the Hittite king and the war between Assyria and Babylon. The current
+closing card — day, purse and threads — is folded into it, not kept beside it.
 
 **Writing guardrails:** every act's copy is held by the rules in
 `docs/design/writing-guardrails.md`: no ledger framing in a line or in a story plan, history
@@ -211,6 +239,10 @@ frontier; a priestess who recognizes a name; a Nubian intermediary navigating tw
 crossing or a fogged point, an authored landfall and a first Egyptian scene. A taken name in
 Act I is borrowed: it is worn into Act II and comes off in an early scene when someone who
 knew the son says so out loud.
+
+**Act break:** M10 supplies the dossiers for the Act I → Act II act break, and the act
+break is read before the first Egyptian scene. Its cards state who holds Egypt, Hatti and
+the land between the rivers now, and never that the world will break.
 
 **Levant ports:** Tyre and Sidon are Act II destinations on the southbound coast, scoped as
 **M10b**. They carry their own favour tracks, markets, dye works and ship owners, and they see
@@ -391,6 +423,9 @@ through people, not exposition — and the reset it works on the traveller's net
 - Knowledge latency: rumors before effects; contradictory reports.
 - Act II build-up and Act III breaking-point scenes, opening on the cargo record: which court
   the traveller stood with (`M10c-T06`), and a carter whose town is on a known side.
+- The Act II → Act III act break: the four courts' standing after the cargo, the roads
+  still open, and the regions Act III will break, with no announcement of what history does
+  (`docs/design/act-break.md`, ADR-0102).
 - No Act III scene may reverse the war's result to reward a cargo flag.
 - The reset: routes close, caravans and crew scatter or are lost, factions re-form,
   relationships must be rebuilt. Stats carry; goods, silver and some relationships
@@ -432,6 +467,8 @@ the collapse legible through the people who remained.
 - Journal support for long gaps and explicit time jumps.
 - Acts IV–V main threads: what the protagonist preserved, who they stayed with, and what
   they refused to become.
+- The Act III → Act IV act break: what stands in each region after the waves, and the
+  courts, peoples and roads Act IV turns to (`docs/design/act-break.md`, ADR-0102).
 
 **Unique systems:** long-jump summaries that are authored, not auto-generated; descendant
 recognition; story-variant tracking; changed-place revisits.
@@ -458,6 +495,8 @@ outliving the people who first gave them.
 - Regional divergence of the protagonist's names and stories.
 - Act V threads: what was preserved, who stayed, what the traveller refused to become.
 - A mystery stance that can be carried into M17 without confirmation.
+- The Act IV → Act V act break: the smaller world, the generations that carry it, and the
+  lands and rulers Act V turns to (`docs/design/act-break.md`, ADR-0102).
 
 **Hard rules:** no teleporting across a generation; recognition needs an authored basis;
 time jumps show what changed and what was lost.
@@ -487,6 +526,8 @@ epilogue power use ([ADR-0059](../DECISIONS/ADR-0059-one-epilogue-power.md)).
 - Post-ending travel that reflects the ending and lets remaining personal stories finish.
 - Mystery payoff: encounters with apparent gods, contradictory interpretations, and a
   final choice about meaning — never confirmation.
+- The Act V → epilogue act break: what the traveller leaves, and the roads that remain
+  (`docs/design/act-break.md`, ADR-0102).
 
 **Exit (Gate E):** six endings reachable by different personas and different situation
 histories; no ending confirms or denies divinity; post-ending state playable; all major

@@ -1181,6 +1181,12 @@ export const RouteSchema = z
     gates: z.array(GateSchema).optional(),
     /** Shown when the route is closed. */
     closureNote: z.string().optional(),
+    /**
+     * The `variant` of the setting-out beat this crossing opens with. Omitted means the pool
+     * chooses by band and ground, which drew the same beat for every short crossing
+     * (M9q-T14, 2026-12-14).
+     */
+    departureVariant: z.string().min(1).optional(),
     /** The scene shown if exertion leaves the traveller with nothing in reserve. */
     exhaustionDialogue: z.string().min(1).optional(),
     /** A road's own chance of trouble, resolved once per journey. */
@@ -1397,6 +1403,12 @@ const contractBase = {
   pointOfNoReturnDays: z.int().min(1).max(365).optional(),
   /** How the contract comes out of the collapse (ADR-0056). */
   postCollapseFate: z.enum(['kept', 'lost', 'changed']).optional(),
+  /**
+   * A repeatable job may be signed again once its record is closed: acceptance clears the
+   * closed record, so the ledger keeps one row per job rather than a history (ADR-0103).
+   * Only a job whose reason survives its own ending should carry it.
+   */
+  repeatable: z.boolean().optional(),
   terms: z.array(ContractTermsSchema).min(1),
   onAccept: z.array(effectSchema).max(20).optional(),
   onComplete: z.array(effectSchema).max(20).optional(),

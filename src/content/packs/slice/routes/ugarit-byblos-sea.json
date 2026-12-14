@@ -108,6 +108,10 @@
     {
       "event": "evt.road.departure.road-long",
       "weight": 1
+    },
+    {
+      "event": "evt.road.departure.sea-short-b",
+      "weight": 1
     }
   ],
   "encountersPerJourney": {
@@ -131,5 +135,6 @@
       },
       "description": "A shelving beach under the hills where the packet waits for the morning wind."
     }
-  ]
+  ],
+  "departureVariant": "sea-short-b"
 }

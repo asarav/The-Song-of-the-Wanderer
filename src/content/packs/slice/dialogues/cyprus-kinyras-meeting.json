@@ -334,7 +334,7 @@
       "text": "\"The yard buys whatever the boats cannot eat. Grain is not copper; it does not wait to be sold.\"\n\nHe says it as a fact about grain, not about you. Then he adds, \"If you have grain, **bring it at first light**. The price is better before the harbor wakes up and starts lying.\"",
       "choices": [
         {
-          "text": "Remember it.",
+          "text": "Say you will bring it at first light.",
           "next": null,
           "id": "remember-it",
           "intent": "reveal"
@@ -424,6 +424,28 @@
     "offer": {
       "text": "\"Copper is **nine the ingot at the yard**. Ten to a stranger who has not learned to ask. Tomorrow it is whatever the boats say.\" He taps the board. \"Come back when you have decided, and bring something worth weighing. I do not weigh opinions.\"\n\nHe turns back to the board, and the harbor fills the silence.",
       "choices": [
+        {
+          "text": "Put nine shekels on the board.",
+          "conditions": {
+            "moneyAtLeast": 9
+          },
+          "unavailableNote": "You do not have nine shekels to put on the board.",
+          "effects": [
+            {
+              "money": -9
+            },
+            {
+              "items": {
+                "item": "good.copper",
+                "quantity": 1
+              }
+            }
+          ],
+          "next": null,
+          "id": "buy-at-nine",
+          "intent": "bargain",
+          "outcome": "He weighs an ingot, takes the nine, and marks the yard's tally before he hands it over."
+        },
         {
           "text": "Leave him to the count.",
           "effects": [

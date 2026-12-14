@@ -14,7 +14,9 @@ The chart is the world surface. It fills the viewport at two depths — the worl
 place underfoot — and shows what is known, what can be carried and which crossing is
 possible. Marks are the controls; a modal reading opens over the chart. The world zooms
 rather than opening a separate coast depth. The ledgers are dedicated screens, not
-sheets; a scene is the other full-stage interlude.
+sheets; a scene is the other full-stage interlude during play. An act closes on an act
+break, the one read-only passage between acts
+([ADR-0102](DECISIONS/ADR-0102-an-act-break-hands-over-to-the-next-act.md)).
 
 ## 2. Strategy
 

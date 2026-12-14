@@ -8830,6 +8830,21 @@ sum(recorded seconds)` against `tools/check-timings.json`. `--record` keeps the 
   heavier than the body, the computed shadow is `0.6px 0 0` in the run's colour, and the switch
   returns it to `none`. `pnpm check` green. Nothing committed.
 
+## 2026-12-13 — escort work is designed, not built
+
+- The wish: earn shekels by seeing a person from one town to another, as a recurring kind of
+  work. Read what exists first. Contracts already have an `escort` kind, one is authored
+  (Sibtu, Ugarit to Cyprus, 20 shekels, eight days, five forfeit), and the ledger keeps one
+  record per definition with no repeatables. The person is moved on completion and returned
+  home on failure, which is why Sibtu works: she has a dialogue at both ends.
+- Wrote `docs/design/escort-work.md` with three costed shapes: a repeatable job (one flag,
+  no content, and the grind Spec §21 forbids), a family of authored escorts (no engine work,
+  three escorts of content, the recommendation), and generated escorts (a new mechanic and
+  its own milestone).
+- Nothing was built and no canon was written. The shape, the towns and whether a failed
+  escort can hurt the person are the user's call, so they are recorded in STATUS under
+  "Blocked on the user" and the design's open questions.
+
 ## 2026-12-13 — the plates with marks, read at 1:1
 
 - The re-seal left one doubt: the plates were matched to their depiction lines, not re-read at size.
@@ -8871,3 +8886,163 @@ sum(recorded seconds)` against `tools/check-timings.json`. `--record` keeps the 
 - Six plates were judged against their scenes as well as their seals: a portrait stretched into the scene band, an oar beat illustrated by a boat, a temple woman's portrait in a 1,224 px field, and two "pass" plates that read as farmyards. `09-image-log.md` cites the ledger for each; two seals disagree with what a player saw.
 - Coverage: every act-1 leg entered at least once, both curtain endings, eight of eleven arc rows to an ending. `belet` and `byblos` are named as not reached with reasons in `00-index.md`; `amnit` closed in the later unbroken run. `08-validity.md` records the jumps (P1 is not a continuous anchor), the reloads, the synthetic-click uncertainty and the `playtest:build` failure on `sibtu-settled`.
 - No content, code or art changed; nothing committed. `pnpm check` is not run for this pass because it writes only docs; `docs:check` and `format:check` are green.
+
+## 2026-12-13 — a plate that never loaded
+
+- Found by the Act I study: at `a98731d` no scene art appeared at all. A plate rendered
+  `<img class="art-plate" loading="lazy">` with no height until its file arrived, so it computed to
+  1.6 px, was never in the viewport, was never fetched, and the scene showed an empty band. The
+  playtest filed it as G34 (`docs/playtests/agent/2026-12-13-act1-whole-act/07-issues.md`).
+- `src/ui/ArtPlate.tsx` now renders `loading="eager"`, with the reason in the component's comment: one
+  plate is on screen at a time, so nothing was being deferred. The fix lands in the component, not in
+  `src/ui/theme.css`, so the other process's stylesheet work is untouched.
+- Verified from a cold start: dev server restarted, page loaded once at 1280 × 800, the prologue's
+  plate reported `complete`, 1,392 × 752 natural and **682 × 272** laid out — the band the first
+  sitting drew. `pnpm check` and the docs gates were run on the change.
+- `docs/STATUS.md` is not rewritten here because the other process has uncommitted work in it;
+  `M9q-T21` in `docs/milestones/M9q-act-one-playtest-repairs.md` carries the state instead.
+
+## 2026-12-13 — the arcs have endings; no one reached them
+
+Extended the Act I playtest record past Kadesh without inventing a walk. `06-act-as-a-whole.md` §9
+now names, per arc, the file and node ids that end it: `belet`, `byblos` and `kinyras` are authored
+with `resolve` → `settled`/`refused` and were never reached by a session, so each carries a resume
+point; `ada` has no arc entity in `pack.slice` at all and is recorded as a real gap (G30). `09` adds
+the count the log was missing: 309 art keys in the pack, 27 shown to a player and judged, 282 sealed
+by `content/art-reviews.json` but never on screen. `docs/design/escort-work.md` body now says
+"draft", matching its front matter. Documentation only: no content, engine or art changed.
+
+## 2026-12-13 — the spine past Kadesh, read from the content
+
+The five reports stopped at Kadesh because a sitting ended. `10-spine-after-kadesh.md` now records steps
+65–81 from the pack's own nodes — Kadesh's ford and hearing, Hattusa's tablet house, Rhodes' two harbours,
+Knossos' gate, Pylos' bay, Mycenae's tags and the three curtain endings (`gate`, `kept`, `going`) — and
+each report cites it and adds only its own persona's reading. It is labelled a content record, not a
+played session. One real gap came out of it: Kadesh has no market node, so a traveller with no purse
+cannot buy water there — filed as G35 and scheduled as M9q-T22.
+
+## 2026-12-13 — every act hands over on an act break
+
+The owner asked for the prologue's form between acts: after Act I the player should see the
+state of the world, what their choice did, and the rulers, politics and lands Act II turns
+to, and every act should hand over this way. `docs/design/act-break.md` is the design: four
+parts in order (what you did, what you carry, what the world did, where you are going),
+read-only, knowledge only and no claim about the future, no new save field, at most nine
+beats and four cards. ADR-0102 records the decision and the reason ADR-0067 asked for.
+`03-acts.md` §3 and `act-clock.md` §2 now name the act break as how a skip is shown;
+`M9-M19-production-waves.md` gains a table that names which milestone authors which act
+break, and M9, M10, M15, M16, M16b and M17 carry their own line. ADR-0067 and ADR-0073 are
+amended so a scene is no longer the only full-stage interlude, and PLAN, DIRECTION and README
+follow. The name is deliberate: "curtain" already belongs to the Act I main thread's closing
+scene, so the passage between acts is an act break. Nothing is built and no canon is
+claimed.
+
+## 2026-12-13 — the shipped escort, walked from offer to forfeit
+
+The one authored escort had engine tests but no content test, so the path a player walks was
+never read as a whole. `src/content/slice-escort.test.ts` now walks it in seven cases: the
+offer behind Sibtu's cloth, the signed record (20 shekels, 8 days, 5 forfeit), Sibtu marked
+`travelling`, the turn-in at Amnit's Cypriot yard, the return home with the forfeit on a
+set-down and on the deadline, and the turn-in's absence after a failure.
+
+Two gaps came out of the walk. The offer in `dlg.ugarit.amnit.meeting` was gated only on the
+cloth, so a player who had already carried Sibtu across could ask for the crossing again and
+press a button whose accept effect silently did nothing while the outcome line said Amnit was
+writing terms; the choice now also requires that no contract record exists, and it is hidden
+while unavailable. The Cypriot turn-in carried its own `moveCharacter` before `completeContract`,
+so a completion the engine refused would still have moved her; the effect is removed and the
+engine's own move remains, and the entry now waits on `characterAlive` so the paid line cannot
+print over a dead traveller. `mechanics.lock.json` is re-locked for the two scene changes and
+`docs/design/contracts.md` states the gates. No engine, save, or contract-shape change; the
+open question about more escorts stays with the user.
+
+## 2026-12-14 — Assets — breadth audit of all 331 plates
+
+- Read all 331 plates on 21 contact sheets and counted the ledger by subject: men 83, women 53,
+  children 19 (81 plates name a man and no woman or girl); spear 29, bow 5, sling 2, shield 2,
+  axe 4, sword 0; donkey 17, ox 6, sheep 7; cart 11. The tilt the owner reported is real.
+- Repainted `art.ugarit.workshops` (potter, weaver, boy with bread) and `art.kadesh.barracks`
+  (spearmen, archer, slinger, shield, scribe) where the prose already had the scene. Both stay
+  residual with named notes; superseded takes archived under `superseded/2026-12-14-art-breadth/`.
+- Ledger depicts, exclusions, verdicts and the two `plate:` alt hashes updated; `alt` in
+  `src/ui/art.ts` follows; `content/art-ownership.json` re-derived from the 331 files.
+- `docs/ASSETS.md` §1.5 records the count, the two defects left open (`rhodes.ropewalk` has a
+  wooden cross in the sand; `yada-shelves` reads as books) and the ranked next batch.
+- Verification: `pnpm check` 53/53 gates in 552.4 s; `art:ledger --check` 0 problems;
+  `art:ownership` 331/331. The new plates were read at full size, not in the running game.
+- Notes: a noble or temple singer the player can talk to is content work and stays open.
+
+## 2026-12-14 — M7 — Escort work that repeats, and a road that can hurt
+
+- Contract definitions may carry `repeatable: true`; acceptance clears the closed row so the
+  job can be signed again with one row in the ledger (ADR-0103). Engine: schema, `reopenContract`,
+  the accept effect, and two cases in `contracts.test.ts`.
+- Three land escorts, each a person who lives at the destination: Nebet (Ugarit to Byblos,
+  14 shekels in 9 days), Teshub-milku (Byblos to Kadesh, 16 in 11) and Tiwata (Kadesh to
+  Carchemish, 28 in 30, two legs through Hattusa). Offers
+  with Amnit, Abiram and Ahat-milku; turn-ins in the traveller's own dialogue.
+- Failure charges the forfeit and sets the traveller `missing`; the offer then shows a lost
+  branch and the next acceptance finds them again. No new status, save field or generator.
+- Verification: `slice-escort-land.test.ts` 18/18, `contracts.test.ts` 14/14, and `pnpm check`
+  53/53 green on 2026-12-14.
+- Notes: the wage is flat per road today; more roads need a person with a dialogue at the far end.
+
+## 2026-12-14 — M9q — Three answers the pass asked for
+
+- Read the whole-act pass and the six persona reports, then fixed the three findings whose repair is
+  one edit: G29 (Ada's ask named a morning she had not named yet), G23 (the Emar salt custom read as
+  an unattributed line, now a note on the place) and G36 (the Mycenae blank tag could not be asked
+  about; `dlg.mycena.klymenos` gains a `blank-tag` answer).
+- Files: `dialogues/cyprus-ada-smithy.json`, `cultures/emar.json`, `dialogues/mycena-klymenos.json`,
+  `content/art-reviews.json` (one sealed passage), `docs/milestones/M9q-act-one-playtest-repairs.md`
+  (T15, T23, T18's G23 box), `docs/playtests/.../07-issues.md` (G36 row).
+- Verification: content:lint 0 errors, prose:lint 0, model:check 0, art:ledger 0 problems (1,247
+  beats), locale and coverage baselines regenerated, and `pnpm check` 53/53 green.
+- Notes: the rest of M9q is still open, T01 waits on the R4 decision. The new sections in `03`–`05`
+  add two more findings for the queue: the fourth arrival reads the same, and a stop cannot be left
+  after one node.
+
+## 2026-12-14 — M9q — The fourth arrival, and two rows closed
+
+- G37: the Knossos gate asks for a name the steward knows instead of what the player carries, and
+  the yard of people whose word is not enough is the first thing the scene offers. Choice ids
+  unchanged; the two UI tests that pinned the old opening line now pin the new one.
+- G14 (wording half): the map inspector now says "The card is open: Go in takes you there." once
+  a mark is chosen, instead of "Choose a mark to enter it." The first click already opens the card.
+- Closed without a repair: G35 (the Kadesh ford market has been a place with goods since M9
+  `90ed553`, and the Orontes is free water) and G38 (the owner withdrew it; three nodes is the
+  authored stop and a stop can be left from the map).
+- Files: `dialogues/knossos-arrival.json`, `content/art-reviews.json` (3 resealed rows),
+  `src/ui/App.render.test.tsx`, `src/ui/App.scene.dom.test.tsx`, M9q T22/T24/T25, `07-issues.md`,
+  `STATUS.md`, M9q T07's G14 line, `MapScreen.tsx`.
+- Verification: `pnpm check:dev` 7/7 gates, 3,437 tests, 52.7 s; `pnpm check` 53/53 green after
+  the change; content:lint, prose:lint, model:check and art:ledger clean.
+
+## 2026-12-14 — M9q — The playtest queue, worked through
+
+- Every M9q row except T01 now has a real repair: scene staging and the split wreckage endings,
+  Sibtu's same-day offer, one passage per crossing sheet with days beside Tiro's fares, a booking
+  notice that survives a resume, the market's last price and true blocker, an inn bed, "Step ashore"
+  above the cards, a five-beat prologue, regional weather, verb first presses, the archive and the
+  lesson, a single road watch, a reachable day's work at Kadesh, six art plates and an honest seal,
+  and a checkpoint tool that builds and lands in the run.
+- Closed without a repair: G35 (Kadesh market exists), G32's stealth half (no stealth encounter
+  exists) and G38 (withdrawn by the owner). T01 unchanged; T14 open on a selector decision.
+- Verification: `pnpm check:dev` 7/7, 3,455 tests; content:lint, prose:lint, model:check, price:check,
+  art:ledger (1,251 beats, 0 problems), art:ownership 331/331, stranded:audit 0 of 246,488,
+  playtest:build 44 checkpoints; locale, coverage and guard baselines regenerated.
+- Notes: the 1280 x 800 capture of the ending card at the smallest text was not taken; the dying
+  scene still uses the unsealed passenger plate until it has its own.
+
+## 2026-12-14 — M9q — The second short crossing has its own opening
+
+- Route shape gains `departureVariant`; the setting-out draw keeps the named variant, so the pool's
+  band-and-ground filter no longer gives two harbours the same scene.
+- `route.ugarit-byblos-sea` names `sea-short-b`: new event `evt.road.departure.sea-short-b` and new
+  nodes `sea-short-b` / `sea-short-b-after`, where the traveller comes aboard last and takes an oar.
+  The Cyprus crossing keeps `sea-short`.
+- Proof: `src/content/sea-departure.test.ts` (3 cases) fails if the two openings match, if a named
+  variant has no event, or if two sea routes share a scene.
+- Baselines: art ledger resealed (1,253 beats, 0 problems; two new passages against `crew-bow` and
+  `fishing-hull`), locale 3,256 keys, coverage 688 untried answers, mechanics relocked.
+- T14 and G27 now read done; T01 is the only open M9q row.

@@ -464,7 +464,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('ugarit-market.jpg'),
-    alt: 'A market lane in Ugarit: plastered mudbrick houses with deep blue and madder-red doors, reed awnings over baskets of grain, a bronze balance on a wooden table, clay jars, a dog asleep on a blue cloth and a chicken, four traders in wrapped linen, and green wooded hills and the sea at the end of the lane.',
+    alt: 'A market lane in Ugarit: reed awnings over a grain stall where a clerk weighs grain in a bronze balance, a woman in a wrapped headcloth carrying a heaped basket with a boy beside her, other traders, a laden donkey, a blue painted door, clay jars and a hen on the lane.',
   },
   'art.ugarit.palace-gate': {
     id: 'art.ugarit.palace-gate',
@@ -485,7 +485,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('ugarit-workshops.jpg'),
-    alt: 'A workshop yard at Ugarit: a potter at a hand-turned wheel, a smoking clay kiln, drying pots and stacked firewood.',
+    alt: 'A craft yard under a reed shade at Ugarit: a bare-chested potter shapes a red jar on a low wooden turntable, a woman weaves at an upright loom hung with clay weights, a barefoot boy presses flat loaves beside a domed bread oven, and stacked jars stand against a plastered wall.',
   },
 
   'art.cyprus.copper-board': {
@@ -1066,7 +1066,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('travel-fishing-hull.jpg'),
-    alt: 'The near side of a small planked rowboat seen from just above the water: two bare forearms on the oar looms, a swaddled baby asleep in a woven basket against the ribs, a fat clay jar, a loaf and a folded cloth in the stern, open sea and one low headland beyond, no heads above the gunwale.',
+    alt: 'Three bare-headed fishermen in undyed wool tunics on the deck of a planked boat: one holds a long oar with a painted eye on the loom, the others sit along the gunwale with their feet over the water, spray at the blade, a clay jar and a coil of rope on the boards, green choppy water and a low headland.',
   },
   'art.travel.child-stern': {
     id: 'art.travel.child-stern',
@@ -1633,7 +1633,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('kadesh-barracks.jpg'),
-    alt: 'The barracks yard at Kadesh at the dead hour: bare packed earth, low sleeping platforms of mudbrick with straw bedding, a rack of plain timber staves, a stone trough dry and cracked, two dogs asleep and crows on the roofs.',
+    alt: 'The muster yard at Kadesh before a flat-topped mudbrick gate tower: five Hittite spearmen in fringed tunics and cloth head-wraps, one archer drawing a composite bow, one slinger with a stone in a cord, one man with a round hide shield, and a scribe counting them on a wooden board.',
   },
   'art.hattusa.hero': {
     id: 'art.hattusa.hero',
@@ -1647,7 +1647,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('hattusa-court.jpg'),
-    alt: 'The court at Hattusa emptied at midday: a wide packed-earth yard between plain walls, a stone bench, a straw mat and two straw bales, one guard standing with his back to us in a knee-length tunic and bare head, a dog asleep in the shade.',
+    alt: 'The gate court of the Hittite capital at midday: a paved stone court between two square stone towers with arrow slits, a wide timber gate standing open on the road beyond, two guards with spears and conical helmets, a scribe seated on a stone bench writing on a tablet, a two-wheeled chariot with its horse, straw bales and a stone trough at the wall.',
   },
   'art.hattusa.palace': {
     id: 'art.hattusa.palace',
@@ -1738,7 +1738,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('knossos-palace.jpg'),
-    alt: 'A court at Knossos in the afternoon, empty: great clay jars by a storeroom door, a stone stair, drying herbs, a cat asleep on the paving, olive hills beyond the wall.',
+    alt: 'A sunlit paved court at Knossos: three great pithos jars against a cream plastered wall, a pale squared stone on a low step, a stone stair up to a thatched storeroom, two scribes seated with wooden tablets beside a count of grain and wool, two porters carrying a jar, a cat asleep on the paving and a bundle of cut herbs.',
   },
   'art.knossos.market': {
     id: 'art.knossos.market',

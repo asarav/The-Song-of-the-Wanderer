@@ -22,8 +22,9 @@ const index: ContentIndex = loadContentIndex()
 
 function state(overrides: Partial<Parameters<typeof createInitialState>[0]> = {}): GameState {
   return createInitialState({
-    // A calm day: this fixture tests booking, not the weather's sea closure.
-    seed: 'slice-services-calm',
+    // A calm day: this fixture tests booking, not the weather's sea closure. The seed was
+    // re-picked when the regions got their own spring and summer lines.
+    seed: 'slice-services-calm-4',
     location: 'dest.ugarit',
     money: 20,
     capacity: 20,

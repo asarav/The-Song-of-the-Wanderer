@@ -55,7 +55,7 @@
               }
             }
           ],
-          "next": "after-cargo",
+          "next": "after-cargo-took",
           "id": "floating-cargo-take-bale",
           "intent": "bargain",
           "outcome": "You take a bale, and the crew make room for it without being asked."
@@ -67,7 +67,7 @@
               "flag": "left.bales"
             }
           ],
-          "next": "after-cargo",
+          "next": "after-cargo-left",
           "id": "floating-cargo-leave-bales",
           "intent": "refuse",
           "outcome": "You leave the bales where they float, and the master nods once."
@@ -85,7 +85,7 @@
               "flag": "took.oar"
             }
           ],
-          "next": "after-oar",
+          "next": "after-oar-took",
           "id": "lost-oar-take-oar",
           "intent": "probe",
           "outcome": "You take the oar and read the name twice before you stow it."
@@ -97,7 +97,7 @@
               "flag": "let.oar.pass"
             }
           ],
-          "next": "after-oar",
+          "next": "after-oar-left",
           "id": "lost-oar-let-pass",
           "intent": "refuse",
           "outcome": "You let it turn away, and the name stays with you longer than the wood would."
@@ -112,30 +112,6 @@
           "text": "Go back to your place.",
           "next": null,
           "id": "wreckage-back-place-broken",
-          "intent": "reveal"
-        }
-      ]
-    },
-    "after-cargo": {
-      "text": "The bales fall behind, two by two, until the water takes them. The crew work the boat and leave you alone with it.",
-      "beatArt": ["art.travel.two-boats"],
-      "choices": [
-        {
-          "text": "Go back to your place.",
-          "next": null,
-          "id": "wreckage-back-place-cargo",
-          "intent": "reveal"
-        }
-      ]
-    },
-    "after-oar": {
-      "text": "The oar turns past the stern and is gone. The master keeps his eyes on the water and gives the crew the stroke.",
-      "beatArt": ["art.travel.fishing-hull"],
-      "choices": [
-        {
-          "text": "Go back to your place.",
-          "next": null,
-          "id": "wreckage-back-place-oar",
           "intent": "reveal"
         }
       ]
@@ -247,6 +223,58 @@
           "id": "dead-merchant-leave",
           "intent": "deflect",
           "outcome": "You go back to the boat and say nothing about the cove. The crew leave you alone."
+        }
+      ]
+    },
+    "after-cargo-took": {
+      "text": "The bale comes over the gunwale and sits between your knees, wet and heavier than it looks. The crew make room for it and say nothing about what is inside. The master marks it on his board with one stroke.",
+      "beatArt": ["art.travel.two-boats"],
+      "choices": [
+        {
+          "text": "Sit by the bale and keep it dry.",
+          "next": null,
+          "id": "wreckage-back-place-cargo-took",
+          "intent": "reveal",
+          "outcome": "You keep an arm over the bale until the boat reaches the next harbor."
+        }
+      ]
+    },
+    "after-cargo-left": {
+      "text": "The bales fall behind, two by two, until the water takes them. The crew work the boat and leave you alone with it.",
+      "beatArt": ["art.travel.two-boats"],
+      "choices": [
+        {
+          "text": "Go back to your place.",
+          "next": null,
+          "id": "wreckage-back-place-cargo-left",
+          "intent": "reveal",
+          "outcome": "You find your place at the bench and watch the water go by."
+        }
+      ]
+    },
+    "after-oar-took": {
+      "text": "The oar comes aboard blade first and the boat leans until the crew shift for it. You read the name cut into the loom twice before you stow it under the bench. The master sees you do it and says nothing.",
+      "beatArt": ["art.travel.fishing-hull"],
+      "choices": [
+        {
+          "text": "Keep the oar where you can reach it.",
+          "next": null,
+          "id": "wreckage-back-place-oar-took",
+          "intent": "reveal",
+          "outcome": "The oar stays beside your bench, and the name on it stays with you."
+        }
+      ]
+    },
+    "after-oar-left": {
+      "text": "The oar turns past the stern and is gone. The master keeps his eyes on the water and gives the crew the stroke.",
+      "beatArt": ["art.travel.fishing-hull"],
+      "choices": [
+        {
+          "text": "Go back to your place.",
+          "next": null,
+          "id": "wreckage-back-place-oar-left",
+          "intent": "reveal",
+          "outcome": "You take your seat again and the stroke goes on without you."
         }
       ]
     }

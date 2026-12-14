@@ -322,3 +322,22 @@ Feeling: caught — then let down by the answer. Learned: the sea keeps things. 
 ## What I would fix first
 
 Show the paid passage on the map and the harbour card, with the day it sails and the toll, so that coming back to the game puts the player in front of the decision they left — the Journal can stay a thread list, but the map must carry the booking.
+
+## After Kadesh: the rest of the spine, read from the content
+
+Steps 65–81 in `10-spine-after-kadesh.md` are the walk. Nadia reads time: how long a stop costs her.
+
+### Step 74a — Rhodes, the ropewalk · node `greet` (Iason)
+
+Saw: tar, hemp, a man walking a new cable, a manifest from his belt.
+What it means: another ledger, another person who checks bales.
+Cost: three nodes to a verdict. At 25 minutes a night that is most of an evening.
+Objection: **let me leave a stop after one node when I am not in the mood for a ledger.**
+Irritation: 2. Feeling: behind.
+
+### Step 81a — the curtain · node `going`
+
+Saw: the south road out of the citadel before the harbor wakes.
+What it means: I can stop here and come back to a road I already know.
+Can I stop here: yes — and that is the answer this persona was here to give.
+Feeling: satisfied enough. Want the next step: tomorrow.

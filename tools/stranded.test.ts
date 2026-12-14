@@ -117,6 +117,35 @@ describe('the reachable-state audit', () => {
     })
   })
 
+  it('keeps Kadesh survivable at one health with an empty purse and no water', async () => {
+    const index = await loadContent()
+    const state = createInitialState({
+      seed: 'strand-audit',
+      location: 'dest.kadesh',
+      health: 1,
+      money: 0,
+      day: START_DAY,
+    })
+    state.narrative.pending = null
+    state.player.water = 0
+
+    // The leg that stranded the pass: no purse, no water, one health. The ford market
+    // hires a day's labour, so the run has a legal way out without leaving the town.
+    const worked = reduce(state, { type: 'work', days: 1 }, index)
+    expect(worked.rejected).toBeUndefined()
+    expect(worked.state.player.money).toBe(3)
+
+    const watered = reduce(worked.state, { type: 'provision', supply: 'water', quantity: 1 }, index)
+    expect(watered.rejected?.reason).toBeUndefined()
+
+    // Grain costs five, so a second day of work is what buys the meal.
+    const again = reduce(watered.state, { type: 'work', days: 1 }, index)
+    expect(again.rejected?.reason).toBeUndefined()
+    const fed = reduce(again.state, { type: 'buy', item: 'good.grain', quantity: 1 }, index)
+    expect(fed.rejected?.reason).toBeUndefined()
+    expect(fed.state.player.food).toBeGreaterThan(0)
+  })
+
   it('plays the real reducer, not a copy of it', async () => {
     const index = await loadContent()
     const state = createInitialState({

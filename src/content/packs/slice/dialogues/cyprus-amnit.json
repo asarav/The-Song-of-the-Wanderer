@@ -11,10 +11,17 @@
   "entries": [
     {
       "when": {
-        "contractStatus": {
-          "contract": "contract.ugarit.escort-sibtu",
-          "status": "open"
-        }
+        "all": [
+          {
+            "contractStatus": {
+              "contract": "contract.ugarit.escort-sibtu",
+              "status": "open"
+            }
+          },
+          {
+            "characterAlive": "char.ugarit.sibtu"
+          }
+        ]
       },
       "node": "sibtu-ashore"
     },
@@ -301,12 +308,6 @@
         {
           "text": "She is ashore. Ask for the escort pay.",
           "effects": [
-            {
-              "moveCharacter": {
-                "character": "char.ugarit.sibtu",
-                "to": "dest.cyprus"
-              }
-            },
             {
               "completeContract": {
                 "contract": "contract.ugarit.escort-sibtu"

@@ -99,7 +99,7 @@
         {
           "id": "let-the-road-run",
           "intent": "reveal",
-          "text": "Let the road run on.",
+          "text": "Walk on with the bag.",
           "next": null,
           "outcome": "The bag goes under the bench, and the road takes the rest of the day.",
           "effects": [

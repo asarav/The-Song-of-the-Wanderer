@@ -182,6 +182,78 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.byblos.abiram.meet",
+      "node": "escort-teshub-lost/leave-the-officer-search",
+      "message": "answer \"leave-the-officer-search\" at node \"escort-teshub-lost\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "escort-teshub-lost/take-the-officer-search",
+      "message": "answer \"take-the-officer-search\" at node \"escort-teshub-lost\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "escort-teshub-why/leave-the-officer",
+      "message": "answer \"leave-the-officer\" at node \"escort-teshub-why\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "escort-teshub-why/take-the-teshub-escort-anyway",
+      "message": "answer \"take-the-teshub-escort-anyway\" at node \"escort-teshub-why\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "escort-teshub/ask-why-the-officer",
+      "message": "answer \"ask-why-the-officer\" at node \"escort-teshub\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "escort-teshub/refuse-the-teshub-escort",
+      "message": "answer \"refuse-the-teshub-escort\" at node \"escort-teshub\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "escort-teshub/take-the-lost-officer",
+      "message": "answer \"take-the-lost-officer\" at node \"escort-teshub\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "escort-teshub/take-the-teshub-escort",
+      "message": "answer \"take-the-teshub-escort\" at node \"escort-teshub\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
       "node": "left-tally/say-you-do-not-carry-lies",
       "message": "answer \"say-you-do-not-carry-lies\" at node \"left-tally\" is never chosen by a scenario",
       "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
@@ -213,6 +285,15 @@
       "message": "answer \"swear-not-to-read-it\" at node \"letter\" is never chosen by a scenario",
       "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
       "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "offer/ask-about-the-officer",
+      "message": "answer \"ask-about-the-officer\" at node \"offer\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -294,6 +375,15 @@
       "message": "answer \"ask-about-the-brother\" at node \"yard\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.abiram.meet",
+      "node": "yard/ask-about-the-officer",
+      "message": "answer \"ask-about-the-officer\" at node \"yard\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -460,6 +550,24 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "nebet-home/ask-what-the-copy-says",
+      "message": "answer \"ask-what-the-copy-says\" at node \"nebet-home\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.byblos.nebet",
+      "node": "nebet-home/count-the-nebet-escort",
+      "message": "answer \"count-the-nebet-escort\" at node \"nebet-home\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.carchemish.tiwata.landing",
       "node": "far-bank/leave-the-bank",
       "message": "answer \"leave-the-bank\" at node \"far-bank\" is never chosen by a scenario",
@@ -528,6 +636,24 @@
       "message": "answer \"leave-the-bank\" at node \"queue\" is never chosen by a scenario",
       "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
       "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "tiwata-home/ask-about-the-toll",
+      "message": "answer \"ask-about-the-toll\" at node \"tiwata-home\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tiwata.landing",
+      "node": "tiwata-home/count-the-pilot-escort",
+      "message": "answer \"count-the-pilot-escort\" at node \"tiwata-home\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -1442,6 +1568,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.cyprus.kinyras.meeting",
+      "node": "offer/buy-at-nine",
+      "message": "answer \"buy-at-nine\" at node \"offer\" is never chosen by a scenario",
+      "reason": "M9q repairs change choice texts and split the wreckage endings into four answers; new ids: wreckage-back-place-*-took/left, need-offer-now, take-the-bundle-now, buy-at-nine.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.kinyras.meeting",
       "node": "share-done/ask-when-the-cargo-sails",
       "message": "answer \"ask-when-the-cargo-sails\" at node \"share-done\" is never chosen by a scenario",
       "reason": "The Kinyras answer arrived with the meeting rewrite; no scenario answers it yet, and it is reachable from share-done.",
@@ -2216,6 +2351,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.kadesh.ahat-milku",
+      "node": "close/ask-who-waits-by-the-ford",
+      "message": "answer \"ask-who-waits-by-the-ford\" at node \"close\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
       "node": "close/go-on",
       "message": "answer \"go-on\" at node \"close\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -2225,10 +2369,91 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.kadesh.ahat-milku",
+      "node": "escort-tiwata-lost/leave-the-pilot-search",
+      "message": "answer \"leave-the-pilot-search\" at node \"escort-tiwata-lost\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "escort-tiwata-lost/take-the-pilot-search",
+      "message": "answer \"take-the-pilot-search\" at node \"escort-tiwata-lost\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "escort-tiwata-why/leave-the-pilot",
+      "message": "answer \"leave-the-pilot\" at node \"escort-tiwata-why\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "escort-tiwata-why/take-the-tiwata-escort-anyway",
+      "message": "answer \"take-the-tiwata-escort-anyway\" at node \"escort-tiwata-why\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "escort-tiwata/ask-why-the-pilot",
+      "message": "answer \"ask-why-the-pilot\" at node \"escort-tiwata\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "escort-tiwata/refuse-the-tiwata-escort",
+      "message": "answer \"refuse-the-tiwata-escort\" at node \"escort-tiwata\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "escort-tiwata/take-the-lost-pilot",
+      "message": "answer \"take-the-lost-pilot\" at node \"escort-tiwata\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "escort-tiwata/take-the-tiwata-escort",
+      "message": "answer \"take-the-tiwata-escort\" at node \"escort-tiwata\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
       "node": "greet/ask-what-is-wrong",
       "message": "answer \"ask-what-is-wrong\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.ahat-milku",
+      "node": "greet/ask-who-waits-by-the-ford",
+      "message": "answer \"ask-who-waits-by-the-ford\" at node \"greet\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -2400,6 +2625,24 @@
       "message": "answer \"go-to-the-jar\" at node \"sworn\" is never chosen by a scenario",
       "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
       "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "teshub-home/ask-what-the-count-says",
+      "message": "answer \"ask-what-the-count-says\" at node \"teshub-home\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.kadesh.teshub-milku.meet",
+      "node": "teshub-home/count-the-officer-escort",
+      "message": "answer \"count-the-officer-escort\" at node \"teshub-home\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -2684,6 +2927,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.mycena.klymenos",
+      "node": "account/ask-whose-name",
+      "message": "answer \"ask-whose-name\" at node \"account\" is never chosen by a scenario",
+      "reason": "The blank-tag question in Mycenae and the playtest repairs add new answers to the choice-coverage baseline.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
       "node": "account/leave-it",
       "message": "answer \"leave-it\" at node \"account\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
@@ -2706,6 +2958,24 @@
       "message": "answer \"take-the-count\" at node \"account\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "blank-tag/ask-what-a-tag-costs",
+      "message": "answer \"ask-what-a-tag-costs\" at node \"blank-tag\" is never chosen by a scenario",
+      "reason": "The blank-tag question in Mycenae and the playtest repairs add new answers to the choice-coverage baseline.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.mycena.klymenos",
+      "node": "blank-tag/leave-the-blank-tag",
+      "message": "answer \"leave-the-blank-tag\" at node \"blank-tag\" is never chosen by a scenario",
+      "reason": "The blank-tag question in Mycenae and the playtest repairs add new answers to the choice-coverage baseline.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -3417,6 +3687,33 @@
       "message": "answer \"departure-sea-short-hold-rope\" at node \"sea-short-after\" is never chosen by a scenario",
       "reason": "the setting-out beat opens every crossing: its four scenes are new and no checked-in scenario answers them yet",
       "reviewBy": "2027-06-09"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "sea-short-b-after/departure-sea-short-b-learn-word",
+      "message": "answer \"departure-sea-short-b-learn-word\" at node \"sea-short-b-after\" is never chosen by a scenario",
+      "reason": "The second short sea crossing adds three answers (sea-short-b and its after node).",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "sea-short-b/departure-sea-short-b-ask-cargo",
+      "message": "answer \"departure-sea-short-b-ask-cargo\" at node \"sea-short-b\" is never chosen by a scenario",
+      "reason": "The second short sea crossing adds three answers (sea-short-b and its after node).",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.departure",
+      "node": "sea-short-b/departure-sea-short-b-take-oar",
+      "message": "answer \"departure-sea-short-b-take-oar\" at node \"sea-short-b\" is never chosen by a scenario",
+      "reason": "The second short sea crossing adds three answers (sea-short-b and its after node).",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -4304,19 +4601,37 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.wreckage",
-      "node": "after-cargo/wreckage-back-place-cargo",
-      "message": "answer \"wreckage-back-place-cargo\" at node \"after-cargo\" is never chosen by a scenario",
-      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
-      "reviewBy": "2027-06-06"
+      "node": "after-cargo-left/wreckage-back-place-cargo-left",
+      "message": "answer \"wreckage-back-place-cargo-left\" at node \"after-cargo-left\" is never chosen by a scenario",
+      "reason": "M9q repairs change choice texts and split the wreckage endings into four answers; new ids: wreckage-back-place-*-took/left, need-offer-now, take-the-bundle-now, buy-at-nine.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.wreckage",
-      "node": "after-oar/wreckage-back-place-oar",
-      "message": "answer \"wreckage-back-place-oar\" at node \"after-oar\" is never chosen by a scenario",
-      "reason": "Split closings belong to variants the seeded deck draws; the checked-in scenarios visit one variant each.",
-      "reviewBy": "2027-06-06"
+      "node": "after-cargo-took/wreckage-back-place-cargo-took",
+      "message": "answer \"wreckage-back-place-cargo-took\" at node \"after-cargo-took\" is never chosen by a scenario",
+      "reason": "M9q repairs change choice texts and split the wreckage endings into four answers; new ids: wreckage-back-place-*-took/left, need-offer-now, take-the-bundle-now, buy-at-nine.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "after-oar-left/wreckage-back-place-oar-left",
+      "message": "answer \"wreckage-back-place-oar-left\" at node \"after-oar-left\" is never chosen by a scenario",
+      "reason": "M9q repairs change choice texts and split the wreckage endings into four answers; new ids: wreckage-back-place-*-took/left, need-offer-now, take-the-bundle-now, buy-at-nine.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.wreckage",
+      "node": "after-oar-took/wreckage-back-place-oar-took",
+      "message": "answer \"wreckage-back-place-oar-took\" at node \"after-oar-took\" is never chosen by a scenario",
+      "reason": "M9q repairs change choice texts and split the wreckage endings into four answers; new ids: wreckage-back-place-*-took/left, need-offer-now, take-the-bundle-now, buy-at-nine.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -4475,6 +4790,24 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.amnit.meeting",
+      "node": "again-harbour/ask-about-the-coast-road",
+      "message": "answer \"ask-about-the-coast-road\" at node \"again-harbour\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "again/ask-about-the-coast-road",
+      "message": "answer \"ask-about-the-coast-road\" at node \"again\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
       "node": "board-due/not-yet-board",
       "message": "answer \"not-yet-board\" at node \"board-due\" is never chosen by a scenario",
       "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
@@ -4488,6 +4821,78 @@
       "message": "answer \"weigh-the-morning\" at node \"board-due\" is never chosen by a scenario",
       "reason": "Act I audit added authored follow-through choices: Ada and Amnit promise-due mornings, Shaggar's credit counsel and repayment, Shipti's brother meeting, Belessunu's feast-measure handover, and Sibtu's roof work. Their parent promise or contract paths are authored and the remaining answer branches are kept for player expression rather than a one-scene fixture.",
       "reviewBy": "2027-06-04"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-nebet-lost/leave-the-search",
+      "message": "answer \"leave-the-search\" at node \"escort-nebet-lost\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-nebet-lost/take-the-search",
+      "message": "answer \"take-the-search\" at node \"escort-nebet-lost\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-nebet-why/leave-the-nebet-escort",
+      "message": "answer \"leave-the-nebet-escort\" at node \"escort-nebet-why\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-nebet-why/take-the-nebet-escort-anyway",
+      "message": "answer \"take-the-nebet-escort-anyway\" at node \"escort-nebet-why\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-nebet/ask-why-a-clerk",
+      "message": "answer \"ask-why-a-clerk\" at node \"escort-nebet\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-nebet/refuse-the-nebet-escort",
+      "message": "answer \"refuse-the-nebet-escort\" at node \"escort-nebet\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-nebet/take-the-lost-nebet",
+      "message": "answer \"take-the-lost-nebet\" at node \"escort-nebet\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.amnit.meeting",
+      "node": "escort-nebet/take-the-nebet-escort",
+      "message": "answer \"take-the-nebet-escort\" at node \"escort-nebet\" is never chosen by a scenario",
+      "reason": "The three repeatable land escorts add twelve new nodes and their answers; the shipped scenarios walk the escorts from offer to payment and loss in slice-escort-land.test.ts, not in the choice-coverage scenarios.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -5698,6 +6103,24 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.ask",
+      "node": "need-now/take-the-bundle-now",
+      "message": "answer \"take-the-bundle-now\" at node \"need-now\" is never chosen by a scenario",
+      "reason": "M9q repairs change choice texts and split the wreckage endings into four answers; new ids: wreckage-back-place-*-took/left, need-offer-now, take-the-bundle-now, buy-at-nine.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.sibtu.ask",
+      "node": "need/need-offer-now",
+      "message": "answer \"need-offer-now\" at node \"need\" is never chosen by a scenario",
+      "reason": "M9q repairs change choice texts and split the wreckage endings into four answers; new ids: wreckage-back-place-*-took/left, need-offer-now, take-the-bundle-now, buy-at-nine.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.ugarit.sibtu.settled",
       "node": "after/ask-what-the-neighbour-is-owed",
       "message": "answer \"ask-what-the-neighbour-is-owed\" at node \"after\" is never chosen by a scenario",
@@ -6143,14 +6566,6 @@
       "tool": "coverage",
       "rule": "character",
       "entity": "char.mycena.iphigenia",
-      "message": "has no fears",
-      "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
-      "reviewBy": "2027-05-30"
-    },
-    {
-      "tool": "coverage",
-      "rule": "character",
-      "entity": "char.mycena.iphigenia",
       "message": "has no wants",
       "reason": "M9 local walk-on characters are intentional scene texture: they have a role, home and appearance but no wants, fears or dialogue graph, because their scenes are carried by the destination activities and recurring cast.",
       "reviewBy": "2027-05-30"
@@ -6327,9 +6742,9 @@
       "tool": "coverage",
       "rule": "character",
       "entity": "char.ugarit.amnit",
-      "message": "is referenced 22 times",
-      "reason": "the epilogue power spends Amnit's trust, so the character is referenced once more through authored power content",
-      "reviewBy": "2027-06-04"
+      "message": "is referenced 23 times",
+      "reason": "The Klymenos blank-tag answer adds a reference to two fixed counts; the earlier Sibtu and Amnit exceptions are gone with the escort offer moved to the returning visit.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage",

@@ -508,6 +508,22 @@
           "next": null,
           "id": "another-time",
           "intent": "deflect"
+        },
+        {
+          "id": "ask-about-the-coast-road",
+          "intent": "probe",
+          "text": "Is anyone waiting on the coast road?",
+          "next": "escort-nebet",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.ugarit.escort-nebet",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "No one is waiting on the coast road."
         }
       ]
     },
@@ -601,6 +617,22 @@
           "next": null,
           "id": "then-i-will-not",
           "intent": "reveal"
+        },
+        {
+          "id": "ask-about-the-coast-road",
+          "intent": "probe",
+          "text": "Is anyone waiting on the coast road?",
+          "next": "escort-nebet",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.ugarit.escort-nebet",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "No one is waiting on the coast road."
         }
       ]
     },
@@ -804,15 +836,27 @@
         {
           "text": "Will the house pay to see her to Cyprus?",
           "conditions": {
-            "any": [
+            "all": [
               {
-                "hasJournalEntry": "journal.slice.sibtu-cloth-settled"
+                "any": [
+                  {
+                    "hasJournalEntry": "journal.slice.sibtu-cloth-settled"
+                  },
+                  {
+                    "hasJournalEntry": "journal.slice.sibtu-cloth-kept"
+                  }
+                ]
               },
               {
-                "hasJournalEntry": "journal.slice.sibtu-cloth-kept"
+                "not": {
+                  "contractStatus": {
+                    "contract": "contract.ugarit.escort-sibtu"
+                  }
+                }
               }
             ]
           },
+          "hiddenWhenUnavailable": true,
           "next": "escort-sibtu",
           "id": "ask-about-the-crossing",
           "unavailableNote": "You have not yet settled Sibtu's cloth with her.",
@@ -878,6 +922,123 @@
           "id": "leave-the-crossing",
           "intent": "deflect",
           "outcome": "She puts the tally away and turns to the next seller."
+        }
+      ]
+    },
+    "escort-nebet": {
+      "beatArt": ["art.ugarit.amnit"],
+      "text": "\"The temple clerk must be home before the audit reads the tally,\" Amnit says. \"Nebet keeps the second tally at Byblos, and she came up to have it copied. Nine days on the coast road. Fourteen shekels, and four of them back to me if she is not at her own door.\"",
+      "choices": [
+        {
+          "id": "take-the-nebet-escort",
+          "intent": "help",
+          "text": "I will see her to Byblos.",
+          "next": null,
+          "outcome": "Amnit writes the terms in the margin of her own board and turns it so you can see them.",
+          "conditions": {
+            "characterAlive": "char.byblos.nebet"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "She is lost on the coast road.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ]
+        },
+        {
+          "id": "take-the-lost-nebet",
+          "intent": "help",
+          "text": "She is lost, not late. I will look for her.",
+          "next": "escort-nebet-lost",
+          "conditions": {
+            "not": {
+              "characterAlive": "char.byblos.nebet"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ],
+          "outcome": "Amnit marks the day and the forfeit, and says nothing about the road."
+        },
+        {
+          "id": "ask-why-a-clerk",
+          "intent": "probe",
+          "text": "Why will the temple not send a man?",
+          "next": "escort-nebet-why"
+        },
+        {
+          "id": "refuse-the-nebet-escort",
+          "intent": "deflect",
+          "text": "Not this road.",
+          "next": null,
+          "outcome": "She turns the board face down. \"Then she waits with the tablets.\""
+        }
+      ]
+    },
+    "escort-nebet-why": {
+      "beatArt": ["art.ugarit.amnit"],
+      "text": "\"A man with a box of tablets is a man somebody wants to read,\" she says. \"A clerk with a box of tablets is only a clerk. The road watches what it can price.\" She sets a weight on the scale and lets the beam settle. \"She has made the trip four times. The fourth is the one the audit is waiting for.\"",
+      "choices": [
+        {
+          "id": "take-the-nebet-escort-anyway",
+          "intent": "help",
+          "text": "Then I will bring her home.",
+          "next": null,
+          "outcome": "Amnit marks the tally, and the forfeit under it, without hurrying.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ],
+          "conditions": {
+            "characterAlive": "char.byblos.nebet"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "She is lost on the coast road."
+        },
+        {
+          "id": "leave-the-nebet-escort",
+          "intent": "deflect",
+          "text": "That is the temple's work.",
+          "next": null,
+          "outcome": "She puts the board away and turns to the next seller."
+        }
+      ]
+    },
+    "escort-nebet-lost": {
+      "beatArt": ["art.ugarit.market"],
+      "text": "\"No word since the last road,\" Amnit says. \"The temple has stopped asking, which is how a temple grieves. If you find her, the terms stand. Fourteen shekels and the same four back.\"",
+      "choices": [
+        {
+          "id": "take-the-search",
+          "intent": "help",
+          "text": "I will find her and bring her home.",
+          "next": null,
+          "outcome": "She writes the day beside the name and gives the board a push toward you.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.ugarit.escort-nebet"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-the-search",
+          "intent": "deflect",
+          "text": "I have no road for that.",
+          "next": null,
+          "outcome": "She lifts the board away. \"Then she is the road's.\""
         }
       ]
     }

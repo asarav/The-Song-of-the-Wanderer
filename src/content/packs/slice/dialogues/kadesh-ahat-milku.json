@@ -33,6 +33,22 @@
           "intent": "deflect",
           "text": "Say you are only crossing.",
           "next": "close"
+        },
+        {
+          "id": "ask-who-waits-by-the-ford",
+          "intent": "probe",
+          "text": "Who is that by the ford?",
+          "next": "escort-tiwata",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.kadesh.escort-tiwata",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "No pilot is waiting at the ford."
         }
       ]
     },
@@ -226,9 +242,142 @@
           "intent": "reveal",
           "text": "Go on.",
           "next": null
+        },
+        {
+          "id": "ask-who-waits-by-the-ford",
+          "intent": "probe",
+          "text": "Who is that by the ford?",
+          "next": "escort-tiwata",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.kadesh.escort-tiwata",
+                "status": "open"
+              }
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "No pilot is waiting at the ford."
         }
       ],
       "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"]
+    },
+    "escort-tiwata": {
+      "beatArt": ["art.kadesh.ford"],
+      "text": "A woman waits by the stones with a raft pole across her shoulders. \"Tiwata,\" Ahat-milku says. \"She pilots the Carchemish crossing and she came up to argue the toll. Thirty days by the Hattusa road. Twenty-eight shekels, six back to me if she is not on her own bank.\"",
+      "choices": [
+        {
+          "id": "take-the-tiwata-escort",
+          "intent": "help",
+          "text": "I will see her home.",
+          "next": null,
+          "outcome": "Ahat-milku marks the tally on the flat stone and weights it with a pebble.",
+          "conditions": {
+            "characterAlive": "char.carchemish.tiwata"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "She is lost on the north road.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ]
+        },
+        {
+          "id": "take-the-lost-pilot",
+          "intent": "help",
+          "text": "She never came back. I will find her.",
+          "next": "escort-tiwata-lost",
+          "conditions": {
+            "not": {
+              "characterAlive": "char.carchemish.tiwata"
+            }
+          },
+          "hiddenWhenUnavailable": true,
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ],
+          "outcome": "She wipes the jar rim and writes the day under the name."
+        },
+        {
+          "id": "ask-why-the-pilot",
+          "intent": "probe",
+          "text": "Why does the ford care about a raft?",
+          "next": "escort-tiwata-why"
+        },
+        {
+          "id": "refuse-the-tiwata-escort",
+          "intent": "deflect",
+          "text": "She can find her own road.",
+          "next": null,
+          "outcome": "Ahat-milku lifts the jar to her shoulder. \"Then the toll is argued without her.\""
+        }
+      ]
+    },
+    "escort-tiwata-why": {
+      "beatArt": ["art.kadesh.ford-low"],
+      "text": "\"Because the toll is hers and the argument is not finished,\" she says. \"A pilot who stays up here loses the raft. A pilot who goes home loses the argument. She will go home either way. The road decides which one she is when she gets there.\"",
+      "choices": [
+        {
+          "id": "take-the-tiwata-escort-anyway",
+          "intent": "help",
+          "text": "Then I will put her on her bank.",
+          "next": null,
+          "outcome": "She nods once and turns back to the water.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ],
+          "conditions": {
+            "characterAlive": "char.carchemish.tiwata"
+          },
+          "hiddenWhenUnavailable": true,
+          "unavailableNote": "She is lost on the north road."
+        },
+        {
+          "id": "leave-the-pilot",
+          "intent": "deflect",
+          "text": "Let the river settle it.",
+          "next": null,
+          "outcome": "She pours for the next man in the line."
+        }
+      ]
+    },
+    "escort-tiwata-lost": {
+      "beatArt": ["art.kadesh.ford"],
+      "text": "\"No word from the north road,\" Ahat-milku says. \"The raft is still tied and the toll is still argued.\" She wipes the jar rim. \"Find her and the terms stand. Twenty, six back to me.\"",
+      "choices": [
+        {
+          "id": "take-the-pilot-search",
+          "intent": "help",
+          "text": "I will find her and put her on her bank.",
+          "next": null,
+          "outcome": "She writes the day on the flat stone and sets the pebble on it.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.kadesh.escort-tiwata"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-the-pilot-search",
+          "intent": "deflect",
+          "text": "The road has her.",
+          "next": null,
+          "outcome": "She lifts the jar. \"The road has a lot of people.\""
+        }
+      ]
     }
   },
   "provenance": {

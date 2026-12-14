@@ -58,6 +58,8 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
   const index = useGameStore((s) => s.index)
   const placeId = useGameStore((s) => s.placeId)
   const timePassed = useGameStore((s) => s.timePassed)
+  // The Act I ending card is a card, not a toast: nothing may sit over it (G2).
+  const actCardDismissed = useGameStore((s) => s.actCardDismissed)
 
   // Comfort: the name tone applies from the first screen, not only once Settings is opened.
   useEffect(() => {
@@ -154,6 +156,7 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
   const atNight = Boolean(
     pending?.event && destination?.night?.events.some((entry) => entry.event === pending.event),
   )
+  const actCardOpen = Boolean(state.player.flags['act1.curtain']) && !actCardDismissed
   const backdrop = backdropFor({
     screen,
     placeArtId: atNight ? (nightArtId ?? placeArtId) : placeArtId,
@@ -171,8 +174,9 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
   return (
     <div className={screen === 'scene' ? 'game game-scene' : 'game game-atlas'}>
       <Backdrop art={backdrop} />
+      {/* The first tab stop, and the only one before the rail: it says what it skips to. */}
       <a className="skip-link" href="#main">
-        Skip to the story
+        Skip to the main screen
       </a>
       <Sidebar timePassed={timePassed}>
         <AudioPlayer
@@ -209,8 +213,8 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
           </DedicatedScreen>
         ) : null}
       </main>
-      <Feedback />
-      <DayNote change={timePassed} />
+      {actCardOpen ? null : <Feedback />}
+      {actCardOpen ? null : <DayNote change={timePassed} />}
     </div>
   )
 }

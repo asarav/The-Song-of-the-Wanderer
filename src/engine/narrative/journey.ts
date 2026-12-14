@@ -123,6 +123,9 @@ export function generateSlots(
   const departureDeck = [...ctx.index.events.values()]
     .filter((event) => event.archetype === DEPARTURE_ARCHETYPE)
     .filter((event) => event.tags?.includes(band) ?? false)
+    // A route that names its setting-out beat keeps it. The pool knows the band and the
+    // ground, not the harbour, so two short crossings drew the same opening (M9q-T14).
+    .filter((event) => !route.departureVariant || event.variant === route.departureVariant)
     .filter((event) => !event.ground || event.ground.some((kind) => grounds.includes(kind)))
     .filter((event) => isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index, route.id))
     .sort((a, b) => a.id.localeCompare(b.id))

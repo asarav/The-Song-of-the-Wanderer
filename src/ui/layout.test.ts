@@ -51,6 +51,15 @@ describe('viewport layout', () => {
     expect(block('.stage-scene .scene > .story')).toContain('overflow-y: auto')
   })
 
+  it('keeps the skip link off the picture until a keyboard reaches it', () => {
+    // G21: the link is the first tab stop, not a label on the play surface.
+    const link = block('.skip-link')
+    expect(link).toContain('position: absolute')
+    expect(link).toMatch(/top: -\d/)
+    const focused = block('.skip-link:focus')
+    expect(focused).toMatch(/top: \d/)
+  })
+
   it('lets the picture fill its column and leaves the ratio to the image', () => {
     const plate = block('.art-plate')
     expect(plate).toContain('width: 100%')

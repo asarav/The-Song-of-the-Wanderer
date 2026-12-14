@@ -1,47 +1,7 @@
 [
   {
-    "place": "dlg.ugarit.hannu.gate:greet",
-    "reason": "Hannu quotes the harbor tax; the payment happens at the arrival ledger, not this conversation."
-  },
-  {
-    "place": "dlg.ugarit.arrival:ledger",
-    "reason": "The three shekels were paid on the gate choice that led here; this node records the tax."
-  },
-  {
-    "place": "dlg.ugarit.sibtu.ask:settled",
-    "reason": "The five shekels were paid on the choice that led here; this node narrates the counting."
-  },
-  {
-    "place": "dlg.ugarit.sibtu.ask:after-cloth-kept",
-    "reason": "The five shekels were deliberately not paid on the choice that led here."
-  },
-  {
-    "place": "dlg.ugarit.gate-queue:preparing",
-    "reason": "The deferral names the existing two-shekel gate fee as one possible preparation; no payment is made in this node."
-  },
-  {
-    "place": "dlg.ugarit.amnit.meeting:grain-share-deferred",
-    "reason": "The deferral repeats the three-shekel stake Amnit named on the offer node; no payment is made here."
-  },
-  {
-    "place": "dlg.ugarit.ilu-habdu:rail-wage",
-    "reason": "The guide states the wage he is owed; payment happens at the checkpoint rail."
-  },
-  {
-    "place": "dlg.ugarit.ilu-habdu:advice-wage",
-    "reason": "The guide repeats the wage in counsel; advice may not move money."
-  },
-  {
-    "place": "dlg.ugarit.amnit.meeting:escort-sibtu",
-    "reason": "The house states the contract reward; the silver moves when the contract completes in Cyprus."
-  },
-  {
     "place": "dlg.cyprus.amnit:sibtu-ashore-paid",
     "reason": "The escort contract pays its authored twenty shekels through completeContract."
-  },
-  {
-    "place": "dlg.ugarit.hannu.gate:letter-shipti",
-    "reason": "The palace states the contract reward; the silver moves when Shipti takes the letter."
   },
   {
     "place": "dlg.emar.shaggar-abu.market:advice-credit",
@@ -50,5 +10,53 @@
   {
     "place": "dlg.kadesh.ahat-milku:close",
     "reason": "The six shekels are the authored restitution escape; payHonorEscape moves the silver when the honorGate effect runs, so no money atom is written on the node."
+  },
+  {
+    "place": "dlg.kadesh.ahat-milku:escort-tiwata",
+    "reason": "The twenty shekels are the escort wage, signed on the accept answer and paid by the contract engine at Carchemish, not moved by this offer node."
+  },
+  {
+    "place": "dlg.ugarit.amnit.meeting:escort-sibtu",
+    "reason": "The house states the contract reward; the silver moves when the contract completes in Cyprus."
+  },
+  {
+    "place": "dlg.ugarit.amnit.meeting:grain-share-deferred",
+    "reason": "The deferral repeats the three-shekel stake Amnit named on the offer node; no payment is made here."
+  },
+  {
+    "place": "dlg.ugarit.arrival:ledger",
+    "reason": "The three shekels were paid on the gate choice that led here; this node records the tax."
+  },
+  {
+    "place": "dlg.ugarit.gate-queue:preparing",
+    "reason": "The deferral names the existing two-shekel gate fee as one possible preparation; no payment is made in this node."
+  },
+  {
+    "place": "dlg.ugarit.hannu.gate:greet",
+    "reason": "Hannu quotes the harbor tax; the payment happens at the arrival ledger, not this conversation."
+  },
+  {
+    "place": "dlg.ugarit.hannu.gate:letter-shipti",
+    "reason": "The palace states the contract reward; the silver moves when Shipti takes the letter."
+  },
+  {
+    "place": "dlg.ugarit.ilu-habdu:advice-wage",
+    "reason": "The guide repeats the wage in counsel; advice may not move money."
+  },
+  {
+    "place": "dlg.ugarit.ilu-habdu:rail-wage",
+    "reason": "The guide states the wage he is owed; payment happens at the checkpoint rail."
+  },
+  {
+    "place": "dlg.ugarit.sibtu.ask:after-cloth-kept",
+    "reason": "The five shekels were deliberately not paid on the choice that led here."
+  },
+  {
+    "place": "dlg.ugarit.sibtu.ask:settled",
+    "reason": "The five shekels were paid on the choice that led here; this node narrates the counting."
+  },
+  {
+    "place": "dlg.ugarit.tiro.passage:price",
+    "reason": "Tiro quotes both fares and both crossings; the player pays when booking the passage, not in this scene."
   }
 ]

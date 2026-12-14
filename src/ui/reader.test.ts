@@ -23,7 +23,9 @@ describe('paced reader layout', () => {
     // own ratio, so a wider screen draws a larger picture and a long portrait scrolls
     // inside the reading column rather than growing the page.
     expect(css).toContain('.art-plate { display: block; width: 100%; height: auto;')
-    expect(css).toContain('.art-plate-place, .art-plate-portrait, .art-plate-good { width: 100%; }')
+    expect(css).toMatch(/\.art-plate-place,\s*\.art-plate-good\s*\{\s*width: 100%;/)
+    // A portrait keeps its own ratio instead of filling the reading column (G19).
+    expect(css).toMatch(/\.art-plate-portrait\s*\{\s*width: auto;/)
     expect(css).not.toContain('max-height: 14rem;')
     expect(css).not.toContain('.beat-art img {')
     expect(css).not.toContain('.passage-art img {')

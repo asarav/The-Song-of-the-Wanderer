@@ -51,6 +51,47 @@ export function Roads({ onClose }: { onClose: () => void }) {
   const onWater = lastLeg === 'coast' || lastLeg === 'open-water'
   const boardLabel = focused?.kind === 'sea' || onWater ? 'Board the boat' : 'Join the caravan'
 
+  // Every way a route can be taken, as the pair of its own terms. The board must quote a
+  // day and a fare from the same way, or say a range and the range beside it (G7).
+  const termsOf = (route: (typeof routes)[number]) => {
+    const offered = route.services.filter((service) => service.available && !service.cancelled)
+    const services = offered.length > 0 ? offered : route.services
+    const authored = index.routes.get(route.id)
+    const pairs: { days: number; fare: number }[] = []
+    for (const mode of route.ownModes) {
+      if (cargoWeight(state, index) > mode.capacity) continue
+      const days = authored ? plannedDays(state, authored, mode) : mode.days
+      pairs.push({ days, fare: journeyFare(state, mode) })
+    }
+    for (const service of services) {
+      const mode = authored?.modes.find((entry) => entry.id === service.mode)
+      const days = authored && mode ? plannedDays(state, authored, mode) : route.days
+      if (Number.isFinite(days)) pairs.push({ days, fare: service.fare })
+    }
+    if (pairs.length === 0) return null
+    const days = pairs.map((pair) => pair.days)
+    const fares = pairs.map((pair) => pair.fare)
+    return {
+      daysMin: Math.min(...days),
+      daysMax: Math.max(...days),
+      fareMin: Math.min(...fares),
+      fareMax: Math.max(...fares),
+      ownPace: route.ownModes.some((mode) => mode.id === 'mode.own-pace'),
+    }
+  }
+  const termsWords = (route: (typeof routes)[number]): string => {
+    const terms = termsOf(route)
+    if (!terms) return 'Scheduled'
+    const days =
+      terms.daysMin === terms.daysMax
+        ? `${terms.daysMin} ${terms.daysMin === 1 ? 'day' : 'days'}`
+        : `${terms.daysMin}–${terms.daysMax} days`
+    const fare =
+      terms.fareMin === terms.fareMax
+        ? `${shekels(terms.fareMin)} a place`
+        : `fares ${shekels(terms.fareMin)}–${shekels(terms.fareMax)}`
+    return `${days} · ${fare}`
+  }
   const cheapestFare = (route: (typeof routes)[number]) => {
     const offered = route.services.filter((service) => service.available && !service.cancelled)
     const services = offered.length > 0 ? offered : route.services
@@ -98,8 +139,9 @@ export function Roads({ onClose }: { onClose: () => void }) {
           <div className="route-head-main">
             <h2 id="roads-title">Roads you know</h2>
             <p className="empty">
-              You know of no crossings yet. Ask a shipmaster, a gate clerk or a traveler where the
-              roads go.
+              {state.knowledge.knownRoutes.length > 0
+                ? 'You know crossings, but none of them from here. Open the map: it draws the roads you know.'
+                : 'You know of no crossings yet. Ask a shipmaster, a gate clerk or a traveler where the roads go.'}
             </p>
           </div>
           <button
@@ -142,7 +184,6 @@ export function Roads({ onClose }: { onClose: () => void }) {
         {hereRoutes.length > 0 ? (
           <ul className="road-board" aria-label={`Roads from ${here}`}>
             {hereRoutes.map((route) => {
-              const { days, fare, ownPace } = headlineFor(route)
               return (
                 <li key={route.id}>
                   <button
@@ -153,18 +194,7 @@ export function Roads({ onClose }: { onClose: () => void }) {
                     <strong>{route.toName}</strong>
                     <span className="road-board-route">{route.name}</span>
                     <span className="road-board-terms">
-                      {route.usable ? (
-                        <>
-                          {days !== null
-                            ? `${days} ${days === 1 ? 'day' : 'days'} ${
-                                ownPace ? 'at your own pace' : 'fastest'
-                              }`
-                            : 'Scheduled'}
-                          {fareWords(fare)}
-                        </>
-                      ) : (
-                        'Closed'
-                      )}
+                      {route.usable ? termsWords(route) : 'Closed'}
                     </span>
                   </button>
                 </li>
@@ -276,7 +306,7 @@ export function Roads({ onClose }: { onClose: () => void }) {
       days: String(days),
       fare: shekels(fare),
       hold: `${mode.capacity} minas`,
-      condition: `Health ${exertion} · Food/Water ${supplies.food}/${supplies.water} · risk ${riskText(hazard)}`,
+      condition: `Health ${exertion} costs, landing at ${state.player.health - exertion} · Food/Water ${supplies.food}/${supplies.water} · risk ${riskText(hazard)}`,
       risk: riskText(hazard),
       supplies: `${supplies.food}/${supplies.water} each leg`,
       description: mode.description,
@@ -331,7 +361,10 @@ export function Roads({ onClose }: { onClose: () => void }) {
       days: String(days),
       fare: shekels(service.fare),
       hold: `${service.capacity} minas`,
-      condition: `Health ${exertion ?? '—'} · Food/Water ${supplies ? `${supplies.food}/${supplies.water}` : '—'} · risk ${riskText(hazard)}`,
+      condition:
+        exertion === null
+          ? `Health — · Food/Water ${supplies ? `${supplies.food}/${supplies.water}` : '—'} · risk ${riskText(hazard)}`
+          : `Health ${exertion} costs, landing at ${state.player.health - exertion} · Food/Water ${supplies ? `${supplies.food}/${supplies.water}` : '—'} · risk ${riskText(hazard)}`,
       risk: riskText(hazard),
       supplies: supplies ? `${supplies.food}/${supplies.water} each leg` : '—',
       description: service.description,

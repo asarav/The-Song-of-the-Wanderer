@@ -13,20 +13,23 @@
       "id": "golden-grain",
       "text": "The grain is gold and the threshing floors are busy.",
       "kind": "sun",
-      "weight": 140
+      "weight": 140,
+      "regions": ["region.levant"]
     },
     {
       "id": "dry-wind",
       "text": "A dry wind carries dust along the quay.",
       "kind": "wind",
       "weight": 100,
-      "riskDelta": 1
+      "riskDelta": 1,
+      "regions": ["region.levant"]
     },
     {
       "id": "clear",
       "text": "The light is hard and the horizon very far away.",
       "kind": "sun",
-      "weight": 120
+      "weight": 120,
+      "regions": ["region.levant"]
     },
     {
       "id": "first-heat",
@@ -34,7 +37,8 @@
       "kind": "heat",
       "weight": 40,
       "marketMultiplier": 1.03,
-      "riskDelta": 1
+      "riskDelta": 1,
+      "regions": ["region.levant"]
     },
     {
       "id": "brush-fire",
@@ -52,6 +56,27 @@
       "weight": 12,
       "regions": ["region.levant", "region.cyprus", "region.aegean"],
       "riskDelta": 2
+    },
+    {
+      "id": "early-summer-anatolia",
+      "text": "The plateau is green for one more week and the shepherds are moving up.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.anatolia"]
+    },
+    {
+      "id": "early-summer-aegean",
+      "text": "The meltemi comes down the channel every afternoon and the boats wait it out.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.aegean"]
+    },
+    {
+      "id": "early-summer-cyprus",
+      "text": "The copper hills give off heat all night and the harbor sleeps late.",
+      "kind": "sun",
+      "weight": 90,
+      "regions": ["region.cyprus"]
     }
   ],
   "provenance": {

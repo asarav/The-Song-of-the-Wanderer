@@ -39,7 +39,7 @@ quarter, the people and the ledgers all have to be read against that same surfac
   sheet returns to the chart. The left rail is the only persistent navigation.
 - The rail is a chart instrument: place, date, weather, purse and vitals, then five
   groups. It is not a page header.
-- A scene remains the only full-stage interlude. It may cover the chart because it is a
+- A scene remains the only full-stage interlude during play. It may cover the chart because it is a
   narrative cut, not a place reading.
 
 ## The reading vocabulary
