@@ -23,6 +23,9 @@ Findings G1, G31. Owner of the design question: `2026-12-13-browser-pass/05-issu
       with two measures carried; the same measures then paid Hannu 18 shekels at the harbour). Done
       2026-12-14: the answer and the note read one rule, "a share open and one measure of grain".
       `src/content/thread-granting.test.ts` carries the measure and asserts the answer is available.
+      Walked in the browser 2026-12-14: with the share open and grain carried she says "The share is
+      yours. You brought it in time."; after settlement the answer is disabled and the note reads
+      "You need a share open and one measure of grain with you." — in both authored copies.
 
 ### M9q-T02 — The ending card is an ending, not a receipt
 

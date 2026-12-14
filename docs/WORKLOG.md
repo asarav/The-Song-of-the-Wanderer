@@ -9064,3 +9064,21 @@ open question about more escorts stays with the user.
   with the seven lands; the dying scene loads `travel-dying-man.jpg` at 1248 px; the opening reaches
   its first choice in seven presses (nine before). `pnpm check:dev` 7/7, `pnpm escort:gate` 5/5.
 - G37 evidence: with the old cargo question the arrival guard fails; G38 untouched (waived).
+
+## 2026-12-14 — M9q-T01 — Amnit's delivery line walked both ways
+
+- Played the browser build to the line the last pass could not reach. With the winter share taken
+  and two measures of grain carried, "I have the measure for the share." is enabled and Amnit answers
+  "The share is yours. You brought it in time." After that settlement the same answer is disabled and
+  its note reads "You need a share open and one measure of grain with you." — one rule with the
+  conditions (`contractStatus` open and `itemAtLeast good.grain 1`), in both authored copies
+  (`again` and `again-harbour`). No content change was needed.
+- The same session re-checked the shipped build: the opening reaches its first choice in four
+  Continue presses after the form; the bag promise appears only after the answer that takes it
+  (Journal: OPEN, GIVEN BY Alkmene), reads CLOSED with "Kept. Nothing more is owed." after the
+  hand-over, and the Act I card reads "1 threads closed or failed"; the Codex lists 13 entries and
+  each of the seven place entries opens with text and its plate.
+- Note: a land's local arrival event fires on travel into the land, not on a day spent there, so a
+  checkpoint parked at a land cannot show its Codex entry unlock. The grant is covered by
+  `src/content/codex-lands.test.ts`; this pass read the entries with the facts present.
+- Verification: `pnpm check:dev` 7/7 and `pnpm escort:gate` 5/5.
