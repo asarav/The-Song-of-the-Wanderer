@@ -1,5 +1,11 @@
 # Status
 
+**Act I ships eleven destinations and the whole act can be played now.** The M9q playtest queue is
+worked through and the 53-gate check is green. What is not built is the rest of M9l: Aleppo, Tarsus,
+Miletus and Wilusa have no dossier, destination, road, cast or art, and Carchemish still wants its
+own contracts, tin seed and night plate. Those are content breadth, not defects in the road that
+ships, and whether Act I needs them is the owner's scope call — see `M9l-act-one-destinations.md`.
+
 **The M9q playtest queue is worked through (2026-12-14):** every finding from the 2026-12-13
 whole-act pass now has a real repair in the game, not a tick on paper — the wreckage endings keep the
 oar or the bale that was taken, Sibtu can be helped on the day, the crossing sheet quotes one
@@ -13,8 +19,8 @@ bag and settled at Alkmene's door, so the Journal shows it with its giver and th
 it; an arc row waits for a presented beat, never a known owner; and Amnit's answer and her refusal
 note name one rule. T14 is closed: a route may name its
 `departureVariant`, and the coast crossing now opens on its own scene (`sea-short-b`) instead of
-repeating the Cyprus opening. Health for this work: `pnpm check:dev` 7/7 gates and
-the full suite in about a minute; the full 53-gate `pnpm check` last passed before this pass.
+repeating the Cyprus opening. Health for this work: the full 53-gate `pnpm check` is green at
+`a991859` — **53/53 gates in 345.6 s, exit 0** — and both escort gate modes pass at 39 cases.
 
 **Escort work now repeats without becoming a tap (2026-12-14):** a contract definition can
 carry `repeatable: true`, and acceptance clears the closed row first, so the ledger keeps one

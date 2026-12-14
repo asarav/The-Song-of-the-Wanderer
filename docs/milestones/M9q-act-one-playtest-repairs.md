@@ -105,9 +105,9 @@ Findings G8, G9, G14, G28.
 Finding G12.
 
 - [x] Two pages of world, then the shore; the other seven lands wait in the Codex as they are
-      learned (G12: P4, P5, P1 all slowed at the fourth court). Done 2026-12-14. One limit: the seven
-      new lands have no codex entry yet, so the prologue promises no Codex page it cannot show; adding
-      them is M10 content work.
+      learned (G12: P4, P5, P1 all slowed at the fourth court). Done 2026-12-14. The seven land pages
+      this left open were authored in `9e3ec3e` — `codex.knossos`, `.mycena`, `.pylos`, `.rhodes`,
+      `.kadesh`, `.hattusa` and `.carchemish` — so every land the prologue names has its page.
 
 ### M9q-T09 — The form fits one screen
 
