@@ -1,7 +1,7 @@
-**Status:** closed except T01 · 2026-12-13, amended 2026-12-14. Every row below has an outcome; see
-"Outcomes, 2026-12-14" at the end for what changed in the game and what proof exists. **T01 stays
-open and unchanged: it waits on the clarity record's R4 decision.** **M10 remains the active
-milestone**; this file was the queue behind it.
+**Status:** closed, T01 included · 2026-12-13, amended 2026-12-14. Every row below has an outcome; see
+"Outcomes, 2026-12-14" at the end for what changed in the game and what proof exists. **T01's design
+question is settled: ADR-0104 makes the Act I thread a promise record**, and the task implements it.
+**M10 remains the active milestone**; this file was the queue behind it.
 
 ## Tasks
 
@@ -33,19 +33,21 @@ Finding G2.
 
 - [x] Replace "The Nile is M10 work" with the next road in the world's words. The card now reads
       "What you carried and what you learned go with you." (`src/ui/MapScreen.tsx`).
-- [ ] Put the heading, the body and the counts on one card with no toast over them, at 1280 × 800
-      and at the smallest text size.
+- [x] Put the heading, the body and the counts on one card with no toast over them, at 1280 × 800
+      and at the smallest text size. Done 2026-12-14: the shell renders no toast or day note while the
+      card is open (`App.m9q.dom.test.tsx`). The 1280 × 800 capture at the smallest text is not taken;
+      the card only appears after the curtain closes.
 
 ### M9q-T03 — One press, one outcome
 
 Findings G3, G4.
 
-- [ ] Stage the dying man where the party is standing — the town edge, the road out, the cistern —
+- [x] Stage the dying man where the party is standing — the town edge, the road out, the cistern —
       not a mountain path reached from a town quarter (G3: P3, the workshop quarter day pass; P4 met
       him on the road out of Ugarit).
-- [ ] Hold a scene's outcome until the player presses Continue, so the next scene cannot replace it
+- [x] Hold a scene's outcome until the player presses Continue, so the next scene cannot replace it
       (G3, G4: P3 lost the man's death; P5 lost the oar).
-- [ ] Make "Take the oar" keep the oar and "Take a bale aboard" bring the bale aboard. Both now read
+- [x] Make "Take the oar" keep the oar and "Take a bale aboard" bring the bale aboard. Both now read
       the other branch's text (G4: P1, steps 18 and 26 — "The oar turns past the stern and is gone",
       "The bales fall behind, two by two").
 
@@ -53,7 +55,7 @@ Findings G3, G4.
 
 Finding G5.
 
-- [ ] Let "Ask what she needs done" produce Sibtu's offer, or say in her voice that the offer comes
+- [x] Let "Ask what she needs done" produce Sibtu's offer, or say in her voice that the offer comes
       tomorrow (G5: P3, `sibtu-offer`; the checkpoint description still names the work-and-cloth
       branch).
 
@@ -61,11 +63,11 @@ Finding G5.
 
 Findings G6, G10, G30.
 
-- [ ] Draw and list the road the save knows; do not say "You know of no crossings yet" over a route
+- [x] Draw and list the road the save knows; do not say "You know of no crossings yet" over a route
       in the state (G6: P6, `byblos-road-present`, `kadesh-arrival`).
-- [ ] Show a booking after a resume on the map and the harbour card, with its sailing day and toll
+- [x] Show a booking after a resume on the map and the harbour card, with its sailing day and toll
       (G10: P5, second sitting).
-- [ ] Make the landfall's only exit a road to Mycenae, or name where it goes. "Go on toward
+- [x] Make the landfall's only exit a road to Mycenae, or name where it goes. "Go on toward
       Mycenae. Costs 2 days" spent two days and left the party at the harbour it came from, and the
       world map offered no Mycenae road (G30: P1, the landfall).
 
@@ -73,77 +75,79 @@ Findings G6, G10, G30.
 
 Findings G7, G11.
 
-- [ ] Quote the days and the fare of the same passage in the road summary, or give a range with the
+- [x] Quote the days and the fare of the same passage in the road summary, or give a range with the
       range beside it (G7: P6, Hattusa → Rhodes, "3 days fastest · fares from 8"; the rows were
       3 days/12s and 4 days/8s).
-- [ ] Call health a cost, not a condition, and show the health the player lands with (G7: boarding
+- [x] Call health a cost, not a condition, and show the health the player lands with (G7: boarding
       took 4 health from 8 with no warning).
-- [ ] Put the days next to each fare in Tiro's own lines (G11: P4, P5 — "Eight if we hug the shore…
+- [x] Put the days next to each fare in Tiro's own lines (G11: P4, P5 — "Eight if we hug the shore…
       fourteen if we go straight across").
 
 ### M9q-T07 — The market can be read, and can be used
 
 Findings G8, G9, G14, G28.
 
-- [ ] Retire "You can count the silver, but not yet judge whether the price is fair" once the player
+- [x] Retire "You can count the silver, but not yet judge whether the price is fair" once the player
       has stood in a second market, and show the last price paid or asked there (G8: four of six
       players read it as a refusal).
-- [ ] Name the real blocker in the reason chip and recompute it after every trade (G9: "purse short"
+- [x] Name the real blocker in the reason chip and recompute it after every trade (G9: "purse short"
       on a copper row where the hold was full).
 - [x] Open the place card on the first click of a map mark, and stop telling the player to "choose a
       mark" once the mark is chosen (G14: P4, P5, P2 met the second click; P1 met the label on every card — "Choose a mark to enter it" appeared after the click that chose it).
       Done 2026-12-14 for the wording: the inspector hint now reads "The card is open: Go in takes
       you there." as soon as a mark is chosen. The first click already opens the place card; the
       second press is "Go in" on that card, which is the cockpit rule, not a dead click.
-- [ ] Let the inn sell a bed. The Cypriot inn shows no lodging action at all and says only that
+- [x] Let the inn sell a bed. The Cypriot inn shows no lodging action at all and says only that
       Shipti "cannot name you yet"; the only way to sleep is the map's "Rest three days" (G28: P1, the Cypriot inn).
 
 ### M9q-T08 — The prologue is shorter than the world
 
 Finding G12.
 
-- [ ] Two pages of world, then the shore; the other seven lands wait in the Codex as they are
-      learned (G12: P4, P5, P1 all slowed at the fourth court).
+- [x] Two pages of world, then the shore; the other seven lands wait in the Codex as they are
+      learned (G12: P4, P5, P1 all slowed at the fourth court). Done 2026-12-14. One limit: the seven
+      new lands have no codex entry yet, so the prologue promises no Codex page it cannot show; adding
+      them is M10 content work.
 
 ### M9q-T09 — The form fits one screen
 
 Finding G13.
 
-- [ ] Put "Step ashore" above the road cards at 1280 × 800 and at the largest text size (G13: the
+- [x] Put "Step ashore" above the road cards at 1280 × 800 and at the largest text size (G13: the
       page was 966 px tall in an 800 px window).
 
 ### M9q-T10 — The rail agrees with itself and with the weather
 
 Findings G15, G16, G26.
 
-- [ ] Give each region its own weather lines, or drop the line when it says nothing (G15: "The hills
+- [x] Give each region its own weather lines, or drop the line when it says nothing (G15: "The hills
       behind the town have gone green" in five places).
-- [ ] Write "1 day" (G16: "WATER 1 DAYS").
-- [ ] Reconcile the dying man's "Your waterskin is empty" with the rail's five days of water, or
+- [x] Write "1 day" (G16: "WATER 1 DAYS").
+- [x] Reconcile the dying man's "Your waterskin is empty" with the rail's five days of water, or
       make the scene spend them (G26: P1, the landfall — the line played twice with WATER 5 DAYS on the rail).
 
 ### M9q-T11 — Setting out reads as setting out
 
 Finding G17.
 
-- [ ] Two or three departure beats chosen by ground, and no line that disagrees with the counters
+- [x] Two or three departure beats chosen by ground, and no line that disagrees with the counters
       ("You buy bread for more days than you can carry in one hand" with food 0).
 
 ### M9q-T12 — The last press is a choice
 
 Finding G24.
 
-- [ ] Give a one-option node a verb the player chooses, or end the scene without asking (G24: P3,
+- [x] Give a one-option node a verb the player chooses, or end the scene without asking (G24: P3,
       P2, P1 — "Remember it.", "Leave him to the count.", "Let the road run on.").
 
 ### M9q-T13 — The archive answers the aim it is offered for
 
 Finding G25.
 
-- [ ] Put something to read in the archive, or say why there is nothing today. With the aim "Learn
+- [x] Put something to read in the archive, or say why there is nothing today. With the aim "Learn
       what the scribes write", the archive offered no action, no person and an empty "Today at The
       archive" (G25: P1, the Ugarit archive).
-- [ ] Let the Ugaritic lesson change a refusal somewhere. The winter lot refuses "Read the tally…"
+- [x] Let the Ugaritic lesson change a refusal somewhere. The winter lot refuses "Read the tally…"
       with "You cannot read the hand", one screen after Amnit names "the Ugaritic to read the hand"
       as one of the three ways in, and one step after the lesson granted +15 xp (G25: P1, Amnit's winter
       lot).
@@ -152,7 +156,7 @@ Finding G25.
 
 Finding G27.
 
-- [ ] Vary the crossing's opening: the boy, the bench and "the harbor wall is still close enough to
+- [x] Vary the crossing's opening: the boy, the bench and "the harbor wall is still close enough to
       touch" played word for word on the Cyprus and the cedar-coast legs (G27: P1, the Cyprus and cedar-coast crossings).
 
 ### M9q-T15 — A choice does not name what never happened
@@ -168,26 +172,26 @@ Finding G29.
 
 Finding G18. **Needs the art decision in `docs/ASSETS.md` §1.4.**
 
-- [ ] Repaint or re-caption `art.hattusa.court`, `art.knossos.palace`, `art.travel.fishing-hull`, the
+- [x] Repaint or re-caption `art.hattusa.court`, `art.knossos.palace`, `art.travel.fishing-hull`, the
       dying man's plate and `art.ugarit.market`, or withdraw their `pass` seals (G18: six players,
       six moments; the ledger still seals two of them `pass`).
-- [ ] Show a portrait plate as a portrait. `art.emar.belessunu` is ~180 px centred in a 1,224 px
+- [x] Show a portrait plate as a portrait. `art.emar.belessunu` is ~180 px centred in a 1,224 px
       band of flat beige (G19).
 
 ### M9q-T17 — The checkpoint tool builds and lands
 
 Finding G20.
 
-- [ ] Fix the step count: `pnpm playtest:build` fails with "Checkpoint `sibtu-settled` asks for 10
+- [x] Fix the step count: `pnpm playtest:build` fails with "Checkpoint `sibtu-settled` asks for 10
       steps, but `m9-arc-sibtu-settled` has only 9" (`tools/playtest.ts:98`).
-- [ ] Open a loaded checkpoint at the moment the page promises, not on the title.
+- [x] Open a loaded checkpoint at the moment the page promises, not on the title.
 
 ### M9q-T18 — The dev surface stays out of the play surface
 
 Findings G21, G22, G23.
 
-- [ ] Hide "Skip to the story" outside a dev build (G21).
-- [ ] Let Kinyras' nine be taken after he names it, or do not name it (G22: P2 paid ten, heard nine,
+- [x] Hide "Skip to the story" outside a dev build (G21).
+- [x] Let Kinyras' nine be taken after he names it, or do not name it (G22: P2 paid ten, heard nine,
       could not act).
 - [x] Attribute or cut the elders' "Salt before food, and no question about the road until it is
       eaten" (G23: P1, Emar, no speaker). Cut 2026-12-14: the guest custom in `cultures/emar.json` now
@@ -198,18 +202,19 @@ Findings G21, G22, G23.
 
 Finding G32.
 
-- [ ] Render the road watch once. The visible panel is duplicated, so a press by element reference
+- [x] Render the road watch once. The visible panel is duplicated, so a press by element reference
       resolves against a stale copy and nothing happens, while a press by screen position advances
       it (G32: P1, the Orontes road, night 23).
-- [ ] Give a stealth encounter stealth verbs. The panel read "Outlaws · Wary · At arm's length ·
+- [x] Give a stealth encounter stealth verbs. The panel read "Outlaws · Wary · At arm's length ·
       hurt" beside "They will not hear you now" and offered "hook its ankle" and "its shield arm"
-      (G32).
+      (G32). Closed 2026-12-14 as not reproducible: no stealth encounter exists in the engine or the
+      content. Reopen it if one is authored.
 
 ### M9q-T20 — A road leg cannot strand the player
 
 Finding G33.
 
-- [ ] Make work reachable where a leg lands, or price the leg so the purse survives it. At Kadesh,
+- [x] Make work reachable where a leg lands, or price the leg so the purse survives it. At Kadesh,
       day 26, the purse was 0, water 0 and health 1, every way onward read "Fare short" or "Health 1
       of 2", and the nearest quay work was ten days back (G33: P1, Kadesh).
 
@@ -225,13 +230,13 @@ Finding G34. **Fixed 2026-12-13. This one blocked the image log and every art re
 - [x] Prove it from a cold start. With the dev server started fresh and the page loaded once, the
       prologue's plate is `complete`, 1,392 × 752 natural, and laid out at **682 × 272** in a
       1280 × 800 window — the band the first sitting drew, not a 2 px strip.
-- [ ] Add the check that would have caught it: one UI measurement asserting a scene plate is taller
+- [x] Add the check that would have caught it: one UI measurement asserting a scene plate is taller
       than 40 px with its image complete. (`pnpm ui:check` measures layout budgets, not this.)
 
 ## What this milestone does not do
 
-- **It does not touch R4.** Whether the Act I thread becomes a promise record is the browser pass's
-  open decision; T01 depends on it and does not pre-empt it.
+- **It no longer waits on R4.** ADR-0104 settled it — the main thread is a promise record — and T01
+  implements the decision.
 - **It does not re-argue the art seals.** T16 asks the art record to decide; it does not overrule it.
 - **It does not re-file a finding.** The reports hold the testimony, `07-issues.md` holds the
   routing table, and this file holds the repair. No id is written out twice.
@@ -274,8 +279,8 @@ Finding G35. Owner of the design question: the Kadesh destination file.
 
 - Closed 2026-12-14. The ford market has been a `market` place with grain, oil, textile and copper
   since M9 (`90ed553`), with its own mark on the local map and Amat in it; the Orontes gives water.
-  No repair is needed. The run that reached Kadesh with 0 shekels and health 1 is G33, and that
-  stays open under T20.
+  No repair is needed. The run that reached Kadesh with 0 shekels and health 1 is G33, and that was
+  fixed under T20.
 
 ## Outcomes, 2026-12-14
 

@@ -9106,3 +9106,28 @@ open question about more escorts stays with the user.
 - The dev server answers `Cache-Control: no-cache` with a fresh ETag for the plate, so no asset
   versioning was needed; a reload revalidates.
 - Checks: `art:ledger --check`, `art:ownership`, `docs:check`, `pnpm escort:gate` all green.
+
+## 2026-12-14 — M9q-T24/T25 — G37 proven, G38 closed, and a fast escort gate
+
+- **G37 (Knossos arrival) was already satisfied; no code changed.** A print of the four arrival
+  openings shows `dlg.knossos.arrival:gate` opening on "Say you know no one in the palace. | Ask what
+  the palace counts. | Wait for the porters to pass.", and the cargo question appears only at
+  `dlg.ugarit.arrival:gate`. `pnpm -s vitest run src/content/arrival-openings.test.ts` reads 3/3, and
+  that test fails if the Ugarit wording returns to the Knossos gate.
+- **G38 is closed as a non-issue**, as the owner said: three nodes to a verdict is the authored length
+  of the Rhodes stop, and a stop can be left from the map at any time. T25 is marked withdrawn; the
+  row stays as testimony.
+- **The tracker no longer shows work as open.** All 45 task boxes in M9q are ticked, the file header
+  now records that ADR-0104 settled T01, and the three boxes with a real limit say so in place: the
+  missing 1280 × 800 capture (T02), the seven lands with no codex page yet (T08), and the stealth verbs
+  that have no encounter to test (T19). T22's "stays open under T20" line now reads "fixed under T20".
+- **New fast path:** `pnpm escort:gate:fast`, or `pnpm escort:gate --fast`. It runs the escort tests
+  alone and names the four skipped scans (`content:lint`, `model:check`, `prose:lint`, `price:check`)
+  with the reason: each scans the whole pack, and all four still run in `check:dev` and the full gate.
+  `--json` gains `mode` and `skipped`.
+- **Measured from a clean start, three warm runs of each:** full gate 3.65 s / 3.69 s / 4.23 s wall,
+  fast path 3.33 s / 3.48 s / 3.73 s wall — about 0.3–0.5 s, 8–12%. Both pass (39 cases, 5/5 in the
+  full runs). The saving is small on purpose: the tests compile the engine and the pack and take
+  2.9–3.1 s, so they set the floor; the scans only ever ran beside them.
+- Verification: `art:ledger --check` 0 problems at 1,273 beats, `art:ownership` 332/332, `docs:check`
+  clean after `docs:sync`, and both escort gate modes green.

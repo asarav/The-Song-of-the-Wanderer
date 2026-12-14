@@ -677,8 +677,16 @@ and a single summary line with the wall time.
 | `prose:lint`            | an escort line over its voice ceiling, in the wrong POV, or older than its time anchor                                                                                                                                   |
 | `price:check`           | a wage or forfeit named in prose that no money effect pays                                                                                                                                                               |
 
-`--json` prints the same result as one object (`ok`, `seconds`, `tests`, `steps`,
-`notCovered`), so a hook or a CI job can read it.
+`--json` prints the same result as one object (`ok`, `mode`, `seconds`, `tests`, `steps`,
+`skipped`, `notCovered`), so a hook or a CI job can read it.
+
+**`pnpm escort:gate:fast`** runs the escort tests alone. It skips the four scans and names them
+before it starts, because each one reads the whole pack rather than the escort record rules:
+`content:lint`, `model:check`, `prose:lint` and `price:check`. Those four still run in
+`pnpm check:dev` and in the full gate, so a loop that only touches escort content can lean on the
+last green run. The tests set the wall time either way — they compile the engine and the pack —
+so the saving is small and the fast path is a loop, never a handoff. Use `--fast` or the script;
+both run `tools/escort-gate.ts`.
 
 **Not covered by this gate**, and the run says so before it starts: the full audits
 (`stranded`, `collapse`, `economy`, `honor`, `timeline`, `crime`, `wild`, `power`,
@@ -687,9 +695,14 @@ ownership, the long simulation, the golden saves and personas, locale extraction
 choice-coverage baselines. A change to a contract's price, its route, its collapse fate or
 its plate still needs `pnpm check` (or the audit that owns that area) before a handoff.
 
-Measured 2026-12-14 on this host: **3.5 s wall**, all five steps green, against 45–60 s for
-`pnpm check:dev` and about nine minutes for the full gate. The wall time is set by the
-slowest step, not by their sum, because they run together.
+Measured 2026-12-14 on this host, three warm runs of each, wall clock including the `pnpm` start: the
+full gate read **3.65 s, 3.69 s and 4.23 s**, and the fast path read **3.33 s, 3.48 s and 3.73 s** —
+about 0.3–0.5 s saved, 8–12%. All five steps were green in the full runs and all 39 cases passed in
+every run of both. The tests take 2.9–3.1 s of that, so they set the wall time: they compile the
+engine and the pack, which is the floor of any run. The four scans cost 1.4–1.8 s each but run
+together in one slot, so dropping them takes the slowest of them off the critical path, not the
+tests. A cold first run is slower than a warm one in either mode. Compare with 45–60 s for
+`pnpm check:dev` and a few minutes for the full gate.
 
 ## Reach analysis — 2026-12-01
 

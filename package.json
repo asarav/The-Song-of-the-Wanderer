@@ -27,6 +27,7 @@
     "coverage:floors": "tsx tools/coverage-floors.ts",
     "coverage:registry": "tsx tools/coverage-registry.ts",
     "escort:gate": "tsx tools/escort-gate.ts",
+    "escort:gate:fast": "tsx tools/escort-gate.ts --fast",
     "deps:audit": "pnpm audit --audit-level low",
     "test:changed": "vitest run --changed HEAD",
     "test:watch": "vitest",
