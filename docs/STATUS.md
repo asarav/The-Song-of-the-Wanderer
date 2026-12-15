@@ -26,8 +26,9 @@ through `resolveExploreLeg`, `routeProblem` and `quoteTravel` (the checks behind
 mode is a caravan with no authored caravan service were refused on foot, which cut Aleppo and
 Carchemish off from the chart. `footMode` in `src/engine/world/unknown.ts` now picks own pace
 first (no caravan unless it is the only way), and the test passes 3/3. Carchemish's night plate
-is still `art.emar.night`. The escort gate passes both ways: full 5/5 in 3.4 s, fast 1/1 in
-3.5 s. See `M9l-act-one-destinations.md` §"Open work".
+is still `art.emar.night`. The escort gate passes both ways at `6b78c25` (2026-12-15): full
+5/5 in 3.2 s (3.79 s wall), fast 1/1 in 2.7 s (3.40 s wall), 39 cases each. See
+`M9l-act-one-destinations.md` §"Open work".
 
 **The M9q playtest queue is worked through (2026-12-14):** every finding from the 2026-12-13
 whole-act pass now has a real repair in the game, not a tick on paper — the wreckage endings keep the

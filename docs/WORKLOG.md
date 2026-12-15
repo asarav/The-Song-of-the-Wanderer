@@ -9496,3 +9496,19 @@ src/content/arrival-openings.test.ts` passes 3/3 on `946bf41`. The Knossos gate 
   368/368 (4/4 and 1/1 defect fixtures rejected); `pnpm docs:check` 0 problems;
   `tools/art-style.test.ts`, `art-review.test.ts`, `art-ownership.test.ts` 39/39. Full
   `pnpm check` run after this note; committed on local `main`, not pushed.
+
+## 2026-12-15 — Gate-item close-out re-run — G37 proven on HEAD, G38 closed, escort gate timed
+
+- **G37 (Knossos arrival) proven on the committed tree.** `npx vitest run
+src/content/arrival-openings.test.ts` passes 3/3 at `6b78c25`; the Knossos gate opens on the
+  name the steward knows, and the cargo question is Ugarit's own gate. No code changed.
+- **G38 is closed as a non-issue** in `07-issues.md` (owner waived 2026-12-14) and T25 is
+  withdrawn in M9q. Every G1–G38 row reads fixed, closed or waived, and M9q has 0 unticked
+  boxes; the three named limits (the missing 1280 × 800 capture, the stealth verbs with no
+  encounter, the seven land pages) are recorded in place, not left open.
+- **Escort gate, both modes from a clean start at `6b78c25`:** full 5/5 in 3.2 s (3.79 s wall
+  including the `pnpm` start), fast 1/1 in 2.7 s (3.40 s wall), 39 cases in both. The fast path
+  skips only `content:lint`, `model:check`, `prose:lint` and `price:check`, which scan the whole
+  pack and still run in `check:dev` and the full gate; it is never a handoff gate.
+- **Checks:** `pnpm art:ledger -- --check`, `pnpm art:ownership`, `pnpm docs:check` and the full
+  `pnpm check` all green after this note; committed on local `main`, not pushed.

@@ -704,6 +704,12 @@ together in one slot, so dropping them takes the slowest of them off the critica
 tests. A cold first run is slower than a warm one in either mode. Compare with 45–60 s for
 `pnpm check:dev` and a few minutes for the full gate.
 
+Re-measured 2026-12-15 at `6b78c25`, one run of each from a clean start: the full gate read
+**5/5 in 3.2 s (3.79 s wall including the `pnpm` start)** and the fast path read **1/1 in 2.7 s
+(3.40 s wall)**; both ran 39 cases and both passed. The fast path skipped the same four scans
+(`content:lint`, `model:check`, `prose:lint`, `price:check`), which still run in `check:dev` and
+the full gate.
+
 ## Reach analysis — 2026-12-01
 
 `pnpm coverage:reach` resolves each untried answer's whole condition conjunction through the
