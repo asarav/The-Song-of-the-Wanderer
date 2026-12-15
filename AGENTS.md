@@ -58,7 +58,7 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   checkpoint, route requirement or fixed waypoint event; patrol and scripted trouble
   follow their authored placement rules.
 - **Health:** `pnpm check` passes **53/53** gates; the latest run recorded on 2026-12-15
-  took **327.7 s** at 1.00× reference speed, inside its 340 s budget. The exact test count,
+  took **351.6 s** (352.1 s wall; 277.7 s at reference speed, inside its 340 s budget). The exact test count,
   coverage floors, bundle size, accessibility totals and later runs are in
   `docs/STATUS.md`; this file does not repeat them, so they cannot drift here.
 

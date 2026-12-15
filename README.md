@@ -37,8 +37,9 @@ evidence live in one place: [`docs/STATUS.md`](docs/STATUS.md). This page does n
 them, so a number can only be wrong in one file.
 
 The inner loop `pnpm check:dev` (fast gates plus the suite without coverage) is the short
-loop. The full `pnpm check` ran **53/53 gates in 327.7 s** on 2026-12-15 (exit 0, at 1.00×
-reference speed, inside its 340 s budget). Current counts, coverage floors, bundle size,
+loop. The full `pnpm check` ran **53/53 gates in 351.6 s** on 2026-12-15 (exit 0, 352.1 s
+wall including the `pnpm` start; 277.7 s at reference speed, inside the 340 s budget). Current
+counts, coverage floors, bundle size,
 accessibility totals and audit notes live only in [`docs/STATUS.md`](docs/STATUS.md).
 
 The music and ambience are exploratory and period-informed: 18 ambient beds of 140–180 s,

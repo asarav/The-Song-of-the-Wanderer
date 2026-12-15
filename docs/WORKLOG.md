@@ -9595,3 +9595,46 @@ src/content/arrival-openings.test.ts` passes 3/3 at `6b78c25`; the Knossos gate 
 - **Status:** the 36 city plates, the three Knossos plates and Carchemish's borrowed
   `art.emar.night` remain blocked as recorded in `docs/ASSETS.md` §1.6 and M9l T05/T07.
   `public/art/mycena-workshop.jpg` was not touched.
+
+## 2026-12-15 — Mission close-out: gate items closed, escort gate timed, art gaps assigned
+
+- **G37 re-proven on the clean tree at `e226bdb`.** `pnpm -s vitest run
+src/content/arrival-openings.test.ts` passed 3/3 (2.68 s): each of the four authored
+  arrivals opens on its own node, at most one asks what the traveller carries, and no two
+  share a first move or a sentence. `07-issues.md` row G37 reads fixed 2026-12-14 and M9q-T24
+  is ticked. No code changed.
+- **G38 remains closed as a non-issue.** `07-issues.md` row G38 reads "closed, non-issue —
+  owner waived 2026-12-14"; M9q-T25 is withdrawn and untouched. Every G1–G38 row reads
+  fixed, closed or waived; there are 0 open rows.
+- **Remaining items and owners.**
+  - Image-tool gaps: the 36 city plates (Tarsus, Miletus, Wilusa, Aleppo), the three
+    Knossos plates (`hero`, `palace`, `record`) and Carchemish's borrowed night plate
+    (`art.emar.night`) need new images. `generate_image` still answers "The image is taking
+    too long to generate. Try again later." (last tried twice on 2026-12-15 in `e226bdb`),
+    so all are blocked on that tool; the user must decide whether to retry later or accept
+    the current plates (and for Carchemish, a hand-painted plate is the other route).
+  - The 79-beat art debt stays within its 257 cap and needs the same tool to shrink; the
+    user decides whether to retry later or leave the debt.
+  - Local-water art (needs a new image if authored; blocked on the same tool) and the audio
+    owner for each new place are product calls for the user. Tarsus owns four beds since
+    2026-12-15 and no longer borrows Carchemish.
+  - M9l-T06 copy read (CONTENT §4 budget, codex unlock order, ruler references) and the
+    human Act I play session (including the 1280/768 viewport read) stay with the user.
+  - `docs/ASSETS.md` §1.6, §2.12.4, M9l T05/T07/Blocked on the user and `docs/STATUS.md` now
+    state each gap, the image-tool blocker and the user decision together.
+- **Escort gate verified from the clean tree at `e226bdb`.**
+  - `pnpm escort:gate:fast`: 1/1 step, 39 cases, 2.7 s inside the script, **3.37 s wall**,
+    exit 0. Skips only `content:lint`, `model:check`, `prose:lint` and `price:check`; each
+    scans the whole pack rather than the escort record rules, and all four run in the full
+    escort gate and in `pnpm check`. It is a loop path, not a handoff.
+  - `pnpm escort:gate`: 5/5 steps, 39 cases, 3.0 s inside the script, **3.65 s wall**, exit 0.
+- **Full gate and books.** `pnpm check`: **53/53 gates, 351.6 s gate wall (352.1 s shell
+  wall), exit 0**, 277.7 s at reference speed inside the 340 s budget. `pnpm art:ledger --
+--check`: 368 reviewed, 0 problems, 1518 beats, 0 missing, 0 stale, debt 79 (cap 257).
+  `pnpm art:ownership`: 368/368 shipped plates pass, 4/4 repaint fixtures and 1/1 defect
+  fixture rejected, 0 content problems. `pnpm docs:check`: 0 problems. One earlier full run
+  failed at `test:coverage` because an interrupted run left the coverage directory locked;
+  removing the ignored `coverage/` directory cleared it and the clean rerun passed 53/53.
+  `public/art/mycena-workshop.jpg` was not touched. README, AGENTS, STATUS, TOOLING §14.7
+  and M9l gate times and blocker notes now match this run. Committed on local `main`, not
+  pushed.

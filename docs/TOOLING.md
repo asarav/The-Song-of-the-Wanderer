@@ -698,7 +698,8 @@ its plate still needs `pnpm check` (or the audit that owns that area) before a h
 Measured 2026-12-14 on this host, three warm runs of each, wall clock including the `pnpm` start: the
 full gate read **3.65 s, 3.69 s and 4.23 s**, and the fast path read **3.33 s, 3.48 s and 3.73 s** —
 about 0.3–0.5 s saved, 8–12%. All five steps were green in the full runs and all 39 cases passed in
-every run of both. The tests take 2.9–3.1 s of that, so they set the wall time: they compile the
+every run of both. Re-measured from a clean tree at `e226bdb` on 2026-12-15: full **3.65 s**
+(5/5, 3.0 s inside the script), fast **3.37 s** (1/1, 2.7 s inside the script), 39 cases each. The tests take 2.9–3.1 s of that, so they set the wall time: they compile the
 engine and the pack, which is the floor of any run. The four scans cost 1.4–1.8 s each but run
 together in one slot, so dropping them takes the slowest of them off the critical path, not the
 tests. A cold first run is slower than a warm one in either mode. Compare with 45–60 s for

@@ -348,10 +348,13 @@ copied to `assets/exploratory/` as §3 requires; the 36 old takes are now archiv
 | Aleppo  | `hero`: classical pediment and columns, crenellated walls, tiled roofs; `gate`: crenellated towers, dressed stone stele with carved letters, medieval dress, boots, buckles, arched door; `market`: glass bottle, arched opening, veils, crenellated walls; `temple`: crenellated citadel, tiled roofs, veils; `citadel`: paper and quill, wall frame, tile floor, boots, buckle; `yard`: crenellated wall, modern saddle; `night`: crenellations, wall torches, glass-paned windows, boots; `abdi-milku`: metal buckle, crossguard dagger; `kuwalanaziti`: bound book, buckled satchel, buckle                              |
 
 **Status:** open. All 36 reviews now read `residual` with the named defect; the repaint through
-`pnpm art:prompt` (style v8, city name and date, anatomy rule) is blocked because the image
-generator answered "The image is taking too long to generate. Try again later." on every
-attempt on 2026-12-15, including one retry after the Knossos rewrite. No plate file was changed
-by this review; the old takes are archived under
+`pnpm art:prompt` (style v8, city name and date, anatomy rule) needs new images from the image
+tool, and that tool still answers "The image is taking too long to generate. Try again later."
+on every attempt on 2026-12-15, including one retry after the Knossos rewrite and two further
+attempts (full v8 prompt and short prompt) recorded in `docs/WORKLOG.md`. The repaint is
+blocked on the image tool. The user must decide whether to retry the tool later or accept the
+current plates; a human art sign-off is needed either way. No plate file was changed by this
+review; the old takes are archived under
 `assets/exploratory/superseded/2026-12-15-art-repaint/`.
 
 **Knossos plates (2026-12-15).** The Knossos prose was rewritten to the dossier's post-palace
@@ -360,8 +363,10 @@ still show the working palace and now read `residual` with a named defect:
 `art.knossos.hero` (a working palace court with storeroom doors and a stair between ranges;
 pre-existing rake residual also stands), `art.knossos.palace` (a working palace court with two
 scribes and storerooms) and `art.knossos.record` (a standing record room with tablets on
-shelves). The repaint is blocked by the same image-generator error above. `art.knossos.market`,
-`.workshop` and `.shrine` still fit the town and keep their existing verdicts.
+shelves). The repaint needs new images from the image tool and is blocked by the same timeout
+above; the user must decide whether to retry the tool later or accept the current plates.
+`art.knossos.market`, `.workshop` and `.shrine` still fit the town and keep their existing
+verdicts.
 
 ## 2. Art direction: one unified visual language
 
@@ -799,7 +804,10 @@ introduction, night passage, places, every dialogue beat, codex, journal and amb
 passage now takes its own city's plate. The road and travel ambient passages still share
 the travel and land plates, as they do for every destination; their residual notes stay.
 Carchemish's night plate is still `art.emar.night`, and that residual now names Carchemish
-only.
+only. A Carchemish night plate needs a new image from the image tool or a hand-painted plate.
+The image tool still answers "The image is taking too long to generate. Try again later.", so
+it is blocked on that tool; the user must decide whether to retry the tool later, commission a
+hand-painted plate, or accept the current borrowed plate.
 
 | City    | Plates                                                                                                | Pass                                              | Residual, named in `content/art-reviews.json`                                                                                                                                                  |
 | ------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

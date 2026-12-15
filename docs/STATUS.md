@@ -3,7 +3,8 @@
 **Act I ships fifteen destinations and the whole act can be played now.** Carchemish, Tarsus,
 Aleppo, Miletus and Wilusa are all on `main`. **Miletus, Wilusa and Aleppo landed on `main` on
 2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-15 is
-**53/53 gates in 327.7 s, exit 0** (1.00× reference, inside the 340 s budget). The gate reads 15 destinations and 888 entities and the
+**53/53 gates in 351.6 s, exit 0** (352.1 s wall including the `pnpm` start; 277.7 s at
+reference speed, inside the 340 s budget). The gate reads 15 destinations and 888 entities and the
 suite runs 273 scenarios and 3617 tests, with every coverage floor held (129 engine modules).
 **Knossos is now a post-palace town in every reachable text and in its codex (2026-12-15):**
 its destination intro, old palace court, arrival, journal, events, faction and recurring people
@@ -14,9 +15,13 @@ blocker. **Aleppo's wool-count thread is recorded end to end:** `evt.aleppo.wool
 `dlg.aleppo.wool-count`, nine scenarios, outcome flags `aleppo.wool-count.settled` / `.left`,
 `journal.aleppo.wool`, `aleppo.wool-counted-by-bale`, `cast-threads.md` and
 `act-one-threads-rebuilt.md` §10, pinned by `src/content/aleppo-wool-count.test.ts` (5 cases).
-One more image-generator retry on 2026-12-15 answered "The image is taking too long to
-generate. Try again later."; the 36 city plates, the three Knossos plates, Carchemish's night
-plate (`art.emar.night`) and the 79-beat backlog stay blocked and recorded. **Tarsus audio is
+The image tool (`generate_image`) still answers "The image is taking too long to
+generate. Try again later." on every attempt, including two further retries on 2026-12-15.
+The 36 city plates, the three Knossos plates and Carchemish's night plate (`art.emar.night`)
+all need new images from that tool, so they stay blocked with named defects and the user as
+owner; the user must decide whether to retry the tool later or accept the current plates. The
+79-beat art debt stays within its 257 cap and needs the same tool if it is to shrink; the user
+decides whether to retry later or leave the debt. **Tarsus audio is
 its own since 2026-12-15:** four beds (`audio.ambient.tarsus.gate`, `.market`, `.temple`,
 `.night`) were built by `pnpm audio:build`, the town no longer borrows Carchemish beds, and
 `audio:check` reads 30 assets, 0 errors. The local-water art and the audio owner for each new
@@ -42,9 +47,10 @@ through `resolveExploreLeg`, `routeProblem` and `quoteTravel` (the checks behind
 mode is a caravan with no authored caravan service were refused on foot, which cut Aleppo and
 Carchemish off from the chart. `footMode` in `src/engine/world/unknown.ts` now picks own pace
 first (no caravan unless it is the only way), and the test passes 3/3. Carchemish's night plate
-is still `art.emar.night`. The escort gate passes both ways at `6b78c25` (2026-12-15): full
-5/5 in 3.2 s (3.79 s wall), fast 1/1 in 2.7 s (3.40 s wall), 39 cases each. See
-`M9l-act-one-destinations.md` §"Open work".
+is still `art.emar.night`. The escort gate passes both ways from a clean tree at `e226bdb`
+(2026-12-15): full 5/5 in 3.0 s (3.65 s wall), fast 1/1 in 2.7 s (3.37 s wall), 39 cases
+each; the fast path skips only `content:lint`, `model:check`, `prose:lint` and `price:check`.
+See `docs/TOOLING.md` §14.7 and `M9l-act-one-destinations.md` §"Open work".
 
 **The M9q playtest queue is worked through (2026-12-14):** every finding from the 2026-12-13
 whole-act pass now has a real repair in the game, not a tick on paper — the wreckage endings keep the
