@@ -393,7 +393,18 @@ function boatMode(route: RouteDef): TravelModeDef | null {
 function footMode(route: RouteDef, index: ContentIndex): TravelModeDef | null {
   const destination = index.destinations.get(route.to)
   if (!destination) return null
-  return route.modes.find((mode) => mode.id !== 'mode.errand') ?? route.modes[0] ?? null
+  // Own pace is the walker's own way, the same order the travel sheet shows. A caravan is
+  // a scheduled service, not a way to set out on foot: choosing it here refused every
+  // road whose first mode was caravan and had no caravan service, which shut Aleppo and
+  // Carchemish off from the chart (2026-12-15).
+  const usable = route.modes.filter((mode) => mode.id !== 'mode.errand')
+  return (
+    usable.find((mode) => mode.id === 'mode.own-pace') ??
+    usable.find((mode) => mode.id !== 'mode.caravan') ??
+    usable[0] ??
+    route.modes[0] ??
+    null
+  )
 }
 
 function routeBetween(

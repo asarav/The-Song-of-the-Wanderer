@@ -26,6 +26,7 @@ import { project } from '@engine/geo'
 import { wildsAlong } from '@engine/wild'
 import { loadContentIndex } from './content'
 import { appendDialogueLog, type DialogueLogEntry } from './dialogueLog'
+import { STARTING_PLACES } from './startingPlaces'
 
 /**
  * Every screen the interface can route to. One list, so a declared screen that nothing
@@ -50,14 +51,7 @@ export type GameScreen = (typeof GAME_SCREENS)[number]
 export const SAVE_KEY = 'song-of-the-wanderer.save.v1'
 export const AUTOSAVE_KEY = 'song-of-the-wanderer.autosave.v1'
 
-export const STARTING_PLACES = {
-  location: 'dest.ugarit',
-  capacity: 20,
-  languages: { 'lang.akkadian': { xp: 25, tier: 'basic' as const } },
-  inventory: [{ item: 'good.olive-oil', quantity: 2 }],
-  knownDestinations: ['dest.ugarit'],
-  knownRoutes: [] as string[],
-}
+export { STARTING_PLACES } from './startingPlaces'
 
 export interface StartOptions {
   seed: string

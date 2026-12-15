@@ -9448,3 +9448,26 @@ src/content/arrival-openings.test.ts` passes 3/3 on `946bf41`. The Knossos gate 
   `npx vitest run src/ui/art.test.ts` (573) and `src/content/destination-reachability.test.ts` (2)
   green; `pnpm check` passes all 53/53 gates in 406.9 s, exit 0 (2026-12-15).
 - Committed on local `main` in three commits (Miletus, Wilusa, Aleppo plus docs); not pushed.
+
+## 2026-12-15 — Act I travel — Reachability proved on the app's real travel path; roads cut off by caravan-first modes fixed
+
+- **Fixed a real travel gate.** `footMode` in `src/engine/world/unknown.ts` took the first
+  non-errand mode; on five roads whose first mode is `mode.caravan` with no authored caravan
+  service (`route.aleppo-emar`, `route.carchemish-emar`, `route.carchemish-hattusa`,
+  `route.ugarit-aleppo`, `route.wilusa-hattusa`) it chose the caravan, which `quoteTravel`
+  refuses ("No caravan is leaving from here"). Marking a fogged point toward Aleppo or
+  Carchemish was refused, so both towns were unreachable in play. `footMode` now picks
+  `mode.own-pace` first, then a non-caravan own mode; a caravan is never picked before an
+  own way.
+- **Reachability test now uses the app's own modules.** `src/content/destination-reachability.test.ts`
+  starts from `STARTING_PLACES` (`src/store/startingPlaces.ts`, shared with `gameStore.ts`)
+  through `newGame`, then tests every authored road with `resolveExploreLeg`, `routeProblem`
+  and `quoteTravel` on an open day of the year; a third test sends the real `explore` command
+  through `reduce` toward every neighbour of `dest.ugarit`. 15 destinations reachable, 3/3
+  tests. Reverting `footMode` to the old code fails with `['dest.aleppo', 'dest.carchemish']`
+  unreached; temporarily taking `route.pylos-mycenae`'s end away (restored) fails with
+  `['dest.mycena']`.
+- **Verification:** `pnpm check` **53/53 gates in 409.4 s, exit 0** (run before this note);
+  `pnpm art:ledger -- --check` 368 reviewed, 0 problems; `pnpm art:ownership` 368/368;
+  `pnpm docs:check` 0 problems. Full `pnpm check` repeated after this note and the STATUS
+  update; committed on local `main`, not pushed.
