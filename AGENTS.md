@@ -52,13 +52,14 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
 
 - **Active milestone:** M10 — Egypt and the Nile, beginning at M10-T01 (geography).
   M9i is closed: T01–T06 landed, including the commit that made `HEAD` the program the gate
-  tests. M9d–M9h are also closed.
+  tests. M9d–M9h are also closed. The playable slice is Act I across fifteen destinations.
 - **Direction:** map cockpit at two depths; generated travel from twelve archetypes and
   thirty-six variants across nine route decks; no Port page, Place page, required
   checkpoint, route requirement or fixed waypoint event; patrol and scripted trouble
   follow their authored placement rules.
-- **Health:** `pnpm check` passes **49/49** gates. The exact test count, coverage
-  floors, bundle size, accessibility totals and current audit results are in
+- **Health:** `pnpm check` passes **53/53** gates; the latest run recorded on 2026-12-15
+  took **327.7 s** at 1.00× reference speed, inside its 340 s budget. The exact test count,
+  coverage floors, bundle size, accessibility totals and later runs are in
   `docs/STATUS.md`; this file does not repeat them, so they cannot drift here.
 
 ---
@@ -91,7 +92,7 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   lint, continuity, locale) and `pnpm test:changed` (`vitest run --changed HEAD`).
   `pnpm affected --run` maps the dirty tree to the checks it needs. These shorten the
   loop; they do not replace the full gate.
-- **Full loop.** Before handing off, run `pnpm check`. It runs all 49 gates, including
+- **Full loop.** Before handing off, run `pnpm check`. It runs all 53 gates, including
   the 1280/768 UI measurement. `pnpm check -- --sequential` is the diagnostic mode.
 - Commit only when the user or the task authorizes it; otherwise leave the tree for
   review.
@@ -134,7 +135,7 @@ tools/                linters, simulators, generators, save tools
 
 ```
 pnpm dev            # run the app
-pnpm check          # all 49 gates: typecheck, lint, the suite with per-module floors, the floor registry, content and current audits
+pnpm check          # all 53 gates: typecheck, lint, the suite with per-module floors, the floor registry, content and current audits
 pnpm check:fast     # small-edit tier: typecheck, lint, content:lint, continuity, locale
 pnpm check:dev      # inner loop: check:fast plus the suite without coverage (~31 s)
 pnpm test:changed   # vitest, only tests affected by the edited files

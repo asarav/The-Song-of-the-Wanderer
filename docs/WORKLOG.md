@@ -9574,3 +9574,14 @@ src/content/arrival-openings.test.ts` passes 3/3 at `6b78c25`; the Knossos gate 
   taking too long to generate. Try again later." The 36 new city plates and Carchemish's
   borrowed `art.emar.night` stay residual/blocked with that evidence; no art file changed.
   `public/art/mycena-workshop.jpg` was not touched.
+
+## 2026-12-15 — README and AGENTS brought in line with STATUS
+
+- `README.md`: status now reads Act I ships fifteen destinations, M9d–M9i are closed and
+  M10 is active at M10-T01; the stale gate time and duplicated audit list are replaced
+  with the 2026-12-15 run (53/53 gates, 327.7 s, exit 0) and a pointer to `docs/STATUS.md`;
+  audio counts match the manifest (18 beds, 8 cues, 4 effects, 30 assets); milestone range
+  in the table is M9d–M10.
+- `AGENTS.md`: active state names the fifteen-destination Act I, Health reads 53/53 gates
+  and 327.7 s on 2026-12-15, and the full-loop and command list say 53 gates.
+- Docs-only change. `pnpm docs:check`, `pnpm format:check` and `pnpm check:fast` re-run.

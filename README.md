@@ -10,11 +10,13 @@ and relationship systems. No 3D, no open-world combat, no live AI-generated stor
 
 ## Status
 
-**Plan v12 is implemented through M9d–M9h.** The playable slice is a map cockpit with
-generated travel, an authored Act I across Ugarit, Cyprus and Emar, and a fogged-world
-unknown-travel path. **M9i — Foundation hardening** is the active milestone; M10 — Egypt
-and the Nile — is blocked until M9i exits. The remaining work is delivery and structural
-hygiene, not missing content.
+**Act I ships fifteen destinations and the whole act can be played now (2026-12-15).**
+The playable slice is a map cockpit with generated travel, an authored Act I across fifteen
+destinations, and a fogged-world unknown-travel path. M9d–M9i are closed; **M10 — Egypt
+and the Nile** is the active milestone at M10-T01 (geography). M9l's remaining boxes and
+the other open items (the city-plate repaint blocked by the image generator, Carchemish's
+borrowed night plate, and human art, audio and playtest sign-off) are listed in
+[`docs/STATUS.md`](docs/STATUS.md).
 
 The chart is the base. It fills the window at two depths, keeps a chosen place in a
 reading over the chart, and hands the screen to a scene only for a full-stage interlude.
@@ -34,30 +36,15 @@ The gate result, test count, coverage floors, bundle size, accessibility totals 
 evidence live in one place: [`docs/STATUS.md`](docs/STATUS.md). This page does not repeat
 them, so a number can only be wrong in one file.
 
-The inner loop `pnpm check:dev` (fast gates plus the suite without coverage) takes about 31 s;
-the full gate takes about two minutes. The a11y walk runs one browser per width (about two
-minutes for 126 surfaces), and the coverage remap runs 32 jobs at once. Under the 50–60% load another app
-held during the last audit, the full gate measured 130.1 s on the old configuration and 133.5 s
-on the new one, so the a11y win shows in its own gate, not in the full-gate wall time there. Four items remain short of a full 10/10, each named with the
-reason it is not closed:
+The inner loop `pnpm check:dev` (fast gates plus the suite without coverage) is the short
+loop. The full `pnpm check` ran **53/53 gates in 327.7 s** on 2026-12-15 (exit 0, at 1.00×
+reference speed, inside its 340 s budget). Current counts, coverage floors, bundle size,
+accessibility totals and audit notes live only in [`docs/STATUS.md`](docs/STATUS.md).
 
-- **The production-only `if (import.meta.env.PROD)` line is not itself executed by
-  tests.** It calls the exported `fetchPacks()`, and both that function and the panel it
-  feeds are driven in the suite, but the one-line call site runs only in a production
-  build.
-- **`ui:a11y` reads the failure panels at 1280 and 768 only.** The layout gate covers
-  all five widths. Colour and focus do not change with width, so the panels are read at
-  the two widths where every other surface is read.
-- **Seven reviewed re-ask repeats are accepted.** They are recorded with a reason each in
-  `content/playtest-reviewed-repeats.json`. Gating them at the source broke the checked-in
-  scenarios, which ask twice on purpose, so the review accepts a listed repeat and fails
-  when an entry goes stale.
-- **The full scenario review reports 5 informational notes.** They are long opening
-  scenes and two expected refusals, not defects, and they are not warnings.
-
-The music and ambience are exploratory and period-informed: ten 140–180 second layered
-beds and two 150–168 second melodic cues. They are not a reconstruction of a surviving
-Bronze Age melody. `pnpm audio:check` rejects a looping bed under 90 seconds.
+The music and ambience are exploratory and period-informed: 18 ambient beds of 140–180 s,
+eight named music cues of 156–184 s and four one-shot effects. They are not a reconstruction
+of a surviving Bronze Age melody. `pnpm audio:check` checks the 30 assets and rejects a
+looping bed under 90 seconds.
 
 ## Quick start
 
@@ -71,20 +58,20 @@ Requires Node 22+ and pnpm 10+.
 
 ## What is in the repository
 
-| Path                | Purpose                                                    |
-| ------------------- | ---------------------------------------------------------- |
-| `AGENTS.md`         | Non-negotiables, session protocol and definition of done   |
-| `docs/DIRECTION.md` | The approved map-cockpit, generated-travel direction       |
-| `docs/STATUS.md`    | Live phase, active task, health and blockers               |
-| `docs/PLAN.md`      | Roadmap M0–M19 and the milestone board                     |
-| `docs/milestones/`  | Task lists and acceptance criteria, including M9d–M9i, M10 |
-| `docs/DECISIONS/`   | ADRs, including 0067–0071 for Plan v12                     |
-| `docs/design/`      | Distilled world truth and current design                   |
-| `src/engine/`       | Pure deterministic simulation, no UI                       |
-| `src/content/`      | Authored JSON content packs                                |
-| `src/ui/`           | Map cockpit, dedicated ledgers and scenes                  |
-| `src/store/`        | Zustand adapters that dispatch into the engine             |
-| `tools/`            | Content checks, audits, simulation and playtest harnesses  |
+| Path                | Purpose                                                   |
+| ------------------- | --------------------------------------------------------- |
+| `AGENTS.md`         | Non-negotiables, session protocol and definition of done  |
+| `docs/DIRECTION.md` | The approved map-cockpit, generated-travel direction      |
+| `docs/STATUS.md`    | Live phase, active task, health and blockers              |
+| `docs/PLAN.md`      | Roadmap M0–M19 and the milestone board                    |
+| `docs/milestones/`  | Task lists and acceptance criteria, including M9d–M10     |
+| `docs/DECISIONS/`   | ADRs, including 0067–0071 for Plan v12                    |
+| `docs/design/`      | Distilled world truth and current design                  |
+| `src/engine/`       | Pure deterministic simulation, no UI                      |
+| `src/content/`      | Authored JSON content packs                               |
+| `src/ui/`           | Map cockpit, dedicated ledgers and scenes                 |
+| `src/store/`        | Zustand adapters that dispatch into the engine            |
+| `tools/`            | Content checks, audits, simulation and playtest harnesses |
 
 ## Read next
 
