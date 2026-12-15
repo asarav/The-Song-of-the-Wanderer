@@ -18,11 +18,12 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 - Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 368 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 368 verdicts: **229 pass, 139 residual, 221 named
+- `content/art-reviews.json` records all 368 verdicts: **210 pass, 158 residual, 240 named
   residual notes** (read 2026-12-15; the 2026-12-07 audit, the nineteen conflict and traveller
   plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3, the
   in-game look in §1.4, the breadth pass in §1.5, the smithy repaint of 2026-12-14, the
-  nine Tarsus plates of §2.12.3 and the 27 plates for Miletus, Wilusa and Aleppo of §2.12.4). A
+  nine Tarsus plates of §2.12.3, the 27 plates for Miletus, Wilusa and Aleppo of §2.12.4 and
+  the full-size review of those 36 plates in §1.6). A
   residual is not a pass; the ledger names what still needs M18 regeneration or human sign-off.
   The verdict counts inside §1.1 and §1.2 are those passes' snapshots, not the current reading.
 - Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, **eight named
@@ -328,6 +329,30 @@ the player can talk to needs a character, an arc and a knowledge entry, which is
 work with its own milestone. Neither belongs to an art pass, and both are named here so the
 gap is not lost.
 
+### 1.6 Audit — 2026-12-15: the 36 new city plates
+
+A full-size review of the nine Tarsus plates (2026-12-14) and the 27 plates for Miletus,
+Wilusa and Aleppo (2026-12-15) found that they were prompted by hand instead of through
+`pnpm art:prompt` and were accepted from contact sheets. Most of them show later-period or
+modern objects the locked style block already excludes. The owner also reported figures with
+more than two arms or more than two legs; the review found the block had no explicit limb
+count to catch them, which is why v8 states one. The Tarsus and Miletus/Wilusa/Aleppo plates were also never
+copied to `assets/exploratory/` as §3 requires; the 36 old takes are now archived under
+`assets/exploratory/superseded/2026-12-15-art-repaint/`.
+
+| City    | Defects found at full size                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tarsus  | `hero`: thatched roofs and a signature; `gate`: medieval stone masonry, conical helmet, boots, buckles, iron-strapped doors, crossguard dagger; `market`: thatched roofs, boots, turban-like wraps, signature; `temple`: classical pediment and columns, carved lettering on frieze and basin, boots; `yard`: thatched roof, planed table, stirruped saddle, pencil-like object, signature; `tuwatta`: lettering on grain sacks, signature; `hapala`: modern gathered-neck blouse and leather apron, photographic polish; `night`: crenellated castle towers, wall torches, signature, ringed moon                           |
+| Miletus | `hero`: classical temple with pediment and columns, thatched roofs, veiled medieval dress, triangular sail; `landing`: medieval dress, clipboard and paper, ringed oar ports, signature; `market`: classical cornice, wall lamps, veiled medieval dress, arched window, signature; `shrine`: classical columns and capitals, stone-block masonry, paper; `workshop`: steel pail, stovepipe, arched kiln opening; `court`: TV aerial, buckled belts, medieval dress; `night`: lateen sails, tiled roofs, wall lamps, glass-paned windows; `iasos`: belt buckle, two rods across the head-band; `iphianassa`: modern veil look |
+| Wilusa  | `hero`: triangular lateen sails, thatched roofs, medieval dress; `gate`: crenellated tower, portcullis, scrolls and quill, conical hat, boots, buckles, tiled roofs; `market`: veiled medieval dress; `shrine`: classical cornice, tiled roofs, veils; `citadel`: bound book and quill, bookshelves, paper, turban, planed stool; `landing`: two-masted ship, arched gate, paper, straw hat, tiled roofs; `night`: crenellated tower, tiled roofs, glass-paned windows, wall lamp, lettering sign, two-masted ships; `asha`: modern comb, medieval hood; `tarkas`: leather-bound book with lettering, satchel, buckles       |
+| Aleppo  | `hero`: classical pediment and columns, crenellated walls, tiled roofs; `gate`: crenellated towers, dressed stone stele with carved letters, medieval dress, boots, buckles, arched door; `market`: glass bottle, arched opening, veils, crenellated walls; `temple`: crenellated citadel, tiled roofs, veils; `citadel`: paper and quill, wall frame, tile floor, boots, buckle; `yard`: crenellated wall, modern saddle; `night`: crenellations, wall torches, glass-paned windows, boots; `abdi-milku`: metal buckle, crossguard dagger; `kuwalanaziti`: bound book, buckled satchel, buckle                              |
+
+**Status:** open. All 36 reviews now read `residual` with the named defect; the repaint through
+`pnpm art:prompt` (style v8, city name and date, anatomy rule) is blocked because the image
+generator answered "The image is taking too long to generate. Try again later." on every
+attempt on 2026-12-15. No plate file was changed by this review; the old takes are archived
+under `assets/exploratory/superseded/2026-12-15-art-repaint/`.
+
 ## 2. Art direction: one unified visual language
 
 All images, exploratory or final, must belong to one visual language. A mixed set of
@@ -357,6 +382,9 @@ Every prompt should begin from the same anchors, then add only subject-specific 
 > regionally varied palette, no sepia wash or single brown-beige register, period
 > materials, painted plaster and polychrome detail where the region and building type
 > support them, grounded human proportions, no text, no modern elements, no anachronisms.
+> Every person has exactly two arms and two legs, two hands and two feet, and five fingers
+> on each hand; no extra, missing or detached limbs. A real city or town is named with its
+> date in the Place line, e.g. `Place: Miletus, Aegean coast, c. 1230 BCE.`
 >
 > Staging is historical epic: deep foreground, middle ground and distance; human figures
 > for scale; one hard directional source; dust, smoke or spray; tactile worn surfaces.
@@ -669,9 +697,11 @@ A new town needs nine plates, and they are made exactly the way the rest of the 
 Nothing about the ledger is bent to fit them.
 
 1. **Build the prompt from the locked style block.** `pnpm art:prompt --region-key <key> --type
-day|water|night|portrait --subject "..." [--people "..."]` prints the prompt: style v7, the
-   regional ground, foliage and materials, the sex and dress rules, and the avoid list. Tarsus used
-   `--region-key hattusa`. Do not hand-write a prompt; the style block is the style.
+day|water|night|portrait --subject "..." [--people "..."]` prints the prompt: style v8, the
+   regional ground, foliage and materials, the anatomy rule, the sex and dress rules, and the
+   avoid list. A real city or town is named with its date in `--region`, e.g.
+   `--region "Miletus, Aegean coast, c. 1230 BCE"`, and has its own `--region-key` (`miletus`,
+   `wilusa`, `tarsus`, `aleppo`). Do not hand-write a prompt; the style block is the style.
 2. **Render and look.** Render the prompt, save the JPEG into `public/art/<city>-<slug>.jpg` at
    1184×880, then open the plate itself before writing anything about it. The Tarsus set was
    judged on one contact sheet and each plate was then described from the picture.
@@ -743,8 +773,13 @@ guardrail, not a reason to admit a known defect. The full ledger and contact she
 
 Miletus, Wilusa and Aleppo each follow the §2.12.3 method, with one change: the prompt is
 written from the same locked style block by hand rather than by `pnpm art:prompt`, and the
-result is looked at on a contact sheet before any review is written. Each city has nine
-plates in `public/art/<city>-<slug>.jpg`, its own `art.<city>.*` entries in `src/ui/art.ts`,
+result is looked at on a contact sheet before any review is written. **That change was a
+defect, not a method:** the full-size review of 2026-12-15 found the hand prompts had dropped
+the builder's guardrails, and the 27 plates, like the nine Tarsus plates, must be repainted
+through `pnpm art:prompt` under §1.6 and ADR-0106. The generator was unavailable on
+2026-12-15 (see §1.6), so the repaint is still open and the old plates stay with named
+residuals. Each city has nine plates in
+`public/art/<city>-<slug>.jpg`, its own `art.<city>.*` entries in `src/ui/art.ts`,
 its own scene type in `content/art-scene-types.json`, its own sealed review in
 `content/art-reviews.json`, and its own band entry from `pnpm art:ownership:derive`. No
 scene or person of the three cities borrows another city's plate any more: the destination
@@ -831,7 +866,7 @@ until they pass historical review and are wired through the manifest.
 
 ### One style, one builder
 
-The rendering style is **style v7**, locked in `tools/art-style.ts` as `STYLE_BLOCK`. Every
+The rendering style is **style v8**, locked in `tools/art-style.ts` as `STYLE_BLOCK`. Every
 new plate starts from that block and changes only the subject:
 
 ```
@@ -851,16 +886,21 @@ replaced the old saturated earthy register with deep mineral colour, restrained 
 a regionally varied palette (ADR-0075); v5 added the regional ground, foliage and materials
 contract (ADR-0078); v6 added epic painted staging and the story-beat field (ADR-0079);
 v7 makes a place stand in its own year rather than in its ruin, with the Sphinx's erosion
-and late-18th-Dynasty restoration as the one named exception (ADR-0093).
-Every version was reviewed as one rendering language; v7 is now mandatory for new plates,
+and late-18th-Dynasty restoration as the one named exception (ADR-0093); v8 states the anatomy
+count (two arms, two legs, two hands, two feet, five fingers each; no extra, missing or
+detached limbs), adds the extra-limb and later-period negatives, and gives Miletus, Wilusa,
+Tarsus and Aleppo their own place contracts named with the date (ADR-0106).
+Every version was reviewed as one rendering language; v8 is now mandatory for new plates,
 and changing it again needs an ADR, not a prompt. The first v4 replacements were four
 desert-dominant environment plates — the Ugarit market, Hattusa, Mycenae and the Kadesh
 camp — repainted with green woodland, river, sea or mixed ground rather than one dry
 register. Their reviews name what each still lacks.
 
 **The place contract.** `--region` resolves to a regional profile (Levantine coast,
-Cyprus, Emar, Kadesh, Hattusa, Aegean, Egypt, Mesopotamia, Indus, Yellow River, sea or a
-handled object). `--region-key` selects one explicitly. The prompt then states the
+Cyprus, Emar, Kadesh, Hattusa, Aegean, Miletus, Wilusa, Tarsus, Aleppo, Egypt, Mesopotamia,
+Indus, Yellow River, sea or a handled object). `--region-key` selects one explicitly. A plate
+of a real city or town names the city and the date in `--region`; a plate that shows a town
+without its name and date is not a valid prompt. The prompt then states the
 region's palette, actual ground and period plants, not just its name. It says "green
 terraces, sand only at the shore" for Byblos and "no sand desert" for the Aegean; it
 allows date palms and the ochre plateau for Egypt, and forbids palms in the Aegean and
@@ -967,8 +1007,11 @@ weed, a distant sail, birds. The richness is the point, not decoration.
 
 ### Prompt rules
 
-- Start every prompt with the approved style anchors in §2.2.
-- State the period and place: "Late Bronze Age, c. 1230 BCE, Levantine coast."
+- Start every prompt with the approved style anchors in §2.2. Build it with
+  `pnpm art:prompt`, never by hand.
+- State the period and place: "Late Bronze Age, c. 1230 BCE, Levantine coast." When the plate
+  shows a real city or town, use the city's name together with the date, e.g.
+  "Miletus, Aegean coast, c. 1230 BCE".
 - Use materials and forms attested or plausible for that place: stone, mud brick, linen,
   wool, copper, bronze, clay, wood.
 - Dress the people for their region, not for a generic ancient world. State the garment

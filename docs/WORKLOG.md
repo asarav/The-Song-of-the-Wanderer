@@ -9471,3 +9471,28 @@ src/content/arrival-openings.test.ts` passes 3/3 on `946bf41`. The Knossos gate 
   `pnpm art:ledger -- --check` 368 reviewed, 0 problems; `pnpm art:ownership` 368/368;
   `pnpm docs:check` 0 problems. Full `pnpm check` repeated after this note and the STATUS
   update; committed on local `main`, not pushed.
+
+## 2026-12-15 — Art review — the 36 new city plates fail full-size review; style v8 and reviews corrected, repaint blocked by generator outage
+
+- **Review:** all 36 Tarsus, Miletus, Wilusa and Aleppo plates were opened at full size. They
+  were prompted by hand instead of through `pnpm art:prompt`; most show later-period or modern
+  objects (classical pediments and columns, tiled and thatched roofs, crenellations, arches,
+  medieval dress, boots and buckles, paper, parchment, books, quills, glass, wall lamps, a TV
+  aerial, a metal pail, signatures, lettering). The owner also reported figures with extra
+  limbs; the block had no explicit limb count, which v8 now states.
+  `docs/ASSETS.md` §1.6 names each plate's defects; all 36 reviews are now `residual` with the
+  named defect (210 pass, 158 residual, 240 notes). Old takes are archived under
+  `assets/exploratory/superseded/2026-12-15-art-repaint/`.
+- **Tooling:** style v8 (`tools/art-style.ts`, ADR-0106) states two arms, two legs and five
+  fingers per hand and adds the extra-limb and later-period negatives; `tools/art-regions.ts`
+  adds `miletus`, `wilusa`, `tarsus` and `aleppo` profiles so every prompt names the city and
+  c. 1230 BCE; `docs/ASSETS.md` §2.2, §2.12.3 and §3 require the builder and the city+date
+  place. `tools/art-style.test.ts` pins the anatomy rule and the four place contracts.
+- **Blocked:** the 36 repaints could not be generated. `generate_image` answered "The image is
+  taking too long to generate. Try again later." on every attempt on 2026-12-15, for both
+  short and full prompts. Prompt specs for the 27 Miletus/Wilusa/Aleppo plates (max 1917 chars)
+  and the nine Tarsus prompts are ready and were not installed.
+- **Checks:** `pnpm art:ledger -- --check` 368 reviewed, 0 problems; `pnpm art:ownership`
+  368/368 (4/4 and 1/1 defect fixtures rejected); `pnpm docs:check` 0 problems;
+  `tools/art-style.test.ts`, `art-review.test.ts`, `art-ownership.test.ts` 39/39. Full
+  `pnpm check` run after this note; committed on local `main`, not pushed.

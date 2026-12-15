@@ -28,7 +28,7 @@ function main(): void {
   const beat = value('--beat')
   if (!subject) {
     process.stderr.write(
-      'usage: pnpm art:prompt --subject "..." [--region "..."] [--region-key ' +
+      'usage: pnpm art:prompt --subject "..." [--region "City, region, c. 1230 BCE"] [--region-key ' +
         Object.keys(REGION_PROFILES).join('|') +
         '] [--type ' +
         ART_SCENE_TYPES.join('|') +

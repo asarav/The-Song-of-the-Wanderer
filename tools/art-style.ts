@@ -20,7 +20,7 @@
 
 import { REGION_PROFILES, regionContractLine, regionFor, type ArtSceneType } from './art-regions'
 
-export const STYLE_VERSION = 7
+export const STYLE_VERSION = 8
 
 /** Verbatim for every plate. Do not paraphrase per subject or per region. */
 export const STYLE_BLOCK = [
@@ -30,6 +30,8 @@ export const STYLE_BLOCK = [
   '(malachite, lapis, madder, ochre, olive, blue-green water), no sepia wash or single',
   'brown-beige register, period materials, painted plaster and polychrome detail where the region',
   'and building type support them, grounded human proportions, readable at small sizes.',
+  'Every person has exactly two arms and two legs, two hands and two feet, and five fingers',
+  'on each hand; no extra, missing or detached limbs.',
   'Clothing is opaque and not sheer. Women wear period clothing that covers the breasts;',
   'men may be bare-chested where their work and region support it; all figures are covered',
   'below the waist. No see-through, clinging or translucent fabric, no visible nipples or',
@@ -127,6 +129,28 @@ export const NEGATIVES = [
   'nipples through fabric',
   'exposed female breasts',
   'nudity',
+  'extra limbs',
+  'extra arms',
+  'extra legs',
+  'three arms',
+  'three legs',
+  'extra fingers',
+  'six fingers',
+  'fused hands',
+  'detached limbs',
+  'thatch roofs',
+  'straw thatch',
+  'parchment scrolls',
+  'bound books',
+  'bookshelves',
+  'portcullis',
+  'battlements',
+  'leather boots',
+  'iron straps',
+  'metal belt buckles',
+  'glass bottles',
+  'medieval dress',
+  'later-period dress',
 ] as const
 
 /**
@@ -329,12 +353,12 @@ export const STORY_REFERENCES = [
 ] as const
 
 export const COMPACT_STYLE_BLOCK =
-  'Late Bronze Age illustration, c. 1230 BCE, hand-painted gouache and oil, visible ' +
-  'brushwork, warm local light, deep mineral color, restrained saturation, strong value ' +
-  'contrast, painted plaster, grounded proportions, legible small. ' +
+  'Late Bronze Age illustration, c. 1230 BCE, gouache and oil, ' +
+  'mineral color, restrained saturation, value contrast, ' +
+  'plaster, grounded proportions. Two arms, two legs, five fingers; no extra limbs. ' +
   'Ground and plants follow the place: no desert dunes outside Egypt, no palms in the ' +
-  'Aegean, no tropical foliage. Epic painted staging: deep planes, human scale, hard ' +
-  "directional light, dust or spray; no film still. Clothing is opaque: women's breasts " +
+  'Aegean, no tropical foliage. Epic staging: deep planes, human scale, hard ' +
+  'directional light, dust or spray; no film still. Clothing opaque: breasts ' +
   'covered, no sheer fabric. Architecture: mudbrick and rubble stone, flat reed roofs, ' +
   'plain doorways; no classical columns, tiled roofs or arches. Ships: round hull, one ' +
   'square sail, high stern. No text, signature or modern objects.'
@@ -363,6 +387,11 @@ export const CORE_NEGATIVES = [
   'see-through clothing',
   'visible nipples',
   'exposed female breasts',
+  'extra limbs',
+  'extra arms',
+  'extra legs',
+  'extra fingers',
+  'thatch roofs',
 ] as const
 
 export interface ArtPromptOptions {

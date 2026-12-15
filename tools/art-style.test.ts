@@ -3,7 +3,14 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { ART_SCENE_TYPES, REGION_PROFILES } from './art-regions'
-import { NEGATIVES, SCENE_PRESETS, STYLE_BLOCK, STYLE_VERSION, buildArtPrompt } from './art-style'
+import {
+  COMPACT_STYLE_BLOCK,
+  NEGATIVES,
+  SCENE_PRESETS,
+  STYLE_BLOCK,
+  STYLE_VERSION,
+  buildArtPrompt,
+} from './art-style'
 
 const assets = readFileSync('docs/ASSETS.md', 'utf8')
 
@@ -138,6 +145,36 @@ describe('the one art style', () => {
       expect(NEGATIVES).not.toContain(allowed)
     }
     expect(STYLE_BLOCK).toContain('Moderate necklines')
+  })
+
+  it('gives every figure two arms, two legs and five fingers, and bans extra limbs', () => {
+    for (const rule of [
+      'exactly two arms and two legs',
+      'five fingers',
+      'no extra, missing or detached limbs',
+    ]) {
+      expect(STYLE_BLOCK).toContain(rule)
+    }
+    expect(COMPACT_STYLE_BLOCK).toContain('no extra limbs')
+    for (const defect of ['extra limbs', 'extra arms', 'extra legs', 'extra fingers']) {
+      expect(NEGATIVES).toContain(defect)
+      expect(buildArtPrompt({ subject: 'a wool factor' })).toContain(defect)
+      expect(buildArtPrompt({ subject: 'a wool factor', compact: true })).toContain(defect)
+    }
+  })
+
+  it('names every real town with its city and date in the place contract', () => {
+    for (const [city, region] of [
+      ['Miletus', 'Miletus, Aegean coast, c. 1230 BCE'],
+      ['Wilusa', 'Wilusa (Troy), the Troad, c. 1230 BCE'],
+      ['Tarsus', 'Tarsus, the Cilician plain, c. 1230 BCE'],
+      ['Aleppo', 'Aleppo (Halab), inland Syria, c. 1230 BCE'],
+    ] as const) {
+      const prompt = buildArtPrompt({ subject: 'The gate', region, compact: true })
+      expect(prompt, city).toContain(`Place: ${region}.`)
+      expect(prompt, city).toContain(city)
+      expect(prompt, city).toContain('c. 1230 BCE')
+    }
   })
 
   it('names every recurring defect in the exclusions', () => {

@@ -156,6 +156,58 @@ export const REGION_PROFILES: Record<string, RegionProfile> = {
     materials: 'rammed earth, timber, thatch, bronze, silk, hemp, painted clay',
     avoid: ['desert dunes', 'date palms', 'Mediterranean olive', 'cypress avenue'],
   },
+  miletus: {
+    key: 'miletus',
+    label: 'Miletus, Aegean coast, c. 1230 BCE',
+    palette:
+      'warm limestone and pale lime plaster, olive and cypress green, wine-dark sea, madder and ochre accents on painted plaster',
+    ground:
+      'limestone, terra rossa and dry grass with olive terraces, a reed marsh and a sheltered bay; no sand desert, no dune field',
+    foliage:
+      'olive, cypress, pine, oak, fig, vine and terebinth; no palm, no papyrus, no tropical foliage',
+    materials:
+      'mudbrick on stone socles, rubble limestone, lime plaster with red, blue and yellow bands, cypress and olive timber, wool, linen, bronze, painted clay',
+    avoid: ['desert dunes', 'sand sea', 'date palms', 'papyrus', 'tropical foliage', 'eucalyptus'],
+  },
+  wilusa: {
+    key: 'wilusa',
+    label: 'Wilusa (Troy), the Troad, c. 1230 BCE',
+    palette:
+      'buff grass and pale limestone, oak and pine green, cold blue shadow, warm ochre earth, grey-blue sea',
+    ground:
+      'a low limestone ridge above a shingle bay with a reed marsh and a cultivated plain; no sand desert',
+    foliage:
+      'oak, pine, juniper, terebinth, fig, vine and olive; no palm, no cypress avenue, no tropical foliage',
+    materials:
+      'rubble limestone and mudbrick on stone socles, lime plaster, oak and pine timber, reed matting, wool, linen, bronze, unfired clay',
+    avoid: ['desert dunes', 'sand sea', 'date palms', 'cypress avenue', 'tropical foliage'],
+  },
+  tarsus: {
+    key: 'tarsus',
+    label: 'Tarsus, the Cilician plain, c. 1230 BCE',
+    palette:
+      'pale mudbrick and limestone, reed and barley green, ochre earth, blue-grey river, madder and blue painted plaster accents',
+    ground:
+      'a broad river plain with reed beds and barley stubble, low hills beyond; no sand desert',
+    foliage:
+      'poplar, willow, tamarisk, reeds, oak, pine, olive, fig and vine; no palm grove, no tropical foliage',
+    materials:
+      'mudbrick on stone socles, lime plaster, timber, flat reed-and-earth roofs, wool, linen, bronze, unfired clay',
+    avoid: ['desert dunes', 'sand sea', 'date palms', 'tropical foliage'],
+  },
+  aleppo: {
+    key: 'aleppo',
+    label: 'Aleppo (Halab), inland Syria, c. 1230 BCE',
+    palette:
+      'pale mudbrick and limestone, olive and barley green, golden steppe ochre, madder and blue painted accents, deep blue sky',
+    ground:
+      'a steep earth tell above a broad dry steppe plain with irrigated gardens and olive groves; no sand dunes, no cedar forest',
+    foliage:
+      'olive, fig, vine, pistachio, barley, poplar and willow near water; no palm groves, no cedar forest, no tropical foliage',
+    materials:
+      'mudbrick on stone socles, rubble limestone, lime plaster, timber, reed awnings, wool, linen, bronze, unfired clay',
+    avoid: ['sand dunes', 'open desert', 'cedar forest', 'rocky mesa', 'tropical foliage'],
+  },
   sea: {
     key: 'sea',
     label: 'The eastern Mediterranean by sea',
@@ -260,6 +312,30 @@ const SHORT: Record<
     foliage: 'millet, mulberry, bamboo, willow, peach',
     materials: 'rammed earth, timber, thatch, silk, bronze',
   },
+  miletus: {
+    palette: 'limestone, olive, cypress, wine-dark sea',
+    ground: 'limestone and dry grass with olive terraces and a reed marsh; no sand desert',
+    foliage: 'olive, cypress, pine, oak, fig, vine',
+    materials: 'mudbrick, rubble limestone, lime plaster, wool, bronze',
+  },
+  wilusa: {
+    palette: 'pale limestone, oak and pine, buff grass, grey-blue sea',
+    ground: 'a low limestone ridge above a shingle bay and reed marsh, no sand desert',
+    foliage: 'oak, pine, juniper, terebinth, fig, vine, olive',
+    materials: 'rubble limestone, mudbrick, lime plaster, timber, wool, bronze',
+  },
+  tarsus: {
+    palette: 'mudbrick, reed and barley green, river blue, ochre',
+    ground: 'a broad river plain with reed beds and barley stubble, no sand desert',
+    foliage: 'poplar, willow, reeds, oak, pine, olive, fig, vine',
+    materials: 'mudbrick, lime plaster, timber, reed roofs, wool, bronze',
+  },
+  aleppo: {
+    palette: 'mudbrick, olive and barley, steppe ochre, deep blue sky',
+    ground: 'a steep earth tell above a dry steppe plain with gardens, no dunes',
+    foliage: 'olive, fig, vine, pistachio, barley, poplar, willow',
+    materials: 'mudbrick, rubble limestone, lime plaster, timber, wool, bronze',
+  },
   sea: {
     palette: 'deep green-black water, slate sky, warm wood, white break',
     ground: 'open water, distant coast',
@@ -298,6 +374,13 @@ const ALIASES: Alias[] = [
   { text: 'hattusa', key: 'hattusa' },
   { text: 'hittite', key: 'hattusa' },
   { text: 'anatolian plateau', key: 'hattusa' },
+  { text: 'miletus', key: 'miletus' },
+  { text: 'wilusa', key: 'wilusa' },
+  { text: 'troad', key: 'wilusa' },
+  { text: 'tarsus', key: 'tarsus' },
+  { text: 'cilician', key: 'tarsus' },
+  { text: 'aleppo', key: 'aleppo' },
+  { text: 'halab', key: 'aleppo' },
   { text: 'mycenae', key: 'aegean' },
   { text: 'mycenaean', key: 'aegean' },
   { text: 'pylos', key: 'aegean' },

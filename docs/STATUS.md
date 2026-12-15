@@ -9,7 +9,16 @@ suite runs 273 scenarios and 3612 tests, with every coverage floor held (129 eng
 (2026-12-15):** 27 new plates, nine each for Miletus, Wilusa and Aleppo, replace all borrowed
 scenes and people, sealed in `content/art-reviews.json`; the ledger reads 368 reviewed plates,
 0 problems, and `art:ownership` passes 368/368. The named residuals that remain on the new
-plates are listed in `docs/ASSETS.md` §2.12.4. The reachability guarantee now runs on the real
+plates are listed in `docs/ASSETS.md` §2.12.4. **A full-size review on 2026-12-15 found that
+the 36 new city plates (Tarsus, Miletus, Wilusa, Aleppo) were made without the prompt builder
+and mostly show later-period or modern objects; the owner also reported figures with extra
+limbs.**
+All 36 reviews now read `residual` with the named defect (`docs/ASSETS.md` §1.6), the old takes
+are archived under `assets/exploratory/superseded/2026-12-15-art-repaint/`, and style v8 adds
+the anatomy rule, extra-limb negatives and city+date place contracts for the four towns
+(ADR-0106). **The repaint is blocked:** the image generator answered "The image is taking too
+long to generate. Try again later." on every attempt on 2026-12-15, so the plates still need
+their repaint through `pnpm art:prompt`. The reachability guarantee now runs on the real
 travel path: `src/content/destination-reachability.test.ts` starts from
 `STARTING_PLACES` (`src/store/startingPlaces.ts`) through `newGame`, then takes each road
 through `resolveExploreLeg`, `routeProblem` and `quoteTravel` (the checks behind the map's

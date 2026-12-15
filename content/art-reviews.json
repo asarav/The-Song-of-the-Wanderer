@@ -6958,9 +6958,9 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The gatehouse is laid in dressed square stone blocks rather than the mudbrick and reed courses the other wall plates use; a repaint should carry coursed mudbrick with a stone socle only."
+        "The plate shows medieval stone masonry, a conical helmet, leather boots, buckled belts, iron-strapped doors and a crossguard dagger; a repaint uses coursed mudbrick on a stone socle, wrapped cloth and a bronze-tipped spear."
       ],
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     "art.tarsus.hapala": {
       "depicts": "Hapala, the horse carter of Tarsus: a broad, sun-darkened woman in a faded madder-red wool wrap over a pale linen shift and a leather apron, a coiled whip at her belt, her hand on a bay horse shoulder, barley stubble and low hills behind her.",
@@ -6983,9 +6983,9 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The face is drawn with a modern photographic polish that sits outside the painted plate style; a repaint should keep the plane-breaking brushwork of the other portraits."
+        "The carter wears a modern gathered-neck blouse and a leather apron, and the face has a photographic polish; a repaint uses a wrapped wool tunic and painted brushwork."
       ],
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     "art.tarsus.hero": {
       "depicts": "Tarsus on the Cilician plain: flat-roofed mudbrick houses with reed-and-earth roofs packed inside a long earthen rampart, a pale river with reed beds below the west wall, a beaten road leaving the town past a low gate, carts waiting on the road, barley stubble and low hills beyond under a hard midday sun.",
@@ -7010,9 +7010,11 @@
           "hash": "b1fe04a4726ab854"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-14"
+      "verdict": "residual",
+      "residuals": [
+        "The plate carries thatched roofs and a signature in the lower corner; a repaint uses flat reed-and-earth roofs and leaves the lower frame plain."
+      ],
+      "date": "2026-12-15"
     },
     "art.tarsus.landing": {
       "depicts": "The river landing at Tarsus: two flat-bottomed plank boats moored at a mud bank among tall reeds, a pole and a gangplank of planks, bales and three clay jars stacked on the bank, two boatmen standing in a boat with poles in their hands, pale green water and a reed bank behind.",
@@ -7029,9 +7031,11 @@
           "hash": "697977d1b67ebe6a"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-14"
+      "verdict": "residual",
+      "residuals": [
+        "A small generator mark sits at the lower edge of the water; a repaint leaves the foreground plain."
+      ],
+      "date": "2026-12-15"
     },
     "art.tarsus.market": {
       "depicts": "The market yard of Tarsus: mudbrick walls and flat roofs with a fringe of straw, heaps of gray wool fleeces and squat barley sacks, a stall of coarse cloth, three clay jars on the ground, two men weighing grain with a beam balance, a third carrying a sack, a bay horse tied at the wall.",
@@ -7058,9 +7062,9 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The roofs carry a straw fringe that reads as thatch; the town needs the flat reed-and-earth roofs the other Anatolian plates show."
+        "The market shows thatched roofs, leather boots, belted tunics and a signature in the lower corner; a repaint uses flat reed-and-earth roofs and wrapped cloth."
       ],
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     "art.tarsus.night": {
       "depicts": "The wall of Tarsus at night: a mudbrick gate tower and rampart under stars, two clay lamps burning at the gate and one in a doorway inside the wall, a cart halted outside the gate, the river and reeds dark beyond the wall.",
@@ -7093,9 +7097,11 @@
           "hash": "c910ef8315ca4337"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-14"
+      "verdict": "residual",
+      "residuals": [
+        "The gate towers are crenellated, wall torches are mounted on the wall, a signature sits in the lower corner and the moon has a ring artefact; a repaint uses plain parapets and clay oil lamps only."
+      ],
+      "date": "2026-12-15"
     },
     "art.tarsus.temple": {
       "depicts": "The temple of Tarsus: a pale cella on a stone platform fronted by two square pillars under a plain cornice and a wide dark doorway, a low stone basin in the forecourt, a priest in a long pale tunic pouring from a jar while a child holds a bowl, packed earth and stubble beyond.",
@@ -7114,9 +7120,9 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The two porch pillars carry a cornice and capital that read closer to a classical order than to the plain square mudbrick porch of a Hittite-period cella; a repaint should remove the capital."
+        "The temple shows a classical pediment and columns with capitals, lettering on the frieze and basin, and leather boots; a repaint uses a plain mudbrick cella on a stone socle and no lettering."
       ],
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     "art.tarsus.tuwatta": {
       "depicts": "Tuwatta, the weighing clerk of Tarsus: a lean gray-haired man with a shaved chin in an undyed wool tunic and a striped shoulder-cloth, a bronze pan balance in one hand and a clay tag in the other, sealed sacks behind him in a dim storeroom.",
@@ -7143,9 +7149,9 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "Faint marks painted on a seal sack behind him read as lettering, which the style block forbids; a repaint should leave the sack plain."
+        "Lettering is painted on the grain sacks and a signature sits in the lower corner; a repaint leaves the sacks plain."
       ],
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     "art.tarsus.yard": {
       "depicts": "A caravan yard at Tarsus: a mudbrick storehouse with a straw-fringed flat roof and a dark doorway, roped seal sacks stacked to either side, a tall wooden balance with a stone counterweight, a low table with three gray oxhide-shaped ingots and a clay tablet, a laden donkey at the rail.",
@@ -7188,9 +7194,9 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The storehouse roof carries the same straw fringe that reads as thatch rather than flat reed and packed earth."
+        "The yard shows a thatched roof, a planed table, a saddle with a stirrup, a pencil-like object on the ground and a signature; a repaint uses flat roofs, a simple pad saddle and plain ground."
       ],
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     "art.title.gate-arrival": {
       "depicts": "A caravan of loaded pack animals and porters entering a monumental mudbrick gate between two plain square towers with lime-washed plaster, a reed awning over the passage, market stalls and a crowded street within, a child and a dog at the gate, dry ochre hills beyond.",
@@ -11819,7 +11825,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The single sail reads as a narrow triangle rather than a square sail on a horizontal yard; a repaint squares the sail."
+        "The plate shows a classical temple with a pediment and columns, thatched roofs, veiled later-period dress and a triangular sail; a repaint uses flat mudbrick roofs, wrapped cloth and one square sail on a horizontal yard."
       ],
       "date": "2026-12-15"
     },
@@ -11872,8 +11878,10 @@
           "hash": "b6393caf8d64617d"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "A clerk writes on a clipboard and paper, the figures wear later-period dress, the ship hull has a row of ringed oar ports and a signature sits in the lower corner; a repaint uses a clay tablet and plain hull."
+      ],
       "date": "2026-12-15"
     },
     "art.miletus.market": {
@@ -11901,8 +11909,10 @@
           "hash": "5612fdc5691a07ea"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The lane shows a classical cornice, wall-mounted lamps, veiled later-period dress, an arched window and a signature; a repaint uses plain lintelled openings and wrapped cloth."
+      ],
       "date": "2026-12-15"
     },
     "art.miletus.shrine": {
@@ -11926,8 +11936,10 @@
           "hash": "e9ccf51a87ce7430"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The shrine shows classical columns and capitals with a carved frieze, stone-block masonry and a figure holding paper; a repaint uses a plain mudbrick temple with two square pillars and a clay tablet."
+      ],
       "date": "2026-12-15"
     },
     "art.miletus.workshop": {
@@ -11941,7 +11953,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "A metal pail sits by the kiln in the foreground; a repaint uses a clay or wooden bucket."
+        "A steel pail and a metal stovepipe sit by the kiln, whose opening is an arch, and the figure wears later-period dress; a repaint uses a wooden bucket and a plain clay kiln."
       ],
       "date": "2026-12-15"
     },
@@ -11954,8 +11966,10 @@
           "hash": "7f088873d726d9d6"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "A television aerial stands on the roof, the figures wear buckled belts and later-period dress; a repaint removes the aerial and uses wrapped cloth."
+      ],
       "date": "2026-12-15"
     },
     "art.miletus.night": {
@@ -11985,7 +11999,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "One house on the right carries a tiled roof and the boat carries a triangular sail; a repaint flattens the roof and squares the sail."
+        "The boats carry lateen sails, houses show tiled roofs, wall lamps and glass-paned windows, and the figure wears later-period dress; a repaint uses one square sail and clay oil lamps only."
       ],
       "date": "2026-12-15"
     },
@@ -12012,7 +12026,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "Two rods cross behind the head-band and read as a picture flaw; a repaint removes them and keeps the one stylus."
+        "Two rods cross behind the head-band and the tunic is held by a modern belt buckle; a repaint keeps one reed stylus and a leather thong."
       ],
       "date": "2026-12-15"
     },
@@ -12041,8 +12055,10 @@
           "hash": "e9ccf51a87ce7430"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The head-cloth reads as a modern veil and the dress has a later-period cut; a repaint uses a plain linen head-cloth and wrapped tunic."
+      ],
       "date": "2026-12-15"
     },
     "art.wilusa.hero": {
@@ -12122,8 +12138,10 @@
           "hash": "5a8d0716f04e5435"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The ships carry triangular lateen sails, the roofs are thickly thatched and the figures wear later-period dress; a repaint uses one square sail per ship, flat roofs and wrapped cloth."
+      ],
       "date": "2026-12-15"
     },
     "art.wilusa.gate": {
@@ -12151,8 +12169,10 @@
           "hash": "5a8d0716f04e5435"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The gate tower is crenellated, the gateway reads as a portcullis, a scribe uses scrolls and a quill, the figures wear conical hats, boots and buckled pouches, and tiled roofs stand behind; a repaint uses plain parapets, clay tablets and wrapped cloth."
+      ],
       "date": "2026-12-15"
     },
     "art.wilusa.market": {
@@ -12168,8 +12188,10 @@
           "hash": "6ccb7f7f5770d060"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The figures wear veiled later-period dress and the lane shows tiled roofs; a repaint uses wrapped cloth and flat roofs."
+      ],
       "date": "2026-12-15"
     },
     "art.wilusa.shrine": {
@@ -12181,8 +12203,10 @@
           "hash": "e09711b842278d36"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The shrine carries a classical cornice and plinth, tiled roofs stand behind and the figures wear veils; a repaint uses a plain flat-roofed shrine and wrapped cloth."
+      ],
       "date": "2026-12-15"
     },
     "art.wilusa.citadel": {
@@ -12194,8 +12218,10 @@
           "hash": "1b185a40837bef8a"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "A scribe writes in a bound book with a quill before shelves of bound books, on paper, in a turban and medieval robe, with tiled roofs through the doorway; a repaint uses wrapped clay tablets and reed styli only."
+      ],
       "date": "2026-12-15"
     },
     "art.wilusa.landing": {
@@ -12209,7 +12235,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The larger ship shows two masts with a square sail on each; the prose keeps one mast per ship, so a repaint drops the foremast."
+        "The larger ship shows two masts, the gate is an arch, paper lies on the mole, a figure wears a wide-brimmed hat and the houses have tiled roofs; a repaint uses one mast per ship and flat roofs."
       ],
       "date": "2026-12-15"
     },
@@ -12240,7 +12266,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "One ship in the bay shows two masts; the prose keeps one mast per ship, so a repaint drops the foremast."
+        "The tower is crenellated, houses show tiled roofs and glass-paned windows, a wall lamp and a painted sign with lettering appear, the ships carry lateen sails and a figure wears a veil; a repaint uses plain parapets, clay lamps and one square sail per ship."
       ],
       "date": "2026-12-15"
     },
@@ -12261,8 +12287,10 @@
           "hash": "67d74a6b52bb752e"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The comb reads as a modern fine-toothed comb and the cloak is a medieval hood; a repaint uses a simple wooden wool comb and a wrapped cloak."
+      ],
       "date": "2026-12-15"
     },
     "art.wilusa.tarkas": {
@@ -12286,8 +12314,10 @@
           "hash": "c42245202d83b585"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The scribe holds a leather-bound book with lettering and wears a modern satchel with a metal fitting and a drawstring neckline; a repaint uses a wrapped clay tablet, reed stylus and thong belt."
+      ],
       "date": "2026-12-15"
     },
     "art.aleppo.hero": {
@@ -12409,7 +12439,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The temple front shows a columned porch and the citadel walls are crenellated; a repaint gives a plain mudbrick cella and a plain wall walk."
+        "The temple shows a classical pediment and columns, the citadel walls are crenellated, roofs are tiled and the figures wear later-period dress; a repaint uses a plain mudbrick cella, plain parapets and wrapped cloth."
       ],
       "date": "2026-12-15"
     },
@@ -12428,7 +12458,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The treaty slab reads as a dressed stone stele with faint carved lines instead of a clay tablet, and the towers are crenellated; a repaint gives a plain baked-clay tablet and plain parapets."
+        "The towers are crenellated, the treaty slab reads as a dressed stone stele covered in carved letters, the figures wear medieval dress with boots and buckles, and an arched doorway stands behind; a repaint uses a plain baked-clay tablet and plain parapets."
       ],
       "date": "2026-12-15"
     },
@@ -12447,7 +12477,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "A house at the top of the lane shows an arched opening; a repaint gives a plain lintelled doorway."
+        "A glass bottle of oil sits in the foreground, a house shows an arched opening, the figures wear veils and later-period dress, and the wall is crenellated; a repaint uses clay jars, lintelled doors and wrapped cloth."
       ],
       "date": "2026-12-15"
     },
@@ -12460,8 +12490,10 @@
           "hash": "1c58e9a384570b1f"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The citadel wall is crenellated, houses have tiled roofs and the figures wear veils and later-period dress; a repaint uses plain parapets, flat roofs and wrapped cloth."
+      ],
       "date": "2026-12-15"
     },
     "art.aleppo.citadel": {
@@ -12483,7 +12515,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "A small rectangular frame or shelf on the back wall reads modern; a repaint removes it."
+        "The officer writes on paper with a quill, a frame hangs on the wall, the floor is tiled, and the figures wear leather boots and metal buckles; a repaint uses clay tablets and reed styli, plain plaster and wrapped cloth."
       ],
       "date": "2026-12-15"
     },
@@ -12498,7 +12530,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The citadel wall on the tell reads crenellated; a repaint gives a plain parapet."
+        "The citadel wall is crenellated and the horse has a modern saddle with metal fittings; a repaint uses a plain parapet and a simple pad saddle."
       ],
       "date": "2026-12-15"
     },
@@ -12527,8 +12559,10 @@
           "hash": "251895c5213f1b75"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The walls are crenellated, wall torches and glass-paned windows glow, and the guard wears boots and a later-period hat; a repaint uses plain parapets, clay oil lamps and wrapped cloth."
+      ],
       "date": "2026-12-15"
     },
     "art.aleppo.abdi-milku": {
@@ -12564,8 +12598,10 @@
           "hash": "9561f2435d055710"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The tunic has a drawstring neckline and a metal belt buckle, and the dagger has a crossguard; a repaint uses a folded neckline, a thong belt and a simple bronze blade."
+      ],
       "date": "2026-12-15"
     },
     "art.aleppo.kuwalanaziti": {
@@ -12601,8 +12637,10 @@
           "hash": "0476931acc1e22f3"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "The officer holds a bound book and wears a buckled leather satchel, a metal belt buckle and a medieval robe cut; a repaint uses a wrapped clay tablet, a thong belt and a wrapped felted robe."
+      ],
       "date": "2026-12-15"
     }
   }
