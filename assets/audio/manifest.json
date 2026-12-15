@@ -725,6 +725,194 @@
       "note": "The Orontes at night: current against the bank, dry-field crickets and frogs from the irrigation cuts. No dogs."
     },
     {
+      "id": "audio.ambient.tarsus.gate",
+      "kind": "ambience",
+      "file": "tarsus-gate.mp3",
+      "title": "The Tarsus east gate",
+      "duration": 150,
+      "loop": true,
+      "volume": 0.25,
+      "environment": "gate",
+      "layers": ["plain-wind", "carters", "gate-murmur"],
+      "source": "Outdoor Market #1 + Wind bed + Fireplace #1",
+      "performer": "Joseph SARDIN + Synthesized for the project + Joseph SARDIN",
+      "recordingDate": "n.d. / 2026",
+      "sources": [
+        {
+          "name": "Outdoor Market #1",
+          "url": "https://bigsoundbank.com/outdoor-market-1-s2728.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        },
+        {
+          "name": "Fireplace #1",
+          "url": "https://bigsoundbank.com/fireplace-1-s0030.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered, looped and mixed"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "The east gate on the Cilician plain: wind through the gate, carters carried low and a brazier; no river toll and no gulls. Horses are left to the written gate."
+    },
+    {
+      "id": "audio.ambient.tarsus.market",
+      "kind": "ambience",
+      "file": "tarsus-market.mp3",
+      "title": "The Tarsus market",
+      "duration": 160,
+      "loop": true,
+      "volume": 0.24,
+      "environment": "market",
+      "layers": ["crowd-murmur", "wind", "brazier"],
+      "source": "Outdoor Market #1 + Wind bed + Fireplace #1",
+      "performer": "Joseph SARDIN + Synthesized for the project + Joseph SARDIN",
+      "recordingDate": "n.d. / 2026",
+      "sources": [
+        {
+          "name": "Outdoor Market #1",
+          "url": "https://bigsoundbank.com/outdoor-market-1-s2728.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 160s, filtered and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        },
+        {
+          "name": "Fireplace #1",
+          "url": "https://bigsoundbank.com/fireplace-1-s0030.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 160s, filtered, looped and mixed"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "A dry plain market: voices, bales, plain wind and one brazier; no river under it and no harbor."
+    },
+    {
+      "id": "audio.ambient.tarsus.temple",
+      "kind": "ambience",
+      "file": "tarsus-temple.mp3",
+      "title": "The storm god's court at Tarsus",
+      "duration": 158,
+      "loop": true,
+      "volume": 0.22,
+      "environment": "temple",
+      "layers": ["stone-room", "wind", "oil-lamp-hush"],
+      "source": "Temple room + Wind bed + Fireplace #1",
+      "performer": "Synthesized for the project + Synthesized for the project + Joseph SARDIN",
+      "recordingDate": "2026 / n.d.",
+      "sources": [
+        {
+          "name": "Temple room",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        },
+        {
+          "name": "Fireplace #1",
+          "url": "https://bigsoundbank.com/fireplace-1-s0030.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 158s, filtered, looped and mixed"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "A cool stone court with plain wind outside it: no bell, no choir, no river and no modern reverb."
+    },
+    {
+      "id": "audio.ambient.tarsus.night",
+      "kind": "ambience",
+      "file": "tarsus-night.mp3",
+      "title": "Tarsus after dark",
+      "duration": 150,
+      "loop": true,
+      "volume": 0.23,
+      "environment": "night",
+      "layers": ["low-water", "crickets", "plain-wind"],
+      "source": "Beach: Small Waves + Field Cricket + Wind bed",
+      "performer": "Joseph SARDIN + Joseph SARDIN + Synthesized for the project",
+      "recordingDate": "n.d. / 2026",
+      "sources": [
+        {
+          "name": "Beach: Small Waves",
+          "url": "https://bigsoundbank.com/beach-small-waves-s0265.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered, looped and mixed"
+        },
+        {
+          "name": "Field Cricket",
+          "url": "https://bigsoundbank.com/field-cricket-s1020.html",
+          "author": "Joseph SARDIN",
+          "performer": "Joseph SARDIN",
+          "recordingDate": "n.d.",
+          "license": "cc0",
+          "modification": "trimmed to 150s, filtered, looped and mixed"
+        },
+        {
+          "name": "Wind bed",
+          "url": null,
+          "author": "The Song of the Wanderer project",
+          "performer": "Synthesized for the project",
+          "recordingDate": "2026",
+          "license": "cc0",
+          "modification": "original procedural synthesis, generated for this project"
+        }
+      ],
+      "license": "cc0",
+      "use": "shipped",
+      "reviewStatus": "licensed",
+      "note": "The Cydnus low under the landing, dry-field crickets and wind off the plain; no frogs and no dogs."
+    },
+    {
       "id": "audio.music.title",
       "kind": "music",
       "file": "music-title.mp3",

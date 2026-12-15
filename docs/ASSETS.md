@@ -754,15 +754,15 @@ Tarsus landing leaves open. They are recorded the way the ledger reads a known-i
 `--strict` enforces. The ledger has no second debt list for plates; its `debt` line counts beats
 with no plate at all, and that number did not move (79 of 257).
 
-**Audio for Tarsus is borrowed, and that is a recorded residual.** No gate ties an `audio.*` id to a
-destination, so `pnpm audio:check` passes while the town still sounds like Carchemish. The six ids
-in use are `audio.ambient.carchemish.gate` (destination bed, gate and river landing),
-`audio.ambient.carchemish.market` (market and weighing yard), `audio.ambient.carchemish.temple`,
-`audio.ambient.carchemish.night`, and the pieces `audio.music.register` (the town and the yard),
-`audio.music.road`, `audio.music.market` and `audio.music.temple`. The human action is to author the
-four Tarsus beds the same way §5 of `docs/design/audio.md` describes, and to decide whether the
-weighing yard wants its own piece or keeps the register; until then the borrowing stands named here
-and in `docs/design/audio.md` §5.
+**Tarsus audio is its own since 2026-12-15.** Four Tarsus beds
+(`audio.ambient.tarsus.gate`, `.market`, `.temple`, `.night`) were built by
+`pnpm audio:build` the same way §5 of `docs/design/audio.md` describes; the town no longer
+borrows a Carchemish bed. The weighing yard keeps `audio.music.register` because the weight is
+written there; the gate and landing use the road piece, the market the market piece and the
+temple the hymn. `audio:check` reads 30 assets, 0 errors, and `audio.routing.test.ts` checks
+that every Tarsus place gets a Tarsus bed. The audio owner for each new place is still a human
+sign-off item, and the horses are left to the written gate because the CC0 set has no horse
+recording.
 
 The four repaint candidates are retained only under
 `tools/fixtures/art-ownership/quarantine/`, with their signature, metal hinges, teapot lamp,

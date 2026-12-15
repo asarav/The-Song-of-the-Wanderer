@@ -78,11 +78,11 @@ const PLACE_AMBIENCE: Record<string, string> = {
   'act.carchemish.market': 'audio.ambient.carchemish.market',
   'act.carchemish.citadel': 'audio.ambient.carchemish.gate',
   'act.carchemish.temple': 'audio.ambient.carchemish.temple',
-  'act.tarsus.gate': 'audio.ambient.carchemish.gate',
-  'act.tarsus.market': 'audio.ambient.carchemish.market',
-  'act.tarsus.temple': 'audio.ambient.carchemish.temple',
-  'act.tarsus.harbour': 'audio.ambient.carchemish.gate',
-  'act.tarsus.caravan-yard': 'audio.ambient.carchemish.market',
+  'act.tarsus.gate': 'audio.ambient.tarsus.gate',
+  'act.tarsus.market': 'audio.ambient.tarsus.market',
+  'act.tarsus.temple': 'audio.ambient.tarsus.temple',
+  'act.tarsus.harbour': 'audio.ambient.tarsus.gate',
+  'act.tarsus.caravan-yard': 'audio.ambient.tarsus.market',
 }
 
 /** The bed a port uses when no finer place sound applies. */
@@ -90,14 +90,14 @@ const DESTINATION_AMBIENCE: Record<string, string> = {
   'dest.ugarit': 'audio.ambient.ugarit.harbour',
   'dest.cyprus': 'audio.ambient.cyprus.yard',
   'dest.carchemish': 'audio.ambient.carchemish.gate',
-  'dest.tarsus': 'audio.ambient.carchemish.gate',
+  'dest.tarsus': 'audio.ambient.tarsus.gate',
 }
 
 const NIGHT_AMBIENCE: Record<string, string> = {
   'dest.ugarit': 'audio.ambient.ugarit.night',
   'dest.cyprus': 'audio.ambient.cyprus.night',
   'dest.carchemish': 'audio.ambient.carchemish.night',
-  'dest.tarsus': 'audio.ambient.carchemish.night',
+  'dest.tarsus': 'audio.ambient.tarsus.night',
 }
 
 const PREGAME_SCREENS = new Set(['title', 'new', 'prologue', 'world', 'credits'])

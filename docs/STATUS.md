@@ -3,7 +3,7 @@
 **Act I ships fifteen destinations and the whole act can be played now.** Carchemish, Tarsus,
 Aleppo, Miletus and Wilusa are all on `main`. **Miletus, Wilusa and Aleppo landed on `main` on
 2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-15 is
-**53/53 gates in 369.1 s, exit 0**. The gate reads 15 destinations and 888 entities and the
+**53/53 gates in 327.7 s, exit 0** (1.00× reference, inside the 340 s budget). The gate reads 15 destinations and 888 entities and the
 suite runs 273 scenarios and 3617 tests, with every coverage floor held (129 engine modules).
 **Knossos is now a post-palace town in every reachable text and in its codex (2026-12-15):**
 its destination intro, old palace court, arrival, journal, events, faction and recurring people
@@ -15,8 +15,12 @@ blocker. **Aleppo's wool-count thread is recorded end to end:** `evt.aleppo.wool
 `journal.aleppo.wool`, `aleppo.wool-counted-by-bale`, `cast-threads.md` and
 `act-one-threads-rebuilt.md` §10, pinned by `src/content/aleppo-wool-count.test.ts` (5 cases).
 One more image-generator retry on 2026-12-15 answered "The image is taking too long to
-generate. Try again later."; the 36 city plates, the three Knossos plates and the 79-beat
-backlog stay blocked and recorded.
+generate. Try again later."; the 36 city plates, the three Knossos plates, Carchemish's night
+plate (`art.emar.night`) and the 79-beat backlog stay blocked and recorded. **Tarsus audio is
+its own since 2026-12-15:** four beds (`audio.ambient.tarsus.gate`, `.market`, `.temple`,
+`.night`) were built by `pnpm audio:build`, the town no longer borrows Carchemish beds, and
+`audio:check` reads 30 assets, 0 errors. The local-water art and the audio owner for each new
+place are still human sign-off items.
 **Every destination now has its own plates
 (2026-12-15):** 27 new plates, nine each for Miletus, Wilusa and Aleppo, replace all borrowed
 scenes and people, sealed in `content/art-reviews.json`; the ledger reads 368 reviewed plates,

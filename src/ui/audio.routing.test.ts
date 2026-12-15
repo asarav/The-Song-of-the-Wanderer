@@ -269,3 +269,45 @@ describe('the Carchemish beds', () => {
     }
   })
 })
+
+describe('the Tarsus beds', () => {
+  it('sounds the town with its own room, day and night', () => {
+    const day = gameAudioFor({ screen: 'map', destinationId: 'dest.tarsus' })
+    expect(day.ambience?.id).toBe('audio.ambient.tarsus.gate')
+    const market = gameAudioFor({
+      screen: 'map',
+      destinationId: 'dest.tarsus',
+      placeId: 'act.tarsus.market',
+    })
+    expect(market.ambience?.id).toBe('audio.ambient.tarsus.market')
+    const temple = gameAudioFor({
+      screen: 'map',
+      destinationId: 'dest.tarsus',
+      placeId: 'act.tarsus.temple',
+    })
+    expect(temple.ambience?.id).toBe('audio.ambient.tarsus.temple')
+    const night = gameAudioFor({ screen: 'map', destinationId: 'dest.tarsus', atNight: true })
+    expect(night.ambience?.id).toBe('audio.ambient.tarsus.night')
+  })
+
+  it('never borrows another port for a Tarsus place', () => {
+    for (const { destination, place } of places) {
+      const chosen = gameAudioFor({ screen: 'map', destinationId: destination, placeId: place })
+      if (destination !== 'dest.tarsus') continue
+      expect(chosen.ambience?.id?.startsWith('audio.ambient.tarsus.')).toBe(true)
+    }
+  })
+
+  it('keeps the beds in the same loudness band as the others', () => {
+    const beds = Object.values(AUDIO).filter(
+      (asset) => asset.kind === 'ambience' && asset.id.startsWith('audio.ambient.tarsus.'),
+    )
+    expect(beds.length).toBe(4)
+    for (const bed of beds) {
+      expect(bed.volume).toBeGreaterThanOrEqual(0.2)
+      expect(bed.volume).toBeLessThanOrEqual(0.3)
+      expect(bed.loop).toBe(true)
+      expect(bed.duration).toBeGreaterThanOrEqual(150)
+    }
+  })
+})

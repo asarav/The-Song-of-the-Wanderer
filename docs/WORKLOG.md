@@ -9555,3 +9555,22 @@ src/content/arrival-openings.test.ts` passes 3/3 at `6b78c25`; the Knossos gate 
   1518 beats, 0 missing, 0 stale, debt 79; `pnpm art:ownership` 368/368; `pnpm docs:check`
   0 problems; full `pnpm check` **53/53 gates in 369.1 s, exit 0** (1.13x reference host,
   273.5 s reference speed). Committed on local `main`, not pushed.
+
+## 2026-12-15 — Tarsus gets its own four beds; plate repaints remain generator-blocked
+
+- **Tarsus audio:** four beds added to `tools/build-audio.mjs` and built with
+  `pnpm audio:build` from the cached CC0 sources plus generated wind and room tone:
+  `audio.ambient.tarsus.gate` (plain wind, carters, brazier), `.market` (crowd, wind,
+  brazier), `.temple` (stone room, wind) and `.night` (low water, crickets, plain wind).
+  `src/ui/audio.ts` routes every Tarsus place, destination and night to them; the weighing
+  yard keeps `audio.music.register` because the weight is written there. The existing MP3s
+  were byte-identical after the rebuild; only the four new files and the manifest changed.
+  `pnpm audio:check` reads 30 assets, 30 files, 0 errors; `audio.routing.test.ts` is 15/15
+  including three new Tarsus checks; `docs/design/audio.md` §5, `docs/ASSETS.md` §2.12.3,
+  `assets/audio/README.md` and M9l T05 say so. Full `pnpm check` 53/53 gates, exit 0, 327.7 s
+  (1.00× reference, inside the 340 s budget); `art:ledger -- --check` 1518 beats, 0 missing,
+  0 stale, debt 79; `art:ownership` 368/368 shipped plates pass; `docs:check` 0 problems.
+- **Plate repaint:** one more `generate_image` attempt on 2026-12-15 answered "The image is
+  taking too long to generate. Try again later." The 36 new city plates and Carchemish's
+  borrowed `art.emar.night` stay residual/blocked with that evidence; no art file changed.
+  `public/art/mycena-workshop.jpg` was not touched.

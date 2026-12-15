@@ -130,8 +130,10 @@ rumors and market goods.
       plate; Carchemish has `.gate`, `.landing`, `.market`, `.citadel`, `.temple`.
 - [ ] Portraits for the new recurring cast, beat art for the arrival and the main-thread
       scenes, local water, and an audio owner for each new place. Portraits and beat art are
-      done for all five cities. **Open:** local-water art and an audio owner for each new place;
-      Tarsus still borrows Carchemish beds. Both are product calls for the user.
+      done for all five cities; Tarsus has its own four beds since 2026-12-15
+      (`audio.ambient.tarsus.gate`, `.market`, `.temple`, `.night`, built by
+      `pnpm audio:build`; `audio:check` 30 assets, 0 errors). **Open:** local-water art and an
+      audio owner for each new place; both are product calls for the user.
 - [ ] `pnpm asset:check` and the art budget pass; no plate is reused for two cities.
       **Open on one plate: Carchemish night.** The city still uses `art.emar.night`, so one plate
       serves two cities and this box stays unticked. What was tried, in order: 1. Three generated night scenes (a lamp-lit wall, a two-hue palette, a "no metal" scene).
@@ -260,11 +262,12 @@ These need a person, not a gate:
 **Current state (2026-12-15).** Fifteen destinations ship. The 36 plates for Tarsus, Miletus,
 Wilusa and Aleppo exist but all read `residual`; the three Knossos palace plates (`hero`,
 `palace`, `record`) also read `residual` because the prose is now post-palace. The repaint is
-blocked by the image generator (`docs/ASSETS.md` §1.6): the one retry on 2026-12-15 answered
+blocked by the image generator (`docs/ASSETS.md` §1.6): a further retry on 2026-12-15 answered
 "The image is taking too long to generate. Try again later." Carchemish's night plate is still
-`art.emar.night`; Tarsus audio still borrows Carchemish beds. Aleppo's wool-count thread is
-recorded; Knossos text and codex are post-palace. The 1280/768 read, the copy read and the human
-play session stay with the user.
+`art.emar.night`, and its palette-contract attempts are recorded under T05. **Tarsus audio no
+longer borrows Carchemish beds:** it has four own beds since 2026-12-15. Aleppo's wool-count
+thread is recorded; Knossos text and codex are post-palace. The 1280/768 read, the copy read and
+the human play session stay with the user.
 
 **What is done.** The gate on the last landing is **53/53 gates in 369.1 s, exit 0**;
 `content:lint` reads 15 destinations and 888 entities, `art:ledger` reads 368 reviewed plates and
