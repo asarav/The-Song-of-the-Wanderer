@@ -3,32 +3,20 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "day",
-  "cultures": [
-    "culture.anatolia.hittite"
-  ],
+  "cultures": ["culture.anatolia.hittite"],
   "scope": {
-    "destinations": [
-      "dest.wilusa"
-    ]
+    "destinations": ["dest.wilusa"]
   },
   "conditions": {
     "all": []
   },
   "weight": 1,
-  "tags": [
-    "act1",
-    "day",
-    "shingle-mole"
-  ],
+  "tags": ["act1", "day", "shingle-mole"],
   "text": "The mole is repaired in sections, and the newest stones are still pale against the old.",
-  "beatArt": [
-    "art.wilusa.landing"
-  ],
+  "beatArt": ["art.wilusa.landing"],
   "provenance": {
     "confidence": "plausible",
-    "sources": [
-      "M9 destination dossiers, general"
-    ],
+    "sources": ["M9 destination dossiers, general"],
     "notes": "Ambient beat for Wilusa; daily detail is authored, the setting is documented in general terms."
   }
 }

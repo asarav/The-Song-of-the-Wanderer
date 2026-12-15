@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "night", "road-wind"],
   "text": "The eastern road sends its dust into the streets until morning.",
-  "beatArt": ["art.ugarit.night"],
+  "beatArt": ["art.aleppo.night"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

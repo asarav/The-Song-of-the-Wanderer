@@ -367,6 +367,15 @@
     "art.wilusa.landing": "water",
     "art.wilusa.night": "night",
     "art.wilusa.asha": "portrait",
-    "art.wilusa.tarkas": "portrait"
+    "art.wilusa.tarkas": "portrait",
+    "art.aleppo.hero": "day",
+    "art.aleppo.gate": "day",
+    "art.aleppo.market": "day",
+    "art.aleppo.temple": "day",
+    "art.aleppo.citadel": "interior",
+    "art.aleppo.yard": "day",
+    "art.aleppo.night": "night",
+    "art.aleppo.abdi-milku": "portrait",
+    "art.aleppo.kuwalanaziti": "portrait"
   }
 }

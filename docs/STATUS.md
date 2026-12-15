@@ -2,13 +2,18 @@
 
 **Act I ships fifteen destinations and the whole act can be played now.** Carchemish, Tarsus,
 Aleppo, Miletus and Wilusa are all on `main`. **Miletus, Wilusa and Aleppo landed on `main` on
-2026-12-15**, beside Carchemish and Tarsus (2026-12-14), and the gate on that landing is **53/53
-gates in 380.9 s, exit 0**. The gate reads 15 destinations and 888 entities, the suite runs 273 scenarios and 3577 tests, and coverage is 90.51% statements and 94.26% lines against floors that
-were not changed (129 engine modules). No plate was painted for the three cities: every new
-scene and person sits on an existing plate sealed with a named residual in
-`content/art-reviews.json`, and the visual judgement stays with the user. Carchemish's night
-plate is still `art.emar.night`. The escort gate passes both ways: full 5/5 in 3.4 s, fast 1/1
-in 3.5 s. See `M9l-act-one-destinations.md` §"Open work".
+2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-15 is
+**53/53 gates in 406.9 s, exit 0**. The gate reads 15 destinations and 888 entities and the
+suite runs 273 scenarios and 3611 tests, with every coverage floor held (129 engine modules).
+**Every destination now has its own plates
+(2026-12-15):** 27 new plates, nine each for Miletus, Wilusa and Aleppo, replace all borrowed
+scenes and people, sealed in `content/art-reviews.json`; the ledger reads 368 reviewed plates,
+0 problems, and `art:ownership` passes 368/368. The named residuals that remain on the new
+plates are listed in `docs/ASSETS.md` §2.12.4. A new test,
+`src/content/destination-reachability.test.ts`, walks the authored route graph and fails if any
+destination loses its road to `dest.ugarit`. Carchemish's night plate is still `art.emar.night`.
+The escort gate passes both ways: full 5/5 in 3.4 s, fast 1/1 in 3.5 s. See
+`M9l-act-one-destinations.md` §"Open work".
 
 **The M9q playtest queue is worked through (2026-12-14):** every finding from the 2026-12-13
 whole-act pass now has a real repair in the game, not a tick on paper — the wreckage endings keep the

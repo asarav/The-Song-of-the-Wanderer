@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "day", "gate-board"],
   "text": "The gate scribe writes on a board at his knee and keeps the clay soft with his thumb.",
-  "beatArt": ["art.emar.gate"],
+  "beatArt": ["art.aleppo.gate"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

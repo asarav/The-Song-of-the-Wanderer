@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "night", "citadel-lamp"],
   "text": "One lamp burns in the officer's room above the empty hall, and the window is the last light in the city.",
-  "beatArt": ["art.ugarit.night"],
+  "beatArt": ["art.aleppo.night"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

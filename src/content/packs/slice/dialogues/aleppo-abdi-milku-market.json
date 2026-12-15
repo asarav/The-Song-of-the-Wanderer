@@ -32,7 +32,7 @@
           "next": "offer"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "count": {
       "text": "\"The gate counts once and the temple counts the fleece again,\" he says. \"One count is a tax and one is a share, and a bale can go short in the space between two men writing.\"",
@@ -57,7 +57,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "temple-share": {
       "text": "\"Two bales of every ten that cross her terrace,\" he says. \"The steward calls it the god's own fleece. The elder calls it a third count. I call it the reason I count out loud.\"",
@@ -81,7 +81,7 @@
           "next": "weight"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "elder": {
       "text": "\"He hears the count in the square on market mornings,\" he says. \"He has heard it for forty years. He will hear it again tomorrow, and the steward will bring her tally, and the town will watch.\"",
@@ -99,7 +99,7 @@
           "next": "offer"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "settle": {
       "text": "\"It can be settled in an hour by three people and a set of scales,\" he says. \"It has not been settled in four years, because settling it would say which of us counted wrong.\"",
@@ -117,7 +117,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "wrong": {
       "text": "\"That is the question the whole market is waiting to hear answered,\" he says. \"Ask it in the square tomorrow and you will have a hundred friends and no supper.\"",
@@ -135,7 +135,7 @@
           "next": "offer"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.abdi-milku"]
     },
     "weight": {
       "text": "\"Fleece is springy and it lies,\" he says. \"A bale is a bale whatever the scale says. Cloth is flat and it weighs true, so cloth is sold by weight and fleece by the bale. Any man in this square will tell you the same and then cheat you by the other measure.\"",
@@ -168,7 +168,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.abdi-milku"]
     },
     "offer": {
       "text": "\"A stranger asking about a bale on the road is worth more than a friend asking in the square,\" he says. \"Ask the caravanners at the yard. If the bale went short on the road, they will know which well it happened at.\"",
@@ -187,7 +187,7 @@
           "outcome": "Abdi-milku turns back to his bales and says the tenth went east in a cart with a red rail."
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.abdi-milku"]
     },
     "worth": {
       "text": "\"Six shekels if it is the bale and not a story,\" he says. \"Nothing if you bring me a carter's word and no wool. I pay for fleece, not for talk.\"",
@@ -206,7 +206,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.abdi-milku"]
     }
   },
   "entries": [],

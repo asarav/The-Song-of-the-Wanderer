@@ -12,17 +12,17 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
   reviewed for period detail. They are not final art and they are not in the M18
   manifest.
 - Content references `art.*` and `audio.*` IDs, never file paths. The slice's art IDs
-  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 341 files the
+  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 368 files the
   catalog serves. `assets/exploratory/` keeps the generation record and superseded
   takes, not a duplicate of every served plate.
-- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 341 current
+- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 368 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 341 verdicts: **225 pass, 116 residual, 190 named
-  residual notes** (read 2026-12-14; the 2026-12-07 audit, the nineteen conflict and traveller
+- `content/art-reviews.json` records all 368 verdicts: **229 pass, 139 residual, 221 named
+  residual notes** (read 2026-12-15; the 2026-12-07 audit, the nineteen conflict and traveller
   plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3, the
-  in-game look in §1.4, the breadth pass in §1.5, the smithy repaint of 2026-12-14 and the
-  nine Tarsus plates of §2.12.3). A
+  in-game look in §1.4, the breadth pass in §1.5, the smithy repaint of 2026-12-14, the
+  nine Tarsus plates of §2.12.3 and the 27 plates for Miletus, Wilusa and Aleppo of §2.12.4). A
   residual is not a pass; the ledger names what still needs M18 regeneration or human sign-off.
   The verdict counts inside §1.1 and §1.2 are those passes' snapshots, not the current reading.
 - Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, **eight named
@@ -738,6 +738,33 @@ writing, metal door furniture and painted signage. The four quarantine fixtures 
 after the bands are re-derived from the shipped pixels; a re-derived band is still a
 guardrail, not a reason to admit a known defect. The full ledger and contact sheets are in
 `docs/playtests/plan-v12-art-reaudit-2026-12-08.md`.
+
+### 2.12.4 Miletus, Wilusa and Aleppo get their own plates (2026-12-15)
+
+Miletus, Wilusa and Aleppo each follow the §2.12.3 method, with one change: the prompt is
+written from the same locked style block by hand rather than by `pnpm art:prompt`, and the
+result is looked at on a contact sheet before any review is written. Each city has nine
+plates in `public/art/<city>-<slug>.jpg`, its own `art.<city>.*` entries in `src/ui/art.ts`,
+its own scene type in `content/art-scene-types.json`, its own sealed review in
+`content/art-reviews.json`, and its own band entry from `pnpm art:ownership:derive`. No
+scene or person of the three cities borrows another city's plate any more: the destination
+introduction, night passage, places, every dialogue beat, codex, journal and ambient
+passage now takes its own city's plate. The road and travel ambient passages still share
+the travel and land plates, as they do for every destination; their residual notes stay.
+Carchemish's night plate is still `art.emar.night`, and that residual now names Carchemish
+only.
+
+| City    | Plates                                                                                                | Pass                                              | Residual, named in `content/art-reviews.json`                                                                                                                                                  |
+| ------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Miletus | `.hero`, `.landing`, `.market`, `.shrine`, `.workshop`, `.court`, `.night`, `.iasos`, `.iphianassa`   | landing, market, shrine, court, iphianassa        | hero: narrow triangular sail; workshop: metal pail; night: tiled roof and triangular sail; iasos: two rods cross behind the head-band                                                          |
+| Wilusa  | `.hero`, `.gate`, `.market`, `.shrine`, `.citadel`, `.landing`, `.night`, `.asha`, `.tarkas`          | hero, gate, market, shrine, citadel, asha, tarkas | landing and night: one ship shows two masts                                                                                                                                                    |
+| Aleppo  | `.hero`, `.gate`, `.market`, `.temple`, `.citadel`, `.yard`, `.night`, `.abdi-milku`, `.kuwalanaziti` | temple, night, abdi-milku, kuwalanaziti           | hero: columned porch and crenellated citadel; gate: stone stele with carved lines and crenellated towers; market: arched opening; citadel: a frame on the wall; yard: crenellated citadel wall |
+
+After the 27 plates: `pnpm art:ledger --check` reads 368 reviewed plates and 0 problems;
+`pnpm art:ownership` passes 368/368; the borrowing residuals on 16 plates that named
+Miletus, Wilusa or Aleppo are gone (five plates whose only residual was that borrowing were
+looked at again and pass; `art.emar.gate` and `art.pylos.landing` keep a named residual for
+a missing spear and a missing second boat).
 
 ### 2.13 The title sequence
 

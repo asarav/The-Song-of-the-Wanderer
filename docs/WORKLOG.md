@@ -9429,3 +9429,22 @@ src/content/arrival-openings.test.ts` passes 3/3 on `946bf41`. The Knossos gate 
   `model:check`, `prose:lint`, `price:check`; full 5/5 and fast 1/1 both recorded).
   `art:ledger --check`, `art:ownership`, `docs:check` and `pnpm check` green; committed on local
   `main`, not pushed.
+
+## 2026-12-15 — Act I art — Own plates for Miletus, Wilusa and Aleppo; reachability test
+
+- **Reachability is now a test.** `src/content/destination-reachability.test.ts` walks the authored
+  route graph: every destination must be connected to `dest.ugarit` (15 destinations), and every
+  destination must have at least one road whose ends both resolve.
+- **27 new plates, nine for each of Miletus, Wilusa and Aleppo**, following the Tarsus method in
+  `docs/ASSETS.md` §2.12.3; recorded in §2.12.4. Each city's destination, places, night, dialogues,
+  codex, journal and ambient passages now use its own `art.<city>.*` plates; characters Iasos,
+  Iphianassa, Asha, Tarkas, Abdi-milku and Kuwalanaziti have own portraits.
+- **Reviews and residuals:** 368 plates reviewed (229 pass, 139 residual), 0 ledger problems;
+  `art:ownership` passes 368/368 after `art:ownership:derive`. Stale "borrowed for Miletus/Wilusa/
+  Aleppo" residual notes are removed from 16 plates; the five whose only residual was that
+  borrowing were looked at again and pass; `art.emar.gate` (no spear) and `art.pylos.landing`
+  (one boat instead of two) carry a named residual. `art.emar.night` still serves Carchemish.
+- **Checks:** `pnpm art:ledger -- --check`, `pnpm art:ownership`, `pnpm docs:check`,
+  `npx vitest run src/ui/art.test.ts` (573) and `src/content/destination-reachability.test.ts` (2)
+  green; `pnpm check` passes all 53/53 gates in 406.9 s, exit 0 (2026-12-15).
+- Committed on local `main` in three commits (Miletus, Wilusa, Aleppo plus docs); not pushed.

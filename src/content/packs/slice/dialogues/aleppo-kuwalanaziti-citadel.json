@@ -35,7 +35,7 @@
           "next": "carry"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.citadel"]
     },
     "clause": {
       "text": "He reads it out slowly, in the treaty's own words. A cart is counted once, at the gate, and a second count is not permitted in the same season. \"The market's elder holds that the temple's share is a third count,\" he says. \"I hold that it is a share.\"",
@@ -60,7 +60,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.citadel"]
     },
     "order": {
       "text": "\"It asks for the road tax of two seasons, counted, and for a list of the carts that paid it,\" he says. \"The king will hear it read and answer by tablet. The answering is not my office.\"",
@@ -84,7 +84,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.kuwalanaziti"]
     },
     "answer": {
       "text": "\"The king will say the tax was counted and sent,\" he says, and closes the case. \"Whether it was sent is a matter for the writing, and the writing is good. That is all I can say without calling my king a liar.\"",
@@ -102,7 +102,7 @@
           "next": "elders"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.kuwalanaziti"]
     },
     "elders": {
       "text": "\"They say the treaty was written in Hattusa and the wool was woven here,\" he says. \"They are right about both, and neither answers the other. An elder who has counted wool for forty years does not need a clause to tell him what a share is.\"",
@@ -120,7 +120,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.citadel"]
     },
     "thinks": {
       "text": "He is quiet for a moment. \"That a share counted by a temple and a tax counted by a gate are the same argument in two voices,\" he says. \"I would end the argument if I could end it without a clause.\"",
@@ -138,7 +138,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.kuwalanaziti"]
     },
     "do": {
       "text": "\"I will write what the gate counted and what the temple took,\" he says, \"and the king will read the two numbers and decide whether the clause is kept. That is the whole of my office, and it is enough for one man.\"",
@@ -156,7 +156,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "carry": {
       "text": "He looks up for the first time, and the road has brought him something useful. \"Tell the market's elder that the clause is read,\" he says, \"and that I will hear the wool count in the hall tomorrow.\"",
@@ -176,7 +176,7 @@
           "next": "worth"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.kuwalanaziti"]
     },
     "worth": {
       "text": "\"Nothing,\" he says. \"A word carried for pay is a word with a price on it. Carry it for nothing and the elder will believe it.\"",
@@ -196,7 +196,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     }
   },
   "entries": []

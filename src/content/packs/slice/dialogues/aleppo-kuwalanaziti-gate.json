@@ -45,7 +45,7 @@
           "next": "tablet"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "count": {
       "text": "\"The tax is set,\" he says. \"The count is not. A cart is counted once by the treaty and twice by the gate, and the second count is called a tax.\" He writes a number on his board and keeps his face flat.",
@@ -70,7 +70,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "readers": {
       "text": "\"The king of Halab reads it, and the king in Hattusa reads it a season later,\" he says. \"By then the cart is three valleys away and the number is all that is left of it.\"",
@@ -88,7 +88,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "treaty": {
       "text": "He turns the board so you can see the columns. \"The treaty of the king with the king of Halab. Soldiers, tribute, and a gate that counts what passes. I read it here so that the market may hear it.\"",
@@ -106,7 +106,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "market-thinks": {
       "text": "\"The market thinks a tax counted twice is a tax,\" he says. \"It is not wrong. It is also not the clause.\" He sets the board down against the gate post, finished with the conversation.",
@@ -124,7 +124,7 @@
           "next": "writes"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "writes": {
       "text": "\"That a cart came up from the coast with a load, and paid, and went in,\" he says. \"If the clause is broken by the gate, that is the gate's writing, not mine.\"",
@@ -136,7 +136,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.kuwalanaziti"]
     },
     "paid": {
       "text": "He weighs the silver, marks the tablet, and lifts the bar himself. \"The count is mine,\" he says. \"The tax is the king's. Do not confuse the two in the market.\"",
@@ -154,7 +154,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "tablet": {
       "text": "He puts a hand over the case at his belt. \"A sealed order from Hattusa, waiting for the king of Halab to hear it read. It waits until the king sits, and the king sits when the elders sit.\"",
@@ -178,7 +178,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "sealed": {
       "text": "\"I have not broken the seal,\" he says. \"A man who reads an order before the king hears it has made himself the king.\" The board is still under his arm, and the line behind you has begun to shift.",
@@ -196,7 +196,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.kuwalanaziti"]
     },
     "carries": {
       "text": "\"Because a courier can be robbed and a seal cannot be argued with,\" he says. \"The tablet is safer in my hand than on the road. That is the whole of my office.\"",
@@ -214,7 +214,7 @@
           "next": "where-king"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "where-king": {
       "text": "\"In the citadel, above the elders' benches,\" he says, and points with his chin at the mound. \"A man who wants to hear the order read needs business there, or an elder to carry his name.\"",
@@ -226,7 +226,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.kuwalanaziti"]
     }
   },
   "entries": []

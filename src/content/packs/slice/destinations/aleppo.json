@@ -36,7 +36,7 @@
       "description": "A warden with a rod, a line of camels, and a tablet of loads that is checked twice before the bar lifts.",
       "actions": [],
       "cast": ["char.aleppo.kuwalanaziti"],
-      "art": "art.emar.gate"
+      "art": "art.aleppo.gate"
     },
     {
       "id": "act.aleppo.caravan-yard",
@@ -49,7 +49,7 @@
       "description": "Fodder, water troughs and a wall to sit against, with carters who know every road east and none of them cheap.",
       "actions": [],
       "cast": [],
-      "art": "art.byblos.quarter"
+      "art": "art.aleppo.yard"
     },
     {
       "id": "act.aleppo.market",
@@ -62,7 +62,7 @@
       "description": "Bales under awnings, looms at the edge of the square, and an elder who holds the weights and hears the count argued out.",
       "actions": ["trade"],
       "cast": ["char.aleppo.abdi-milku"],
-      "art": "art.ugarit.market"
+      "art": "art.aleppo.market"
     },
     {
       "id": "act.aleppo.citadel",
@@ -75,7 +75,7 @@
       "description": "The king's hall on the mound, with the elders' benches below it and a Hittite officer's room beside the stair.",
       "actions": [],
       "cast": [],
-      "art": "art.ugarit.high"
+      "art": "art.aleppo.citadel"
     },
     {
       "id": "act.aleppo.temple",
@@ -88,7 +88,7 @@
       "description": "A court, a standing stone and a storehouse of fleece, kept by people who write down every bale that comes onto the terrace.",
       "actions": [],
       "cast": [],
-      "art": "art.byblos.temple"
+      "art": "art.aleppo.temple"
     }
   ],
   "market": {
@@ -151,8 +151,8 @@
         "weight": 1
       }
     ],
-    "art": "art.ugarit.night",
-    "beatArt": ["art.ugarit.night"]
+    "art": "art.aleppo.night",
+    "beatArt": ["art.aleppo.night"]
   },
   "routes": ["route.ugarit-aleppo", "route.aleppo-emar"],
   "onArrival": "The warden counts your load before he greets you, and asks which caravan you came up with.",
@@ -165,8 +165,8 @@
     ],
     "notes": "Halab's vassal kingdom, the storm god's temple and the inland caravan road are documented in general terms; the people, prices and daily detail are authored."
   },
-  "art": "art.emar.hero",
-  "beatArt": ["art.emar.hero"],
+  "art": "art.aleppo.hero",
+  "beatArt": ["art.aleppo.hero"],
   "localPlan": {
     "note": "The city on the flat under its mound: one wall round gate, market, yard and temple, the king's hall on the mound at the north end, and the road in from the west gate.",
     "wall": [

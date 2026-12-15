@@ -440,22 +440,13 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.aleppo.day.temple-bales",
-          "hash": "1c58e9a384570b1f"
-        },
-        {
-          "passage": "codex:codex.aleppo",
-          "hash": "fe94f89e7bbe2a08"
-        },
-        {
           "passage": "plate:art.byblos.quarter",
           "hash": "e20a72d7d1b60855"
         }
       ],
       "verdict": "residual",
       "residuals": [
-        "the lane is in strong sun with hard shadows, where the alt calls it the dead hour",
-        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "the lane is in strong sun with hard shadows, where the alt calls it the dead hour"
       ],
       "date": "2026-12-05"
     },
@@ -524,10 +515,6 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.aleppo.day.market-cloth",
-          "hash": "917f1e9db0c4f8a1"
-        },
-        {
           "passage": "codex:codex.byblos",
           "hash": "945dc735ebe3e116"
         },
@@ -551,8 +538,7 @@
       "verdict": "residual",
       "residuals": [
         "the altar's carved face is unreadable at this size and must not read as a cross",
-        "the servant's pouring vessel may be water rather than the oil the alt names",
-        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "the servant's pouring vessel may be water rather than the oil the alt names"
       ],
       "date": "2026-12-13"
     },
@@ -3562,14 +3548,6 @@
       "excludes": ["cats as the subject", "a niche"],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.aleppo.day.gate-board",
-          "hash": "61c7c6fad74bd7c0"
-        },
-        {
-          "passage": "codex:codex.aleppo",
-          "hash": "fe94f89e7bbe2a08"
-        },
-        {
           "passage": "codex:codex.carchemish",
           "hash": "f1a04d5d9d6e1bc4"
         },
@@ -3600,7 +3578,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "The scribe holds no spear in the picture; a repaint puts a spear in his hand."
       ],
       "date": "2026-12-13"
     },
@@ -3608,186 +3586,6 @@
       "depicts": "The road down to Emar through barley and lentil fields toward a plain-walled mudbrick city on the empty Euphrates bend; flat-topped gate tower, poplars and willows, ox cart, walkers, sheep, dust; no crenellations, tiles or boat.",
       "excludes": ["a bare ford"],
       "reviewedAgainst": [
-        {
-          "passage": "codex:codex.aleppo",
-          "hash": "fe94f89e7bbe2a08"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.abdi-milku.market:count",
-          "hash": "1bd947b315f6c287"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.abdi-milku.market:elder",
-          "hash": "8f0046d05aa30983"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.abdi-milku.market:offer",
-          "hash": "e4bb8eaba7de44b9"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.abdi-milku.market:settle",
-          "hash": "3048cd10dc07e888"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.abdi-milku.market:temple-share",
-          "hash": "a04b8a5e2b00e3c2"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.abdi-milku.market:weight",
-          "hash": "b42a63f176c14af8"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.abdi-milku.market:wool",
-          "hash": "dcd0ed9efc3d566f"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.abdi-milku.market:worth",
-          "hash": "c1bd3bafaf856f44"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.abdi-milku.market:wrong",
-          "hash": "4187f9408302d98a"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:answer",
-          "hash": "401b7c632bcd89db"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:carry",
-          "hash": "62019a9283799622"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:clause",
-          "hash": "3673baa188cac54a"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:do",
-          "hash": "10943d850b473844"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:elders",
-          "hash": "2a79c5ee4f217d95"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:hall",
-          "hash": "5c7d0a096a80ca66"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:order",
-          "hash": "51f2fc326338da95"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:thinks",
-          "hash": "89317b79171d58e0"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:worth",
-          "hash": "5c8084dd3c7a53fb"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:carries",
-          "hash": "f4c9daf24c130eb4"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:count",
-          "hash": "7bc2d27ef216bea2"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:gate",
-          "hash": "51827d94a0731f90"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:market-thinks",
-          "hash": "532937b8e57fdaf0"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:paid",
-          "hash": "bc462f78d803b99a"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:readers",
-          "hash": "c76ba31f23c9b65a"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:sealed",
-          "hash": "0d97dd3799836d38"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:tablet",
-          "hash": "736ada79b3ff120a"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:treaty",
-          "hash": "5a42bd59100b4b2f"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:where-king",
-          "hash": "0476931acc1e22f3"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:writes",
-          "hash": "8c9899cbce4f43e1"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:both-counts",
-          "hash": "da63ccf6b3c5d413"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:costs",
-          "hash": "c0cbfac592857132"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:recount",
-          "hash": "9561f2435d055710"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:rows",
-          "hash": "2f05b5a0489f9e4e"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:settled-corrected",
-          "hash": "ef109d35728a0a8a"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:settled-loud",
-          "hash": "572fc3e559d2ac8c"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:share-back",
-          "hash": "54354f93c215fc50"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:short",
-          "hash": "150b55f4c8b65ea4"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:stair",
-          "hash": "436d86e1032114c5"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:stair-word",
-          "hash": "5f55d00e2a4e973d"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:storehouse",
-          "hash": "a120b0233526e5f2"
-        },
-        {
-          "passage": "dialogue:dlg.aleppo.wool-count:walk-away",
-          "hash": "377df2022edfe142"
-        },
-        {
-          "passage": "journal:journal.aleppo.gate",
-          "hash": "3da264910503a93e"
-        },
-        {
-          "passage": "journal:journal.aleppo.wool",
-          "hash": "ad64ae3b1fb5298c"
-        },
-        {
-          "passage": "place:dest.aleppo",
-          "hash": "c6e2b3d991ac6ebd"
-        },
         {
           "passage": "place:dest.emar",
           "hash": "3bdc4c924ba6fce9"
@@ -3797,10 +3595,8 @@
           "hash": "ea8af4ab29b1d3c4"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
-      ],
+      "verdict": "pass",
+      "residuals": [],
       "date": "2026-12-04"
     },
     "art.emar.market": {
@@ -3893,7 +3689,7 @@
       "residuals": [
         "a glass-like window and thin chimney on the left roofline",
         "the lamp stands read as later metal fixtures",
-        "Borrowed for Carchemish and Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "Borrowed for Carchemish passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-04"
     },
@@ -4388,8 +4184,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "the scribe writes with a pen on a wooden board instead of pressing a stylus into clay",
-        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "the scribe writes with a pen on a wooden board instead of pressing a stylus into clay"
       ],
       "date": "2026-12-09"
     },
@@ -4448,8 +4243,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "the flanking lions read as naturalistic Classical guardian sculpture rather than Hittite relief",
-        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "the flanking lions read as naturalistic Classical guardian sculpture rather than Hittite relief"
       ],
       "date": "2026-12-05"
     },
@@ -4528,10 +4322,8 @@
           "hash": "3b18d6f5bc6b9e8c"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
-      ],
+      "verdict": "pass",
+      "residuals": [],
       "date": "2026-12-05"
     },
     "art.hattusa.palace": {
@@ -4564,10 +4356,8 @@
           "hash": "1e53ca1dd9a1f1fe"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
-      ],
+      "verdict": "pass",
+      "residuals": [],
       "date": "2026-12-05"
     },
     "art.hattusa.tudhaliya": {
@@ -5060,11 +4850,7 @@
         }
       ],
       "verdict": "residual",
-      "residuals": [
-        "the woman works a long-handled rake, not the tally stick the alt names",
-        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
-        "Named residual: this plate was painted for another passage and now also carries an Act I Miletus, Wilusa, Aleppo or Carchemish scene. It was not repainted for this pass, no plate was generated, and the visual judgement stays with the user."
-      ],
+      "residuals": ["the woman works a long-handled rake, not the tally stick the alt names"],
       "date": "2026-12-13"
     },
     "art.knossos.kore": {
@@ -5119,8 +4905,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "the plate is bright midday while its only prose is a night passage; no shut gate or carried lamp appears",
-        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "the plate is bright midday while its only prose is a night passage; no shut gate or carried lamp appears"
       ],
       "date": "2026-12-05"
     },
@@ -5286,10 +5071,8 @@
           "hash": "1b3be7df75d721b4"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
-      ],
+      "verdict": "pass",
+      "residuals": [],
       "date": "2026-12-12"
     },
     "art.land.cyprus": {
@@ -5885,8 +5668,7 @@
       "residuals": [
         "the plate is the emptied outer court only, while the beat goes on to the palace inside and the view from the top of the citadel",
         "the matting is stacked outdoors by the doorway, where the alt places it",
-        "the steward counting jars and the smith arguing about tin are not in the emptied court plate",
-        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "the steward counting jars and the smith arguing about tin are not in the emptied court plate"
       ],
       "date": "2026-12-13"
     },
@@ -6734,8 +6516,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
-        "Named residual: this plate was painted for another passage and now also carries an Act I Miletus, Wilusa, Aleppo or Carchemish scene. It was not repainted for this pass, no plate was generated, and the visual judgement stays with the user."
+        "Only one boat shows in the frame under its single square sail; a repaint adds the second boat at anchor."
       ],
       "date": "2026-12-13"
     },
@@ -7177,8 +6958,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The gatehouse is laid in dressed square stone blocks rather than the mudbrick and reed courses the other wall plates use; a repaint should carry coursed mudbrick with a stone socle only.",
-        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "The gatehouse is laid in dressed square stone blocks rather than the mudbrick and reed courses the other wall plates use; a repaint should carry coursed mudbrick with a stone socle only."
       ],
       "date": "2026-12-14"
     },
@@ -10321,10 +10101,6 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.aleppo.day.caravan-ropes",
-          "hash": "b91ecf5cf1d518f4"
-        },
-        {
           "passage": "ambient:ambient.emar.day.grain-measure",
           "hash": "910bad66b5d9bfe4"
         },
@@ -10453,10 +10229,8 @@
           "hash": "cdc4bc1ed6e0632d"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
-      ],
+      "verdict": "pass",
+      "residuals": [],
       "date": "2026-12-14"
     },
     "art.ugarit.mole": {
@@ -10549,22 +10323,6 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.aleppo.night.citadel-lamp",
-          "hash": "e1341983548ae376"
-        },
-        {
-          "passage": "ambient:ambient.act1.aleppo.night.road-wind",
-          "hash": "d68333be03bd3353"
-        },
-        {
-          "passage": "ambient:ambient.act1.aleppo.night.temple-door",
-          "hash": "618cd85398343bb6"
-        },
-        {
-          "passage": "ambient:ambient.act1.aleppo.night.yard-dogs",
-          "hash": "251895c5213f1b75"
-        },
-        {
           "passage": "ambient:ambient.levant.night.stars",
           "hash": "e48a9f2b331ba058"
         },
@@ -10605,10 +10363,6 @@
           "hash": "ffcd10d381a61d17"
         },
         {
-          "passage": "night:dest.aleppo",
-          "hash": "4ecb0b462db93cd2"
-        },
-        {
           "passage": "night:dest.ugarit",
           "hash": "43e7315c1e733fd9"
         },
@@ -10624,9 +10378,7 @@
       "verdict": "residual",
       "residuals": [
         "the quay paving carries a geometric mosaic-like pattern",
-        "the fixed lamp brackets read as street lighting rather than a hand-carried or shelf lamp",
-        "Borrowed for Aleppo and Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
-        "Act I adds this beat (Miletus, Wilusa and Aleppo ambient and road travel) to the passage this plate already carried; the picture is not repainted for it and the visual judgement stays with the user."
+        "the fixed lamp brackets read as street lighting rather than a hand-carried or shelf lamp"
       ],
       "date": "2026-12-13"
     },
@@ -12532,6 +12284,321 @@
         {
           "passage": "dialogue:dlg.wilusa.tarkas.gate:named",
           "hash": "c42245202d83b585"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.aleppo.hero": {
+      "depicts": "Aleppo on its steep tell: a walled inland city of blocky flat-roofed mudbrick houses climbing a high earth mound crowned by a citadel wall, a temple court of stacked wool bales, market awnings in the lane, olive trees and dry golden plain with low hills beyond under bright dry morning light.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:wool",
+          "hash": "dcd0ed9efc3d566f"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:count",
+          "hash": "1bd947b315f6c287"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:temple-share",
+          "hash": "a04b8a5e2b00e3c2"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:elder",
+          "hash": "8f0046d05aa30983"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:settle",
+          "hash": "3048cd10dc07e888"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:do",
+          "hash": "10943d850b473844"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:worth",
+          "hash": "5c8084dd3c7a53fb"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:gate",
+          "hash": "51827d94a0731f90"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:count",
+          "hash": "7bc2d27ef216bea2"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:readers",
+          "hash": "c76ba31f23c9b65a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:treaty",
+          "hash": "5a42bd59100b4b2f"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:market-thinks",
+          "hash": "532937b8e57fdaf0"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:paid",
+          "hash": "bc462f78d803b99a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:tablet",
+          "hash": "736ada79b3ff120a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:carries",
+          "hash": "f4c9daf24c130eb4"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:short",
+          "hash": "150b55f4c8b65ea4"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:rows",
+          "hash": "2f05b5a0489f9e4e"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:stair",
+          "hash": "436d86e1032114c5"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:costs",
+          "hash": "c0cbfac592857132"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:settled-corrected",
+          "hash": "ef109d35728a0a8a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:settled-loud",
+          "hash": "572fc3e559d2ac8c"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:stair-word",
+          "hash": "5f55d00e2a4e973d"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:share-back",
+          "hash": "54354f93c215fc50"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:walk-away",
+          "hash": "377df2022edfe142"
+        },
+        {
+          "passage": "place:dest.aleppo",
+          "hash": "c6e2b3d991ac6ebd"
+        },
+        {
+          "passage": "journal:journal.aleppo.gate",
+          "hash": "3da264910503a93e"
+        },
+        {
+          "passage": "journal:journal.aleppo.wool",
+          "hash": "ad64ae3b1fb5298c"
+        },
+        {
+          "passage": "codex:codex.aleppo",
+          "hash": "fe94f89e7bbe2a08"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The temple front shows a columned porch and the citadel walls are crenellated; a repaint gives a plain mudbrick cella and a plain wall walk."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.aleppo.gate": {
+      "depicts": "The gate of Aleppo: a wide timber-linted gateway between two square mudbrick towers in the city wall with the timber doors open, an officer in a grey wool robe and conical felt cap, a scribe at a stool, a guard with a tally board, donkeys loaded with fleece bales waiting, the steep tell and citadel behind.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "codex:codex.aleppo",
+          "hash": "fe94f89e7bbe2a08"
+        },
+        {
+          "passage": "ambient:ambient.act1.aleppo.day.gate-board",
+          "hash": "61c7c6fad74bd7c0"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The treaty slab reads as a dressed stone stele with faint carved lines instead of a clay tablet, and the towers are crenellated; a repaint gives a plain baked-clay tablet and plain parapets."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.aleppo.market": {
+      "depicts": "The fleece market of Aleppo: a lane between flat-roofed mudbrick houses, reed awnings over piled grey-white wool and bound bales, a wool factor in a striped shawl with one hand flat on a bale, a woman in a shawl, a seller weighing fleece on a beam balance, baskets of figs and jars of oil, a loaded donkey, the wall and tell beyond.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.act1.aleppo.day.caravan-ropes",
+          "hash": "b91ecf5cf1d518f4"
+        },
+        {
+          "passage": "ambient:ambient.act1.aleppo.day.market-cloth",
+          "hash": "917f1e9db0c4f8a1"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A house at the top of the lane shows an arched opening; a repaint gives a plain lintelled doorway."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.aleppo.temple": {
+      "depicts": "The temple court of Aleppo: a plain mudbrick temple on its low platform at the back of a paved court, a low stone altar with one clay lamp and a bowl of barley, a priest in a pale linen robe pouring a libation from a clay jar, porters stacking bound wool bales, a merchant woman in a striped shawl with a folded cloth, the town roofs and the citadel wall on the tell behind.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.act1.aleppo.day.temple-bales",
+          "hash": "1c58e9a384570b1f"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.aleppo.citadel": {
+      "depicts": "A storehouse room of the citadel of Aleppo on the tell: plain mudbrick and stone walls, an officer in a long grey felted wool robe, conical cap and belt with a sealed tablet case standing in a stone doorway holding a writing tablet, a scribe at a low table with a clay tablet and reed stylus, shelves of rolled fleece, tall clay jars, and the plain below through the doorway.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:hall",
+          "hash": "5c7d0a096a80ca66"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:clause",
+          "hash": "3673baa188cac54a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:elders",
+          "hash": "2a79c5ee4f217d95"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A small rectangular frame or shelf on the back wall reads modern; a repaint removes it."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.aleppo.yard": {
+      "depicts": "The caravan yard of Aleppo: a yard of packed earth inside a low mudbrick wall, rows of bound wool bales under reed awnings, porters rolling bales to a plain storehouse door, a loaded donkey and a two-wheeled wooden cart, a wool factor counting bales with a wooden tally, a scribe with clay tablets at a low table, the tell and citadel wall above the flat roofs.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "codex:codex.aleppo",
+          "hash": "fe94f89e7bbe2a08"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The citadel wall on the tell reads crenellated; a repaint gives a plain parapet."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.aleppo.night": {
+      "depicts": "Aleppo at night: flat-roofed mudbrick houses inside a dark city wall under a deep blue starry sky, the gate shut, market awnings closed over stacked bales, one clay lamp burning in the temple court, one lamp in a house window, the high dark tell and its black citadel wall against the stars, a watchman with a lamp on the wall.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "night:dest.aleppo",
+          "hash": "4ecb0b462db93cd2"
+        },
+        {
+          "passage": "ambient:ambient.act1.aleppo.night.citadel-lamp",
+          "hash": "e1341983548ae376"
+        },
+        {
+          "passage": "ambient:ambient.act1.aleppo.night.road-wind",
+          "hash": "d68333be03bd3353"
+        },
+        {
+          "passage": "ambient:ambient.act1.aleppo.night.temple-door",
+          "hash": "618cd85398343bb6"
+        },
+        {
+          "passage": "ambient:ambient.act1.aleppo.night.yard-dogs",
+          "hash": "251895c5213f1b75"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.aleppo.abdi-milku": {
+      "depicts": "Abdi-milku, a wool factor of Aleppo: a compact middle-aged man with a trimmed gray-black beard in a plain undyed linen tunic belted with a leather thong, a striped wool shawl over one shoulder, a wooden tally of bales and a knife sheath in his belt, one hand resting flat on a bound bale of white fleece, against a plain paper-coloured ground.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:wrong",
+          "hash": "4187f9408302d98a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:weight",
+          "hash": "b42a63f176c14af8"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:offer",
+          "hash": "e4bb8eaba7de44b9"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:worth",
+          "hash": "c1bd3bafaf856f44"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:both-counts",
+          "hash": "da63ccf6b3c5d413"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:storehouse",
+          "hash": "a120b0233526e5f2"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:recount",
+          "hash": "9561f2435d055710"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.aleppo.kuwalanaziti": {
+      "depicts": "Kuwalanaziti, a Hittite officer of Aleppo: a lean man in his forties with a close-cropped dark beard, a long gray-felted woollen robe with a woven hem border, a plain conical felt cap, a broad leather belt carrying a small sealed tablet case, a bronze pin at the shoulder and a writing tablet under one arm, against a plain paper-coloured ground.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:order",
+          "hash": "51f2fc326338da95"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:answer",
+          "hash": "401b7c632bcd89db"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:thinks",
+          "hash": "89317b79171d58e0"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:carry",
+          "hash": "62019a9283799622"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:writes",
+          "hash": "8c9899cbce4f43e1"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:sealed",
+          "hash": "0d97dd3799836d38"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:where-king",
+          "hash": "0476931acc1e22f3"
         }
       ],
       "verdict": "pass",

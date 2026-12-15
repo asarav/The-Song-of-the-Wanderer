@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "day", "market-cloth"],
   "text": "A weaver holds a length of cloth against the light and a factor weighs the same cloth twice.",
-  "beatArt": ["art.byblos.temple"],
+  "beatArt": ["art.aleppo.market"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

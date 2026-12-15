@@ -35,7 +35,7 @@
           "next": "walk-away"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "both-counts": {
       "text": "The steward reads her tally: ten bales onto the terrace, eight off it. Abdi-milku reads the gate's count: ten in, ten out. \"One of the counts is a lie,\" she says, \"and it is not the god's.\"",
@@ -54,7 +54,7 @@
           "next": "recount"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.abdi-milku"]
     },
     "rows": {
       "text": "\"Mine on the terrace, his at the gate,\" she says. \"Two rows of bales and two men with a rod, and the road between them is twenty paces.\" Abdi-milku says, quietly, \"Twenty paces and a stair.\"",
@@ -72,7 +72,7 @@
           "next": "recount"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "stair": {
       "text": "\"The terrace stair is where the temple's own bales wait for the storehouse,\" Abdi-milku says. \"Two of mine were set there for the god's share and carried up, and the steward counted her own share twice.\" The steward's mouth closes.",
@@ -90,7 +90,7 @@
           "next": "recount"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "storehouse": {
       "text": "She sends the acolyte up the stair and the square waits, which is worse for her than the reading was. He comes down with a tablet and says the storehouse holds two bales more than the tally.",
@@ -109,7 +109,7 @@
           "next": "settled-loud"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.abdi-milku"]
     },
     "recount": {
       "text": "The elder calls for the count to be made again in one row. It takes most of the morning and the square stays for all of it. The two rows come to ten and ten, and the bales were never short; the share had been counted twice.",
@@ -129,7 +129,7 @@
           "next": "costs"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.abdi-milku"]
     },
     "costs": {
       "text": "\"A season of being the woman who counted twice,\" she says, and gathers her tally. \"The god's share does not change. Only the woman reading it does.\"",
@@ -142,7 +142,7 @@
           "outcome": "The steward leaves the square with her tablet under her arm and the market goes back to its awning."
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "settled-corrected": {
       "text": "The steward looks at the tablet, then at the bales, and says, \"The count was mine and it was wrong. My share was counted twice, and Abdi-milku's ten went through the gate as ten.\" The square takes it in silence.",
@@ -162,7 +162,7 @@
           "next": "share-back"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "settled-loud": {
       "text": "You say it: the two bales are in the storehouse, and the share was counted twice. The square stays where it stands. The steward sets her tablet down on the bales and walks to the stair without a word.",
@@ -182,7 +182,7 @@
           "journal": "journal.aleppo.wool"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "stair-word": {
       "text": "She stops on the third step. \"You said what I would have said by evening,\" she says. \"Do not think it was free. A woman who is corrected in the square is corrected in the storehouse for a year.\"",
@@ -195,7 +195,7 @@
           "outcome": "The count is right and the morning is over, and the market has something to talk about until the caravan leaves."
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "share-back": {
       "text": "\"The share is the god's,\" she says. \"It was never the factor's to lose.\" Abdi-milku says, from the row, \"It was my name that was short,\" and she has no answer for that.",
@@ -209,7 +209,7 @@
           "journal": "journal.aleppo.wool"
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     },
     "walk-away": {
       "text": "You leave the square with the two rows of bales still standing in it. Behind you the steward reads her tally again and Abdi-milku says nothing at all, which the market will remember longer than anything he could have said.",
@@ -228,7 +228,7 @@
           "outcome": "The count is settled without you, and the factor pays the shortfall in silver before the caravan leaves."
         }
       ],
-      "beatArt": ["art.emar.hero"]
+      "beatArt": ["art.aleppo.hero"]
     }
   },
   "entries": []
