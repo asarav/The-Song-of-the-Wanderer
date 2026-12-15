@@ -9585,3 +9585,13 @@ src/content/arrival-openings.test.ts` passes 3/3 at `6b78c25`; the Knossos gate 
 - `AGENTS.md`: active state names the fifteen-destination Act I, Health reads 53/53 gates
   and 327.7 s on 2026-12-15, and the full-loop and command list say 53 gates.
 - Docs-only change. `pnpm docs:check`, `pnpm format:check` and `pnpm check:fast` re-run.
+
+## 2026-12-15 — Image generator retried after the status check
+
+- **Retry:** two `generate_image` calls tried the Tarsus east gate repaint: one with the
+  full v8 prompt from `pnpm art:prompt` (`--region-key tarsus --type day --compact`) and one
+  with a short prompt. Both answered "The image is taking too long to generate. Try again
+  later." No image was produced and no art file changed.
+- **Status:** the 36 city plates, the three Knossos plates and Carchemish's borrowed
+  `art.emar.night` remain blocked as recorded in `docs/ASSETS.md` §1.6 and M9l T05/T07.
+  `public/art/mycena-workshop.jpg` was not touched.
