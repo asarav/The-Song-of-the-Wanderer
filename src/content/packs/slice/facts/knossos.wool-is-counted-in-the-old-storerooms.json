@@ -1,0 +1,14 @@
+{
+  "id": "knossos.wool-is-counted-in-the-old-storerooms",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.knossos",
+  "predicate": "wool-is-counted-in-the-old-storerooms",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "The lord's steward counts fleeces into tens in the old palace storerooms; the women who weave them keep their own marks."
+  }
+}

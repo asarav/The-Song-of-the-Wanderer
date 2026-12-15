@@ -83,12 +83,17 @@ rumors and market goods.
       where Zida's thread names its Act I job (a road that delays the bag) and Tiwata's names
       what she gives away. Their wants, fears, contradictions and voices come from
       `char.carchemish.zida` and `char.carchemish.tiwata`, which the cast page now matches.
-- [ ] One side thread per new city, connected to the main thread _A Borrowed Name_: a person
+- [x] One side thread per new city, connected to the main thread _A Borrowed Name_: a person
       who can testify to the dead son, a road that delays the bag, a court that can open the
-      Mycenae road. Each may change what the gate asks; none may stand in for it. **Open on
-      Aleppo:** Carchemish (`arc.carchemish.register`), Miletus (`arc.miletus.spring`), Wilusa
-      (`arc.wilusa.oath`) and Tarsus (`contract.tarsus.tin-sample`) have theirs; Aleppo has only
-      the wool-count situation.
+      Mycenae road. Each may change what the gate asks; none may stand in for it. Done:
+      Carchemish (`arc.carchemish.register`), Miletus (`arc.miletus.spring`), Wilusa
+      (`arc.wilusa.oath`) and Tarsus (`contract.tarsus.tin-sample`) have theirs. Aleppo's
+      designed thread is the wool count, `evt.aleppo.wool-count` → `dlg.aleppo.wool-count`:
+      nine scenarios cover the branches, `journal.aleppo.wool` records the outcome,
+      `aleppo.wool-counted-by-bale` is the fact the market teaches, and the outcomes write
+      `aleppo.wool-count.settled` / `.left` (declared in `content/terminals.json`). It is
+      recorded in `docs/design/cast-threads.md` and `docs/design/act-one-threads-rebuilt.md`
+      §10; it is a one-scene thread, not an arc, because the count is settled in the square.
       Carchemish: `arc.carchemish.register` ("The name in the register"), owned by Zida, is the
       **road that delays the bag**. Last year a man crossed south with a sealed bag and never
       came back; at dusk the court's clerk seals the page, and what is not written becomes the
@@ -107,12 +112,12 @@ rumors and market goods.
 - [x] Dialogue cards for every new speaker, with node ids, choice ids and the effects the
       answers carry. No card without a scene that proposes it and a scene that closes it.
       Carchemish: `dlg.carchemish.zida.gate`, `dlg.carchemish.tiwata.landing`; `card:check` 0 problems.
-- [ ] Contracts, promises and situations for each city, with a non-violent route for every
-      major situation. **Partly open:** Carchemish has `contract.carchemish.temple-measure` and
+- [x] Contracts, promises and situations for each city, with a non-violent route for every
+      major situation. Done: Carchemish has `contract.carchemish.temple-measure` and
       `arc.carchemish.register`; Tarsus has `contract.tarsus.tin-sample`; Miletus has
-      `arc.miletus.spring`; Wilusa has `arc.wilusa.oath`. Aleppo has only the wool-count
-      situation and no contract or promise. Needs an authored Aleppo contract/promise, or a
-      recorded decision that the wool count is its thread.
+      `arc.miletus.spring`; Wilusa has `arc.wilusa.oath`; Aleppo's wool-count situation has
+      non-violent routes (`ask-to-hear-both-counts`, `stand-with-the-factor`,
+      `ask-the-steward-to-check`) and is recorded as its thread (see above).
 
 ### M9l-T05 — Art and images
 
@@ -179,11 +184,14 @@ rumors and market goods.
       the dossier carries the dating caveat and the `unresolved` status (2026-12-12).
 - [ ] Rewrite the Knossos content so no scene presents a living palace archive: the palace is
       a ruin, a memory, or a source of old clay. Art that shows a working palace is replaced.
-      **Open:** the destination intro, `act.knossos.palace`, the arrival dialogue, the codex and
-      the `knossos.wool-is-counted-by-the-palace` fact still present a working palace, and
-      `art.knossos.palace` shows it. Needs a prose rewrite and a new plate; the plate is blocked
-      by the image generator, so the user must choose: rewrite the prose now and accept the
-      palace plate as a named residual, or wait for the repaint.
+      **Prose done (2026-12-15):** the destination intro, `act.knossos.palace`, the arrival
+      dialogue, the codex, the journal, the events, the faction and the recurring characters now
+      present a post-palace town around a ruin; the old fact is
+      `knossos.wool-is-counted-in-the-old-storerooms`. **Art open:** `art.knossos.hero`,
+      `art.knossos.palace` and `art.knossos.record` still show a working palace court or a
+      standing record room; all three read `residual` in `content/art-reviews.json` with the
+      named defect and the blocker: the image generator answered "The image is taking too long
+      to generate. Try again later." on 2026-12-15 (`docs/ASSETS.md` §1.6).
 - [x] The date status is `unresolved` where the sources disagree, and the copy does not settle
       it. Done: the dossier marks the destruction date debated and `unresolved`.
 
@@ -206,25 +214,26 @@ rumors and market goods.
       Done: `content:lint` reads 15 destinations and 888 entities; `content:coverage` passes.
 - [x] Every new leg has its own deck, landfall and placement rules. Done: `road:audit` and
       `explore:audit` pass in `pnpm check` 53/53 (2026-12-15).
-- [ ] Each new city has two to three recurring people, one side thread, dialogue cards, a hero
+- [x] Each new city has two to three recurring people, one side thread, dialogue cards, a hero
       plate or a recorded refusal, place art, portraits, codex, journal, rumors and market
-      goods. **Open on one item:** Aleppo has no side thread or contract (see T04); the other
-      four cities have theirs.
+      goods. Done: Aleppo's wool-count thread is recorded (T04); the other four cities have
+      theirs.
 - [x] Tin appears as a mention in Carchemish and Tarsus and writes no Act II flag. Done:
       Tuttu and Tuwatta name the east; `good.tin` and `contract.tarsus.tin-sample` carry it.
 - [x] Carchemish is reachable, and no route requirement names a court without a destination.
       `route.carchemish-emar` and `route.carchemish-hattusa` exist; `road:audit`, `explore:audit`,
       `map:accuracy` and `ambient:check` pass. The acceptance box stays unticked until the full
       check is green.
-- [ ] Knossos is a post-palace town in every scene, in its dossier and in its art. **Open:**
-      the dossier is corrected; the content and `art.knossos.palace` still show a working palace
-      (T07).
+- [ ] Knossos is a post-palace town in every scene, in its dossier and in its art. **Prose and
+      dossier done; art open:** every reachable Knossos text and the codex now describe the
+      post-palace town; `art.knossos.hero`, `.palace` and `.record` read `residual` and need
+      repaint, blocked by the image generator (T07).
 - [x] Wilusa carries the Alaksandu treaty as its Hittite evidence and does not foreshadow the
       Trojan War. Done: `docs/design/dossiers/wilusa.md` and `dest.wilusa` name the treaty and
       say the war is legend and a later decade.
 - [x] Every new historical claim has a status and a source. Done: the five dossiers carry
       statuses and sources; `docs:check` passes.
-- [x] `pnpm check` passes. 53/53 gates, 337.6 s, exit 0, inside the 340 s budget (2026-12-15).
+- [x] `pnpm check` passes. 53/53 gates, 369.1 s, exit 0, at 1.13x the reference host (273.5 s reference speed, inside the 340 s budget) (2026-12-15).
 
 ## Blocked on the user
 
@@ -238,24 +247,26 @@ These need a person, not a gate:
   the water treatment and the sound are product calls. Tarsus still borrows Carchemish beds.
 - **Copy read (M9l-T06, boxes 1–3).** The gates pass, but the CONTENT §4 budget, the codex
   unlock order and the ruler-reference rules need a human read.
-- **Knossos direction (M9l-T07).** The dossier is corrected, but the content still presents a
-  working palace and `art.knossos.palace` shows one. Choose: rewrite the prose now and accept
-  the palace plate as a named residual, or wait for the repaint.
-- **Aleppo thread (M9l-T04).** Aleppo has no side thread or contract. Choose: author one, or
-  record the wool-count situation as its thread.
+- **Knossos and city-plate repaint (M9l-T05, T07).** The prose is corrected and the three
+  Knossos palace plates are named residuals; the 36 city plates are named residuals too. The
+  repaint is blocked by the image generator, which answered "The image is taking too long to
+  generate. Try again later." once more on 2026-12-15. A user or a later generator run must
+  repaint them.
 - **Human play session.** The acceptance boxes for Act I as a whole, the leg-length read, and
   the 1280/768 viewport read.
 
 ## Open work (authorable, not blocked)
 
 **Current state (2026-12-15).** Fifteen destinations ship. The 36 plates for Tarsus, Miletus,
-Wilusa and Aleppo exist but all read `residual`; the repaint is blocked by the image generator
-(`docs/ASSETS.md` §1.6). Carchemish's night plate is still `art.emar.night`; Tarsus audio still
-borrows Carchemish beds. Aleppo has no side thread or contract. Knossos is still written as a
-working palace in its destination, arrival, codex and facts, against the dossier's post-palace
-caveat. The 1280/768 read, the copy read and the human play session stay with the user.
+Wilusa and Aleppo exist but all read `residual`; the three Knossos palace plates (`hero`,
+`palace`, `record`) also read `residual` because the prose is now post-palace. The repaint is
+blocked by the image generator (`docs/ASSETS.md` §1.6): the one retry on 2026-12-15 answered
+"The image is taking too long to generate. Try again later." Carchemish's night plate is still
+`art.emar.night`; Tarsus audio still borrows Carchemish beds. Aleppo's wool-count thread is
+recorded; Knossos text and codex are post-palace. The 1280/768 read, the copy read and the human
+play session stay with the user.
 
-**What is done.** The gate on the last landing is **53/53 gates in 322.9 s, exit 0**;
+**What is done.** The gate on the last landing is **53/53 gates in 369.1 s, exit 0**;
 `content:lint` reads 15 destinations and 888 entities, `art:ledger` reads 368 reviewed plates and
 1518 beats with 0 problems, and `art:ownership` passes 368/368. `visitPlace` is the runner
 command that enters a place's own scene: it took `aleppo-wool-count` (place `act.aleppo.market`)

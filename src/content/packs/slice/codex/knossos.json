@@ -7,15 +7,15 @@
   "unlockedBy": {
     "knowsFact": "dest.knossos.control"
   },
-  "text": "The palace is not one building. It is a worked hill: courts inside courts, stairs that turn back on themselves, storerooms with jars taller than a man, and a throne room that keeps the cold of the earth.\n\nThe administration is Mycenaean now, or the people who write the tablets are. They count sheep, wool, oil and chariot wheels in a script a mainland scribe can read and most islanders cannot. The old rooms keep their shapes whoever counts them.\n\nA Mycenaean palace holds the count at Knossos. The town below keeps its own quarrels in two languages.",
+  "text": "The old palace is a ruin. Its courts are open to the sky, its upper floors have fallen into the rooms below, and the great jars stand in storerooms the town now uses for its own grain. A local lord keeps a hall at the edge of the mound, and the town around it counts wool, oil and sheep because the lord's steward pays for them, not because a palace writes them down.\n\nThe palace and its Linear B archive belong to the century before. The clay tablets still turn up in the dirt, and a mainland scribe can read the old signs, but nobody in the town keeps a living archive. The old rooms keep their shapes whoever uses them.\n\nA local lord holds the town at Knossos. The town below keeps its own quarrels in two languages.",
   "provenance": {
-    "confidence": "documented",
+    "confidence": "plausible",
     "sources": [
       "Knossos excavation reports, general",
       "Linear B tablets from Knossos, general",
       "Late Bronze Age Aegean palace administration, general"
     ],
-    "notes": "Written from the destination dossier. The place and its situation are that record’s; the prose is this entry’s."
+    "notes": "The palace and its destruction are documented; the post-palace town and its local lord are reconstructed from the dossier's dating caveat. The prose is this entry's."
   },
   "beatArt": ["art.knossos.hero", "art.knossos.palace", "art.knossos.market"]
 }

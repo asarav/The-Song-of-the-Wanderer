@@ -87,6 +87,13 @@ Voice rules for this pass:
 - **Tiwata** begins by pricing a crossing and ends by giving the traveller the river's own count.
   She charges for the raft and not for what she knows about the far bank, and she is the one who
   says aloud that the two counts are never the same.
+- **Abdi-milku** begins with his hand on the end bale and ends with the count read correctly in
+  the square. His local thread is the wool count, `evt.aleppo.wool-count` →
+  `dlg.aleppo.wool-count`: the temple's steward reads ten bales onto the terrace and eight off,
+  the gate reads ten in and ten out, and the share was counted twice. Nine scenarios cover the
+  branches; `journal.aleppo.wool` records the outcome and `aleppo.wool-counted-by-bale` is the
+  fact the market teaches. It is a one-scene thread, not an arc: the count is settled in the
+  square, and the caravan leaves either way.
 
 ## Rules for later graphs
 

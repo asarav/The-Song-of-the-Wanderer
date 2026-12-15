@@ -7,7 +7,7 @@
   "size": "large",
   "art": "art.knossos.hero",
   "region": "region.aegean",
-  "intro": "The palace is not one building. It is a worked hill: courts inside courts, stairs that turn back on themselves, storerooms with jars taller than a man, and a throne room that keeps the cold of the earth. \n\nThe administration is Mycenaean now, or the people who write the tablets are. They count sheep, wool, oil and chariot wheels in a script that is legible to a mainland scribe and opaque to everyone else. The old rooms do not care who is counting. In the town below, a wool factor is arguing with a shepherd in two languages and losing in both.",
+  "intro": "The old palace is a ruin. Its courts are open to the sky, its upper floors have fallen into the rooms below, and the great jars stand in storerooms the town now uses for its own grain. A local lord keeps a hall at the edge of the mound, and the town around it counts wool, oil and sheep because the lord's steward pays for them, not because a palace writes them down.\n\nIn the town below, a wool factor is arguing with a shepherd in two languages and losing in both. The old clay tablets still turn up in the dirt. Nobody reads them, and the people who wrote them are a century and more gone.",
   "waterAccess": {
     "kind": "well",
     "name": "the wells of the town"
@@ -26,9 +26,9 @@
   "places": [
     {
       "id": "act.knossos.palace",
-      "name": "The palace court",
+      "name": "The old palace court",
       "kind": "palace",
-      "description": "A court with a sacred stone, storerooms behind it, and scribes counting wool by the flock.",
+      "description": "A roofless court with a sacred stone, fallen blocks along the walls, and old storerooms the town uses for wool and grain.",
       "actions": ["passage"],
       "mapPosition": {
         "x": 50,
@@ -41,7 +41,7 @@
       "id": "act.knossos.market",
       "name": "The town market",
       "kind": "market",
-      "description": "Wool, oil, wine and pottery, with the palace wall above and the road to the harbor below.",
+      "description": "Wool, oil, wine and pottery, with the old palace wall above and the road to the harbor below.",
       "actions": ["trade"],
       "mapPosition": {
         "x": 30,
@@ -54,7 +54,7 @@
       "id": "act.knossos.workshop",
       "name": "The wool rooms",
       "kind": "workshop",
-      "description": "Long rooms of loom weights, dyed skeins and counted fleeces. The palace keeps the count and the women keep the work.",
+      "description": "Long rooms of loom weights, dyed skeins and counted fleeces. The lord's steward keeps the count and the women keep the work.",
       "mapPosition": {
         "x": 66,
         "y": 48
@@ -113,7 +113,7 @@
       "Linear B tablets from Knossos, general",
       "Late Bronze Age Aegean palace administration, general"
     ],
-    "notes": "The palace, storerooms and Mycenaean Linear B administration are documented. The factor, market and prose are invented."
+    "notes": "The palace, its storerooms and the Mycenaean Linear B administration are documented for the century before Act I; by c. 1230 the palace is a ruin and the town keeps the count. The factor, market and prose are invented."
   },
   "cultures": ["culture.aegean.palace"],
   "currency": "currency.silver-levant",
@@ -150,7 +150,7 @@
     "lat": 35.3
   },
   "localPlan": {
-    "note": "The palace as a worked hill, its central court at the middle of the town.",
+    "note": "The old palace as a worked hill, its roofless central court at the middle of the town.",
     "wall": [
       {
         "x": 16,

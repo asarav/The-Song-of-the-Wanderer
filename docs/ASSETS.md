@@ -350,8 +350,18 @@ copied to `assets/exploratory/` as §3 requires; the 36 old takes are now archiv
 **Status:** open. All 36 reviews now read `residual` with the named defect; the repaint through
 `pnpm art:prompt` (style v8, city name and date, anatomy rule) is blocked because the image
 generator answered "The image is taking too long to generate. Try again later." on every
-attempt on 2026-12-15. No plate file was changed by this review; the old takes are archived
-under `assets/exploratory/superseded/2026-12-15-art-repaint/`.
+attempt on 2026-12-15, including one retry after the Knossos rewrite. No plate file was changed
+by this review; the old takes are archived under
+`assets/exploratory/superseded/2026-12-15-art-repaint/`.
+
+**Knossos plates (2026-12-15).** The Knossos prose was rewritten to the dossier's post-palace
+reality (a town around a ruin, a local lord, the old storerooms reused). Three existing plates
+still show the working palace and now read `residual` with a named defect:
+`art.knossos.hero` (a working palace court with storeroom doors and a stair between ranges;
+pre-existing rake residual also stands), `art.knossos.palace` (a working palace court with two
+scribes and storerooms) and `art.knossos.record` (a standing record room with tablets on
+shelves). The repaint is blocked by the same image-generator error above. `art.knossos.market`,
+`.workshop` and `.shrine` still fit the town and keep their existing verdicts.
 
 ## 2. Art direction: one unified visual language
 
@@ -395,6 +405,8 @@ Every prompt should begin from the same anchors, then add only subject-specific 
 > pigment on every painted face, a pyramid still wearing its smooth casing with its capstone
 > gilded, painted temple pylons, a newly built ziggurat. The Sphinx is the one exception:
 > it keeps its early erosion, its lost pigment and the masonry restoration between its paws.
+> Knossos is the exception on the other side: by c. 1230 BCE its palace is a ruin, so its
+> plates show the roofless court, fallen blocks and the town that reuses the old storerooms.
 
 Do not substitute "photorealistic", "cartoon", "anime", "3D render", "concept art
 splash", or "cinematic" unless an ADR changes the art direction. Here **cinematic means

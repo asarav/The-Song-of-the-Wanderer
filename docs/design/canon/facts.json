@@ -193,7 +193,7 @@
       ]
     },
     {
-      "id": "knossos.wool-is-counted-by-the-palace",
+      "id": "knossos.wool-is-counted-in-the-old-storerooms",
       "taughtBy": [
         "dlg.knossos.arrival:yard",
         "dlg.knossos.kore:account"

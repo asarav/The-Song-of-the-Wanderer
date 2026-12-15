@@ -118,6 +118,7 @@
           "id": "accept-the-count",
           "intent": "help",
           "text": "Let the count stand and go.",
+          "effects": [{ "flag": "aleppo.wool-count.settled" }],
           "next": null,
           "outcome": "Abdi-milku's name is clean in the square and the steward's tally is corrected in front of everyone.",
           "journal": "journal.aleppo.wool"
@@ -138,6 +139,7 @@
           "id": "let-her-go",
           "intent": "help",
           "text": "Let her go with it.",
+          "effects": [{ "flag": "aleppo.wool-count.settled" }],
           "next": null,
           "outcome": "The steward leaves the square with her tablet under her arm and the market goes back to its awning."
         }
@@ -151,6 +153,7 @@
           "id": "leave-it-there",
           "intent": "help",
           "text": "Leave it there.",
+          "effects": [{ "flag": "aleppo.wool-count.settled" }],
           "next": null,
           "outcome": "The count is written correctly, and Abdi-milku puts his hand back on the end bale.",
           "journal": "journal.aleppo.wool"
@@ -177,6 +180,7 @@
           "id": "stay-in-the-square",
           "intent": "help",
           "text": "Stay in the square.",
+          "effects": [{ "flag": "aleppo.wool-count.settled" }],
           "next": null,
           "outcome": "Abdi-milku says nothing to you for the rest of the morning, and the caravanners say a great deal.",
           "journal": "journal.aleppo.wool"
@@ -191,6 +195,7 @@
           "id": "leave-her",
           "intent": "help",
           "text": "Leave her to the stair.",
+          "effects": [{ "flag": "aleppo.wool-count.settled" }],
           "next": null,
           "outcome": "The count is right and the morning is over, and the market has something to talk about until the caravan leaves."
         }
@@ -204,6 +209,7 @@
           "id": "leave-them",
           "intent": "help",
           "text": "Leave them to it.",
+          "effects": [{ "flag": "aleppo.wool-count.settled" }],
           "next": null,
           "outcome": "The count is written, the bales go to the storehouse, and the argument goes on in a smaller voice.",
           "journal": "journal.aleppo.wool"
@@ -224,6 +230,7 @@
           "id": "keep-walking",
           "intent": "refuse",
           "text": "Keep walking.",
+          "effects": [{ "flag": "aleppo.wool-count.left" }],
           "next": null,
           "outcome": "The count is settled without you, and the factor pays the shortfall in silver before the caravan leaves."
         }

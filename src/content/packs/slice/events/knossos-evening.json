@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "Looms at rest",
-  "description": "The loom weights hang still. Somewhere in the palace a drum marks the end of the work count.",
+  "description": "The loom weights hang still. Somewhere in the town a drum marks the end of the work count.",
   "scope": {
     "destinations": ["dest.knossos"]
   },

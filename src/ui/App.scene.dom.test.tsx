@@ -43,13 +43,13 @@ const arrivals = [
     location: 'dest.knossos',
     firstBeat: /road up from the harbor ends at a wall/,
     choices: [
-      'Ask what the palace counts.',
+      'Ask what the steward counts.',
       'Say you know no one here.',
       'Ask how long the yard waits.',
       'Find someone the steward remembers.',
     ],
     outcome: 'You begin asking the yard who the steward remembers.',
-    fact: 'knossos.wool-is-counted-by-the-palace',
+    fact: 'knossos.wool-is-counted-in-the-old-storerooms',
     retiredFlag: 'knossos.yard-waiting',
   },
   {

@@ -50,7 +50,7 @@ const KNOWLEDGE_LESSONS = [
   'kadesh.ford-keeps-a-watch-list',
   'hattusa.akkadian-is-the-road-tongue',
   'rhodes.two-harbors-one-dues-list',
-  'knossos.wool-is-counted-by-the-palace',
+  'knossos.wool-is-counted-in-the-old-storerooms',
   'pylos.the-bay-record-is-read-monthly',
   'mycena.the-gate-needs-a-house-name',
 ]

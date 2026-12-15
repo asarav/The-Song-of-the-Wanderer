@@ -9,13 +9,13 @@
       "beatArt": ["art.knossos.hero", "art.knossos.palace"],
       "choices": [
         {
-          "text": "Say you know no one in the palace.",
+          "text": "Say you know no one in the town.",
           "next": "wool",
           "id": "wool-and-no-one",
           "intent": "reveal"
         },
         {
-          "text": "Ask what the palace counts.",
+          "text": "Ask what the steward counts.",
           "next": "count",
           "id": "ask-what-the-palace",
           "intent": "probe"
@@ -48,7 +48,7 @@
       ]
     },
     "count": {
-      "text": "\"Oil. Wool. Sheep. Men who come up the road.\" She says it as one list. \"The palace counts what it can weigh and what it can keep. A stranger is weighed once, at the gate.\"\n\nShe holds the stylus over the tablet and waits for you to become a line.",
+      "text": "\"Oil. Wool. Sheep. Men who come up the road.\" She says it as one list. \"The steward counts what he can weigh and what he can keep. A stranger is weighed once, at the gate.\"\n\nShe holds the stylus over the tablet and waits for you to become a line.",
       "beatArt": ["art.knossos.palace", "art.knossos.hero"],
       "choices": [
         {
@@ -66,7 +66,7 @@
       ]
     },
     "reads": {
-      "text": "\"The steward reads it. The king hears it. The storeroom lives by it.\" She writes your name before you give it, then asks you to correct her. You do. The name she wrote first was the one you gave.",
+      "text": "\"The steward reads it. The lord hears it. The storeroom lives by it.\" She writes your name before you give it, then asks you to correct her. You do. The name she wrote first was the one you gave.",
       "beatArt": ["art.knossos.palace"],
       "choices": [
         {
@@ -108,7 +108,7 @@
           "effects": [
             {
               "knowledge": {
-                "fact": "knossos.wool-is-counted-by-the-palace",
+                "fact": "knossos.wool-is-counted-in-the-old-storerooms",
                 "source": "told",
                 "reliability": 1
               }
@@ -122,12 +122,12 @@
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossier, general"],
-    "notes": "Knossos arrival scene; invented from the palace gate, seal box and counted storerooms."
+    "notes": "Knossos arrival scene; invented from the town gate, the seal box and the old palace's counted storerooms."
   },
   "scene": {
-    "goal": "Get a name onto the palace list",
+    "goal": "Get a name onto the steward's list",
     "obstacle": "A gate officer who counts strangers and finds them light",
-    "turn": "The palace keeps a yard of people whose word is not enough",
+    "turn": "The steward keeps a yard of people whose word is not enough",
     "stakes": "A landing and the right to trade inland",
     "want": "one-name-the-steward-knows",
     "callback": "journal:journal.slice.knossos-arrival"

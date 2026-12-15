@@ -282,9 +282,9 @@
       "updatedAt": "2026-12-13T03:56:25.792Z"
     },
     "dlg.knossos.kore": {
-      "hash": "0106d3ec2927a411",
-      "reason": "Act I audit pass: meeting scenes open before the argument, arc endings name their own consequence, journal curtain entry in kinds",
-      "updatedAt": "2026-12-12T14:39:35.272Z"
+      "hash": "f365888c7979708d",
+      "reason": "Knossos rewritten as a post-palace town: arrival and wool-room choices now name the steward and the old-storeroom fact; Aleppo wool-count endings write the settled and left outcome flags.",
+      "updatedAt": "2026-12-15T18:11:43.964Z"
     },
     "dlg.mycena.klymenos": {
       "hash": "ad5ec72516ce5043",
@@ -517,9 +517,9 @@
       "updatedAt": "2026-12-10T02:21:10.940Z"
     },
     "dlg.knossos.arrival": {
-      "hash": "dee2f778a4e0687e",
-      "reason": "Act I round-2 closeout: the arrival choices now grant their authored facts instead of terminal flags; the new closing paragraphs add no mechanics.",
-      "updatedAt": "2026-12-08T03:31:13.138Z"
+      "hash": "b7b7e3e57628b6b1",
+      "reason": "Knossos rewritten as a post-palace town: arrival and wool-room choices now name the steward and the old-storeroom fact; Aleppo wool-count endings write the settled and left outcome flags.",
+      "updatedAt": "2026-12-15T18:11:43.964Z"
     },
     "dlg.pylos.arrival": {
       "hash": "811551021be21898",
@@ -627,9 +627,9 @@
       "updatedAt": "2026-12-14T23:47:34.972Z"
     },
     "dlg.aleppo.wool-count": {
-      "hash": "4efe4279fe1299bf",
-      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
-      "updatedAt": "2026-12-14T23:47:34.972Z"
+      "hash": "742ed35d0355282b",
+      "reason": "Knossos rewritten as a post-palace town: arrival and wool-room choices now name the steward and the old-storeroom fact; Aleppo wool-count endings write the settled and left outcome flags.",
+      "updatedAt": "2026-12-15T18:11:43.964Z"
     },
     "dlg.carchemish.tin-broker.market": {
       "hash": "146a86e1b2173e5c",

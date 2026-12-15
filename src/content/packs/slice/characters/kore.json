@@ -13,13 +13,13 @@
   "wants": [
     {
       "id": "fleece-count",
-      "text": "A count the palace cannot dispute",
+      "text": "A count the steward cannot dispute",
       "stake": "Her loom rooms",
       "scene": "dlg.knossos.kore"
     }
   ],
-  "fears": ["the palace will count her rooms and find them short"],
-  "contradiction": "She counts for the palace and keeps a private mark in the corner.",
+  "fears": ["the steward will count her rooms and find them short"],
+  "contradiction": "She counts for the steward and keeps a private mark in the corner.",
   "voice": {
     "register": "Wool factor: exact, tired, counts aloud.",
     "address": ["you"],
@@ -27,7 +27,7 @@
     "avoid": ["grand statements", "confession"],
     "sampleLines": [
       "Forty on the tag. Thirty-eight in the fold.",
-      "The palace pays for wool, not for excuses.",
+      "The steward pays for wool, not for excuses.",
       "Walk the fold with me and count what I count."
     ],
     "maxSentenceWords": 18

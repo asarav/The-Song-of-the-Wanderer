@@ -12,7 +12,7 @@
   },
   "weight": 1,
   "tags": ["act1", "night", "feast-drum"],
-  "text": "A drum sounds twice from the palace and stops before anyone can answer it.",
+  "text": "A drum sounds twice from the hall and stops before anyone can answer it.",
   "beatArt": ["art.land.levant"],
   "provenance": {
     "confidence": "plausible",

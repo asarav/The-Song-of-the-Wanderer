@@ -223,6 +223,17 @@ answers differ in kind, and the ending is a person deciding. Two small fixes.
   visible: the copy is laid on the shelf beside the others, in the same hand, and the player can
   name the household it will reach.
 
+### 10. Aleppo's count — `evt.aleppo.wool-count`
+
+Aleppo's local thread is the wool count, and it is one scene rather than an arc. The temple's
+steward reads ten bales onto the terrace and eight off; Abdi-milku reads the gate's count of ten
+in and ten out; the share was counted twice. The player can ask for both counts, follow the stair,
+or leave the square. The settled ending corrects the count in public
+(`aleppo.wool-count.settled`); the failure ending leaves it standing (`aleppo.wool-count.left`).
+Nine scenarios cover the branches, `journal.aleppo.wool` records the outcome, and
+`aleppo.wool-counted-by-bale` is the fact the market teaches. It is not an arc because the count
+is settled in one sitting; it is Aleppo's local thread at the same weight as Tarsus's tin sample.
+
 ## The choice grammar
 
 These are the rules a writer follows, and a reviewer checks. They come from the Act I main thread,

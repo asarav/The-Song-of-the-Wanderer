@@ -979,7 +979,7 @@
       "wants": [
         {
           "id": "fleece-count",
-          "text": "A count the palace cannot dispute",
+          "text": "A count the steward cannot dispute",
           "stake": "Her loom rooms",
           "scene": "dlg.knossos.kore"
         }
@@ -999,7 +999,7 @@
         "maxSentenceWords": 18,
         "sampleLines": [
           "Forty on the tag. Thirty-eight in the fold.",
-          "The palace pays for wool, not for excuses.",
+          "The steward pays for wool, not for excuses.",
           "Walk the fold with me and count what I count."
         ]
       },

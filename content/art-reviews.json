@@ -4818,11 +4818,11 @@
       "reviewedAgainst": [
         {
           "passage": "codex:codex.knossos",
-          "hash": "5c6adf7601938d67"
+          "hash": "ba2f66b7bd8fef6a"
         },
         {
           "passage": "dialogue:dlg.knossos.arrival:count",
-          "hash": "e58703f9f852ba51"
+          "hash": "b21e7bce84b8b5ad"
         },
         {
           "passage": "dialogue:dlg.knossos.arrival:gate",
@@ -4838,11 +4838,11 @@
         },
         {
           "passage": "journal:journal.slice.knossos-arrival",
-          "hash": "3a3bc3e842c6729c"
+          "hash": "d1309a17af44568e"
         },
         {
           "passage": "place:dest.knossos",
-          "hash": "f540665bbb39b95f"
+          "hash": "635ad7ee4205ae22"
         },
         {
           "passage": "plate:art.knossos.hero",
@@ -4850,8 +4850,11 @@
         }
       ],
       "verdict": "residual",
-      "residuals": ["the woman works a long-handled rake, not the tally stick the alt names"],
-      "date": "2026-12-13"
+      "residuals": [
+        "the woman works a long-handled rake, not the tally stick the alt names",
+        "shows a working palace court with storeroom doors and a stair between ranges; the text is now a post-palace town; repaint blocked by the image generator"
+      ],
+      "date": "2026-12-15"
     },
     "art.knossos.kore": {
       "depicts": "Kore in a blue headscarf, holding a wooden tablet and blue cloth, with a thatched mudbrick house and a small boat behind her.",
@@ -4859,15 +4862,15 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.knossos.kore:account",
-          "hash": "d5da6298ef2b80dd"
+          "hash": "d8a54dda8d220d45"
         },
         {
           "passage": "dialogue:dlg.knossos.kore:close",
-          "hash": "29c3fd0dccb107f9"
+          "hash": "b6fb13d74d50f0dc"
         },
         {
           "passage": "dialogue:dlg.knossos.kore:greet",
-          "hash": "459c30bf53b8d67c"
+          "hash": "e859f7800f5d87d8"
         },
         {
           "passage": "dialogue:dlg.knossos.kore.again:return",
@@ -4892,7 +4895,7 @@
       "reviewedAgainst": [
         {
           "passage": "codex:codex.knossos",
-          "hash": "5c6adf7601938d67"
+          "hash": "ba2f66b7bd8fef6a"
         },
         {
           "passage": "night:dest.knossos",
@@ -4942,11 +4945,11 @@
       "reviewedAgainst": [
         {
           "passage": "codex:codex.knossos",
-          "hash": "5c6adf7601938d67"
+          "hash": "ba2f66b7bd8fef6a"
         },
         {
           "passage": "dialogue:dlg.knossos.arrival:count",
-          "hash": "e58703f9f852ba51"
+          "hash": "b21e7bce84b8b5ad"
         },
         {
           "passage": "dialogue:dlg.knossos.arrival:gate",
@@ -4954,7 +4957,7 @@
         },
         {
           "passage": "dialogue:dlg.knossos.arrival:reads",
-          "hash": "2c3a78a30a023fdf"
+          "hash": "099bf28a96e7d1ae"
         },
         {
           "passage": "dialogue:dlg.knossos.arrival:wool",
@@ -4966,16 +4969,18 @@
         },
         {
           "passage": "journal:journal.slice.knossos-arrival",
-          "hash": "3a3bc3e842c6729c"
+          "hash": "d1309a17af44568e"
         },
         {
           "passage": "plate:art.knossos.palace",
           "hash": "dfa32c08f1fcd6c5"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-14"
+      "verdict": "residual",
+      "residuals": [
+        "shows a working palace court with two scribes and storerooms; the text is now a post-palace town; repaint blocked by the image generator"
+      ],
+      "date": "2026-12-15"
     },
     "art.knossos.phaedra": {
       "depicts": "A young weaver kneels at an upright warp-weighted loom, one hand at the heddle and a shuttle in the other, three rows of clay weights below, her hair bound in a cloth.",
@@ -5004,11 +5009,11 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.knossos.kore:account",
-          "hash": "d5da6298ef2b80dd"
+          "hash": "d8a54dda8d220d45"
         },
         {
           "passage": "place:dest.knossos",
-          "hash": "f540665bbb39b95f"
+          "hash": "635ad7ee4205ae22"
         },
         {
           "passage": "plate:art.knossos.record",
@@ -5017,9 +5022,10 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "the tablets are blank at this size, so the sheep, wool and chariot-wheel counts the prose names are not visible"
+        "the tablets are blank at this size, so the sheep, wool and chariot-wheel counts the prose names are not visible",
+        "shows a standing record room with tablets on shelves; the text says the archive is old clay in a ruin; repaint blocked by the image generator"
       ],
-      "date": "2026-12-05"
+      "date": "2026-12-15"
     },
     "art.knossos.shrine": {
       "depicts": "A small plastered shrine with two crossed double axes on the wall, a red painted band, a stone bench carrying two clay figurines, a burning lamp and a jug, and a young woman standing at the door in a white dress.",
@@ -5056,15 +5062,15 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.knossos.kore:account",
-          "hash": "d5da6298ef2b80dd"
+          "hash": "d8a54dda8d220d45"
         },
         {
           "passage": "dialogue:dlg.knossos.kore:close",
-          "hash": "29c3fd0dccb107f9"
+          "hash": "b6fb13d74d50f0dc"
         },
         {
           "passage": "dialogue:dlg.knossos.kore:greet",
-          "hash": "459c30bf53b8d67c"
+          "hash": "e859f7800f5d87d8"
         },
         {
           "passage": "plate:art.knossos.workshop",
@@ -5111,7 +5117,7 @@
         },
         {
           "passage": "ambient:ambient.act1.aegean-palace.day.loom-count",
-          "hash": "684abee354086335"
+          "hash": "4c10c831daa04ade"
         },
         {
           "passage": "ambient:ambient.act1.aegean-palace.day.oil-jars",
@@ -5119,7 +5125,7 @@
         },
         {
           "passage": "ambient:ambient.act1.aegean-palace.day.palace-steps",
-          "hash": "994e9bf256bcfcf4"
+          "hash": "b878cdc20c222907"
         },
         {
           "passage": "ambient:ambient.act1.aegean-palace.night.bay-water",
@@ -5127,7 +5133,7 @@
         },
         {
           "passage": "ambient:ambient.act1.aegean-palace.night.feast-drum",
-          "hash": "3bb8cbbb00060860"
+          "hash": "b4d646466d1efc50"
         },
         {
           "passage": "ambient:ambient.act1.aegean-palace.night.gate-watch",

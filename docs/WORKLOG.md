@@ -9528,3 +9528,30 @@ src/content/arrival-openings.test.ts` passes 3/3 at `6b78c25`; the Knossos gate 
   stay with the user.
 - **Checks:** `pnpm docs:check` 0 problems; full `pnpm check` 53/53 in 337.6 s, exit 0, after the
   tracker edits. Committed on local `main`, not pushed.
+
+## 2026-12-15 — Knossos is a post-palace town; Aleppo's wool count is its recorded thread
+
+- **Knossos rewrite:** the destination intro, `act.knossos.palace` (now "The old palace court"),
+  the arrival dialogue, codex, journal, arrival activity, evening event, town workshops, Kore and
+  Ariadne now present a town around a ruin with a local lord and his steward; the last "palace
+  counts" lines are gone. The shared Aegean ambient lines `palace-steps`, `feast-drum` and
+  `loom-count` no longer present a working palace or a tablet-writing archive at Knossos. The
+  fact is renamed `knossos.wool-is-counted-by-the-old-storerooms`; canon, manifest, preflight,
+  the scene test, locale and the art-review hashes were updated. `content:guard` was updated
+  with the reason.
+- **Knossos art, blocked:** `art.knossos.hero`, `.palace` and `.record` still show the old palace
+  or a standing record room. All three read `residual` with the named defect and the blocker in
+  `content/art-reviews.json`; one more `generate_image` retry on 2026-12-15 answered "The image
+  is taking too long to generate. Try again later.", so the repaint stopped there.
+- **Aleppo thread:** the wool count is recorded as Aleppo's designed local thread:
+  `evt.aleppo.wool-count` → `dlg.aleppo.wool-count`, nine scenarios, `journal.aleppo.wool`,
+  `aleppo.wool-counted-by-bale`, and outcome flags `aleppo.wool-count.settled` / `.left`
+  (declared in `content/terminals.json`). `cast-threads.md` and `act-one-threads-rebuilt.md` §10
+  record it; `src/content/aleppo-wool-count.test.ts` (5 cases) pins the wiring and runs the
+  settled scenario.
+- **M9l:** T04 side-thread and contracts boxes ticked; T07 prose ticked with the art residual
+  named; the acceptance boxes and "Blocked on the user" / "Open work" sections updated.
+- **Checks:** `pnpm art:review --check` 368 reviewed, 0 problems; `pnpm art:ledger -- --check`
+  1518 beats, 0 missing, 0 stale, debt 79; `pnpm art:ownership` 368/368; `pnpm docs:check`
+  0 problems; full `pnpm check` **53/53 gates in 369.1 s, exit 0** (1.13x reference host,
+  273.5 s reference speed). Committed on local `main`, not pushed.
