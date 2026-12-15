@@ -16,12 +16,17 @@ Two cards disagreed with the saves they load; both were description faults and b
 The day was never wrong: `calendar.day` 90 is shown as month 4 · day 1. Nothing here limits the
 pass.
 
-## F2 — repeats are visible, and two priced answers loop without charging
+## F2 — repeats are visible, and two priced answers loop without charging — repaired 2026-12-15
 
 Three loops, quoted in their sessions: the gate queue with Yada (`09-ilse.md`), the man overboard
 and the oars (`05-nadia.md`). The gate queue returns six identical answers eleven times. The two
 sea scenes print `Costs 1 health` and health stays 5/8 through both. The player sees the repeat;
 the game neither closes the door nor charges the price it prints.
+
+**Repaired in M9q-T27 on 2026-12-15.** All three answers now charge and move: `Take the steering
+oar and bring her round.` and `Take an oar.` carry `health: -1` and leave their node;
+`Read the tablet yourself.` grants its experience and moves to `read-it`. The rule is held by
+`src/content/priced-answers.test.ts`.
 
 ## F3 — withdrawn
 

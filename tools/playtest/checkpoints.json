@@ -2,7 +2,7 @@
   {
     "id": "ugarit-arrival",
     "title": "Ugarit — first morning",
-    "description": "Opening answered; 120 silver, two jars of oil, every Ugarit place open.",
+    "description": "Opening answered; 117 silver, two jars of oil, every Ugarit place open.",
     "scenario": "slice-ugarit-day",
     "steps": 3
   },
@@ -44,7 +44,7 @@
   {
     "id": "crossing-journey",
     "title": "Crossing — first encounter",
-    "description": "Open-water passage paid; a journey scene is waiting on the boat.",
+    "description": "Open-water passage paid to the Cypriot harbor: the booking is held for its sailing day, and no scene is open.",
     "scenario": "slice-crossing",
     "steps": 7
   },
@@ -100,7 +100,7 @@
   {
     "id": "hattusa-arrival",
     "title": "Hattusa — arriving by the royal road",
-    "description": "The Kadesh-to-Hattusa caravan is resolved and the traveller stands in Hattusa with 80 shekels.",
+    "description": "The Kadesh-to-Hattusa caravan is resolved and the traveller stands in Hattusa with 64 shekels.",
     "scenario": "m9-act1-kadesh-arrival",
     "steps": 3
   },

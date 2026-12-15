@@ -9402,3 +9402,30 @@ src/content/crime-scenario.test.ts` 15/15; `pnpm crime:audit` 0 problems; `pnpm 
   scans (`content:lint`, `model:check`, `prose:lint`, `price:check`); the tests set the wall time,
   so it saves the scans, not the proof, and it is never a handoff gate.
 - **Result.** Committed on local `main`, not pushed. `tools/tmp-*` helpers are gone.
+
+## 2026-12-15 — Gate-item close-out: G37 re-proven, G38 closed, M9q outstanding boxes settled
+
+- **G37 (Knossos arrival) re-proven on the current tree.** `pnpm -s vitest run
+src/content/arrival-openings.test.ts` passes 3/3 on `946bf41`. The Knossos gate opens on "Say
+  you know no one in the palace. | Ask what the palace counts. | Wait for the porters to pass.";
+  the cargo question ("Give your name, and declare your two jars of oil.") is Ugarit's own gate.
+  `07-issues.md` and M9q-T24 already carry the row as fixed with that evidence.
+- **G38 closed as a non-issue** in `07-issues.md` (owner waived 2026-12-14), T25 withdrawn in M9q;
+  no other list shows it as open.
+- **The rest of the G1–G38 tracker is closed:** every row in `07-issues.md` reads fixed, closed,
+  or waived. Only the ten-playstyle boxes in M9q were still unticked, and each is now settled:
+  T26 (checkpoint description test, delivered-save contract test), T27 (the three looping answers
+  charge and move; `src/content/priced-answers.test.ts`), T28 (fixed under M9r T3, ticked with its
+  test), T29 (the "Rest three days" answer is absent from the shipped content).
+- **A real fault found and fixed while checking the cards:** the T26 fixes to
+  `tools/playtest/checkpoints.json` were not in the committed tree, so the new test found
+  `ugarit-arrival` saying 120 silver (save: 117), `hattusa-arrival` 80 shekels (save: 64) and
+  `crossing-journey` promising a waiting scene where the save holds a paid booking and no scene.
+  All three descriptions now say what the save holds.
+- **New tests:** `tools/playtest.test.ts` "describes the save it loads"; `src/ui/App.contract-delivered.dom.test.tsx` (replays `slice-contract-grain`, reads `completed` and
+  `paid`); `src/content/priced-answers.test.ts` (3 cases). M9r T4 and `12-findings.md` F2 updated
+  from "stay open" to closed with that evidence.
+- **Result.** Escort fast path docs unchanged in `docs/TOOLING.md` §14.7 (skips `content:lint`,
+  `model:check`, `prose:lint`, `price:check`; full 5/5 and fast 1/1 both recorded).
+  `art:ledger --check`, `art:ownership`, `docs:check` and `pnpm check` green; committed on local
+  `main`, not pushed.

@@ -300,45 +300,58 @@ sails today · fare paid 14 shekels` — and no pending scene. The card now name
       booking and says to board at the harbour.
 - [x] Withdrawn: "`sibtu-offer` opens nothing". It opens Sibtu at the loom with a `Continue`.
       The earlier report was a harness fault (it waited for a choice button or a day-pass).
-- [ ] Add a test that reads every checkpoint save and fails when a description's purse,
-      location or booking disagrees with the state.
+- [x] Add a test that reads every checkpoint save and fails when a description's purse,
+      location or booking disagrees with the state. Done 2026-12-15: `tools/playtest.test.ts`
+      "describes the save it loads: purse, standing place, booking, waiting scene" replays every
+      prefix and reads the description against the state. It found a third stale card, so
+      `ugarit-arrival` now reads 117 silver, `hattusa-arrival` 64 shekels, and
+      `crossing-journey` names the held booking and says no scene is open.
 - [x] Reopen the ledger after a delivery. It was read on 2026-12-14 and shows the row
       `delivery · completed`, the cargo `2 × Grain to Ugarit for Hannu. 18 shekels`, and the payment
       day `paid Year 1230 BCE · month 4 · day 1` (`06-orhan.md`). Honor stayed
       `An ordinary traveler.` The "did not open" was a press aimed while the scene-exit card was
       still settling, not a fault in the ledger.
-- [ ] Add a test that reads a delivered save and asserts the contract row renders `completed`.
+- [x] Add a test that reads a delivered save and asserts the contract row renders `completed`.
+      Done 2026-12-15: `src/ui/App.contract-delivered.dom.test.tsx` replays `slice-contract-grain`
+      through the runner and renders the People screen; the row reads `completed` and `paid`.
 
-### M9q-T27 — An answer that cannot work returns the same scene
+### M9q-T27 — An answer that cannot work returns the same scene — **fixed 2026-12-15**
 
 Finding F2, from the ten-playstyle pass of 2026-12-14
 (`docs/playtests/agent/2026-12-14-ten-playstyles/12-findings.md`, session 09).
 
-- [ ] Make `dlg.ugarit.yada.queue`'s `Read the tablet yourself.` answer leave the scene or
-      cost something. Today it carries the note "You know too little Ugaritic to read a
-      petitioner's hand" and still returns the identical queue with the identical six
-      answers; one browser session pressed it eleven times in eighteen presses.
-- [ ] Apply the same rule to the two priced answers that loop: `Take the steering oar and
+- [x] Make `dlg.ugarit.yada.queue`'s `Read the tablet yourself.` answer leave the scene or
+      cost something. Fixed: `read-tablet` now grants its Ugaritic experience and moves to its
+      own `read-it` node (`next: "read-it"`), so it no longer returns the identical six-answer
+      queue.
+- [x] Apply the same rule to the two priced answers that loop: `Take the steering oar and
 bring her round. Costs 1 health` (`05-nadia.md`, four presses) and `Take an oar.
-Costs 1 health` (two presses) each returned the identical scene, and health stayed 5/8
-      through both. A priced answer that neither charges nor moves is the same defect.
-- [ ] Add a test that no scene answer whose note announces a limit returns the same node
+Costs 1 health` (two presses). Fixed: both carry `health: -1` and move on — to `after`
+      (`road-sea-help-man-overboard.json`) and to `after-headwind` (`road-weather.json`).
+- [x] Add a test that no scene answer whose note announces a limit returns the same node
       unchanged; it must redirect, refuse with a cost, or be absent. Add a second test that
-      any answer labelled `Costs N health` either spends N health or does not appear.
+      any answer labelled `Costs N health` either spends N health or does not appear. Done
+      2026-12-15: `src/content/priced-answers.test.ts` (3 cases) holds both rules over every
+      authored dialogue; the four self-looping work answers in `dlg.act1.borrowed-life` pass
+      because each one sets its own flag and cost.
 
-### M9q-T28 — Theft pays every press and no one answers
+### M9q-T28 — Theft pays every press and no one answers — **fixed under M9r T3**
 
 Finding F4, from the ten-playstyle pass of 2026-12-14
-(`docs/playtests/agent/2026-12-14-ten-playstyles/08-tarek.md`).
+(`docs/playtests/agent/2026-12-14-ten-playstyles/08-tarek.md`). Repaired in
+`docs/milestones/M9r-browser-pass-defects.md` T3 and seen in the app on `127.0.0.1:5173`:
+`Take from the stall` pays once (109 → 112) and the second press is refused that day with the
+crime's own `repeat` line, the purse flat at 112.
 
-- [ ] Give the market place card's `Take from the stall` a consequence. Today it prints
-      `Take from the stall: 3 shekels. No one raised a hand.` and pays 3 shekels on every
-      press: nine presses gave +27 shekels with no witness, guard, refusal or cooldown. Honor
-      moves once, to `A person to count the goods after`; deeds stay empty.
-- [ ] It must at least answer the crime pillar: a witness, a guard response, a regard loss, a
-      ban from the stall, or a run-end risk. The audit for that pillar is `pnpm crime:audit`.
-- [ ] Add a test that a theft action cannot be taken twice in one day without a recorded
-      consequence.
+- [x] Give the market place card's `Take from the stall` a consequence. Done: one theft a day,
+      kept in `player.flags['crime.day:<crime>']`, the refusal the crime's own `repeat` line
+      (`market-steal.json`).
+- [x] It must at least answer the crime pillar: a witness, a guard response, a regard loss, a
+      ban from the stall, or a run-end risk. The audit for that pillar is `pnpm crime:audit`:
+      3 crimes, 5 conflicts, 0 problems; the witnessed theft opens its guard conflict.
+- [x] Add a test that a theft action cannot be taken twice in one day without a recorded
+      consequence. Done: `src/engine/crime/engine.test.ts` — "allows one attempt a day, and the
+      second finds the stall watched", which also checks the next day pays again.
 
 ### M9q-T29 — Withdrawn: the two checkpoints open and advance
 
@@ -347,8 +360,11 @@ Both checkpoints open on their maps, and `Pass a day` moves the calendar: Pylos 
 Carchemish day 4 → 6. The earlier "eighteen presses changed nothing" was the harness pressing
 at stale coordinates. Nothing is repaired; the row stays as testimony.
 
-- [ ] One design question outlived the withdrawal: `Rest three days` at Pylos did nothing with
-      water 0 and food 1, and said nothing. If the refusal is intended, it should say so.
+- [x] One design question outlived the withdrawal: `Rest three days` at Pylos did nothing with
+      water 0 and food 1, and said nothing. Closed 2026-12-15 as not in the shipped content: no
+      action of that text exists in `src/content/packs` (`Rest three days`, `rest-three` and
+      `three days` with rest find nothing), so there is no refusal to word. If an author adds
+      such an answer later, the question reopens with that answer's author.
 
 ## Outcomes, 2026-12-14
 

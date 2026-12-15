@@ -7,15 +7,15 @@ faults in `13-open-items.md` §4. Nothing here is a design opinion.
 
 ## Status
 
-| Task | Defect                               | Evidence                        | Status                                      |
-| ---- | ------------------------------------ | ------------------------------- | ------------------------------------------- |
-| T1   | Road journey stalls at the spring    | F5, §2                          | closed: withdrawn, a harness fault          |
-| T2   | Wild tomb pays every press           | F6, §3                          | closed: one gather a day, tested            |
-| T3   | Theft pays every press               | F4, `08-tarek.md`               | closed: one attempt a day, seen in the app  |
-| T4   | Priced answers loop without charging | F2, `05-nadia.md`, `09-ilse.md` | road prices charge; the two sea scenes open |
-| T5   | Six layout faults                    | §4, faults 1–7                  | closed: repaired and re-captured; 6 blocked |
-| T6   | Control text loses the letter "s"    | §4, the accessibility note      | closed: the extraction, not the page        |
-| T7   | Cloth sale, ledger and crossing      | §1, `06-orhan.md`               | closed by evidence                          |
+| Task | Defect                               | Evidence                        | Status                                                 |
+| ---- | ------------------------------------ | ------------------------------- | ------------------------------------------------------ |
+| T1   | Road journey stalls at the spring    | F5, §2                          | closed: withdrawn, a harness fault                     |
+| T2   | Wild tomb pays every press           | F6, §3                          | closed: one gather a day, tested                       |
+| T3   | Theft pays every press               | F4, `08-tarek.md`               | closed: one attempt a day, seen in the app             |
+| T4   | Priced answers loop without charging | F2, `05-nadia.md`, `09-ilse.md` | closed: all three answers charge and move (2026-12-15) |
+| T5   | Six layout faults                    | §4, faults 1–7                  | closed: repaired and re-captured; 6 blocked            |
+| T6   | Control text loses the letter "s"    | §4, the accessibility note      | closed: the extraction, not the page                   |
+| T7   | Cloth sale, ledger and crossing      | §1, `06-orhan.md`               | closed by evidence                                     |
 
 ## The work
 
@@ -85,13 +85,19 @@ conflicts, 0 problems.
 Open, and not this task: the witnessed theft opens a guard conflict the same day, so a player who
 steals once still has an answer to face. That path is unchanged.
 
-### T4 — the road's prices charge; the two sea scenes stay open
+### T4 — closed: all three priced answers charge and move
 
 `Walk through them. Costs 1 health` and `Wade past them. Costs 1 health` both took the health they
 print (`3/8` → `2/8` → `1/8`, §2). The ford also prints `Pay the ford. Costs 2 shekels`, unplayed.
 
-The two sea scenes in `05-nadia.md` and the gate queue in `09-ilse.md` were not re-run. They stay
-open in `12-findings.md` F2, with their quotes.
+The two sea scenes in `05-nadia.md` and the gate queue in `09-ilse.md` were not re-run in this
+pass, and were repaired on 2026-12-15 by fixing the answers themselves: `Take the steering oar and
+bring her round.` carries `health: -1` and moves to `after`
+(`dialogue/road-sea-help-man-overboard.json`); `Take an oar.` carries `health: -1` and moves to
+`after-headwind` (`dialogue/road-weather.json`); `Read the tablet yourself.` grants its Ugaritic
+experience and moves to `read-it` (`dialogue/ugarit-gate-queue.json`). The rule over every
+dialogue is held by `src/content/priced-answers.test.ts` (3 cases): an answer that prints
+`Costs N health` spends it, and a self-looping answer must change the state. M9q-T27 is ticked.
 
 ### T5 — closed: six faults repaired, the seventh blocked
 

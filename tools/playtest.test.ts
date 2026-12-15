@@ -7,6 +7,8 @@ import { loadContent, loadScenario } from './simulate'
 
 interface Checkpoint {
   id: string
+  title?: string
+  description?: string
   scenario: string
   steps: number
 }
@@ -61,4 +63,50 @@ describe('playtest checkpoints', () => {
     }
     expect(failures).toEqual([])
   }, 180_000)
+
+  /**
+   * A card's description is a promise about the save it loads. The 2026-12-14 pass found
+   * two that lied (`ugarit-arrival` said 120 silver against a purse of 117;
+   * `crossing-journey` promised a waiting scene where the save held a paid booking and no
+   * scene). The description is checked against the replayed state, one rule per fact it
+   * can name: a purse figure, the place the traveller stands in, a paid passage, a waiting
+   * scene.
+   */
+  it('describes the save it loads: purse, standing place, booking, waiting scene', async () => {
+    const index = await loadContent()
+    const checkpoints = await definitions()
+    const lies: string[] = []
+    for (const checkpoint of checkpoints) {
+      const description = checkpoint.description ?? ''
+      const scenario = await loadScenario(checkpoint.scenario)
+      const result = runScenario(
+        {
+          ...scenario,
+          id: checkpoint.id,
+          commands: scenario.commands.slice(0, checkpoint.steps),
+          assert: [],
+        },
+        index,
+      )
+      const state = result.finalState
+      const purse = description.match(/(\d+)\s+(?:silver|shekels?)/i)
+      if (purse && Number(purse[1]) !== state.player.money) {
+        lies.push(`${checkpoint.id}: says ${purse[0]}, the save holds ${state.player.money}`)
+      }
+      const stands = description.match(/stands in ([A-Z][a-z]+)/)
+      if (stands) {
+        const name = index.destinations.get(state.player.location)?.name ?? state.player.location
+        if (!name.startsWith(stands[1]!)) {
+          lies.push(`${checkpoint.id}: says ${stands[0]}, the save stands in ${name}`)
+        }
+      }
+      if (/passage paid/i.test(description) && !state.narrative.booking) {
+        lies.push(`${checkpoint.id}: says a passage is paid, the save holds no booking`)
+      }
+      if (/journey scene is waiting/i.test(description) && !state.narrative.pending) {
+        lies.push(`${checkpoint.id}: promises a waiting scene, the save holds none`)
+      }
+    }
+    expect(lies).toEqual([])
+  }, 120_000)
 })
