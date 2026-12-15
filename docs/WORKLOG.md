@@ -9512,3 +9512,19 @@ src/content/arrival-openings.test.ts` passes 3/3 at `6b78c25`; the Knossos gate 
   pack and still run in `check:dev` and the full gate; it is never a handoff gate.
 - **Checks:** `pnpm art:ledger -- --check`, `pnpm art:ownership`, `pnpm docs:check` and the full
   `pnpm check` all green after this note; committed on local `main`, not pushed.
+
+## 2026-12-15 — M9l tracker reconciled against the shipped act
+
+- **Done boxes ticked with evidence:** the five dossiers, the office-only rulers, the eight new
+  legs, the per-leg decks, the Kadesh→Hattusa court, the three road audits, the tin seeds, the
+  phase entries, the 36 new city plates, the place art, the portraits and beat art, the Knossos
+  dossier caveat and its `unresolved` date, the fifteen destinations, the Alaksandu evidence and
+  the historical statuses. The acceptance `pnpm check` line now reads 53/53 in 337.6 s, exit 0.
+- **Open items named, not left vague:** the 36 new city plates are all `residual` and the repaint
+  is blocked by the image generator; Carchemish's night plate is still `art.emar.night`; Tarsus
+  audio still borrows Carchemish beds; local-water art and an audio owner are product calls;
+  Aleppo has no side thread or contract; Knossos content still presents a working palace against
+  the dossier's post-palace caveat; the copy read, the 1280/768 read and the human play session
+  stay with the user.
+- **Checks:** `pnpm docs:check` 0 problems; full `pnpm check` 53/53 in 337.6 s, exit 0, after the
+  tracker edits. Committed on local `main`, not pushed.
