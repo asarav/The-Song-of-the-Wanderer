@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "day", "citadel-tablets"],
   "text": "A scribe carries the oath tablets down from the citadel to the shrine and back, in a basket, every day.",
-  "beatArt": ["art.hattusa.archive"],
+  "beatArt": ["art.wilusa.citadel"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

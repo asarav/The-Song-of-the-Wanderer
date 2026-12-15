@@ -358,6 +358,15 @@
     "art.miletus.court": "day",
     "art.miletus.night": "night",
     "art.miletus.iasos": "portrait",
-    "art.miletus.iphianassa": "portrait"
+    "art.miletus.iphianassa": "portrait",
+    "art.wilusa.hero": "day",
+    "art.wilusa.gate": "day",
+    "art.wilusa.market": "day",
+    "art.wilusa.shrine": "day",
+    "art.wilusa.citadel": "interior",
+    "art.wilusa.landing": "water",
+    "art.wilusa.night": "night",
+    "art.wilusa.asha": "portrait",
+    "art.wilusa.tarkas": "portrait"
   }
 }

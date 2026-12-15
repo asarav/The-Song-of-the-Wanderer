@@ -35,7 +35,7 @@
           "outcome": "He sets the shrine's copy back in its cloth without opening it, and the seal goes on the citadel's tablet at the noon bell."
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     },
     "read": {
       "text": "The shrine keeper is a thin man who reads with a finger under the line. He reads the citadel's copy first, then the shrine's, and stops twice. \"Here,\" he says. \"And here. The same word, and not the same word.\"",
@@ -73,7 +73,7 @@
           "next": "difference"
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     },
     "difference": {
       "text": "\"One word is for the men the town sends,\" the keeper says. \"The other is for the men it keeps back. A scribe changed a sign, or a sign wore out. I cannot tell which.\"",
@@ -110,7 +110,7 @@
           "outcome": "The tablets go back into their cloth, and the difference goes north in the envoy's hands at noon."
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     },
     "checked": {
       "text": "They read the two copies aloud in turn, and Tarkas writes the differences on a fresh tablet in the plain hand a scribe at Hattusa will read. He seals both copies with the town's seal and sets the new tablet between them.",
@@ -122,7 +122,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     }
   },
   "situation": {

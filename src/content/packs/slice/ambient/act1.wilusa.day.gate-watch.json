@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "day", "gate-watch"],
   "text": "The gate watch counts everyone who comes up the road aloud, and writes the count when it reaches ten.",
-  "beatArt": ["art.hattusa.temple"],
+  "beatArt": ["art.wilusa.shrine"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

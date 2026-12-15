@@ -31,7 +31,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero", "art.tarsus.gate"]
+      "beatArt": ["art.wilusa.hero", "art.wilusa.gate"]
     },
     "sealed": {
       "text": "The noon bell rings while the envoy is still reading. He finds the difference himself, at the third line, and asks the steward which copy the town means. The steward says the citadel's. The shrine keeper says the shrine's.\n\nTarkas writes both answers down and seals the tablet with the dispute on it. \"Hattusa will decide,\" he says. \"In its own time, and in its own hand.\"",
@@ -43,7 +43,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero", "art.tarsus.gate"]
+      "beatArt": ["art.wilusa.hero", "art.wilusa.gate"]
     }
   }
 }

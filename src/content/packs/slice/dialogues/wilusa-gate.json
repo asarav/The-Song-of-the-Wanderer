@@ -35,7 +35,7 @@
           "next": "named"
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     },
     "tablets": {
       "text": "He puts one hand flat on the nearer bundle. \"The oath,\" he says. \"The town swore it to the king in Hattusa, and it is written twice. One copy stays in the citadel. One stays in the shrine.\"",
@@ -59,7 +59,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.tarkas"]
     },
     "twice": {
       "text": "\"So that the town can hear it read at the gate,\" he says, \"and the shrine can keep it where a king's man cannot carry it off in a cart.\" He squares the bundle to the table edge. \"That is the thought, at least.\"",
@@ -84,7 +84,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.tarkas"]
     },
     "agree": {
       "text": "He lets the question sit before he answers. \"They are supposed to,\" he says. \"A word can change in a copy. A scribe who is tired, a sign that is worn. Then the town is sworn to one thing and the shrine keeps another.\"",
@@ -121,7 +121,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     },
     "envoy": {
       "text": "\"A man from Hattusa is coming for the tribute count,\" he says. \"He will ask to see the oath, because that is what he is sent for. He leaves again in three days, and I would rather he read a tablet I have read myself.\"",
@@ -140,7 +140,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     },
     "readers": {
       "text": "\"The steward, when a name is wanted,\" he says. \"The gate, when a name is claimed. And the envoy, when he comes for the count.\" He writes a line and blows on it. \"None of them read it as often as I do.\"",
@@ -158,7 +158,7 @@
           "next": "named"
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.tarkas"]
     },
     "named": {
       "text": "He takes your name and the road in the same small hand, and says, \"The market is down the street. The water is at the spring under the citadel, and it is free.\"",
@@ -171,7 +171,7 @@
           "journal": "journal.wilusa.gate"
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.tarkas"]
     },
     "yours": {
       "text": "He looks at you for the first time as something other than a line in a count. \"The shrine keeper will not open the chest for a stranger,\" he says. \"Come to the citadel when you have decided which copy the town should be reading from.\"",
@@ -183,7 +183,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     }
   },
   "entries": [],

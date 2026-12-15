@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "day", "wool-sacks"],
   "text": "Sacks of wool stand along the market street under matting, and a boy turns them so the damp side dries.",
-  "beatArt": ["art.hattusa.market"],
+  "beatArt": ["art.wilusa.market"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

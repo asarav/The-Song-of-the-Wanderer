@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "night", "barred-gate"],
   "text": "The gate is barred at dusk and the watch keeps one fire at the foot of it.",
-  "beatArt": ["art.emar.night"],
+  "beatArt": ["art.wilusa.night"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

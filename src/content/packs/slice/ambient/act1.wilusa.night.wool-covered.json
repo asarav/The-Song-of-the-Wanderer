@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "night", "wool-covered"],
   "text": "The wool is covered against the damp and a man sleeps beside it with a stick across his knees.",
-  "beatArt": ["art.emar.night"],
+  "beatArt": ["art.wilusa.night"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

@@ -38,7 +38,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     },
     "wool": {
       "text": "\"The plain behind the town,\" she says. \"Sheep, and the same families every year. The steward writes down what leaves, and the shrine writes down what comes in, and the two counts are never the same.\"",
@@ -63,7 +63,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.asha"]
     },
     "beam": {
       "text": "She sets the sack on the beam, takes the weight off, and puts it back on. \"The beam is the town's,\" she says. \"The brass is the steward's. I am not allowed to say the brass is wrong. I am allowed to weigh again.\"",
@@ -96,7 +96,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.asha"]
     },
     "count": {
       "text": "\"The beam's, if I am standing here,\" she says. \"The shrine's, if I am not. So I stand here.\" She ties the sack and names her price, and the day she will take it on.",
@@ -114,7 +114,7 @@
           "next": "ship"
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.asha"]
     },
     "ship": {
       "text": "\"Tomorrow, if the wind comes off the land,\" she says. \"The coaster works south with wool and comes back with oil and tin. The master takes a passenger for the fare and a hand on the oar when he asks for one.\"",
@@ -138,7 +138,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     },
     "south": {
       "text": "\"South, down the coast, to the town the Hittite letters call Millawanda,\" she says. \"They buy wool there and sell oil. I do not know what they do with the oil, and it is not my business.\"",
@@ -150,7 +150,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.hattusa.hero"]
+      "beatArt": ["art.wilusa.hero"]
     }
   },
   "entries": []

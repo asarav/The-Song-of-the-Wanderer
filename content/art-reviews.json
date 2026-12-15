@@ -3861,22 +3861,6 @@
       "excludes": ["electric light", "a medieval castle"],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.wilusa.night.barred-gate",
-          "hash": "5f14f6173bdfd519"
-        },
-        {
-          "passage": "ambient:ambient.act1.wilusa.night.sea-line",
-          "hash": "a35c0a5fc0ff9ed5"
-        },
-        {
-          "passage": "ambient:ambient.act1.wilusa.night.spring-water",
-          "hash": "fb6089e157398cc0"
-        },
-        {
-          "passage": "ambient:ambient.act1.wilusa.night.wool-covered",
-          "hash": "d5ccf8f4fbbe1c09"
-        },
-        {
           "passage": "ambient:ambient.carchemish.night.citadel-lamp",
           "hash": "f27b0764ef30a245"
         },
@@ -3899,10 +3883,6 @@
         {
           "passage": "night:dest.emar",
           "hash": "d62bc7c5a2fda8e7"
-        },
-        {
-          "passage": "night:dest.wilusa",
-          "hash": "606fbc0eeb4d9594"
         },
         {
           "passage": "plate:art.emar.night",
@@ -4386,10 +4366,6 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.wilusa.day.citadel-tablets",
-          "hash": "1b185a40837bef8a"
-        },
-        {
           "passage": "codex:codex.hattusa",
           "hash": "01e7176c1486f051"
         },
@@ -4462,108 +4438,8 @@
           "hash": "01e7176c1486f051"
         },
         {
-          "passage": "codex:codex.wilusa",
-          "hash": "5a8d0716f04e5435"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.asha.market:beam",
-          "hash": "7d69e7356911067d"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.asha.market:count",
-          "hash": "67d74a6b52bb752e"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.asha.market:market",
-          "hash": "0bcdd469cd97d318"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.asha.market:ship",
-          "hash": "01766267db397d43"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.asha.market:south",
-          "hash": "305de2b1870769ca"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.asha.market:wool",
-          "hash": "231f824cc91dd946"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.oath.end:sealed",
-          "hash": "fa61584bb1fbe01c"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.oath.end:settled",
-          "hash": "6421d19c94dd84f6"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.oath.stop:checked",
-          "hash": "57f4dcbd9efbe64c"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.oath.stop:difference",
-          "hash": "dfcdd084e6e3d133"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.oath.stop:read",
-          "hash": "d03b561186c1c56a"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.oath.stop:stop",
-          "hash": "4f73d2bbeeb59d2b"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.tarkas.gate:agree",
-          "hash": "02e49654f8971606"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.tarkas.gate:envoy",
-          "hash": "a5f5778b56768b6a"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.tarkas.gate:gate",
-          "hash": "1364f16ba0cc609e"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.tarkas.gate:named",
-          "hash": "c42245202d83b585"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.tarkas.gate:readers",
-          "hash": "74815d847406c395"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.tarkas.gate:tablets",
-          "hash": "649e653b7d793719"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.tarkas.gate:twice",
-          "hash": "7986cc03edb20562"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.tarkas.gate:yours",
-          "hash": "304c3d4af0dfc45e"
-        },
-        {
-          "passage": "journal:journal.wilusa.gate",
-          "hash": "86f44278c38db22f"
-        },
-        {
-          "passage": "journal:journal.wilusa.oath",
-          "hash": "66a5799159cf2e38"
-        },
-        {
-          "passage": "journal:journal.wilusa.wool",
-          "hash": "ccfa3a8839dc534e"
-        },
-        {
           "passage": "place:dest.hattusa",
           "hash": "e0fd4b79404d535a"
-        },
-        {
-          "passage": "place:dest.wilusa",
-          "hash": "cfb1f69e7c07d96d"
         },
         {
           "passage": "plate:art.hattusa.hero",
@@ -4644,16 +4520,8 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.wilusa.day.wool-sacks",
-          "hash": "6ccb7f7f5770d060"
-        },
-        {
           "passage": "codex:codex.hattusa",
           "hash": "01e7176c1486f051"
-        },
-        {
-          "passage": "codex:codex.wilusa",
-          "hash": "5a8d0716f04e5435"
         },
         {
           "passage": "plate:art.hattusa.market",
@@ -4691,10 +4559,6 @@
         "a metal chalice or iron ritual tool"
       ],
       "reviewedAgainst": [
-        {
-          "passage": "ambient:ambient.act1.wilusa.day.gate-watch",
-          "hash": "e09711b842278d36"
-        },
         {
           "passage": "plate:art.hattusa.temple",
           "hash": "1e53ca1dd9a1f1fe"
@@ -7275,16 +7139,8 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.wilusa.day.shingle-mole",
-          "hash": "5aab0050878394a0"
-        },
-        {
           "passage": "ambient:ambient.tarsus.day.gate-count",
           "hash": "fbfec56e75ac5434"
-        },
-        {
-          "passage": "codex:codex.wilusa",
-          "hash": "5a8d0716f04e5435"
         },
         {
           "passage": "dialogue:dlg.tarsus.hapala.market:far-end",
@@ -7311,28 +7167,12 @@
           "hash": "2df2f3aecd41cc2d"
         },
         {
-          "passage": "dialogue:dlg.wilusa.oath.end:sealed",
-          "hash": "fa61584bb1fbe01c"
-        },
-        {
-          "passage": "dialogue:dlg.wilusa.oath.end:settled",
-          "hash": "6421d19c94dd84f6"
-        },
-        {
           "passage": "journal:journal.tarsus.road",
           "hash": "69f42dd5455c0092"
         },
         {
-          "passage": "journal:journal.wilusa.gate",
-          "hash": "86f44278c38db22f"
-        },
-        {
           "passage": "place:dest.tarsus",
           "hash": "b1fe04a4726ab854"
-        },
-        {
-          "passage": "place:dest.wilusa",
-          "hash": "cfb1f69e7c07d96d"
         }
       ],
       "verdict": "residual",
@@ -12447,6 +12287,251 @@
         {
           "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
           "hash": "e9ccf51a87ce7430"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.wilusa.hero": {
+      "depicts": "Wilusa in the Troad from above the coast road: a low ridge ringed by a stone wall with flat-roofed houses inside, a plain flat-roofed shrine on the rise, an open shingle bay below with a stone mole repaired in sections and two single-masted ships beside it, wool sacks under matting along the shore road, oak and pine, sea and islands.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:gate",
+          "hash": "1364f16ba0cc609e"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:agree",
+          "hash": "02e49654f8971606"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:envoy",
+          "hash": "a5f5778b56768b6a"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:yours",
+          "hash": "304c3d4af0dfc45e"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:market",
+          "hash": "0bcdd469cd97d318"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:ship",
+          "hash": "01766267db397d43"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:south",
+          "hash": "305de2b1870769ca"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.end:settled",
+          "hash": "6421d19c94dd84f6"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.end:sealed",
+          "hash": "fa61584bb1fbe01c"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.stop:stop",
+          "hash": "4f73d2bbeeb59d2b"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.stop:read",
+          "hash": "d03b561186c1c56a"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.stop:difference",
+          "hash": "dfcdd084e6e3d133"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.stop:checked",
+          "hash": "57f4dcbd9efbe64c"
+        },
+        {
+          "passage": "place:dest.wilusa",
+          "hash": "cfb1f69e7c07d96d"
+        },
+        {
+          "passage": "journal:journal.wilusa.gate",
+          "hash": "86f44278c38db22f"
+        },
+        {
+          "passage": "journal:journal.wilusa.oath",
+          "hash": "66a5799159cf2e38"
+        },
+        {
+          "passage": "journal:journal.wilusa.wool",
+          "hash": "ccfa3a8839dc534e"
+        },
+        {
+          "passage": "codex:codex.wilusa",
+          "hash": "5a8d0716f04e5435"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.wilusa.gate": {
+      "depicts": "The gate of Wilusa: a square flat-topped stone gate tower in a tall rubble-stone town wall, a timber-linted gateway with a stone ramp, a gate watch in a wool cap with a tally stick, a scribe in a long wool robe with wrapped clay tablets on a stone bench, traders with a donkey and wool sacks waiting, the lower town roofs and the sea beyond.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.wilusa.oath.end:settled",
+          "hash": "6421d19c94dd84f6"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.end:sealed",
+          "hash": "fa61584bb1fbe01c"
+        },
+        {
+          "passage": "place:dest.wilusa",
+          "hash": "cfb1f69e7c07d96d"
+        },
+        {
+          "passage": "journal:journal.wilusa.gate",
+          "hash": "86f44278c38db22f"
+        },
+        {
+          "passage": "codex:codex.wilusa",
+          "hash": "5a8d0716f04e5435"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.wilusa.market": {
+      "depicts": "The market street of Wilusa: a sloping lane between flat-roofed stone houses, stalls under reed matting stacked with tied wool sacks, a wooden beam balance where a woman in a brown wool tunic and gray cloak weighs wool against stone weights, a seller with clay tags, baskets of figs and cheese, and the bay with a single-masted ship behind the roofs.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "codex:codex.wilusa",
+          "hash": "5a8d0716f04e5435"
+        },
+        {
+          "passage": "ambient:ambient.act1.wilusa.day.wool-sacks",
+          "hash": "6ccb7f7f5770d060"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.wilusa.shrine": {
+      "depicts": "The open-air shrine of Wilusa on the rise inside the wall: a small plain flat-roofed stone shrine with a plain doorway, a low stone altar with a clay lamp and a bowl of barley, a priestess in a pale linen shawl and head-cloth pouring a libation from a clay jug, two sailors holding a woollen cloak as an offering, the town roofs and sea beyond.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.act1.wilusa.day.gate-watch",
+          "hash": "e09711b842278d36"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.wilusa.citadel": {
+      "depicts": "The hall of the citadel of Wilusa: a plain timber-roofed stone hall with rough wooden posts, two scribes in long undyed wool robes at low wooden tables with wrapped clay tablets and reed styli, tall baskets and shelves of tablets, an open doorway showing the stone court, the town roofs and the sea far below.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.act1.wilusa.day.citadel-tablets",
+          "hash": "1b185a40837bef8a"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.wilusa.landing": {
+      "depicts": "The landing of Wilusa: a shingle bay below the rubble-stone town wall, a stone mole repaired in sections, round-hulled merchant ships tied at the mole, a smaller boat in the surf, sailors and porters rolling bales and carrying clay jars up the strand, a scribe with wrapped tablets at the mole head, flat-roofed houses and wool sacks above the bay.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.act1.wilusa.day.shingle-mole",
+          "hash": "5aab0050878394a0"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The larger ship shows two masts with a square sail on each; the prose keeps one mast per ship, so a repaint drops the foremast."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.wilusa.night": {
+      "depicts": "Wilusa at night: the walled town on its ridge under a deep blue starry sky, the square gate tower dark and the gate barred, one clay lamp in a niche by the gate and one at the plain flat-roofed shrine, wool sacks covered under matting on the market street, the shingle mole under a gray sea with ships dark on the water, a watchman with a lamp on the wall.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "night:dest.wilusa",
+          "hash": "606fbc0eeb4d9594"
+        },
+        {
+          "passage": "ambient:ambient.act1.wilusa.night.barred-gate",
+          "hash": "5f14f6173bdfd519"
+        },
+        {
+          "passage": "ambient:ambient.act1.wilusa.night.sea-line",
+          "hash": "a35c0a5fc0ff9ed5"
+        },
+        {
+          "passage": "ambient:ambient.act1.wilusa.night.spring-water",
+          "hash": "fb6089e157398cc0"
+        },
+        {
+          "passage": "ambient:ambient.act1.wilusa.night.wool-covered",
+          "hash": "d5ccf8f4fbbe1c09"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "One ship in the bay shows two masts; the prose keeps one mast per ship, so a repaint drops the foremast."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.wilusa.asha": {
+      "depicts": "Asha, a wool merchant of Wilusa about forty: a woman in a coarse brown wool tunic under a much-mended gray cloak, a linen head-wrap tied at the nape, a wooden wool comb in one hand, looking at the viewer against a plain paper-coloured ground.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:wool",
+          "hash": "231f824cc91dd946"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:beam",
+          "hash": "7d69e7356911067d"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:count",
+          "hash": "67d74a6b52bb752e"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.wilusa.tarkas": {
+      "depicts": "Tarkas, a Hittite scribe of Wilusa: a middle-aged man in a long undyed wool robe with a dark border, bronze shoulder pin and a round linen cap, a cut reed stylus in one hand and a wrapped clay tablet under the other arm, against a plain paper-coloured ground.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:tablets",
+          "hash": "649e653b7d793719"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:twice",
+          "hash": "7986cc03edb20562"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:readers",
+          "hash": "74815d847406c395"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:named",
+          "hash": "c42245202d83b585"
         }
       ],
       "verdict": "pass",
