@@ -5167,10 +5167,6 @@
           "hash": "5c6adf7601938d67"
         },
         {
-          "passage": "codex:codex.miletus",
-          "hash": "c1ea652b62c21c1f"
-        },
-        {
           "passage": "dialogue:dlg.knossos.arrival:count",
           "hash": "e58703f9f852ba51"
         },
@@ -5187,82 +5183,6 @@
           "hash": "a1310b43891bc053"
         },
         {
-          "passage": "dialogue:dlg.miletus.iasos.landing:cargo",
-          "hash": "e7d26b7850a677b6"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iasos.landing:list",
-          "hash": "10257062f08faf72"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iasos.landing:officer",
-          "hash": "749a8b7d97ecc545"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iasos.landing:owes",
-          "hash": "3e55974f5e78e72f"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iasos.landing:spring",
-          "hash": "a20f743833a1314a"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iasos.landing:tin",
-          "hash": "a3d7f54a8c59fb5a"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
-          "hash": "6cd3a26459e1cbc1"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
-          "hash": "c8785ef67dbf3db9"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:readers",
-          "hash": "2d4c9b9b7fb5238c"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
-          "hash": "dc49ec9904161c32"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
-          "hash": "e9ccf51a87ce7430"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.end:sealed",
-          "hash": "04de05f41daefebb"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.end:shared",
-          "hash": "d45cefc5546183b1"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:court",
-          "hash": "da706d8d9aaf25f9"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:sealed",
-          "hash": "d7e2e9314c6aa734"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:shared",
-          "hash": "d63c1433896ff7b8"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:wall",
-          "hash": "c6fe61d3546be73c"
-        },
-        {
-          "passage": "journal:journal.miletus.landing",
-          "hash": "04924228f4730312"
-        },
-        {
-          "passage": "journal:journal.miletus.shrine",
-          "hash": "7d837c807b07c304"
-        },
-        {
           "passage": "journal:journal.slice.knossos-arrival",
           "hash": "3a3bc3e842c6729c"
         },
@@ -5271,32 +5191,8 @@
           "hash": "f540665bbb39b95f"
         },
         {
-          "passage": "place:dest.miletus",
-          "hash": "c446856c1e34f271"
-        },
-        {
           "passage": "plate:art.knossos.hero",
           "hash": "8cc641e1506cd070"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
-          "hash": "c8785ef67dbf3db9"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
-          "hash": "6cd3a26459e1cbc1"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:readers",
-          "hash": "2d4c9b9b7fb5238c"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
-          "hash": "dc49ec9904161c32"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
-          "hash": "e9ccf51a87ce7430"
         }
       ],
       "verdict": "residual",
@@ -5345,28 +5241,8 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.miletus.day.spring-queue",
-          "hash": "5612fdc5691a07ea"
-        },
-        {
           "passage": "codex:codex.knossos",
           "hash": "5c6adf7601938d67"
-        },
-        {
-          "passage": "codex:codex.miletus",
-          "hash": "c1ea652b62c21c1f"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.end:shared",
-          "hash": "d45cefc5546183b1"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:shared",
-          "hash": "d63c1433896ff7b8"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:wall",
-          "hash": "c6fe61d3546be73c"
         },
         {
           "passage": "night:dest.knossos",
@@ -5529,10 +5405,6 @@
         "a photographic or 3D render look"
       ],
       "reviewedAgainst": [
-        {
-          "passage": "ambient:ambient.act1.miletus.day.kiln-smoke",
-          "hash": "d47bade9d1e4503f"
-        },
         {
           "passage": "dialogue:dlg.knossos.kore:account",
           "hash": "d5da6298ef2b80dd"
@@ -6024,10 +5896,6 @@
         "lettering or a painted sign"
       ],
       "reviewedAgainst": [
-        {
-          "passage": "ambient:ambient.act1.miletus.day.court-steps",
-          "hash": "7f088873d726d9d6"
-        },
         {
           "passage": "codex:codex.mycena",
           "hash": "034a2b9da8184087"
@@ -6984,72 +6852,12 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.act1.miletus.day.tin-row",
-          "hash": "b6393caf8d64617d"
-        },
-        {
-          "passage": "codex:codex.miletus",
-          "hash": "c1ea652b62c21c1f"
-        },
-        {
           "passage": "codex:codex.pylos",
           "hash": "812af0b8f97a8ef3"
         },
         {
-          "passage": "dialogue:dlg.miletus.iasos.landing:list",
-          "hash": "10257062f08faf72"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iasos.landing:officer",
-          "hash": "749a8b7d97ecc545"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
-          "hash": "6cd3a26459e1cbc1"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
-          "hash": "c8785ef67dbf3db9"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
-          "hash": "dc49ec9904161c32"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
-          "hash": "e9ccf51a87ce7430"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.end:sealed",
-          "hash": "04de05f41daefebb"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.end:shared",
-          "hash": "d45cefc5546183b1"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:court",
-          "hash": "da706d8d9aaf25f9"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:sealed",
-          "hash": "d7e2e9314c6aa734"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:shared",
-          "hash": "d63c1433896ff7b8"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.spring.stop:wall",
-          "hash": "c6fe61d3546be73c"
-        },
-        {
           "passage": "dialogue:dlg.pylos.echephron:account",
           "hash": "1e748eb853947683"
-        },
-        {
-          "passage": "place:dest.miletus",
-          "hash": "c446856c1e34f271"
         },
         {
           "passage": "place:dest.pylos",
@@ -7058,22 +6866,6 @@
         {
           "passage": "plate:art.pylos.landing",
           "hash": "29bb8ea50fb58a6b"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
-          "hash": "c8785ef67dbf3db9"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
-          "hash": "6cd3a26459e1cbc1"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
-          "hash": "dc49ec9904161c32"
-        },
-        {
-          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
-          "hash": "e9ccf51a87ce7430"
         }
       ],
       "verdict": "residual",
@@ -10933,22 +10725,6 @@
           "hash": "251895c5213f1b75"
         },
         {
-          "passage": "ambient:ambient.act1.miletus.night.bay-water",
-          "hash": "65383791fe2d54cd"
-        },
-        {
-          "passage": "ambient:ambient.act1.miletus.night.closed-doors",
-          "hash": "cb72a02c7cd19cb8"
-        },
-        {
-          "passage": "ambient:ambient.act1.miletus.night.reed-noise",
-          "hash": "9fcf5af3cfa77bb4"
-        },
-        {
-          "passage": "ambient:ambient.act1.miletus.night.shrine-lamp",
-          "hash": "886c06ee31b7b6a2"
-        },
-        {
           "passage": "ambient:ambient.levant.night.stars",
           "hash": "e48a9f2b331ba058"
         },
@@ -10991,10 +10767,6 @@
         {
           "passage": "night:dest.aleppo",
           "hash": "4ecb0b462db93cd2"
-        },
-        {
-          "passage": "night:dest.miletus",
-          "hash": "6b139944705342be"
         },
         {
           "passage": "night:dest.ugarit",
@@ -12399,6 +12171,287 @@
         "The gate mouth reads closer to a barrow entrance than a citadel gate, though the lion relief and Cyclopean jambs are present."
       ],
       "date": "2026-12-12"
+    },
+    "art.miletus.hero": {
+      "depicts": "Miletus on its coastal plain at morning: flat-roofed mudbrick houses inside a pale stone wall, a plain flat-roofed stone shrine on a terrace, one single-masted boat on the bay, olive and fig trees, a reed marsh beside the wall, hills and sea beyond.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:list",
+          "hash": "10257062f08faf72"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:officer",
+          "hash": "749a8b7d97ecc545"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:shared",
+          "hash": "d45cefc5546183b1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:sealed",
+          "hash": "04de05f41daefebb"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:wall",
+          "hash": "c6fe61d3546be73c"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:shared",
+          "hash": "d63c1433896ff7b8"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:court",
+          "hash": "da706d8d9aaf25f9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:sealed",
+          "hash": "d7e2e9314c6aa734"
+        },
+        {
+          "passage": "place:dest.miletus",
+          "hash": "c446856c1e34f271"
+        },
+        {
+          "passage": "journal:journal.miletus.landing",
+          "hash": "04924228f4730312"
+        },
+        {
+          "passage": "journal:journal.miletus.shrine",
+          "hash": "7d837c807b07c304"
+        },
+        {
+          "passage": "codex:codex.miletus",
+          "hash": "c1ea652b62c21c1f"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The single sail reads as a narrow triangle rather than a square sail on a horizontal yard; a repaint squares the sail."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.miletus.landing": {
+      "depicts": "The landing of Miletus on a sheltered bay: a round-hulled merchant ship with a single square sail by a rubble-stone quay, a smaller boat on the shingle, sailors and porters carrying bales and clay jars, a clerk with a clay tablet, flat-roofed mudbrick houses and olive trees behind, sea and headlands beyond.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:list",
+          "hash": "10257062f08faf72"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:officer",
+          "hash": "749a8b7d97ecc545"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:shared",
+          "hash": "d45cefc5546183b1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:sealed",
+          "hash": "04de05f41daefebb"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:wall",
+          "hash": "c6fe61d3546be73c"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:shared",
+          "hash": "d63c1433896ff7b8"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:court",
+          "hash": "da706d8d9aaf25f9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:sealed",
+          "hash": "d7e2e9314c6aa734"
+        },
+        {
+          "passage": "place:dest.miletus",
+          "hash": "c446856c1e34f271"
+        },
+        {
+          "passage": "codex:codex.miletus",
+          "hash": "c1ea652b62c21c1f"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.day.tin-row",
+          "hash": "b6393caf8d64617d"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.miletus.market": {
+      "depicts": "The market of Miletus on packed earth: stalls under reed awnings with coarse wool cloth, baskets of dried figs and olives, jars of oil and a potter's cups, two men weighing fleece on a beam balance, a woman bargaining with a seller, flat-roofed mudbrick houses behind.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:shared",
+          "hash": "d45cefc5546183b1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:wall",
+          "hash": "c6fe61d3546be73c"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:shared",
+          "hash": "d63c1433896ff7b8"
+        },
+        {
+          "passage": "codex:codex.miletus",
+          "hash": "c1ea652b62c21c1f"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.day.spring-queue",
+          "hash": "5612fdc5691a07ea"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.miletus.shrine": {
+      "depicts": "The spring shrine of Miletus: a small plain rectangular stone temple with two square pillars and a painted lintel, a stone basin and a spring channel, a priestess in pale linen and a head-cloth pouring from a clay jug, worshippers waiting with offerings, olive trees behind.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
+          "hash": "c8785ef67dbf3db9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
+          "hash": "6cd3a26459e1cbc1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
+          "hash": "dc49ec9904161c32"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
+          "hash": "e9ccf51a87ce7430"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.miletus.workshop": {
+      "depicts": "Inside a potter's workshop at Miletus: a clay kiln with a fire glowing in its lower opening, a potter shaping a tall jar on a low wheel, cups and bowls drying on stone shelves, a heap of clay and a bucket, a smoke-blackened reed roof and a sunlit doorway.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.act1.miletus.day.kiln-smoke",
+          "hash": "d47bade9d1e4503f"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "A metal pail sits by the kiln in the foreground; a repaint uses a clay or wooden bucket."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.miletus.court": {
+      "depicts": "The court of Miletus: an open yard of packed earth before a plain rubble-stone gatehouse, an officer in a leather belt and short linen tunic with a staff, two elders seated on stone blocks, a petitioner waiting with a clay tablet, a wooden bench, flat-roofed mudbrick houses and olive trees beyond.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.act1.miletus.day.court-steps",
+          "hash": "7f088873d726d9d6"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
+    },
+    "art.miletus.night": {
+      "depicts": "Miletus at night: flat-roofed mudbrick houses under a deep blue starry sky, clay lamps burning in doorways and on a rooftop, a plain lamp-lit shrine on the rise, the harbour bay reflecting the stars, one single-masted ship on the shingle, olive trees dark against the sky.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "night:dest.miletus",
+          "hash": "6b139944705342be"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.night.bay-water",
+          "hash": "65383791fe2d54cd"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.night.closed-doors",
+          "hash": "cb72a02c7cd19cb8"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.night.reed-noise",
+          "hash": "9fcf5af3cfa77bb4"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.night.shrine-lamp",
+          "hash": "886c06ee31b7b6a2"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "One house on the right carries a tiled roof and the boat carries a triangular sail; a repaint flattens the roof and squares the sail."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.miletus.iasos": {
+      "depicts": "Iasos, a Mycenaean harbour officer of Miletus: a bearded man in a linen head-band, undyed linen tunic, leather belt and shawl, a reed stylus behind one ear, against a plain paper-coloured ground.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:owes",
+          "hash": "3e55974f5e78e72f"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:cargo",
+          "hash": "e7d26b7850a677b6"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:tin",
+          "hash": "a3d7f54a8c59fb5a"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:spring",
+          "hash": "a20f743833a1314a"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "Two rods cross behind the head-band and read as a picture flaw; a repaint removes them and keeps the one stylus."
+      ],
+      "date": "2026-12-15"
+    },
+    "art.miletus.iphianassa": {
+      "depicts": "Iphianassa, the priestess of the spring shrine at Miletus: a woman in a pale linen head-cloth and long undyed tunic with a striped woven shawl, a thin bronze armlet, a small clay jug held in both hands, against a plain paper-coloured ground.",
+      "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
+          "hash": "c8785ef67dbf3db9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
+          "hash": "6cd3a26459e1cbc1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:readers",
+          "hash": "2d4c9b9b7fb5238c"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
+          "hash": "dc49ec9904161c32"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
+          "hash": "e9ccf51a87ce7430"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-15"
     }
   }
 }

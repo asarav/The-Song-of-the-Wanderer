@@ -80,7 +80,7 @@
         "y": 78
       },
       "cast": ["char.miletus.iasos"],
-      "art": "art.pylos.landing"
+      "art": "art.miletus.landing"
     },
     {
       "id": "act.miletus.market",
@@ -93,7 +93,7 @@
         "y": 50
       },
       "cast": [],
-      "art": "art.knossos.market"
+      "art": "art.miletus.market"
     },
     {
       "id": "act.miletus.shrine",
@@ -106,7 +106,7 @@
         "y": 34
       },
       "cast": ["char.miletus.iphianassa"],
-      "art": "art.pylos.temple"
+      "art": "art.miletus.shrine"
     },
     {
       "id": "act.miletus.workshop",
@@ -119,7 +119,7 @@
         "y": 44
       },
       "cast": [],
-      "art": "art.knossos.workshop"
+      "art": "art.miletus.workshop"
     },
     {
       "id": "act.miletus.court",
@@ -132,7 +132,7 @@
         "y": 24
       },
       "cast": [],
-      "art": "art.mycena.court"
+      "art": "art.miletus.court"
     }
   ],
   "market": {
@@ -193,7 +193,7 @@
     "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
     "notes": "Miletus as Millawanda, a town named in Hittite complaints and in contact with the Aegean, is documented in general terms. The harbors, the officer, the spring shrine and every person here are authored for play."
   },
-  "art": "art.knossos.hero",
+  "art": "art.miletus.hero",
   "night": {
     "text": "The spring is a black pool and the wall above it is the only thing the town keeps lit. A gull works the water where the ships are drawn up, and the reed bed moves without wind.",
     "events": [
@@ -202,10 +202,10 @@
         "weight": 1
       }
     ],
-    "art": "art.ugarit.night",
-    "beatArt": ["art.ugarit.night"]
+    "art": "art.miletus.night",
+    "beatArt": ["art.miletus.night"]
   },
-  "beatArt": ["art.knossos.hero", "art.pylos.landing"],
+  "beatArt": ["art.miletus.hero", "art.miletus.landing"],
   "localPlan": {
     "note": "The town on its headland above the bay: the wall round the flat top, the court at the north end, the spring below the shrine, and the ships drawn up on the shingle.",
     "wall": [

@@ -349,6 +349,15 @@
     "art.world.hattusa": "day",
     "art.world.karnak": "day",
     "art.world.mohenjo-daro": "day",
-    "art.world.mycenae": "day"
+    "art.world.mycenae": "day",
+    "art.miletus.hero": "day",
+    "art.miletus.landing": "water",
+    "art.miletus.market": "day",
+    "art.miletus.shrine": "day",
+    "art.miletus.workshop": "interior",
+    "art.miletus.court": "day",
+    "art.miletus.night": "night",
+    "art.miletus.iasos": "portrait",
+    "art.miletus.iphianassa": "portrait"
   }
 }

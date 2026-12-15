@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "night", "closed-doors"],
   "text": "The doors on the market street are shut and barred, and a dog answers another dog across the water.",
-  "beatArt": ["art.ugarit.night"],
+  "beatArt": ["art.miletus.night"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

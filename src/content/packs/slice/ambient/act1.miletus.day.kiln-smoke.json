@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "day", "kiln-smoke"],
   "text": "Smoke stands over the kilns behind the wall, three fires, and the wind carries it out to the ships.",
-  "beatArt": ["art.knossos.workshop"],
+  "beatArt": ["art.miletus.workshop"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

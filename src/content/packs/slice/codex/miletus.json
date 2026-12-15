@@ -13,5 +13,5 @@
     "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
     "notes": "Miletus as Millawanda, a town named in Hittite complaints and in contact with the Aegean, is documented in general terms. The harbors, the officer, the elders and the tin route through the town are authored."
   },
-  "beatArt": ["art.knossos.hero", "art.pylos.landing", "art.knossos.market"]
+  "beatArt": ["art.miletus.hero", "art.miletus.landing", "art.miletus.market"]
 }

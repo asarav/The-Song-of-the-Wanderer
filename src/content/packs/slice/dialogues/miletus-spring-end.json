@@ -28,7 +28,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing", "art.knossos.market"]
+      "beatArt": ["art.miletus.hero", "art.miletus.landing", "art.miletus.market"]
     },
     "sealed": {
       "text": "The court is shut for washing and the wash has not been done. Iphianassa counts in the street, on a bench brought out from the shrine, with the cups set on the paving where anyone can see them.\n\n\"He gave the kilns their leave and took my court for a month,\" she says. \"I have written that down too. A page that only says what you won is a page nobody believes.\"",
@@ -40,7 +40,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+      "beatArt": ["art.miletus.hero", "art.miletus.landing"]
     }
   }
 }

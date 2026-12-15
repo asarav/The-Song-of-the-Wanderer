@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "day", "spring-queue"],
   "text": "Women come down the path from the shrine with jars on their shoulders and go back up empty.",
-  "beatArt": ["art.knossos.market"],
+  "beatArt": ["art.miletus.market"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

@@ -32,7 +32,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+      "beatArt": ["art.miletus.shrine", "art.miletus.iphianassa"]
     },
     "count": {
       "text": "\"Every cup is a family,\" she says. \"The officer counts the town's grain. I count what the town gives away. When the two counts disagree, someone is called a thief, and it is usually a woman with a small house and a loud neighbor.\"\n\nShe sets a cup down. \"So I count, and I write it where the elders can see it, and I do not lose the page.\"",
@@ -56,7 +56,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+      "beatArt": ["art.miletus.shrine", "art.miletus.iphianassa"]
     },
     "readers": {
       "text": "\"The elders, when there is a quarrel. The officer, when the officer is asked to look,\" she says. \"He reads it politely. He has never once corrected it, which I have decided to take as a kindness.\"",
@@ -85,7 +85,7 @@
           "outcome": "You drink, and the cup goes back on the ledge."
         }
       ],
-      "beatArt": ["art.knossos.hero"]
+      "beatArt": ["art.miletus.iphianassa"]
     },
     "smoke": {
       "text": "She looks at the wall, where a gray thread is going up from the potters' quarter. \"Two kilns were built against my wall in the spring,\" she says. \"The potters say the clay is better there. The officer says the spring is the town's water, and a court that is fouled is a court that is shut.\"\n\n\"The potters are not wrong about the clay. I am not wrong about the water. Someone has to say which of us is wrong out loud, in front of both.\"",
@@ -113,7 +113,7 @@
           ]
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+      "beatArt": ["art.miletus.shrine", "art.miletus.iphianassa"]
     },
     "wants": {
       "text": "\"A word said in front of both of them,\" she says. \"Not a ruling. A word, from someone who does not sell pots and does not count cups.\"\n\nShe fills a cup and sets it on the bench between you. \"They will be at the wall at the turn of the month. You will be here or you will not.\"",
@@ -149,7 +149,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+      "beatArt": ["art.miletus.shrine", "art.miletus.iphianassa"]
     }
   },
   "entries": []

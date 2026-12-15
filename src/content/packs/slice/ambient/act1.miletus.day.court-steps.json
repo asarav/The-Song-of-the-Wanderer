@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "day", "court-steps"],
   "text": "A man in a Hittite cloak sits on the court steps with a tablet and calls one name at a time.",
-  "beatArt": ["art.mycena.court"],
+  "beatArt": ["art.miletus.court"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],

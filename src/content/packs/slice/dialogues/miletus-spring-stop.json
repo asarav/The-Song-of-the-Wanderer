@@ -31,7 +31,7 @@
           "next": "court"
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing", "art.knossos.market"]
+      "beatArt": ["art.miletus.hero", "art.miletus.landing", "art.miletus.market"]
     },
     "shared": {
       "text": "The old potter looks at the wall, then at Iphianassa, and does the sum in his head with the speed of a man who has paid for clay all his life. \"A share of every firing,\" he says. \"And the wall gets its pointing made good before the rains.\"\n\n\"And the cups are washed upstream of the kilns,\" Iphianassa says, not letting it go.\n\nThey agree to both, in front of each other, and the oldest of them spits on his palm and holds it out, which is the closest this quarter comes to a tablet.",
@@ -43,7 +43,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing", "art.knossos.market"]
+      "beatArt": ["art.miletus.hero", "art.miletus.landing", "art.miletus.market"]
     },
     "court": {
       "text": "\"Then it goes to the gatehouse,\" the potter says, and he says it with the ease of a man who expects to win there. \"The officer wants brick and tile for his roof. He will hear us first.\"\n\nIphianassa says nothing at all. She takes the empty cups off the bench one at a time and carries them inside, and the court is quieter with every one.",
@@ -60,7 +60,7 @@
           ]
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+      "beatArt": ["art.miletus.hero", "art.miletus.landing"]
     },
     "sealed": {
       "text": "The officer's word comes three days later, written in Hittite on a tablet with a Greek line under it so the town can read it too. The kilns may stay, and the shrine court is shut for washing, and neither side is given the whole of what it asked for.\n\nIphianassa keeps counting in the street outside her own wall. The potters keep firing, and pay nothing to the spring, and both of them call this a victory.",
@@ -72,7 +72,7 @@
           "next": null
         }
       ],
-      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+      "beatArt": ["art.miletus.hero", "art.miletus.landing"]
     }
   },
   "situation": {

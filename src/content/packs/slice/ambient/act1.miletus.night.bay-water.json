@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["act1", "night", "bay-water"],
   "text": "The bay goes flat after dark and the ships sit on it without moving.",
-  "beatArt": ["art.ugarit.night"],
+  "beatArt": ["art.miletus.night"],
   "provenance": {
     "confidence": "plausible",
     "sources": ["M9 destination dossiers, general"],
