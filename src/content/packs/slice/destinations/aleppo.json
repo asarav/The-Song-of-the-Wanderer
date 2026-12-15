@@ -1,0 +1,304 @@
+{
+  "id": "dest.aleppo",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Aleppo",
+  "kind": "city",
+  "size": "large",
+  "region": "region.levant",
+  "intro": "Aleppo stands on its tell between the Orontes and the Euphrates, where the caravan road from the coast turns east. The wall is older than the treaty that keeps it, and the market smells of wet fleece all year.",
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite"],
+  "waterAccess": {
+    "kind": "well",
+    "name": "the well below the tell"
+  },
+  "languages": ["lang.canaanite", "lang.akkadian"],
+  "currency": "currency.silver-levant",
+  "mapPosition": {
+    "x": 34.47,
+    "y": 35.48
+  },
+  "geo": {
+    "lon": 37.16,
+    "lat": 36.2
+  },
+  "institutions": [],
+  "cast": ["char.aleppo.abdi-milku", "char.aleppo.kuwalanaziti"],
+  "places": [
+    {
+      "id": "act.aleppo.gate",
+      "mapPosition": {
+        "x": 44,
+        "y": 72
+      },
+      "name": "The caravan gate",
+      "kind": "quarter",
+      "description": "A warden with a rod, a line of camels, and a tablet of loads that is checked twice before the bar lifts.",
+      "actions": [],
+      "cast": ["char.aleppo.kuwalanaziti"],
+      "art": "art.emar.gate"
+    },
+    {
+      "id": "act.aleppo.caravan-yard",
+      "mapPosition": {
+        "x": 58,
+        "y": 82
+      },
+      "name": "The caravan yard",
+      "kind": "quarter",
+      "description": "Fodder, water troughs and a wall to sit against, with carters who know every road east and none of them cheap.",
+      "actions": [],
+      "cast": [],
+      "art": "art.byblos.quarter"
+    },
+    {
+      "id": "act.aleppo.market",
+      "mapPosition": {
+        "x": 38,
+        "y": 54
+      },
+      "name": "The wool market",
+      "kind": "market",
+      "description": "Bales under awnings, looms at the edge of the square, and an elder who holds the weights and hears the count argued out.",
+      "actions": ["trade"],
+      "cast": ["char.aleppo.abdi-milku"],
+      "art": "art.ugarit.market"
+    },
+    {
+      "id": "act.aleppo.citadel",
+      "mapPosition": {
+        "x": 50,
+        "y": 28
+      },
+      "name": "The citadel",
+      "kind": "palace",
+      "description": "The king's hall on the mound, with the elders' benches below it and a Hittite officer's room beside the stair.",
+      "actions": [],
+      "cast": [],
+      "art": "art.ugarit.high"
+    },
+    {
+      "id": "act.aleppo.temple",
+      "mapPosition": {
+        "x": 66,
+        "y": 40
+      },
+      "name": "The temple of the storm god",
+      "kind": "temple",
+      "description": "A court, a standing stone and a storehouse of fleece, kept by people who write down every bale that comes onto the terrace.",
+      "actions": [],
+      "cast": [],
+      "art": "art.byblos.temple"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.grain",
+        "basePrice": 4,
+        "stock": 24
+      },
+      {
+        "item": "good.olive-oil",
+        "basePrice": 7,
+        "stock": 9
+      },
+      {
+        "item": "good.wine",
+        "basePrice": 10,
+        "stock": 7
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 9,
+        "stock": 14
+      },
+      {
+        "item": "good.pottery",
+        "basePrice": 3,
+        "stock": 12
+      },
+      {
+        "item": "good.copper",
+        "basePrice": 14,
+        "stock": 4
+      },
+      {
+        "item": "good.tin",
+        "basePrice": 20,
+        "stock": 3
+      }
+    ]
+  },
+  "day": {
+    "events": [
+      {
+        "event": "evt.aleppo.day-bale-count",
+        "weight": 1
+      },
+      {
+        "event": "evt.aleppo.day-gate-line",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "text": "The gate shuts at dark and the market empties by degrees, the last awnings coming down over the bales. One lamp burns in the temple court, and the tell stands over the town with the citadel wall black against the stars.",
+    "events": [
+      {
+        "event": "evt.aleppo.night-door",
+        "weight": 1
+      }
+    ],
+    "art": "art.ugarit.night",
+    "beatArt": ["art.ugarit.night"]
+  },
+  "routes": ["route.ugarit-aleppo", "route.aleppo-emar"],
+  "onArrival": "The warden counts your load before he greets you, and asks which caravan you came up with.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Kuhrt, The Ancient Near East (1995)",
+      "Yamada, \"The Hittite Administration of Syria\" (Orient 55, 2020)"
+    ],
+    "notes": "Halab's vassal kingdom, the storm god's temple and the inland caravan road are documented in general terms; the people, prices and daily detail are authored."
+  },
+  "art": "art.emar.hero",
+  "beatArt": ["art.emar.hero"],
+  "localPlan": {
+    "note": "The city on the flat under its mound: one wall round gate, market, yard and temple, the king's hall on the mound at the north end, and the road in from the west gate.",
+    "wall": [
+      {
+        "x": 20,
+        "y": 86
+      },
+      {
+        "x": 18,
+        "y": 60
+      },
+      {
+        "x": 26,
+        "y": 40
+      },
+      {
+        "x": 38,
+        "y": 24
+      },
+      {
+        "x": 56,
+        "y": 14
+      },
+      {
+        "x": 72,
+        "y": 22
+      },
+      {
+        "x": 76,
+        "y": 40
+      },
+      {
+        "x": 70,
+        "y": 58
+      },
+      {
+        "x": 74,
+        "y": 72
+      },
+      {
+        "x": 60,
+        "y": 86
+      },
+      {
+        "x": 40,
+        "y": 88
+      }
+    ],
+    "citadel": [
+      {
+        "x": 42,
+        "y": 20
+      },
+      {
+        "x": 62,
+        "y": 18
+      },
+      {
+        "x": 68,
+        "y": 28
+      },
+      {
+        "x": 60,
+        "y": 36
+      },
+      {
+        "x": 44,
+        "y": 36
+      },
+      {
+        "x": 38,
+        "y": 28
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 44,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 56
+        },
+        {
+          "x": 44,
+          "y": 40
+        }
+      ],
+      [
+        {
+          "x": 44,
+          "y": 70
+        },
+        {
+          "x": 58,
+          "y": 78
+        },
+        {
+          "x": 66,
+          "y": 74
+        }
+      ],
+      [
+        {
+          "x": 40,
+          "y": 56
+        },
+        {
+          "x": 56,
+          "y": 50
+        },
+        {
+          "x": 66,
+          "y": 44
+        }
+      ],
+      [
+        {
+          "x": 44,
+          "y": 70
+        },
+        {
+          "x": 30,
+          "y": 76
+        },
+        {
+          "x": 22,
+          "y": 80
+        }
+      ]
+    ],
+    "towers": 12
+  }
+}

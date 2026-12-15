@@ -1,0 +1,13 @@
+{
+  "id": "journal.wilusa.gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The gate at Wilusa",
+  "text": "The scribe at the west gate wrote my name and the road I came by. \"The count is for the citadel,\" he said. \"It is not a toll.\"\n\nHe keeps the town's oath tablets. \"The oath is written twice,\" he said. \"One copy in the citadel and one in the shrine. They are supposed to agree.\"",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Alaksandu treaty (c. 1280 BCE), general"],
+    "notes": "The written count and the oath copies are plausible from the treaty record; the entry is invented."
+  },
+  "beatArt": ["art.hattusa.hero", "art.tarsus.gate"]
+}

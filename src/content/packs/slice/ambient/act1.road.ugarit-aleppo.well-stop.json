@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.ugarit-aleppo.well-stop",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.levant.canaanite"],
+  "scope": {
+    "routes": ["route.ugarit-aleppo"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "well-stop"],
+  "text": "The carts stop at a well, and the water is counted out in cups.",
+  "beatArt": ["art.travel.squall"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.ugarit-aleppo; road detail is authored, the road is documented in general terms."
+  }
+}

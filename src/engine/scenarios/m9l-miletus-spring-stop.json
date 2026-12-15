@@ -1,0 +1,47 @@
+{
+  "id": "scenario.m9l.miletus.spring.stop",
+  "seed": "m9l-miletus-spring-stop",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.miletus",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.miletus.spring"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "speak-for-the-kilns",
+      "dialogue": "dlg.miletus.spring.stop",
+      "node": "wall"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "shake-on-it",
+      "dialogue": "dlg.miletus.spring.stop",
+      "node": "shared"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "drink-and-leave",
+      "dialogue": "dlg.miletus.spring.end",
+      "node": "shared"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

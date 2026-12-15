@@ -1,0 +1,36 @@
+{
+  "id": "evt.miletus.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The Lion Harbor",
+  "description": "The clerk writes the ship's name before the ropes are fast, then asks yours, and tells you that a name not on the list is a man who came by road.",
+  "scope": {
+    "destinations": ["dest.miletus"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "miletus.seen.arrival"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "arrival",
+  "tags": ["act1", "miletus", "arrival"],
+  "place": "act.miletus.landing",
+  "scene": "dlg.miletus.iasos.landing",
+  "effects": [
+    {
+      "flag": "miletus.seen.arrival"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The harbor list and this arrival are invented; Miletus as Millawanda, a town in contact with both the Hittite court and the Aegean, is documented in general terms."
+  }
+}

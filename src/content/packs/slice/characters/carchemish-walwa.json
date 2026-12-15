@@ -1,0 +1,60 @@
+{
+  "id": "char.carchemish.walwa",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Walwa",
+  "culture": "culture.anatolia.hittite",
+  "languages": ["lang.hittite", "lang.akkadian"],
+  "home": "dest.carchemish",
+  "tier": "local",
+  "roles": ["steward of the temple store", "keeper of the offering count"],
+  "dialogue": "dlg.carchemish.walwa.temple",
+  "wants": [
+    {
+      "id": "the-count-written-once",
+      "text": "The temple's count and the court's copy to agree before the seal",
+      "stake": "Whether the temple has to answer for a measure it never held",
+      "scene": "dlg.carchemish.walwa.temple"
+    },
+    {
+      "id": "the-store-full-before-the-feast",
+      "text": "The store full of grain before the storm god's count",
+      "stake": "Whether the fire is kept through the month",
+      "scene": "dlg.carchemish.walwa.temple"
+    }
+  ],
+  "fears": [
+    "a measure counted twice and paid once",
+    "the court's scribe reading the temple's page aloud in the market"
+  ],
+  "contradiction": "He keeps the temple's count and trusts the court's copy more than his own hand.",
+  "voice": {
+    "register": "Slow and careful, with the temple's habit of naming the god before any number.",
+    "address": ["you"],
+    "tics": [
+      "wiping his palms on his apron before he lifts a measure",
+      "saying the number twice, once to himself"
+    ],
+    "avoid": ["haste", "jokes"],
+    "sampleLines": [
+      "The storm god's count is written once, and a second writing is an argument.",
+      "A measure held in the hand is a measure the temple can show.",
+      "The court copies what I write. It does not read my mind."
+    ],
+    "maxSentenceWords": 26
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The temple's separate count and the court's copy are documented practice in general terms; Walwa and the store are invented."
+  },
+  "presence": ["dest.carchemish"],
+  "appearances": ["dlg.carchemish.walwa.temple"],
+  "knowledge": [
+    {
+      "fact": "carchemish.ford-toll"
+    }
+  ],
+  "appearance": "A temple steward in his fifties, a broad man with gray stubble and a shaved upper lip, a long undyed linen tunic to the ankle with a woven red stripe at the hem, a plain wool shoulder-cloak, a clay tally in one hand and a worn apron of coarse cloth over the tunic, standing before a plastered store door with grain jars stacked behind him.",
+  "art": "art.byblos.sido"
+}

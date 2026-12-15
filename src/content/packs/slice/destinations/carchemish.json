@@ -9,7 +9,7 @@
   "beatArt": ["art.carchemish.hero"],
   "region": "region.levant",
   "intro": "Carchemish stands at the great crossing of the Euphrates, where the road from the Syrian steppe meets the road up to the Hittite plateau. The river is wide here and slow, and everything that crosses it pays the court twice: once to come in and once to go out.",
-  "cultures": ["culture.anatolia.hittite"],
+  "cultures": ["culture.anatolia.hittite", "culture.levant.canaanite"],
   "waterAccess": {
     "kind": "river",
     "name": "the Euphrates"
@@ -218,7 +218,12 @@
     ]
   },
   "institutions": ["faction.carchemish.court"],
-  "cast": ["char.carchemish.zida", "char.carchemish.tiwata"],
+  "cast": [
+    "char.carchemish.zida",
+    "char.carchemish.tiwata",
+    "char.carchemish.walwa",
+    "char.carchemish.tuttu"
+  ],
   "places": [
     {
       "id": "act.carchemish.gate",
@@ -257,7 +262,7 @@
       "kind": "market",
       "description": "Cedar from the hills, grain from the plain, tin going up and copper coming down. The court takes a share of every sale it can see.",
       "actions": ["trade"],
-      "cast": []
+      "cast": ["char.carchemish.tuttu"]
     },
     {
       "id": "act.carchemish.citadel",
@@ -283,7 +288,7 @@
       "kind": "temple",
       "description": "A courtyard, a standing stone and a fire that is kept by people who are paid in grain.",
       "actions": [],
-      "cast": []
+      "cast": ["char.carchemish.walwa"]
     }
   ],
   "market": {

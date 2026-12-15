@@ -1084,6 +1084,13 @@ const commandTable: {
     reason: 'That place is not in the content.',
   },
   {
+    type: 'visitPlace',
+    state: () => start(),
+    accepted: { type: 'visitPlace', place: 'act.ugarit.market' },
+    rejected: { type: 'visitPlace', place: 'act.cyprus.market' },
+    reason: 'That place is not in this town.',
+  },
+  {
     type: 'honorDeed',
     state: () => start(),
     accepted: { type: 'honorDeed', entry: 'honor.test.deed', caught: false },
@@ -1290,6 +1297,7 @@ describe('the command registry', () => {
       'survivalAction',
       'talkTo',
       'travel',
+      'visitPlace',
       'wildAction',
       'work',
     ])

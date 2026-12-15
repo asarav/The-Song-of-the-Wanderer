@@ -1,0 +1,235 @@
+{
+  "id": "dlg.aleppo.wool-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.aleppo.abdi-milku",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Kuhrt, The Ancient Near East (1995)",
+      "Yamada, \"The Hittite Administration of Syria\" (Orient 55, 2020)"
+    ],
+    "notes": "Temple shares of wool and the public hearing of a count are documented in general terms; this dispute and its people are authored."
+  },
+  "start": "short",
+  "nodes": {
+    "short": {
+      "text": "The bales are laid out in two rows in the square, and the whole market has found a reason to stand near them. \"Two bales short,\" the temple's steward says. Abdi-milku has his hand on the end bale and has not spoken.",
+      "choices": [
+        {
+          "id": "ask-to-hear-both-counts",
+          "intent": "probe",
+          "text": "Ask to hear both counts read out.",
+          "next": "both-counts"
+        },
+        {
+          "id": "stand-with-the-factor",
+          "intent": "help",
+          "text": "Stand with Abdi-milku and ask for a fresh count.",
+          "next": "recount"
+        },
+        {
+          "id": "leave-them-their-count",
+          "intent": "refuse",
+          "text": "Leave the square to its count.",
+          "next": "walk-away"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "both-counts": {
+      "text": "The steward reads her tally: ten bales onto the terrace, eight off it. Abdi-milku reads the gate's count: ten in, ten out. \"One of the counts is a lie,\" she says, \"and it is not the god's.\"",
+      "choices": [
+        {
+          "id": "ask-where-the-rows-were-counted",
+          "intent": "probe",
+          "text": "Ask where each row was counted.",
+          "next": "rows",
+          "journal": "journal.aleppo.wool"
+        },
+        {
+          "id": "stand-with-the-factor",
+          "intent": "help",
+          "text": "Stand with the factor and ask for a fresh count.",
+          "next": "recount"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "rows": {
+      "text": "\"Mine on the terrace, his at the gate,\" she says. \"Two rows of bales and two men with a rod, and the road between them is twenty paces.\" Abdi-milku says, quietly, \"Twenty paces and a stair.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-stair",
+          "intent": "probe",
+          "text": "Ask what the stair has to do with it.",
+          "next": "stair"
+        },
+        {
+          "id": "stand-with-the-factor",
+          "intent": "help",
+          "text": "Stand with the factor and ask for a fresh count.",
+          "next": "recount"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "stair": {
+      "text": "\"The terrace stair is where the temple's own bales wait for the storehouse,\" Abdi-milku says. \"Two of mine were set there for the god's share and carried up, and the steward counted her own share twice.\" The steward's mouth closes.",
+      "choices": [
+        {
+          "id": "ask-the-steward-to-check",
+          "intent": "probe",
+          "text": "Ask the steward to check the storehouse.",
+          "next": "storehouse"
+        },
+        {
+          "id": "stand-with-the-factor",
+          "intent": "help",
+          "text": "Say the count should be made again with both rows together.",
+          "next": "recount"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "storehouse": {
+      "text": "She sends the acolyte up the stair and the square waits, which is worse for her than the reading was. He comes down with a tablet and says the storehouse holds two bales more than the tally.",
+      "choices": [
+        {
+          "id": "let-her-say-it",
+          "intent": "help",
+          "text": "Wait for the steward to say it herself.",
+          "next": "settled-corrected",
+          "journal": "journal.aleppo.wool"
+        },
+        {
+          "id": "say-it-for-her",
+          "intent": "reveal",
+          "text": "Say it out loud for the square.",
+          "next": "settled-loud"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "recount": {
+      "text": "The elder calls for the count to be made again in one row. It takes most of the morning and the square stays for all of it. The two rows come to ten and ten, and the bales were never short; the share had been counted twice.",
+      "choices": [
+        {
+          "id": "accept-the-count",
+          "intent": "help",
+          "text": "Let the count stand and go.",
+          "next": null,
+          "outcome": "Abdi-milku's name is clean in the square and the steward's tally is corrected in front of everyone.",
+          "journal": "journal.aleppo.wool"
+        },
+        {
+          "id": "ask-what-it-costs-her",
+          "intent": "probe",
+          "text": "Ask the steward what the correction costs her.",
+          "next": "costs"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "costs": {
+      "text": "\"A season of being the woman who counted twice,\" she says, and gathers her tally. \"The god's share does not change. Only the woman reading it does.\"",
+      "choices": [
+        {
+          "id": "let-her-go",
+          "intent": "help",
+          "text": "Let her go with it.",
+          "next": null,
+          "outcome": "The steward leaves the square with her tablet under her arm and the market goes back to its awning."
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "settled-corrected": {
+      "text": "The steward looks at the tablet, then at the bales, and says, \"The count was mine and it was wrong. My share was counted twice, and Abdi-milku's ten went through the gate as ten.\" The square takes it in silence.",
+      "choices": [
+        {
+          "id": "leave-it-there",
+          "intent": "help",
+          "text": "Leave it there.",
+          "next": null,
+          "outcome": "The count is written correctly, and Abdi-milku puts his hand back on the end bale.",
+          "journal": "journal.aleppo.wool"
+        },
+        {
+          "id": "ask-for-the-share-back",
+          "intent": "bargain",
+          "text": "Ask whether the two bales go back to the factor.",
+          "next": "share-back"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "settled-loud": {
+      "text": "You say it: the two bales are in the storehouse, and the share was counted twice. The square stays where it stands. The steward sets her tablet down on the bales and walks to the stair without a word.",
+      "choices": [
+        {
+          "id": "follow-her",
+          "intent": "probe",
+          "text": "Follow her to the stair.",
+          "next": "stair-word"
+        },
+        {
+          "id": "stay-in-the-square",
+          "intent": "help",
+          "text": "Stay in the square.",
+          "next": null,
+          "outcome": "Abdi-milku says nothing to you for the rest of the morning, and the caravanners say a great deal.",
+          "journal": "journal.aleppo.wool"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "stair-word": {
+      "text": "She stops on the third step. \"You said what I would have said by evening,\" she says. \"Do not think it was free. A woman who is corrected in the square is corrected in the storehouse for a year.\"",
+      "choices": [
+        {
+          "id": "leave-her",
+          "intent": "help",
+          "text": "Leave her to the stair.",
+          "next": null,
+          "outcome": "The count is right and the morning is over, and the market has something to talk about until the caravan leaves."
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "share-back": {
+      "text": "\"The share is the god's,\" she says. \"It was never the factor's to lose.\" Abdi-milku says, from the row, \"It was my name that was short,\" and she has no answer for that.",
+      "choices": [
+        {
+          "id": "leave-them",
+          "intent": "help",
+          "text": "Leave them to it.",
+          "next": null,
+          "outcome": "The count is written, the bales go to the storehouse, and the argument goes on in a smaller voice.",
+          "journal": "journal.aleppo.wool"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "walk-away": {
+      "text": "You leave the square with the two rows of bales still standing in it. Behind you the steward reads her tally again and Abdi-milku says nothing at all, which the market will remember longer than anything he could have said.",
+      "choices": [
+        {
+          "id": "turn-back",
+          "intent": "help",
+          "text": "Turn back and ask for the count.",
+          "next": "both-counts"
+        },
+        {
+          "id": "keep-walking",
+          "intent": "refuse",
+          "text": "Keep walking.",
+          "next": null,
+          "outcome": "The count is settled without you, and the factor pays the shortfall in silver before the caravan leaves."
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    }
+  },
+  "entries": []
+}

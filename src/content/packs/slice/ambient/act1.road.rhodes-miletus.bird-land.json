@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.rhodes-miletus.bird-land",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.aegean.palace"],
+  "scope": {
+    "routes": ["route.rhodes-miletus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "bird-land"],
+  "text": "Birds come out from the land at dusk, which means the land is near.",
+  "beatArt": ["art.travel.squall"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.rhodes-miletus; road detail is authored, the road is documented in general terms."
+  }
+}

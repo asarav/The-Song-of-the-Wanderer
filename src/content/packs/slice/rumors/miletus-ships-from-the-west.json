@@ -1,0 +1,33 @@
+{
+  "id": "rumor.miletus.ships-from-the-west",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "aboutKind": "fact",
+  "about": "miletus.hittite-claim",
+  "variants": [
+    {
+      "text": "A potter at Miletus says, \"The king's officer counts every hull that ties up here, and the king's tablet goes north before the cargo is sold.\"",
+      "distortion": 0.1
+    },
+    {
+      "text": "A potter at Miletus says, \"The Hittite king owns this town, and the harbor is his, and the elders only pretend to decide anything.\"",
+      "distortion": 0.4
+    }
+  ],
+  "baseDelayDays": 2,
+  "hops": [
+    {
+      "destination": "dest.rhodes",
+      "delayDays": 2
+    },
+    {
+      "destination": "dest.knossos",
+      "delayDays": 5
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The rumour and its two tellings are invented; the town's double claim is documented in general terms."
+  }
+}

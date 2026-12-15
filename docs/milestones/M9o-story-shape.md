@@ -26,6 +26,12 @@ are, and a separate file would restate M9o's scope; T18 owns the audit's count, 
 reconciliation and its closure, and the WORKLOG entry of 2026-12-13 owns the repairs and the six-line
 resolutions.
 
+**Act I landing (2026-12-15).** The three cities that landed on `main` (Miletus, Wilusa, Aleppo)
+closed the model, prose, map and ambient findings their drafts carried: `model:check` 0 errors,
+`prose:lint` 0 findings, `map:accuracy` and `ambient:check` pass, and `pnpm check` is 53/53 gates
+in 380.9 s, exit 0. The open boxes in this file are the rest of M9o's own scope and stay as they
+are.
+
 ## Tasks
 
 ### M9o-T01 — The borrowed life is a scene, not a list

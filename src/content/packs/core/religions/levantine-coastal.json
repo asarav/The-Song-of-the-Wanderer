@@ -91,8 +91,14 @@
   "festivals": ["obs.levant.first-fruits", "obs.levant.harbor-market-day"],
   "sacredPlaces": ["act.ugarit.temple", "act.ugarit.palace-gate"],
   "clergy": [
-    { "role": "temple singer", "who": "char.ugarit.belet" },
-    { "role": "scribe of the gate", "who": "char.ugarit.yada" }
+    {
+      "role": "temple singer",
+      "who": "char.ugarit.belet"
+    },
+    {
+      "role": "scribe of the gate",
+      "who": "char.ugarit.yada"
+    }
   ],
   "texts": ["work.levant.hymn-ninshubur", "work.levant.gate-inscription"],
   "taboos": [

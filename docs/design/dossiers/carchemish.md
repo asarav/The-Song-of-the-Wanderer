@@ -57,8 +57,8 @@ often is the only one open.
 
 The crossing is the economy. Carts and caravans pay the toll on the way in and again on the way
 out, and the court boat carries sealed goods downstream. Timber comes down from the hills,
-grain from the plain, and tin comes up from the coast and goes east. Copper comes down the river
-and goes west. Nobody at Carchemish makes much of anything; they take a share of what passes.
+grain from the plain, and tin comes over the eastern mountains by caravan and goes west toward
+the sea. Copper comes down the river and goes west. Nobody at Carchemish makes much of anything; they take a share of what passes.
 
 Prices in the city are the Levant prices: silver by weight, grain cheap in the harvest and dear
 before it, tin dear always because it has come far.

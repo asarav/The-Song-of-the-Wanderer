@@ -1,0 +1,63 @@
+{
+  "id": "scenario.m9l-aleppo-citadel.03",
+  "seed": "m9l-aleppo-citadel-03",
+  "start": {
+    "date": "1230-04-23",
+    "location": "dest.aleppo",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.hittite": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "visitPlace",
+      "place": "act.aleppo.citadel"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-to-hear-the-clause",
+      "dialogue": "dlg.aleppo.kuwalanaziti.citadel",
+      "node": "hall"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-elders-say",
+      "dialogue": "dlg.aleppo.kuwalanaziti.citadel",
+      "node": "clause"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-he-thinks",
+      "dialogue": "dlg.aleppo.kuwalanaziti.citadel",
+      "node": "elders"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "offer-to-carry-a-word",
+      "dialogue": "dlg.aleppo.kuwalanaziti.citadel",
+      "node": "thinks"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-word",
+      "dialogue": "dlg.aleppo.kuwalanaziti.citadel",
+      "node": "carry"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

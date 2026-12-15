@@ -1,0 +1,17 @@
+{
+  "id": "wilusa.alaksandu-oath",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.wilusa",
+  "predicate": "bound-by-a-two-copy-oath",
+  "value": true,
+  "certainty": "attested",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Alaksandu treaty (c. 1280 BCE), general"
+    ],
+    "notes": "Wilusa is attested as a Hittite vassal bound by the treaty sworn by its king Alaksandu. The two copies and the envoy are authored detail."
+  }
+}

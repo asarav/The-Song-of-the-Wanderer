@@ -1,0 +1,128 @@
+{
+  "id": "route.miletus-knossos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The island crossing",
+  "kind": "sea",
+  "from": "dest.miletus",
+  "to": "dest.knossos",
+  "risk": "moderate",
+  "segments": [
+    {
+      "id": "leg.miletus-out",
+      "name": "The gulf bar",
+      "kind": "coast",
+      "days": 1,
+      "notes": "Out past the bar on the morning wind, with the town's roofs going down behind the stern."
+    },
+    {
+      "id": "leg.crete-south",
+      "name": "The Cretan landfall",
+      "kind": "approach",
+      "days": 2,
+      "notes": "Islands to the north, then the long mountain wall of Crete, then a harbor and a road inland."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.coastal",
+      "name": "Coastal",
+      "days": 3,
+      "baseCost": 8,
+      "capacity": 20,
+      "exertion": 2,
+      "hazardModifier": 1,
+      "description": "Island to island with the north wind behind. The master counts the crossings he has made and keeps the number to himself.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.open",
+      "name": "Open water",
+      "days": 2,
+      "baseCost": 12,
+      "capacity": 20,
+      "exertion": 3,
+      "hazardModifier": 5,
+      "description": "Straight across the middle of the sea. Shorter, and there is no harbor on the way if the weather changes its mind.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service.miletus.knossos-packet",
+      "name": "The Cretan packet",
+      "mode": "mode.coastal",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.knossos.crafts"
+      },
+      "capacity": 20,
+      "fare": 8,
+      "every": 2,
+      "offset": 0,
+      "description": "A Knossos trader takes wool and pots back south and brings oil north. A passenger is welcome if he can sit still."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.weather.squall",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.weather.fog-bank",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.weather.headwind",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.calm-day",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.quiet.night-watch",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.wreckage.floating-cargo",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.wreckage.lost-oar",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.patrol.coast-hail",
+      "weight": 2
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "waypoints": [
+    {
+      "id": "way.miletus-knossos.islet",
+      "name": "The water islet",
+      "kind": "calm",
+      "afterDays": 1,
+      "geo": {
+        "lon": 26.4,
+        "lat": 36.9
+      },
+      "description": "A bare islet with a spring of brackish water and a heap of stones left by crews who stopped before."
+    }
+  ],
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": ["Late Bronze Age Aegean sea routes, general"],
+    "notes": "Crossings between the Anatolian coast and Crete are strongly supported in general terms; the packet, the islet and the fares are authored."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rumor.aleppo.temple-share",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "aboutKind": "fact",
+  "about": "aleppo.wool-counted-by-bale",
+  "variants": [
+    {
+      "text": "A carter at Emar says, \"At Aleppo the temple takes two bales of every ten that cross the terrace, and the factor counts them out loud so the square can hear.\"",
+      "distortion": 0.1
+    },
+    {
+      "text": "A carter at Emar says, \"At Aleppo the temple takes two bales of every ten and the market lets it, because the god owns the flocks and the temple owns the god.\"",
+      "distortion": 0.5
+    }
+  ],
+  "baseDelayDays": 2,
+  "hops": [
+    {
+      "destination": "dest.emar",
+      "delayDays": 2
+    },
+    {
+      "destination": "dest.ugarit",
+      "delayDays": 5
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The rumour is authored; the temple's share of wool is documented in general terms."
+  }
+}

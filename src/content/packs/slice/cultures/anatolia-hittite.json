@@ -24,6 +24,22 @@
       {
         "character": "char.tarsus.hapala",
         "reason": "Hapala is an authored Luwian-style name for the same plain; the stock list is short, not closed, and the plain is Luwian country as much as Hittite."
+      },
+      {
+        "character": "char.aleppo.kuwalanaziti",
+        "reason": "Kuwalanaziti is an attested Hittite-Luwian personal name; the shipped stem stock is short, not closed."
+      },
+      {
+        "character": "char.carchemish.walwa",
+        "reason": "Walwa is an attested name at Karkemish; the stem stock is short, not closed."
+      },
+      {
+        "character": "char.wilusa.asha",
+        "reason": "Asha is a Luwian name attested in the Arzawa lands, where Wilusa stands."
+      },
+      {
+        "character": "char.wilusa.tarkas",
+        "reason": "Tarkas is a Luwian name built on the god Tarhunta, common in the Arzawa lands."
       }
     ]
   },

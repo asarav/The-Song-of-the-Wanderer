@@ -1,0 +1,16 @@
+{
+  "id": "journal.wilusa.oath",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Two copies of one promise",
+  "text": "The town's oath is written twice, and Tarkas has read only the citadel's copy. He wants the shrine's copy read beside it before the Hittite envoy comes for the count, because a word can change in a copy and then the town is sworn to one thing and the shrine keeps another.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Alaksandu treaty (c. 1280 BCE), general"
+    ],
+    "notes": "The two-copy practice is plausible from the treaty record; the dispute is invented."
+  },
+  "beatArt": ["art.hattusa.hero"]
+}

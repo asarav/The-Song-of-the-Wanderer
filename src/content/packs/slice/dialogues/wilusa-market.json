@@ -1,0 +1,157 @@
+{
+  "id": "dlg.wilusa.asha.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.wilusa.asha",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Wool is the town's plausible trade; Asha, the beam and the count are invented."
+  },
+  "start": "market",
+  "nodes": {
+    "market": {
+      "text": "Asha has a sack open on the beam and a buyer arguing about the weight before the wool is on it. \"You can wait,\" she tells him, \"or you can buy a guess.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-wool",
+          "intent": "probe",
+          "text": "Ask where the wool comes from.",
+          "next": "wool"
+        },
+        {
+          "id": "ask-about-the-beam",
+          "intent": "probe",
+          "text": "Ask who owns the beam.",
+          "next": "beam"
+        },
+        {
+          "id": "ask-about-the-ship",
+          "intent": "probe",
+          "text": "Ask when the island ship loads.",
+          "next": "ship"
+        },
+        {
+          "id": "walk-on-to-the-wool",
+          "intent": "deflect",
+          "text": "Walk on to the wool.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "wool": {
+      "text": "\"The plain behind the town,\" she says. \"Sheep, and the same families every year. The steward writes down what leaves, and the shrine writes down what comes in, and the two counts are never the same.\"",
+      "choices": [
+        {
+          "id": "ask-which-count-is-paid",
+          "intent": "probe",
+          "text": "Ask which count the buyer pays on.",
+          "next": "count",
+          "journal": "journal.wilusa.wool"
+        },
+        {
+          "id": "ask-about-the-beam",
+          "intent": "probe",
+          "text": "Ask about the beam.",
+          "next": "beam"
+        },
+        {
+          "id": "walk-on-to-the-beam",
+          "intent": "deflect",
+          "text": "Walk on to the beam.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "beam": {
+      "text": "She sets the sack on the beam, takes the weight off, and puts it back on. \"The beam is the town's,\" she says. \"The brass is the steward's. I am not allowed to say the brass is wrong. I am allowed to weigh again.\"",
+      "choices": [
+        {
+          "id": "ask-which-count-is-paid",
+          "intent": "probe",
+          "text": "Ask which count the buyer pays on.",
+          "next": "count",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "wilusa.wool-count",
+                "source": "witnessed",
+                "reliability": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "ask-about-the-ship",
+          "intent": "probe",
+          "text": "Ask when the ship loads.",
+          "next": "ship"
+        },
+        {
+          "id": "walk-on-to-the-sheds",
+          "intent": "deflect",
+          "text": "Walk on to the sheds.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "count": {
+      "text": "\"The beam's, if I am standing here,\" she says. \"The shrine's, if I am not. So I stand here.\" She ties the sack and names her price, and the day she will take it on.",
+      "choices": [
+        {
+          "id": "buy-a-measure",
+          "intent": "bargain",
+          "text": "Buy a measure of wool at her price.",
+          "next": null
+        },
+        {
+          "id": "ask-about-the-ship",
+          "intent": "probe",
+          "text": "Ask about the ship.",
+          "next": "ship"
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "ship": {
+      "text": "\"Tomorrow, if the wind comes off the land,\" she says. \"The coaster works south with wool and comes back with oil and tin. The master takes a passenger for the fare and a hand on the oar when he asks for one.\"",
+      "choices": [
+        {
+          "id": "ask-where-it-goes",
+          "intent": "probe",
+          "text": "Ask where the coaster goes.",
+          "next": "south"
+        },
+        {
+          "id": "ask-about-the-wool",
+          "intent": "probe",
+          "text": "Ask where the wool comes from.",
+          "next": "wool"
+        },
+        {
+          "id": "walk-on-south",
+          "intent": "deflect",
+          "text": "Walk on south.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "south": {
+      "text": "\"South, down the coast, to the town the Hittite letters call Millawanda,\" she says. \"They buy wool there and sell oil. I do not know what they do with the oil, and it is not my business.\"",
+      "choices": [
+        {
+          "id": "leave-the-market",
+          "intent": "help",
+          "text": "Leave her to the buyer.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    }
+  },
+  "entries": []
+}

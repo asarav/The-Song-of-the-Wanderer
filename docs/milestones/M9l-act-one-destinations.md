@@ -19,15 +19,17 @@ rumors and market goods.
 - [x] **Carchemish:** the Hittite viceroyalty on the Euphrates, a cadet branch of the royal
       house, the crossing to Mesopotamia, and the court Emar's appeals go to.
       `docs/design/dossiers/carchemish.md`, statuses and sources on every claim; `docs:check` passes.
-- [ ] **Aleppo:** the vassal kingdom of Halab with its own king, the storm god's temple, and
-      the Orontes road between Ugarit and Emar.
+- [x] **Aleppo:** the vassal kingdom of Halab with its own king, the storm god's temple, and
+      the Orontes road between Ugarit and Emar. `docs/design/dossiers/aleppo.md`; `docs:check`
+      passes (2026-12-15).
 - [x] **Tarsus:** the Cilician plain, the Kizzuwatna road between Anatolia and Syria, and a
       town that answers to Hattusa and trades with Cyprus.
-- [ ] **Miletus (Millawanda):** a Mycenaean-contact town on the Anatolian coast, named in
+- [x] **Miletus (Millawanda):** a Mycenaean-contact town on the Anatolian coast, named in
       Hittite complaints; the seam between the Aegean and the Hittite world.
-- [ ] **Wilusa (Troy):** a Hittite vassal in the northwest, attested in the Alaksandu treaty
+      `docs/design/dossiers/miletus.md`; `docs:check` passes (2026-12-15).
+- [x] **Wilusa (Troy):** a Hittite vassal in the northwest, attested in the Alaksandu treaty
       (c. 1280 BCE). The Trojan War is legend and a later decade; it is not staged, and no
-      scene promises it.
+      scene promises it. `docs/design/dossiers/wilusa.md`; `docs:check` passes (2026-12-15).
 - [ ] Names that are not documented for the act's year appear as offices, per
       `act-one-dossier.md` §"Who rules, and what people remember".
 
@@ -158,12 +160,16 @@ rumors and market goods.
 
 ### M9l-T08 — Gate C and the slate
 
-- [ ] `M9-M19-production-waves.md` Gate C reads fifteen destinations, and the Act I paragraph
-      names the five.
-- [ ] `pnpm content:coverage`, `pnpm content:continuity`, `pnpm card:check` and
-      `pnpm story:check` pass with the larger act.
+- [x] `M9-M19-production-waves.md` Gate C reads fifteen destinations, and the Act I paragraph
+      names the five. Gate C at line 143 reads fifteen; the Destinations paragraph names
+      Carchemish, Aleppo, Tarsus, Miletus and Wilusa (2026-12-15).
+- [x] `pnpm content:coverage`, `pnpm content:continuity`, `pnpm card:check` and
+      `pnpm story:check` pass with the larger act. `content:coverage` 15 destinations, 21 routes,
+      60 characters, 0 errors, 67 accepted warnings, 0 new; `content:continuity` 0 errors,
+      0 warnings; `card:check` and `story:check` pass inside `pnpm check` 53/53 (2026-12-15).
 - [ ] A persona run completes Act I through its main thread with fifteen destinations
-      reachable, and the act's length is measured again.
+      reachable, and the act's length is measured again. Waits on the human play session in
+      "Blocked on the user" below.
 
 ## Acceptance
 
@@ -206,23 +212,21 @@ page, a journal pair, a contract, a rumour, eight day and night ambient beats an
 that answers Carchemish's seed. Six plates carry a named residual in `ASSETS.md` §2.12.3; the four
 shared boxes below stay open until the other three cities land, so they are not ticked here.
 
-**Drafted, not shipped (2026-12-14).** The other three cities are authored on the local branch
-`act1-m9l-cities` (`ea2d1c1`): dossier, places, market, two routes, two characters, dialogues, five
-events, codex, journal, facts, a rumour and a side thread each, plus Carchemish's temple-measure
-contract, its ferry-count situation and the tin thread that Tarsus answers. The draft is not
-shippable and is not on `main`: it fails 44 model findings, 29 prose findings and four road-deck
-rules, fifteen of its dialogues are reached by no scenario, no new beat has a plate, and the four
-map marks are placeholders. Each city needs its own pass, in the order below, before it ships.
+**Shipped on `main` (2026-12-15).** Miletus, Wilusa and Aleppo landed on `main` beside Carchemish
+and Tarsus, so Act I now covers fifteen destinations. The gate on that landing is **53/53 gates in
+380.9 s, exit 0**; `content:lint` reads 15 destinations and 888 entities, the suite runs 273 scenarios and 3577 tests, coverage is 90.51% statements and 94.26% lines against unchanged
+floors, `art:ledger` reads 341 reviewed plates and 1518 beats with 0 problems, and
+`art:ownership` passes 341/341. `visitPlace` is the runner command that enters a place's own
+scene: it took `aleppo-wool-count` (place `act.aleppo.market`) and `aleppo-citadel` (place
+`act.aleppo.citadel`) through `simulate`, and `content/quality-baseline.json` holds no entry for
+either. Every answer of the new dialogues has a scenario; `dlg.miletus.spring.end` and
+`dlg.wilusa.oath.end` open at `sealed` through dialogue `entries`; `evt.carchemish.ferry-sealed`
+writes `journal.carchemish.ferry-count`. The cast is back inside its stated cap by content: 40
+local and 14 recurring people, with the three promoted only where the data already fitted the
+recurring shape.
 
-- **Carchemish night art.** Five generated night scenes, four graded or remapped variants and a
-  procedural plate drawn from primitives were all measured; one procedural pass met every night
-  band and was rejected on the full-size review. The city still uses `art.emar.night`, so one
-  plate serves two cities. It needs a hand-painted plate or a human art-direction decision.
-- **Workshop and ford place art.** The citadel plate covers the workshop feel; the ford has no
-  plate.
-- **Contracts and situations (M9l-T04, box 4).** Not written for Carchemish.
-- **Tin seed (M9l-T03, box 3).** Tin is on the market row; no person says where it comes from.
-- **Phase-table prose (M9l-T03, box 4).** The city is in `phase.levant.height`; the prose entry
-  is thin.
-- **Legs and decks (M9l-T02, boxes 1–3).** Two of the eight legs exist and draw the shared road
-  deck; the 1280 and 768 viewport check is not run.
+**What still holds.** No plate was painted for the three cities: each new scene and person sits
+on an existing plate sealed with a named residual in `content/art-reviews.json`, none was
+generated or invented, and the visual judgement stays with the user. Carchemish's night plate is
+still `art.emar.night`; the citadel plate covers the workshop feel and the ford has none of its
+own. The 1280 and 768 viewport read and the human play session stay with the user.

@@ -1,0 +1,35 @@
+{
+  "id": "evt.aleppo.caravan",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The eastern caravan",
+  "description": "A carter ropes a load of wool bales for the river road and counts them aloud twice. He says, \"The second count is for the gate. The first is for my own peace of mind.\"",
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "aleppo.seen.caravan"
+        }
+      }
+    ]
+  },
+  "priority": 12,
+  "major": false,
+  "pool": "market",
+  "tags": ["act1", "aleppo", "market"],
+  "cooldownDays": 5,
+  "effects": [
+    {
+      "flag": "aleppo.seen.caravan"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Kuhrt, The Ancient Near East (1995)", "Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "The inland caravan road is documented in general terms; the scene is authored."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "journal.miletus.landing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The list at Miletus",
+  "text": "The clerk at the Lion Harbor wrote the ship, the master and the load before he wrote my name, and told me that a man who is not on the list came by road and is a different argument. The list goes up to a Hittite officer who reads it in a language the town writes nowhere.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The harbor list and the clerk are invented; the double administration is documented in general terms."
+  },
+  "beatArt": ["art.knossos.hero"]
+}

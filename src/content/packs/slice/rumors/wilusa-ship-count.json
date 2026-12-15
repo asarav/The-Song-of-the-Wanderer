@@ -1,0 +1,27 @@
+{
+  "id": "rumor.wilusa.ship-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "aboutKind": "fact",
+  "about": "wilusa.alaksandu-oath",
+  "variants": [
+    {
+      "text": "A wool driver at the market says, \"Wilusa keeps its oath twice, and the shrine's copy is the one the town reads when a king dies.\"",
+      "distortion": 0.1
+    },
+    {
+      "text": "A wool driver at the market says, \"The king in Hattusa writes the oath himself and sends it down, and Wilusa only keeps the copy he last sent.\"",
+      "distortion": 0.45
+    }
+  ],
+  "baseDelayDays": 3,
+  "hops": [
+    { "destination": "dest.hattusa", "delayDays": 8 },
+    { "destination": "dest.rhodes", "delayDays": 10 }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Alaksandu treaty (c. 1280 BCE), general"],
+    "notes": "The oath is documented; the two sayings and their errors are invented."
+  }
+}

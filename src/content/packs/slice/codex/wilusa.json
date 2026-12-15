@@ -1,0 +1,20 @@
+{
+  "id": "codex.wilusa",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Wilusa",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "wilusa.alaksandu-oath"
+  },
+  "text": "Wilusa is a vassal town on the northwestern edge of the Hittite world, on a ridge above a harbor that looks toward the Aegean islands. Its king is bound to the Hittite king by an oath, and the oath is written twice: one copy in the citadel and one in the shrine.\n\nThe town lives on wool. The plain behind it runs sheep, and the wool goes out to the islands and up to the plateau. The harbor takes in oil, copper and tin, and a coaster works south along the coast to the town the Hittite letters call Millawanda.\n\nThe oath is the town's law that matters. It is read out at the gate when a new king takes the town, and the two copies are supposed to agree. When they do not, the town waits for Hattusa to say which one it means.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Alaksandu treaty (c. 1280 BCE), general"
+    ],
+    "notes": "The vassal status, the oath and the northwest Anatolian harbor are documented in general terms; the town's daily detail is authored."
+  },
+  "beatArt": ["art.hattusa.hero", "art.tarsus.gate", "art.hattusa.market"]
+}

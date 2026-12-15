@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.wilusa.night.sea-line",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.wilusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "night", "sea-line"],
+  "text": "The sea shows as a line of gray under a gray sky, and the ships ride it at anchor.",
+  "beatArt": ["art.emar.night"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Wilusa; daily detail is authored, the setting is documented in general terms."
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "dlg.aleppo.abdi-milku.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.aleppo.abdi-milku",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Kuhrt, The Ancient Near East (1995)", "Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "Wool sold by bale and cloth sold by weight is documented in general terms; this factor and his market are authored."
+  },
+  "start": "wool",
+  "nodes": {
+    "wool": {
+      "text": "Abdi-milku has one hand flat on a bale and the other counting its binding knots. \"Ten bales went east with the last caravan,\" he says. \"Nine came back off the road. The tenth is a number in my name.\"",
+      "choices": [
+        {
+          "id": "ask-how-the-count-went-short",
+          "intent": "probe",
+          "text": "Ask how a bale goes missing between two gates.",
+          "next": "count"
+        },
+        {
+          "id": "ask-why-bale-and-weight",
+          "intent": "probe",
+          "text": "Ask why fleece is sold by the bale and cloth by weight.",
+          "next": "weight"
+        },
+        {
+          "id": "offer-to-find-the-bale",
+          "intent": "help",
+          "text": "Offer to ask about the tenth bale on the road.",
+          "next": "offer"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "count": {
+      "text": "\"The gate counts once and the temple counts the fleece again,\" he says. \"One count is a tax and one is a share, and a bale can go short in the space between two men writing.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-temple-share",
+          "intent": "probe",
+          "text": "Ask what the temple's share is.",
+          "next": "temple-share",
+          "journal": "journal.aleppo.wool"
+        },
+        {
+          "id": "ask-why-bale-and-weight",
+          "intent": "probe",
+          "text": "Ask why fleece is sold by the bale.",
+          "next": "weight"
+        },
+        {
+          "id": "let-the-bales-settle",
+          "intent": "deflect",
+          "text": "Let him get back to his bales.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "temple-share": {
+      "text": "\"Two bales of every ten that cross her terrace,\" he says. \"The steward calls it the god's own fleece. The elder calls it a third count. I call it the reason I count out loud.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-elder-does",
+          "intent": "probe",
+          "text": "Ask what the elder does about it.",
+          "next": "elder"
+        },
+        {
+          "id": "offer-to-find-the-bale",
+          "intent": "help",
+          "text": "Offer to ask about the tenth bale on the road.",
+          "next": "offer"
+        },
+        {
+          "id": "ask-why-bale-and-weight",
+          "intent": "probe",
+          "text": "Ask why fleece is sold by the bale.",
+          "next": "weight"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "elder": {
+      "text": "\"He hears the count in the square on market mornings,\" he says. \"He has heard it for forty years. He will hear it again tomorrow, and the steward will bring her tally, and the town will watch.\"",
+      "choices": [
+        {
+          "id": "ask-if-the-count-can-be-settled",
+          "intent": "probe",
+          "text": "Ask whether the count can be settled at all.",
+          "next": "settle"
+        },
+        {
+          "id": "offer-to-find-the-bale",
+          "intent": "help",
+          "text": "Offer to ask about the tenth bale.",
+          "next": "offer"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "settle": {
+      "text": "\"It can be settled in an hour by three people and a set of scales,\" he says. \"It has not been settled in four years, because settling it would say which of us counted wrong.\"",
+      "choices": [
+        {
+          "id": "ask-who-counted-wrong",
+          "intent": "probe",
+          "text": "Ask which of them counted wrong.",
+          "next": "wrong"
+        },
+        {
+          "id": "leave-the-wool",
+          "intent": "help",
+          "text": "Leave him to his bales.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "wrong": {
+      "text": "\"That is the question the whole market is waiting to hear answered,\" he says. \"Ask it in the square tomorrow and you will have a hundred friends and no supper.\"",
+      "choices": [
+        {
+          "id": "leave-the-wool",
+          "intent": "help",
+          "text": "Leave it for the square.",
+          "next": null
+        },
+        {
+          "id": "offer-to-find-the-bale",
+          "intent": "help",
+          "text": "Offer to ask about the tenth bale.",
+          "next": "offer"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "weight": {
+      "text": "\"Fleece is springy and it lies,\" he says. \"A bale is a bale whatever the scale says. Cloth is flat and it weighs true, so cloth is sold by weight and fleece by the bale. Any man in this square will tell you the same and then cheat you by the other measure.\"",
+      "choices": [
+        {
+          "id": "ask-how-the-count-went-short",
+          "intent": "probe",
+          "text": "Ask how a bale goes missing.",
+          "next": "count",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "aleppo.wool-counted-by-bale",
+                "source": "told",
+                "reliability": 0.9
+              }
+            }
+          ]
+        },
+        {
+          "id": "ask-about-the-temple-share",
+          "intent": "probe",
+          "text": "Ask what the temple's share is.",
+          "next": "temple-share"
+        },
+        {
+          "id": "let-the-beam-settle",
+          "intent": "deflect",
+          "text": "Let the beam settle where it hangs.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "offer": {
+      "text": "\"A stranger asking about a bale on the road is worth more than a friend asking in the square,\" he says. \"Ask the caravanners at the yard. If the bale went short on the road, they will know which well it happened at.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-bale-is-worth",
+          "intent": "bargain",
+          "text": "Ask what finding it is worth to him.",
+          "next": "worth"
+        },
+        {
+          "id": "leave-the-wool",
+          "intent": "help",
+          "text": "Say you will ask at the yard and go.",
+          "next": null,
+          "outcome": "Abdi-milku turns back to his bales and says the tenth went east in a cart with a red rail."
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "worth": {
+      "text": "\"Six shekels if it is the bale and not a story,\" he says. \"Nothing if you bring me a carter's word and no wool. I pay for fleece, not for talk.\"",
+      "choices": [
+        {
+          "id": "take-the-terms",
+          "intent": "bargain",
+          "text": "Take the terms and go to the yard.",
+          "next": null,
+          "outcome": "He gives you the cart's mark, a red rail and a broken tailboard, and turns back to the count."
+        },
+        {
+          "id": "leave-the-wool",
+          "intent": "help",
+          "text": "Leave the offer.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    }
+  },
+  "entries": [],
+  "scene": {
+    "goal": "Hear what the wool count is really being asked to prove.",
+    "obstacle": "The temple count and his own count agree on nothing except the total.",
+    "turn": "The shortfall is a share the temple took early, not wool that went missing.",
+    "stakes": "Whether the market keeps its habit of counting aloud in front of the buyer."
+  }
+}

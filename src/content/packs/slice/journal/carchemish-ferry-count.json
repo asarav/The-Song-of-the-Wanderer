@@ -1,0 +1,13 @@
+{
+  "id": "journal.carchemish.ferry-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The count at the landing",
+  "text": "The guard counted the carter's load one bale short and would not let the cart off the raft until the page was sealed. Tiwata said, \"The water is mine. The count is the guard's. That is why the count is never right.\" I left them to it and walked on.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "Daily detail and people are invented; the crossing and its toll are documented in general terms."
+  },
+  "beatArt": ["art.carchemish.hero"]
+}

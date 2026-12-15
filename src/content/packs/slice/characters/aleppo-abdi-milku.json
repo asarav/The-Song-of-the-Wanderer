@@ -1,0 +1,60 @@
+{
+  "id": "char.aleppo.abdi-milku",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Abdi-milku",
+  "culture": "culture.levant.canaanite",
+  "languages": ["lang.canaanite", "lang.akkadian"],
+  "home": "dest.aleppo",
+  "tier": "recurring",
+  "roles": ["wool factor", "keeper of the market count"],
+  "dialogue": "dlg.aleppo.abdi-milku.market",
+  "wants": [
+    {
+      "id": "the-count-settled",
+      "text": "The bale count agreed before the caravan leaves for Emar",
+      "stake": "Whether a short count is written against his name",
+      "scene": "dlg.aleppo.wool-count"
+    },
+    {
+      "id": "the-buyer-kept",
+      "text": "The Emar buyer held to the price he shook hands on",
+      "stake": "Whether the wool goes east at all this season",
+      "scene": "dlg.aleppo.abdi-milku.market"
+    }
+  ],
+  "fears": [
+    "a short count found after the caravan has gone",
+    "the temple's steward reading her tally aloud in the market"
+  ],
+  "contradiction": "He sells cloth by weight and fleece by the bale, and trusts neither number.",
+  "voice": {
+    "register": "Quick and exact, with the count always in his mouth and his hands on the bales.",
+    "address": ["you"],
+    "tics": [
+      "touching the bale he is talking about",
+      "saying a number twice, the second time more quietly"
+    ],
+    "avoid": ["apology", "boasting"],
+    "sampleLines": [
+      "Ten bales went out and nine came back. The difference is not a number, it is my name.",
+      "The temple counts its own fleece. It has begun counting mine.",
+      "A buyer who shakes hands at dawn will argue at noon."
+    ],
+    "maxSentenceWords": 24
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The wool trade of the Syrian upland is documented in general terms; this factor and his market are authored."
+  },
+  "presence": ["dest.aleppo"],
+  "appearances": ["dlg.aleppo.abdi-milku.market", "dlg.aleppo.wool-count"],
+  "knowledge": [
+    {
+      "fact": "aleppo.wool-counted-by-bale"
+    }
+  ],
+  "appearance": "A compact middle-aged wool factor with a trimmed gray-black beard, a plain undyed linen tunic belted with a leather thong, a striped wool shawl over one shoulder and a wooden tally of bales tucked into his belt and a knife sheath at his belt, one hand resting flat on a bound bale of fleece, awnings and stacked wool behind him.",
+  "art": "art.byblos.abiram"
+}

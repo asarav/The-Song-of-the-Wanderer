@@ -1,0 +1,14 @@
+{
+  "id": "aleppo.wool-counted-by-bale",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.aleppo",
+  "predicate": "fleece-sold-by-the-bale-cloth-by-weight",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Fleece sold by the bale and cloth by weight is documented in general terms; the market's argument is authored."
+  }
+}

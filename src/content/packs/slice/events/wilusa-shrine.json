@@ -1,0 +1,23 @@
+{
+  "id": "evt.wilusa.shrine",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The chest behind the stone",
+  "description": "The shrine keeper takes an offering count from a boy at the door and writes it beside a second count, the one the town keeps in the chest behind the standing stone.",
+  "scope": { "destinations": ["dest.wilusa"] },
+  "conditions": {
+    "all": [{ "not": { "flag": "wilusa.seen.shrine" } }]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "temple",
+  "tags": ["temple"],
+  "cooldownDays": 4,
+  "effects": [{ "flag": "wilusa.seen.shrine" }],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Temple counts are documented practice in general terms; the offering, the boy and the chest are invented."
+  }
+}

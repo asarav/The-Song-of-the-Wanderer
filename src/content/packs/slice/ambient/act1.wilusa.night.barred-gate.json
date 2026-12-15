@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.wilusa.night.barred-gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.wilusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "night", "barred-gate"],
+  "text": "The gate is barred at dusk and the watch keeps one fire at the foot of it.",
+  "beatArt": ["art.emar.night"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Wilusa; daily detail is authored, the setting is documented in general terms."
+  }
+}

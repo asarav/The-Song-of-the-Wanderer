@@ -1,0 +1,35 @@
+{
+  "id": "evt.aleppo.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The wool awnings",
+  "description": "A weaver spreads a length of cloth against the light and a factor weighs the same cloth twice. The weaver says, \"The weight is the same. The light is what changed.\"",
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "aleppo.seen.market"
+        }
+      }
+    ]
+  },
+  "priority": 12,
+  "major": false,
+  "pool": "market",
+  "tags": ["act1", "aleppo", "market"],
+  "cooldownDays": 4,
+  "effects": [
+    {
+      "flag": "aleppo.seen.market"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The wool and cloth trade of the Syrian upland is documented in general terms; the scene is authored."
+  }
+}

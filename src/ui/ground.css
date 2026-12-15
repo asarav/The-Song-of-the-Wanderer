@@ -39,3 +39,25 @@
   color: var(--reading-ink);
   box-shadow: 0 28px 80px -62px #000;
 }
+
+/* A reading that runs past its panel scrolls with a visible bar: a thin hairline is not a
+   control, and a table that ends behind one reads as cut off. */
+.dialog-panel {
+  scrollbar-width: auto;
+  scrollbar-color: #8f5a2e rgba(58, 43, 28, 0.12);
+}
+
+.dialog-panel::-webkit-scrollbar {
+  width: 12px;
+}
+
+.dialog-panel::-webkit-scrollbar-track {
+  background: rgba(58, 43, 28, 0.1);
+  border-radius: 6px;
+}
+
+.dialog-panel::-webkit-scrollbar-thumb {
+  background: #8f5a2e;
+  border: 2px solid rgba(248, 239, 225, 0.7);
+  border-radius: 6px;
+}

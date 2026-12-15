@@ -1,0 +1,173 @@
+{
+  "id": "dlg.miletus.iasos.landing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.miletus.iasos",
+  "start": "list",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Miletus as Millawanda, a town named in Hittite complaints and in contact with the Aegean, is documented in general terms; this clerk, his list and the prices are invented."
+  },
+  "nodes": {
+    "list": {
+      "text": "The clerk is writing before the ship is tied. He has the ship's name, the master's name and the load, and he asks you for yours last, because people are the least reliable part of a cargo.\n\n\"Miletus writes every hull that touches the quay,\" he says. \"The officer above the gate reads the list when the moon turns. If your ship is not on it, you came by road, and the road is a different argument.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-officer",
+          "intent": "probe",
+          "text": "Ask about the officer above the gate.",
+          "next": "officer"
+        },
+        {
+          "id": "ask-what-the-ships-carry",
+          "intent": "probe",
+          "text": "Ask what the ships are carrying.",
+          "next": "cargo"
+        },
+        {
+          "id": "ask-where-the-tin-goes",
+          "intent": "probe",
+          "text": "Ask where the tin on the quay is going.",
+          "next": "tin"
+        },
+        {
+          "id": "sign-and-go",
+          "intent": "help",
+          "text": "Give your name and go up into the town.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+    },
+    "officer": {
+      "text": "\"He is the king's man, and he has been here three years, which is long for a king's man,\" the clerk says. \"He writes to Hattusa in Hittite. The town writes its own affairs in Greek. The list is the only page we both use.\"\n\nHe taps the tablet twice. \"He is not a hard man. He is a man with a king behind him, which is a different thing.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-town-owes",
+          "intent": "probe",
+          "text": "Ask what the town owes the king.",
+          "next": "owes"
+        },
+        {
+          "id": "write-it-down",
+          "intent": "help",
+          "text": "Let him write your name and go.",
+          "next": null,
+          "journal": "journal.miletus.landing",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "miletus.hittite-claim",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ],
+          "outcome": "The officer writes it down, and the entry stands in the harbor roll."
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+    },
+    "owes": {
+      "text": "\"Grain, and a road that stays open, and men for the muster when he asks,\" he says. \"The town pays the grain and argues about the muster. So far the argument has cost less than the muster would.\"",
+      "choices": [
+        {
+          "id": "write-it-down",
+          "intent": "help",
+          "text": "Thank him and go up into the town.",
+          "next": null,
+          "journal": "journal.miletus.landing",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "miletus.hittite-claim",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ],
+          "outcome": "The debt goes into the roll with your name beside it."
+        }
+      ],
+      "beatArt": ["art.knossos.hero"]
+    },
+    "cargo": {
+      "text": "\"Oil out, pots out, wine out,\" he says, counting on the stylus. \"Copper in, tin in, and the tin does not stay. It goes west to the palaces and comes back as bronze, or as a story about bronze.\"",
+      "choices": [
+        {
+          "id": "ask-where-the-tin-goes",
+          "intent": "probe",
+          "text": "Ask where the tin comes from in the first place.",
+          "next": "tin"
+        },
+        {
+          "id": "ask-about-the-spring",
+          "intent": "probe",
+          "text": "Ask about the spring shrine in the town.",
+          "next": "spring"
+        },
+        {
+          "id": "let-the-tally-take-the-rest",
+          "intent": "deflect",
+          "text": "Let the tally take the rest of the morning.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.knossos.hero"]
+    },
+    "tin": {
+      "text": "\"Up from the south, with the traders who come through the islands,\" he says. \"Past the Levant and along the coast, and then west from here. Nobody in this town has seen the place it starts. A man in the market will tell you he has. He has not.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-spring",
+          "intent": "probe",
+          "text": "Ask about the spring shrine.",
+          "next": "spring"
+        },
+        {
+          "id": "write-it-down",
+          "intent": "help",
+          "text": "Leave him to his list.",
+          "next": null,
+          "journal": "journal.miletus.landing",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "miletus.hittite-claim",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ],
+          "outcome": "The tin is entered against the temple, and the row is closed."
+        }
+      ],
+      "beatArt": ["art.knossos.hero"]
+    },
+    "spring": {
+      "text": "\"Up the paved street, past the kilns,\" he says. \"A spring in a walled court, and Iphianassa counting the cups. If you want water, ask her. If you want an argument, ask a potter.\"",
+      "choices": [
+        {
+          "id": "write-it-down",
+          "intent": "help",
+          "text": "Go up into the town.",
+          "next": null,
+          "journal": "journal.miletus.landing",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "miletus.hittite-claim",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ],
+          "outcome": "The spring goes into the roll as town water, not temple water."
+        }
+      ],
+      "beatArt": ["art.knossos.hero"]
+    }
+  },
+  "entries": []
+}

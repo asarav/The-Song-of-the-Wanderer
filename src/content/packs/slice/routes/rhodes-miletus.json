@@ -1,0 +1,139 @@
+{
+  "id": "route.rhodes-miletus",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The coast north",
+  "kind": "sea",
+  "from": "dest.rhodes",
+  "to": "dest.miletus",
+  "risk": "moderate",
+  "segments": [
+    {
+      "id": "leg.rhodes-knidos",
+      "name": "The knidos reach",
+      "kind": "coast",
+      "days": 1,
+      "notes": "North along the Carian shore, with a headland harbour at the end of the day and a temple on the point above it."
+    },
+    {
+      "id": "leg.miletus-gulf",
+      "name": "The gulf mouth",
+      "kind": "approach",
+      "days": 2,
+      "notes": "The coast turns west and the water shallows. A pilot comes out from the town at the third sounding."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.coastal",
+      "name": "Coastal",
+      "days": 3,
+      "baseCost": 7,
+      "capacity": 20,
+      "exertion": 2,
+      "hazardModifier": 0,
+      "description": "Hug the shore and anchor at night. Slow, and the Cretan wind can still find you at the headlands.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.open",
+      "name": "Open water",
+      "days": 2,
+      "baseCost": 11,
+      "capacity": 20,
+      "exertion": 3,
+      "hazardModifier": 5,
+      "description": "Straight up the middle. One day saved, and the same day is owed to the wind if it turns.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service.rhodes.miletus-packet",
+      "name": "The Miletus packet",
+      "mode": "mode.coastal",
+      "owner": {
+        "kind": "faction",
+        "id": "faction.aegean.palaces"
+      },
+      "capacity": 20,
+      "fare": 7,
+      "every": 2,
+      "offset": 1,
+      "description": "A broad-beamed trader runs the coast every other day with oil, pots and a place for a passenger who pays."
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.weather.squall",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.weather.headwind",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.weather.fog-bank",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.calm-day",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.quiet.night-watch",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.quiet.anchorage",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.wreckage.floating-cargo",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.wreckage.broken-hull",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.patrol.coast-hail",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.patrol.approach-search",
+      "weight": 1
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "waypoints": [
+    {
+      "id": "way.rhodes-miletus.knidos",
+      "name": "The headland harbor",
+      "kind": "calm",
+      "afterDays": 1,
+      "geo": {
+        "lon": 27.37,
+        "lat": 36.68
+      },
+      "description": "A small harbor under a temple point, where the crews take water and argue about the wind."
+    }
+  ],
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": [
+      "Late Bronze Age Aegean sea routes, general",
+      "Bryce, The Kingdom of the Hittites (2005)"
+    ],
+    "notes": "Coastal shipping between Rhodes and the Anatolian coast is strongly supported in general terms; the packet, its fare and the pilot are game abstraction."
+  }
+}

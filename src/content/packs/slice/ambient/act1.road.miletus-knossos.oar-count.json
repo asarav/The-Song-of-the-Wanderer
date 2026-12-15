@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.miletus-knossos.oar-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.aegean.palace"],
+  "scope": {
+    "routes": ["route.miletus-knossos"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "oar-count"],
+  "text": "The master counts the oar strokes aloud and the rowers keep to it.",
+  "beatArt": ["art.travel.squall"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.miletus-knossos; road detail is authored, the road is documented in general terms."
+  }
+}

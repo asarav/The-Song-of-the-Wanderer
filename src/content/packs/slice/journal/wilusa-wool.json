@@ -1,0 +1,13 @@
+{
+  "id": "journal.wilusa.wool",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The wool count",
+  "text": "Asha weighs her wool on the town's beam and pays on that count. The shrine keeps a count of its own, and the two are never the same. She is allowed to weigh again; she is not allowed to say the steward's brass is wrong.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "A town beam and a temple count are plausible; Asha and her argument are invented."
+  },
+  "beatArt": ["art.hattusa.hero"]
+}

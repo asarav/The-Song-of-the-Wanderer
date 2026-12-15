@@ -1,0 +1,21 @@
+{
+  "id": "codex.aleppo",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Aleppo",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "aleppo.hittite-officer-watches-treaty"
+  },
+  "text": "Aleppo, which its own people call Halab, holds the inland road where the way up from the coast meets the way east to the Euphrates. The city sits on its tell with the wall around the lower town, and the storm god's temple stands on a terrace above the market.\n\nHalab is a kingdom with its own king, bound to the Hittite king by treaty: soldiers, tribute, and a gate that counts what passes. A Hittite officer sits in the citadel and reads the treaty's terms aloud when they are broken. He has no court of his own, and he writes down what he sees.\n\nThe city's business is wool. The upland flocks come in twice a year, the town's looms turn the fleece into cloth, and the bales go west to the coast and east to the river. The temple takes a share of the fleece that crosses its terrace, and the market argues about that share every market morning.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Kuhrt, The Ancient Near East (1995)",
+      "Yamada, \"The Hittite Administration of Syria\" (Orient 55, 2020)"
+    ],
+    "notes": "Halab's vassal kingdom, the storm god's temple and the wool road are documented in general terms; the voices and daily detail are authored."
+  },
+  "beatArt": ["art.emar.hero", "art.emar.gate", "art.byblos.quarter"]
+}

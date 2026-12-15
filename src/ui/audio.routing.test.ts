@@ -36,7 +36,7 @@ const PIECE_BY_KIND: { kind: string; match: RegExp; piece: string }[] = [
     kind: 'the register',
     // A weighing yard is the court's count kept under a shed, so it is the register and
     // not the forge: Tarsus is the first place whose work is counting rather than making.
-    match: /\.(archive|palace|palace-gate|citadel|elders-court|caravan-yard|weighing-yard)$/,
+    match: /\.(archive|palace|palace-gate|citadel|elders-court|court|caravan-yard|weighing-yard)$/,
     piece: 'audio.music.register',
   },
   {

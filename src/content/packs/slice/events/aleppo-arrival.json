@@ -1,0 +1,36 @@
+{
+  "id": "evt.aleppo.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The caravan gate",
+  "description": "A Hittite officer counts your load at the gate and asks which caravan you came up with. A sealed tablet waits at his belt for the king to sit.",
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "aleppo.seen.arrival"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "arrival",
+  "tags": ["act1", "aleppo", "arrival"],
+  "place": "act.aleppo.gate",
+  "scene": "dlg.aleppo.kuwalanaziti.gate",
+  "effects": [
+    {
+      "flag": "aleppo.seen.arrival"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The gate tax and a Hittite officer in a vassal city are documented in general terms; the scene and the people are authored."
+  }
+}

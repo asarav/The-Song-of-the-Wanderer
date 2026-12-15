@@ -5,16 +5,28 @@
   "kind": "storylet",
   "title": "The river weigher",
   "description": "A boat is loaded against a count written on a pot shard, and the weigher makes the boatman wait while he checks the last sack for water.",
-  "scope": { "destinations": ["dest.tarsus"] },
+  "scope": {
+    "destinations": ["dest.tarsus"]
+  },
   "conditions": {
-    "all": [{ "not": { "flag": "tarsus.seen.harbour" } }]
+    "all": [
+      {
+        "not": {
+          "flag": "tarsus.seen.harbor"
+        }
+      }
+    ]
   },
   "priority": 15,
   "major": false,
   "pool": "harbor",
   "tags": ["act1", "tarsus", "harbor"],
   "cooldownDays": 4,
-  "effects": [{ "flag": "tarsus.seen.harbour" }],
+  "effects": [
+    {
+      "flag": "tarsus.seen.harbor"
+    }
+  ],
   "provenance": {
     "confidence": "documented",
     "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],

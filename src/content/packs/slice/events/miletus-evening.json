@@ -1,0 +1,35 @@
+{
+  "id": "evt.miletus.evening",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The bar across the harbor",
+  "description": "The harbor bar comes down at dark, and the last master to come in argues about it from the quay with the clerk who has already written his ship down.",
+  "scope": {
+    "destinations": ["dest.miletus"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "miletus.seen.evening"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "evening",
+  "tags": ["evening"],
+  "cooldownDays": 3,
+  "effects": [
+    {
+      "flag": "miletus.seen.evening"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The harbour bar and this evening are invented; a guarded harbour is plausible for the period and is tagged as such."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "route.wilusa-miletus",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The coast south",
+  "kind": "sea",
+  "from": "dest.wilusa",
+  "to": "dest.miletus",
+  "risk": "moderate",
+  "distance": 22,
+  "segments": [
+    {
+      "id": "leg.wilusa-coast-south",
+      "name": "The Anatolian coast",
+      "kind": "coast",
+      "days": 2,
+      "notes": "South with the land on your left, past bays with no town in them and one shrine on a headland."
+    },
+    {
+      "id": "leg.miletus-approach",
+      "name": "The gulf mouth",
+      "kind": "approach",
+      "days": 1,
+      "notes": "The gulf opens behind an island, and the town shows as a low line with a wall behind it."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.coastal",
+      "name": "Coastal",
+      "days": 3,
+      "pace": 7.3,
+      "baseCost": 6,
+      "capacity": 20,
+      "exertion": 2,
+      "hazardModifier": 1,
+      "description": "Anchor at night and follow the land. The master knows the bays and the wind that comes up at noon.",
+      "supplies": { "food": 1, "water": 2 }
+    },
+    {
+      "id": "mode.open",
+      "name": "Open water",
+      "days": 2,
+      "pace": 11,
+      "baseCost": 9,
+      "capacity": 20,
+      "exertion": 3,
+      "hazardModifier": 4,
+      "description": "Straight down the coast on the open sea. Faster, if the wind holds, with no shelter for a day.",
+      "supplies": { "food": 1, "water": 2 }
+    }
+  ],
+  "services": [
+    {
+      "id": "service.wilusa.wool-coaster",
+      "name": "The wool coaster",
+      "mode": "mode.coastal",
+      "owner": { "kind": "faction", "id": "faction.carchemish.court" },
+      "capacity": 20,
+      "fare": 6,
+      "every": 2,
+      "offset": 0,
+      "description": "A coaster loads wool at the mole every other morning and works south with the land in sight, taking a passenger for the fare and a share of the rowing."
+    }
+  ],
+  "encounters": [
+    { "event": "evt.road.weather.squall", "weight": 2 },
+    { "event": "evt.road.weather.fog-bank", "weight": 1 },
+    { "event": "evt.road.weather.headwind", "weight": 1 },
+    { "event": "evt.road.quiet.night-watch", "weight": 1 },
+    { "event": "evt.road.quiet.anchorage", "weight": 1 },
+    { "event": "evt.road.quiet.calm-day", "weight": 2 },
+    { "event": "evt.road.wreckage.broken-hull", "weight": 1 },
+    { "event": "evt.road.wreckage.floating-cargo", "weight": 1 },
+    { "event": "evt.road.patrol.coast-hail", "weight": 2, "kind": "authority" },
+    { "event": "evt.road.patrol.approach-search", "weight": 1, "kind": "authority" },
+    { "event": "evt.road.departure.sea-short", "weight": 1 },
+    { "event": "evt.road.wreckage.dying-courier", "weight": 0.06 }
+  ],
+  "encountersPerJourney": { "min": 1, "max": 2 },
+  "waypoints": [
+    {
+      "id": "way.wilusa-miletus.headland",
+      "name": "The headland shrine",
+      "kind": "shrine",
+      "afterDays": 1,
+      "geo": { "lon": 26.6, "lat": 38.9 },
+      "description": "A shrine on a headland with a stone table and a fire kept by whoever is passing, where boats wait out the noon wind."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Coastal shipping between the northwest and the central Anatolian coast is plausible in general terms; the coaster, its fare and the days are game abstraction."
+  }
+}

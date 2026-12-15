@@ -1,0 +1,116 @@
+{
+  "id": "dlg.miletus.spring.stop",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.miletus.iphianassa",
+  "start": "wall",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "A dispute over kiln smoke and a spring is invented; the town, its officers and its mixed administration are documented in general terms."
+  },
+  "nodes": {
+    "wall": {
+      "text": "The kilns stand against the shrine wall like two fat beehives, and the men who built them are standing beside them with their arms folded. Iphianassa has the bad grace to look pleased that you came.\n\n\"Two fires and one spring,\" says the older potter. \"We have built here since my father's time. The water runs under the wall and out again. Nothing is fouled.\"\n\n\"The water goes into the cups first,\" Iphianassa says. \"Then out again.\"",
+      "choices": [
+        {
+          "id": "speak-for-the-kilns",
+          "intent": "help",
+          "text": "Say the kilns stay, and the shrine gets a share of every firing.",
+          "next": "shared",
+          "effects": [
+            {
+              "flag": "miletus.spring-shared"
+            }
+          ]
+        },
+        {
+          "id": "let-the-court-decide",
+          "intent": "deflect",
+          "text": "Say it is for the officer and the elders to decide.",
+          "next": "court"
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing", "art.knossos.market"]
+    },
+    "shared": {
+      "text": "The old potter looks at the wall, then at Iphianassa, and does the sum in his head with the speed of a man who has paid for clay all his life. \"A share of every firing,\" he says. \"And the wall gets its pointing made good before the rains.\"\n\n\"And the cups are washed upstream of the kilns,\" Iphianassa says, not letting it go.\n\nThey agree to both, in front of each other, and the oldest of them spits on his palm and holds it out, which is the closest this quarter comes to a tablet.",
+      "choices": [
+        {
+          "id": "shake-on-it",
+          "intent": "help",
+          "text": "Shake on it and go.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing", "art.knossos.market"]
+    },
+    "court": {
+      "text": "\"Then it goes to the gatehouse,\" the potter says, and he says it with the ease of a man who expects to win there. \"The officer wants brick and tile for his roof. He will hear us first.\"\n\nIphianassa says nothing at all. She takes the empty cups off the bench one at a time and carries them inside, and the court is quieter with every one.",
+      "choices": [
+        {
+          "id": "leave-the-court",
+          "intent": "deflect",
+          "text": "Leave them to the officers.",
+          "next": "sealed",
+          "effects": [
+            {
+              "flag": "miletus.kiln-closed"
+            }
+          ]
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+    },
+    "sealed": {
+      "text": "The officer's word comes three days later, written in Hittite on a tablet with a Greek line under it so the town can read it too. The kilns may stay, and the shrine court is shut for washing, and neither side is given the whole of what it asked for.\n\nIphianassa keeps counting in the street outside her own wall. The potters keep firing, and pay nothing to the spring, and both of them call this a victory.",
+      "choices": [
+        {
+          "id": "read-the-line",
+          "intent": "help",
+          "text": "Read the Greek line and go.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+    }
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.miletus.spring",
+      "beat": "stop"
+    },
+    "kind": "deferrable",
+    "routes": [
+      {
+        "node": "wall",
+        "choice": "speak-for-the-kilns",
+        "family": "speech",
+        "reads": "what both sides will lose if the officer decides",
+        "cost": "the shrine gives up the right to rule alone on its own wall",
+        "consequence": "the kilns stay and the shrine takes a share of every firing"
+      },
+      {
+        "node": "wall",
+        "choice": "let-the-court-decide",
+        "family": "speech",
+        "reads": "the officer's need for brick and tile",
+        "cost": "the spring court, shut for washing",
+        "consequence": "the decision goes to the gatehouse and pleases nobody"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "knowledge",
+        "path": "Ask Iphianassa what the count is for before you speak for anybody."
+      }
+    ],
+    "exit": {
+      "node": "sealed",
+      "choice": "read-the-line",
+      "returnTo": "the shrine court at Miletus",
+      "trace": "journal.miletus.shrine"
+    }
+  },
+  "entries": []
+}

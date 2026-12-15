@@ -7,7 +7,7 @@
   "culture": "culture.aegean.palace",
   "languages": ["lang.mycenean-greek"],
   "home": "dest.mycena",
-  "tier": "local",
+  "tier": "recurring",
   "roles": ["household head", "Alkimos's mother"],
   "dialogue": "dlg.act1.door",
   "fears": ["the yard counting her house and finding no son in it"],
@@ -49,5 +49,20 @@
       "stake": "The household's place in the palace count",
       "scene": "dlg.act1.naming"
     }
-  ]
+  ],
+  "voice": {
+    "register": "Plain and slow, with the yard in it and her son not in it.",
+    "address": ["you"],
+    "tics": [
+      "naming the household before she names a person",
+      "turning a question into a prayer for the son who is not there"
+    ],
+    "avoid": ["tears", "guessing", "orders"],
+    "sampleLines": [
+      "You are at my door and my son is not, so you will sit and eat first.",
+      "The yard counts houses, not sons. I have told it so.",
+      "If you carry his name in, you carry it for me. I cannot carry it any more."
+    ],
+    "maxSentenceWords": 30
+  }
 }

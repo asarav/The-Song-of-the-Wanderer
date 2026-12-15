@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.miletus.night.bay-water",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.aegean.palace"],
+  "scope": {
+    "destinations": ["dest.miletus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "night", "bay-water"],
+  "text": "The bay goes flat after dark and the ships sit on it without moving.",
+  "beatArt": ["art.ugarit.night"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Miletus; daily detail is authored, the setting is documented in general terms."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.miletus.day.kiln-smoke",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.aegean.palace"],
+  "scope": {
+    "destinations": ["dest.miletus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "day", "kiln-smoke"],
+  "text": "Smoke stands over the kilns behind the wall, three fires, and the wind carries it out to the ships.",
+  "beatArt": ["art.knossos.workshop"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Miletus; daily detail is authored, the setting is documented in general terms."
+  }
+}

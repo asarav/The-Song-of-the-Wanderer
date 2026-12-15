@@ -5,7 +5,9 @@
   "title": "The hymn of the messenger",
   "category": "work",
   "text": "A hymn with a name in it, sung at the feast. The temple keeps the long version and the palace has sent a shorter one for the same occasion; the cut is four lines and the name is in them.\n\nWhat the harbor sings is neither version, and it still works. A song about a road survives being got wrong, which is either the point of it or the trouble with it.",
-  "unlockedBy": { "workKnown": "work.levant.hymn-ninshubur" },
+  "unlockedBy": {
+    "workKnown": "work.levant.hymn-ninshubur"
+  },
   "beatArt": ["art.ugarit.temple", "art.ugarit.belet"],
   "provenance": {
     "confidence": "fictional",

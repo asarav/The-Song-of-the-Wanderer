@@ -4,8 +4,12 @@
   "contentVersion": 1,
   "context": "night",
   "cultures": ["culture.levant.coastal"],
-  "scope": { "destinations": ["dest.ugarit"] },
-  "conditions": { "all": [] },
+  "scope": {
+    "destinations": ["dest.ugarit"]
+  },
+  "conditions": {
+    "all": []
+  },
   "weight": 1,
   "tags": ["temple", "gods"],
   "text": "One lamp stays lit above the temple roof. The gate is shut, the market is empty, and the light is low and steady over a thing that must not go out.",

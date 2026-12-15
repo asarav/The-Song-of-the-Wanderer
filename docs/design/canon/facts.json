@@ -7,6 +7,16 @@
       ]
     },
     {
+      "id": "aleppo.hittite-officer-watches-treaty",
+      "taughtBy": []
+    },
+    {
+      "id": "aleppo.wool-counted-by-bale",
+      "taughtBy": [
+        "dlg.aleppo.abdi-milku.market:weight"
+      ]
+    },
+    {
       "id": "amnit.buys-copper-on-the-island",
       "taughtBy": [
         "dlg.cyprus.amnit:again",
@@ -27,6 +37,13 @@
       "id": "carchemish.ford-toll",
       "taughtBy": [
         "dlg.carchemish.register.stop:naming"
+      ]
+    },
+    {
+      "id": "carchemish.tin-comes-from-the-east",
+      "taughtBy": [
+        "dlg.carchemish.tin-broker.market:price",
+        "dlg.carchemish.tin-broker.market:stall"
       ]
     },
     {
@@ -196,6 +213,22 @@
       ]
     },
     {
+      "id": "miletus.hittite-claim",
+      "taughtBy": [
+        "dlg.miletus.iasos.landing:officer",
+        "dlg.miletus.iasos.landing:owes",
+        "dlg.miletus.iasos.landing:spring",
+        "dlg.miletus.iasos.landing:tin"
+      ]
+    },
+    {
+      "id": "miletus.spring-keeps-the-town",
+      "taughtBy": [
+        "dlg.miletus.iphianassa.shrine:readers",
+        "dlg.miletus.iphianassa.shrine:wants"
+      ]
+    },
+    {
       "id": "mycena.the-gate-needs-a-house-name",
       "taughtBy": [
         "dlg.mycena.klymenos:account"
@@ -277,6 +310,19 @@
       "id": "ugarit.warehouse.stores-cargo",
       "taughtBy": [
         "dlg.ugarit.night-watch:watch"
+      ]
+    },
+    {
+      "id": "wilusa.alaksandu-oath",
+      "taughtBy": [
+        "dlg.wilusa.oath.stop:read",
+        "dlg.wilusa.tarkas.gate:agree"
+      ]
+    },
+    {
+      "id": "wilusa.wool-count",
+      "taughtBy": [
+        "dlg.wilusa.asha.market:beam"
       ]
     }
   ]

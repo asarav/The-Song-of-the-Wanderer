@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.ugarit-aleppo.dust-line",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.levant.canaanite"],
+  "scope": {
+    "routes": ["route.ugarit-aleppo"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "dust-line"],
+  "text": "A line of dust stands on the road ahead and becomes carts by evening.",
+  "beatArt": ["art.travel.seasick"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.ugarit-aleppo; road detail is authored, the road is documented in general terms."
+  }
+}

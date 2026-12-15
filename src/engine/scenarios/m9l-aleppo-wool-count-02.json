@@ -1,0 +1,75 @@
+{
+  "id": "scenario.m9l-aleppo-wool-count.02",
+  "seed": "m9l-aleppo-wool-count-02",
+  "start": {
+    "date": "1230-04-23",
+    "location": "dest.aleppo",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.hittite": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "visitPlace",
+      "place": "act.aleppo.market"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-to-hear-both-counts",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "short"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-where-the-rows-were-counted",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "both-counts"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-stair",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "rows"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-the-steward-to-check",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "stair"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-it-for-her",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "storehouse"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "follow-her",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "settled-loud"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "stair-word"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

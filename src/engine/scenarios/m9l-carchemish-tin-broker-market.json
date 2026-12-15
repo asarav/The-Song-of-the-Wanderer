@@ -1,0 +1,53 @@
+{
+  "id": "scenario.m9l.carchemish.tin.broker.market",
+  "seed": "m9l-carchemish-tin-broker-market",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.carchemish",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.carchemish.tuttu"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-where-the-tin-comes-from",
+      "dialogue": "dlg.carchemish.tin-broker.market",
+      "node": "stall"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-how-many-hands",
+      "dialogue": "dlg.carchemish.tin-broker.market",
+      "node": "east"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-why-it-is-dear",
+      "dialogue": "dlg.carchemish.tin-broker.market",
+      "node": "hands"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-stall",
+      "dialogue": "dlg.carchemish.tin-broker.market",
+      "node": "price"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

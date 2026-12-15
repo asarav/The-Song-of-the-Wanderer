@@ -3,54 +3,61 @@
   "contentVersion": 1,
   "requires": [],
   "entities": {
-    "climates": ["climate.levant-coast", "climate.cyprus"],
-    "eras": ["era.late-bronze-age"],
-    "calendars": ["cal.levant"],
-    "seasons": [
-      "season.winter",
-      "season.spring",
-      "season.early-summer",
-      "season.late-summer",
-      "season.autumn"
-    ],
-    "observances": [
-      "obs.levant.first-fruits",
-      "obs.cyprus.copper-pouring",
-      "obs.levant.harbor-market-day"
+    "afflictions": [
+      "aff.curse",
+      "aff.fever",
+      "aff.hunger",
+      "aff.poison",
+      "aff.thirst",
+      "aff.wound"
     ],
     "astronomy": ["astro.levant.reported-eclipse"],
-    "cultures": ["culture.levant.coastal", "culture.cyprus.harbour"],
-    "religions": ["religion.levant.coastal", "religion.cyprus.harbour"],
-    "cults": ["cult.ugarit.temple", "cult.cyprus.shrine"],
-    "works": [
-      "work.levant.hymn-ninshubur",
-      "work.levant.gate-inscription",
-      "work.levant.lament-for-the-inland",
-      "work.cyprus.harbour-work-song"
+    "calendars": ["cal.levant"],
+    "climates": ["climate.cyprus", "climate.levant-coast"],
+    "cults": ["cult.cyprus.shrine", "cult.ugarit.temple"],
+    "cultures": ["culture.cyprus.harbour", "culture.levant.coastal"],
+    "currencies": ["currency.copper-cyprus", "currency.silver-levant"],
+    "eras": ["era.late-bronze-age"],
+    "goods": [
+      "good.bronze",
+      "good.cedar",
+      "good.copper",
+      "good.grain",
+      "good.incense",
+      "good.olive-oil",
+      "good.palace-seal",
+      "good.pottery",
+      "good.silver",
+      "good.textile",
+      "good.tin",
+      "good.wine"
     ],
     "languages": [
       "lang.akkadian",
-      "lang.ugaritic",
-      "lang.cypriot",
       "lang.canaanite",
+      "lang.cypriot",
       "lang.hittite",
-      "lang.mycenean-greek"
+      "lang.mycenean-greek",
+      "lang.ugaritic"
     ],
-    "currencies": ["currency.silver-levant", "currency.copper-cyprus"],
-    "goods": [
-      "good.bronze",
-      "good.grain",
-      "good.olive-oil",
-      "good.wine",
-      "good.copper",
-      "good.tin",
-      "good.cedar",
-      "good.pottery",
-      "good.textile",
-      "good.silver",
-      "good.incense",
-      "good.palace-seal"
+    "observances": [
+      "obs.cyprus.copper-pouring",
+      "obs.levant.first-fruits",
+      "obs.levant.harbor-market-day"
     ],
-    "afflictions": ["aff.thirst", "aff.hunger", "aff.wound", "aff.fever", "aff.poison", "aff.curse"]
+    "religions": ["religion.cyprus.harbour", "religion.levant.coastal"],
+    "seasons": [
+      "season.autumn",
+      "season.early-summer",
+      "season.late-summer",
+      "season.spring",
+      "season.winter"
+    ],
+    "works": [
+      "work.cyprus.harbour-work-song",
+      "work.levant.gate-inscription",
+      "work.levant.hymn-ninshubur",
+      "work.levant.lament-for-the-inland"
+    ]
   }
 }

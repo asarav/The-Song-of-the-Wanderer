@@ -1,0 +1,63 @@
+{
+  "id": "char.aleppo.kuwalanaziti",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Kuwalanaziti",
+  "culture": "culture.anatolia.hittite",
+  "languages": ["lang.hittite", "lang.akkadian", "lang.canaanite"],
+  "home": "dest.aleppo",
+  "tier": "local",
+  "roles": ["Hittite officer", "reader of the treaty"],
+  "dialogue": "dlg.aleppo.kuwalanaziti.gate",
+  "wants": [
+    {
+      "id": "the-terms-kept",
+      "text": "The treaty's terms kept in the market where he can see them",
+      "stake": "Whether Hattusa hears of a broken clause or of a kept one",
+      "scene": "dlg.aleppo.kuwalanaziti.citadel"
+    },
+    {
+      "id": "the-seal-read",
+      "text": "The king's sealed tablet answered before the next caravan leaves",
+      "stake": "Whether an order goes astray between two gates",
+      "scene": "dlg.aleppo.kuwalanaziti.citadel"
+    }
+  ],
+  "fears": [
+    "a sealed order that goes astray before it is read",
+    "a clause broken in the market while he is in the citadel"
+  ],
+  "contradiction": "He keeps the peace of a treaty and knows nothing of the wool it governs.",
+  "voice": {
+    "register": "Even and formal, in short sentences, with the treaty's own words left standing.",
+    "address": ["you"],
+    "tics": [
+      "resting a hand on the tablet case at his belt",
+      "naming the king's son and the king in the same breath"
+    ],
+    "avoid": ["haste", "flattery"],
+    "sampleLines": [
+      "The clause says, \"A cart is counted once.\" The gate counts it twice and calls the second a tax.",
+      "I write what I see. What is done with the writing is the king's.",
+      "A treaty read aloud in a market is a treaty the market can hold against you."
+    ],
+    "maxSentenceWords": 22
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Yamada, \"The Hittite Administration of Syria\" (Orient 55, 2020)"
+    ],
+    "notes": "Hittite officers in a vassal court are documented in general terms; this officer, his post and his words are authored."
+  },
+  "presence": ["dest.aleppo"],
+  "appearances": ["dlg.aleppo.kuwalanaziti.gate", "dlg.aleppo.kuwalanaziti.citadel"],
+  "knowledge": [
+    {
+      "fact": "aleppo.hittite-officer-watches-treaty"
+    }
+  ],
+  "appearance": "A lean Hittite officer in his forties with a close-cropped dark beard, a long gray-felted woollen robe with a woven border at the hem, a broad leather belt carrying a small sealed tablet case, a bronze pin at the shoulder and a plain conical felt cap, standing in a stone doorway with a writing tablet under one arm.",
+  "art": "art.hattusa.tudhaliya"
+}

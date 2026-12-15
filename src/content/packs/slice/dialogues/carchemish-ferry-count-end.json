@@ -1,0 +1,56 @@
+{
+  "id": "dlg.carchemish.ferry-count.end",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.carchemish.tiwata",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing toll and the court's sealed day page are documented practice in general terms; the carter, the guard and this count are invented."
+  },
+  "start": "held",
+  "entries": [
+    {
+      "when": {
+        "any": [
+          {
+            "flag": "carchemish.ferry.manifest-read"
+          },
+          {
+            "flag": "carchemish.ferry.spoke"
+          },
+          {
+            "flag": "carchemish.ferry.paid"
+          }
+        ]
+      },
+      "node": "settled"
+    }
+  ],
+  "nodes": {
+    "settled": {
+      "text": "The cart is up the bank and the page is folded into the guard's satchel. Tiwata coils the rope while she talks.\n\n\"The count came right,\" she says. \"It does not always. A landing where the count is right is a landing where the carters come back.\" She sets the pole against the raft and looks at the water again.",
+      "choices": [
+        {
+          "id": "go-up-from-the-water",
+          "intent": "help",
+          "text": "Go up from the water.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    },
+    "held": {
+      "text": "The guard presses the page and the cart comes off the raft a bale short. The carter says nothing to anyone. Tiwata writes the shortfall on her sheet and keeps the sheet.\n\n\"He will not cross with me again this season,\" she says. \"A count is a small thing until it is yours.\"",
+      "choices": [
+        {
+          "id": "go-up-from-the-water",
+          "intent": "help",
+          "text": "Go up from the water.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "char.miletus.iphianassa",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Iphianassa",
+  "culture": "culture.aegean.palace",
+  "languages": ["lang.mycenean-greek", "lang.akkadian"],
+  "home": "dest.miletus",
+  "tier": "local",
+  "roles": ["keeper of the spring", "counter of cups"],
+  "dialogue": "dlg.miletus.iphianassa.shrine",
+  "wants": [
+    {
+      "id": "the-spring-clean",
+      "text": "The spring kept clean and the smoke of the kilns away from it",
+      "stake": "Whether the town keeps the water it drinks",
+      "scene": "dlg.miletus.iphianassa.shrine"
+    },
+    {
+      "id": "the-count-honest",
+      "text": "The cups counted honestly, so no family is shamed by a short offering",
+      "stake": "Who is owed a word at the shrine, and who is not",
+      "scene": "dlg.miletus.iphianassa.shrine"
+    }
+  ],
+  "fears": [
+    "the officer above the gate shutting the spring court as unclean",
+    "a potter's fire taking the roof of the shrine in a dry summer"
+  ],
+  "contradiction": "She keeps the count of every offering and gives the water away to anyone who asks for it.",
+  "voice": {
+    "register": "Plain and dry, with the patience of someone who has settled an argument before breakfast.",
+    "address": ["you"],
+    "tics": [
+      "wiping her hands on the same cloth",
+      "looking at the water when a question costs her something"
+    ],
+    "avoid": ["secrecy", "haste"],
+    "sampleLines": [
+      "The spring is not mine. I am the one who is here when it is asked for.",
+      "A cup poured is a cup counted. A cup carried off is a quarrel.",
+      "Smoke goes where the wind takes it. The wind does not read the town's rules."
+    ],
+    "maxSentenceWords": 24
+  },
+  "knowledge": [
+    {
+      "fact": "miletus.spring-keeps-the-town"
+    },
+    {
+      "fact": "miletus.hittite-claim"
+    }
+  ],
+  "presence": ["dest.miletus"],
+  "appearances": [
+    "dlg.miletus.iphianassa.shrine",
+    "dlg.miletus.spring.stop",
+    "dlg.miletus.spring.end"
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Miletus as Millawanda is documented in general terms; the spring, the shrine count and this woman are invented for play."
+  },
+  "art": "art.knossos.kore",
+  "appearance": "A priestess past fifty with gray hair coiled high on her head under a woven head-band, a long linen dress of the shrine cut to the ankle and a heavy wool shawl tied over one shoulder with a bone pin, a bronze pouring cup in one hand and a row of small clay counters laid out in front of her on the shrine step."
+}

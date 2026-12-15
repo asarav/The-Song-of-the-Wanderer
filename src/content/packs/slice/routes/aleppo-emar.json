@@ -1,0 +1,126 @@
+{
+  "id": "route.aleppo-emar",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The wool road east",
+  "kind": "road",
+  "from": "dest.aleppo",
+  "to": "dest.emar",
+  "risk": "low",
+  "distance": 22,
+  "segments": [
+    {
+      "id": "leg.aleppo-plain-east",
+      "name": "The plain east",
+      "kind": "road",
+      "days": 2,
+      "notes": "Down off the tell into barley stubble and olive yards, with the hills falling away behind."
+    },
+    {
+      "id": "leg.emar-river-approach",
+      "name": "The river approach",
+      "kind": "road",
+      "days": 2,
+      "notes": "Dust road, wells at even spaces, and the river valley opening ahead of Emar."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 4,
+      "pace": 5.5,
+      "baseCost": 5,
+      "capacity": 20,
+      "exertion": 2,
+      "hazardModifier": 0,
+      "description": "Take the wool caravan down to the river. The carters stop at every well and argue about it.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 7,
+      "pace": 3.2,
+      "baseCost": 2,
+      "capacity": 12,
+      "exertion": 3,
+      "hazardModifier": 0,
+      "description": "Walk the plain. The wells are regular and the villages will sell bread.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 3,
+      "pace": 7.2,
+      "baseCost": 9,
+      "capacity": 8,
+      "exertion": 2,
+      "hazardModifier": 2,
+      "description": "Ride the flat road east, fast and hot, with the river to reach by nightfall on the second day.",
+      "supplies": {
+        "food": 1,
+        "water": 3
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.people.mule-train",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-short",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-long",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "waypoints": [
+    {
+      "id": "way.aleppo-emar.caravan-well",
+      "name": "The caravan well",
+      "kind": "calm",
+      "afterDays": 1,
+      "geo": {
+        "lon": 37.45,
+        "lat": 36.05
+      },
+      "description": "A wide well with a stone trough and a fig tree, where two caravans can pass each other and the carters will talk."
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The inland road between Halab and the Euphrates is documented in general terms; the days, fares and waypoints are authored."
+  }
+}

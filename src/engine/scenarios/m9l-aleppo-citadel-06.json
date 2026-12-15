@@ -1,0 +1,57 @@
+{
+  "id": "scenario.m9l-aleppo-citadel.06",
+  "seed": "m9l-aleppo-citadel-06",
+  "start": {
+    "date": "1230-04-23",
+    "location": "dest.aleppo",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.hittite": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "visitPlace",
+      "place": "act.aleppo.citadel"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-sealed-order",
+      "dialogue": "dlg.aleppo.kuwalanaziti.citadel",
+      "node": "hall"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-to-hear-the-clause",
+      "dialogue": "dlg.aleppo.kuwalanaziti.citadel",
+      "node": "order"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-he-will-do",
+      "dialogue": "dlg.aleppo.kuwalanaziti.citadel",
+      "node": "clause"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him",
+      "dialogue": "dlg.aleppo.kuwalanaziti.citadel",
+      "node": "do"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

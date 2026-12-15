@@ -104,7 +104,11 @@ export default defineConfig({
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'tools/**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      include: ['src/engine/**'],
+      // Only executable source counts. `src/engine/scenarios/*.json` and the pack data under
+      // `src/engine` are authored content that a test never executes, so V8 reports every one
+      // of their lines as missed; counting them made each new scenario lower the total floor
+      // without a line of code losing its test. The per-module floors are unchanged.
+      include: ['src/engine/**/*.ts'],
       // `json-summary` is what `pnpm coverage:floors` reads; without it a plain coverage run
       // would clean the file the floors generator needs.
       reporter: ['text', 'json-summary', 'html'],

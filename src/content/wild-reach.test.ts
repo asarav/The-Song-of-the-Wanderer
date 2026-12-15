@@ -66,7 +66,12 @@ describe('authored wild places in a run', () => {
     expect(foraged.state.player.food).toBeGreaterThan(beforeFood)
     expect(foraged.state.narrative.conflict).toBeNull()
 
-    const sold = reduce(foraged.state, { type: 'wildAction', action: 'hunt' }, index)
+    // A place gives one day's gather: the forest's hunt belongs to the next day.
+    const tomorrow = {
+      ...foraged.state,
+      calendar: { ...foraged.state.calendar, day: foraged.state.calendar.day + 1 },
+    }
+    const sold = reduce(tomorrow, { type: 'wildAction', action: 'hunt' }, index)
 
     expect(sold.rejected).toBeUndefined()
     expect(sold.state.player.money).toBeGreaterThan(foraged.state.player.money)
@@ -75,6 +80,22 @@ describe('authored wild places in a run', () => {
     const againForaged = reduce(again, { type: 'wildAction', action: 'forage' }, index)
 
     expect(JSON.stringify(againForaged.state)).toBe(JSON.stringify(foraged.state))
+  })
+
+  it('gives one gather a day, and says so on the second press', () => {
+    const opened = open('wild.forest', 'wild-reach-day')
+    const first = reduce(opened, { type: 'wildAction', action: 'forage' }, index)
+    expect(first.rejected).toBeUndefined()
+
+    const again = reduce(first.state, { type: 'wildAction', action: 'forage' }, index)
+    expect(again.rejected?.reason).toBe(
+      'You have taken what this place gives today. Come back when the light changes.',
+    )
+    expect(again.state.player.food).toBe(first.state.player.food)
+
+    first.state.calendar.day += 1
+    const tomorrow = reduce(first.state, { type: 'wildAction', action: 'forage' }, index)
+    expect(tomorrow.rejected).toBeUndefined()
   })
 
   it('gives a cave its knowledge once, and steps back out', () => {

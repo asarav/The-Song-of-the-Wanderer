@@ -88,6 +88,17 @@ export function commitCrime(ctx: CrimeContext, id: string): CrimeResult {
   if (!inDestination && !inWild) return refuse('This is not the place for it.')
 
   const day = state.calendar.day
+  /*
+   * One attempt a day. A theft that paid on every press was the crime pillar's hole: the
+   * stall was a slot machine. The first press is the act; the second is the same act again
+   * with the square already watching (M9r-T03). The day is kept in the flag record, so the
+   * rule costs no save field and replays exactly.
+   */
+  if (state.player.flags[`crime.day:${entry.id}`] === day) {
+    return refuse(entry.repeat ?? 'Not twice in one day, with the square watching.')
+  }
+  state.player.flags[`crime.day:${entry.id}`] = day
+
   const witnessed = holds(ctx, entry.witnessed as Condition)
   state.player.honor = honorAfterDeed(state.player.honor, CRIME_DEEDS[entry.kind])
 

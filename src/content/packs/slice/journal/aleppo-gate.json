@@ -1,0 +1,16 @@
+{
+  "id": "journal.aleppo.gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The count at Aleppo",
+  "text": "The officer at the caravan gate keeps the treaty's count and calls the gate's second count a tax. He said, \"A cart is counted once by the treaty and twice by the gate, and the second count is called a tax.\" The king of Halab reads the count, and the king in Hattusa reads it a season later.",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Yamada, \"The Hittite Administration of Syria\" (Orient 55, 2020)"
+    ],
+    "notes": "The treaty's count and the officer's post are documented in general terms; the words are authored."
+  },
+  "beatArt": ["art.emar.hero"]
+}

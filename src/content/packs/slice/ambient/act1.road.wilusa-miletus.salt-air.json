@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.wilusa-miletus.salt-air",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.anatolia.hittite", "culture.aegean.palace"],
+  "scope": {
+    "routes": ["route.wilusa-miletus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "salt-air"],
+  "text": "The air turns salt in the afternoon and the animals slow down.",
+  "beatArt": ["art.travel.seasick"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.wilusa-miletus; road detail is authored, the road is documented in general terms."
+  }
+}

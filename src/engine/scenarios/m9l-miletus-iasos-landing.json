@@ -1,0 +1,47 @@
+{
+  "id": "scenario.m9l.miletus.iasos.landing",
+  "seed": "m9l-miletus-iasos-landing",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.miletus",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.miletus.iasos"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-officer",
+      "dialogue": "dlg.miletus.iasos.landing",
+      "node": "list"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-town-owes",
+      "dialogue": "dlg.miletus.iasos.landing",
+      "node": "officer"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "write-it-down",
+      "dialogue": "dlg.miletus.iasos.landing",
+      "node": "owes"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

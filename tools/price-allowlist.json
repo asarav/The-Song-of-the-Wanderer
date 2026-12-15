@@ -1,5 +1,9 @@
 [
   {
+    "place": "dlg.carchemish.ferry-count.stop:paid",
+    "reason": "The three shekels are paid on the pay-the-short answer, whose effects move the money; the paid node only reports what the guard did with it."
+  },
+  {
     "place": "dlg.cyprus.amnit:sibtu-ashore-paid",
     "reason": "The escort contract pays its authored twenty shekels through completeContract."
   },
@@ -14,6 +18,10 @@
   {
     "place": "dlg.kadesh.ahat-milku:escort-tiwata",
     "reason": "The twenty shekels are the escort wage, signed on the accept answer and paid by the contract engine at Carchemish, not moved by this offer node."
+  },
+  {
+    "place": "dlg.tarsus.tuwatta.yard:sample",
+    "reason": "Tuwatta quotes the delivery rate of contract.tarsus.tin-sample; completeContract pays it, not this node."
   },
   {
     "place": "dlg.ugarit.amnit.meeting:escort-sibtu",
@@ -60,7 +68,7 @@
     "reason": "Tiro quotes both fares and both crossings; the player pays when booking the passage, not in this scene."
   },
   {
-    "place": "dlg.tarsus.tuwatta.yard:sample",
-    "reason": "Tuwatta quotes the delivery rate of contract.tarsus.tin-sample; completeContract pays it, not this node."
+    "place": "dlg.aleppo.abdi-milku.market:worth",
+    "reason": "The six shekels are the temple's earlier share, named as the sum already taken; the count scene moves no new money, so no price effect belongs on the node."
   }
 ]

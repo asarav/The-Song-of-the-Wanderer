@@ -1,0 +1,350 @@
+{
+  "id": "dest.wilusa",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Wilusa",
+  "kind": "port",
+  "size": "large",
+  "region": "region.anatolia",
+  "intro": "The road comes down a long way before the wall admits the sea is there. Wilusa is a low ridge with a wall around all of it and a harbor below: a shingle bay, a mole repaired in sections, and the masts of island ships above the roofs. Wool lies in sacks under matting along the market street, and the smell of it follows you down to the water.\n\nThe gate watch counts strangers aloud because he has been told to, and the count is written by a scribe who keeps the town's oath tablets. The town feels settled. Everyone here knows how far away the king is, and keeps accounts in the meantime.",
+  "waterAccess": {
+    "kind": "spring",
+    "name": "the spring under the citadel"
+  },
+  "languages": ["lang.hittite", "lang.akkadian"],
+  "cultures": ["culture.anatolia.hittite"],
+  "currency": "currency.silver-levant",
+  "geo": {
+    "lon": 26.24,
+    "lat": 39.96
+  },
+  "mapPosition": {
+    "x": 27.65,
+    "y": 31
+  },
+  "localMap": {
+    "water": {
+      "kind": "sea",
+      "name": "The sea before Wilusa",
+      "shape": [
+        {
+          "x": 0,
+          "y": 62
+        },
+        {
+          "x": 22,
+          "y": 70
+        },
+        {
+          "x": 44,
+          "y": 76
+        },
+        {
+          "x": 68,
+          "y": 72
+        },
+        {
+          "x": 88,
+          "y": 78
+        },
+        {
+          "x": 106,
+          "y": 74
+        },
+        {
+          "x": 130,
+          "y": 80
+        },
+        {
+          "x": 150,
+          "y": 76
+        },
+        {
+          "x": 150,
+          "y": 100
+        },
+        {
+          "x": 0,
+          "y": 100
+        }
+      ]
+    }
+  },
+  "localPlan": {
+    "note": "The town on its ridge inside one wall, the citadel at the top and the mole below the market.",
+    "wall": [
+      {
+        "x": 14,
+        "y": 58
+      },
+      {
+        "x": 14,
+        "y": 38
+      },
+      {
+        "x": 26,
+        "y": 20
+      },
+      {
+        "x": 46,
+        "y": 12
+      },
+      {
+        "x": 66,
+        "y": 16
+      },
+      {
+        "x": 82,
+        "y": 28
+      },
+      {
+        "x": 86,
+        "y": 46
+      },
+      {
+        "x": 78,
+        "y": 60
+      },
+      {
+        "x": 58,
+        "y": 66
+      },
+      {
+        "x": 34,
+        "y": 64
+      }
+    ],
+    "citadel": [
+      {
+        "x": 34,
+        "y": 24
+      },
+      {
+        "x": 52,
+        "y": 18
+      },
+      {
+        "x": 68,
+        "y": 24
+      },
+      {
+        "x": 72,
+        "y": 34
+      },
+      {
+        "x": 58,
+        "y": 40
+      },
+      {
+        "x": 40,
+        "y": 38
+      }
+    ],
+    "mole": [
+      {
+        "x": 44,
+        "y": 84
+      },
+      {
+        "x": 62,
+        "y": 80
+      },
+      {
+        "x": 80,
+        "y": 84
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 50,
+          "y": 62
+        },
+        {
+          "x": 48,
+          "y": 48
+        },
+        {
+          "x": 50,
+          "y": 34
+        }
+      ],
+      [
+        {
+          "x": 50,
+          "y": 62
+        },
+        {
+          "x": 34,
+          "y": 54
+        },
+        {
+          "x": 22,
+          "y": 46
+        }
+      ],
+      [
+        {
+          "x": 50,
+          "y": 62
+        },
+        {
+          "x": 64,
+          "y": 54
+        },
+        {
+          "x": 74,
+          "y": 44
+        }
+      ],
+      [
+        {
+          "x": 50,
+          "y": 62
+        },
+        {
+          "x": 52,
+          "y": 74
+        },
+        {
+          "x": 56,
+          "y": 84
+        }
+      ]
+    ],
+    "towers": 10
+  },
+  "cast": ["char.wilusa.tarkas", "char.wilusa.asha"],
+  "places": [
+    {
+      "id": "act.wilusa.gate",
+      "name": "The west gate",
+      "kind": "quarter",
+      "description": "A gate with a watch above it, a scribe's stool beside it, and the road from the plateau ending at the threshold.",
+      "actions": [],
+      "mapPosition": {
+        "x": 50,
+        "y": 62
+      },
+      "cast": ["char.wilusa.tarkas"],
+      "art": "art.tarsus.gate"
+    },
+    {
+      "id": "act.wilusa.market",
+      "name": "The lower market",
+      "kind": "market",
+      "description": "Wool in sacks, grain by the measure, and island oil and copper on the far side of the beam. The steward's count is taken here once a week.",
+      "actions": ["trade"],
+      "mapPosition": {
+        "x": 34,
+        "y": 52
+      },
+      "cast": ["char.wilusa.asha"],
+      "art": "art.hattusa.market"
+    },
+    {
+      "id": "act.wilusa.shrine",
+      "name": "The shrine above the gate",
+      "kind": "temple",
+      "description": "A small shrine of the town's goddess, its second copy of the oath kept in a chest behind the standing stone.",
+      "actions": [],
+      "mapPosition": {
+        "x": 22,
+        "y": 46
+      },
+      "cast": [],
+      "art": "art.hattusa.temple"
+    },
+    {
+      "id": "act.wilusa.citadel",
+      "name": "The citadel",
+      "kind": "palace",
+      "description": "The steward's court, the seal, and the tablet room where the town's copy of the oath is kept.",
+      "actions": [],
+      "mapPosition": {
+        "x": 52,
+        "y": 30
+      },
+      "cast": [],
+      "art": "art.hattusa.palace"
+    },
+    {
+      "id": "act.wilusa.landing",
+      "name": "The landing",
+      "kind": "harbour",
+      "description": "A shingle bay with a mole, island ships loading wool, and a harbor man who charges by the load.",
+      "actions": ["passage"],
+      "mapPosition": {
+        "x": 60,
+        "y": 82
+      },
+      "cast": [],
+      "art": "art.pylos.landing"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.textile",
+        "basePrice": 7,
+        "stock": 14
+      },
+      {
+        "item": "good.grain",
+        "basePrice": 4,
+        "stock": 18
+      },
+      {
+        "item": "good.copper",
+        "basePrice": 13,
+        "stock": 5
+      },
+      {
+        "item": "good.tin",
+        "basePrice": 19,
+        "stock": 5
+      }
+    ]
+  },
+  "routes": ["route.wilusa-miletus", "route.wilusa-hattusa"],
+  "onArrival": "evt.wilusa.arrival",
+  "day": {
+    "events": [
+      {
+        "event": "evt.wilusa.market",
+        "weight": 2
+      },
+      {
+        "event": "evt.wilusa.landing",
+        "weight": 1
+      },
+      {
+        "event": "evt.wilusa.shrine",
+        "weight": 1
+      }
+    ]
+  },
+  "night": {
+    "text": "The gate is barred and the mole is a line of gray stones under a gray sea. One lamp burns at the shrine, and the wool sacks are covered against the damp.",
+    "events": [
+      {
+        "event": "evt.wilusa.evening",
+        "weight": 1
+      }
+    ],
+    "art": "art.emar.night",
+    "beatArt": ["art.emar.night"]
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Kuhrt, The Ancient Near East (1995)",
+      "Alaksandu treaty (c. 1280 BCE), general"
+    ],
+    "notes": "The vassal status, the Alaksandu oath and the northwest Anatolian harbor are documented in general terms; the gate, prices, people and daily detail are authored. The Trojan War is legend, a later decade, and is not staged."
+  },
+  "art": "art.hattusa.hero",
+  "beatArt": ["art.hattusa.hero", "art.tarsus.gate"]
+}

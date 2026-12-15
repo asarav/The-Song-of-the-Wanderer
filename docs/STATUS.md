@@ -1,13 +1,14 @@
 # Status
 
-**Act I ships twelve destinations and the whole act can be played now.** The M9q playtest queue is
-worked through and the gate check is green. **Tarsus landed on `main` on 2026-12-14** with its own
-nine sealed plates (`art.tarsus.*`), so it is a complete destination: dossier, two roads, two
-recurring people, two dialogues, five event pools, a codex page, a journal pair, a contract, a
-rumour, eight ambient beats and the tin thread. Six of its plates carry a named residual, listed in
-`ASSETS.md` §2.12.3. Aleppo, Miletus and Wilusa remain drafted on the local branch
-`act1-m9l-cities` and are **not on `main`**. Carchemish's night plate is still `art.emar.night`. See
-`M9l-act-one-destinations.md` §"Open work".
+**Act I ships fifteen destinations and the whole act can be played now.** Carchemish, Tarsus,
+Aleppo, Miletus and Wilusa are all on `main`. **Miletus, Wilusa and Aleppo landed on `main` on
+2026-12-15**, beside Carchemish and Tarsus (2026-12-14), and the gate on that landing is **53/53
+gates in 380.9 s, exit 0**. The gate reads 15 destinations and 888 entities, the suite runs 273 scenarios and 3577 tests, and coverage is 90.51% statements and 94.26% lines against floors that
+were not changed (129 engine modules). No plate was painted for the three cities: every new
+scene and person sits on an existing plate sealed with a named residual in
+`content/art-reviews.json`, and the visual judgement stays with the user. Carchemish's night
+plate is still `art.emar.night`. The escort gate passes both ways: full 5/5 in 3.4 s, fast 1/1
+in 3.5 s. See `M9l-act-one-destinations.md` §"Open work".
 
 **The M9q playtest queue is worked through (2026-12-14):** every finding from the 2026-12-13
 whole-act pass now has a real repair in the game, not a tick on paper — the wreckage endings keep the
@@ -24,6 +25,31 @@ note name one rule. T14 is closed: a route may name its
 `departureVariant`, and the coast crossing now opens on its own scene (`sea-short-b`) instead of
 repeating the Cyprus opening. Health for this work: the full 53-gate `pnpm check` is green at
 `a991859` — **53/53 gates in 345.6 s, exit 0** — and both escort gate modes pass at 39 cases.
+
+**The M9r browser-pass repairs (2026-12-14):** the ten-playstyle pass left four items open and
+each is now settled on evidence in `docs/milestones/M9r-browser-pass-defects.md`. Theft and a wild
+gather pay once a day instead of on every press — `player.flags['crime.day:<id>']` and
+`player.flags['wild.day:<place>']`, no save field and no migration (ADR-0105); the theft refusal is
+the crime's own new optional `repeat` line, and both refusals were read on screen at
+`127.0.0.1:5173`: the stall at Ugarit (109 → 112, then flat) and the bench tomb at Cyprus
+(91 → 94, then flat). The
+road's reported
+block at `spring-filled` is withdrawn: the 17 presses were aimed at the paragraph above the answer,
+not the answer, and on the same build the caravan leaves the spring, takes two tolls' health and
+reaches the watched road on day 15. The "missing s" in control text was the harness's own text
+cleaning; the DOM holds `Pass a day` in full. The picture is repaired: six of the seven layout
+faults are now screen changes, re-viewed at 1280 × 800 and 1440 × 900 with an `after-*` capture
+each, and fault 6 stays a named blocker (M9r T5). One item is still unplayed: a road fight, because
+no ambush drew. The gate is green on the shared
+tree: `pnpm check` passes every gate (53/53, exit 0); the run's date, counts and duration are in
+`docs/playtests/agent/2026-12-14-ten-playstyles/13-open-items.md` §5. Three gates that failed at
+the 50/53 mark were repaired
+inside the other process's uncommitted work by the smallest additive edit: `format:check` (17 JSON
+files formatted with prettier), `locale:check` (the catalog sentence for
+`event.evt.carchemish.ferry-sealed.description`) and `coverage:floors` (a new ordering test for the
+`visitPlace` handler in `reduce.ts`). No threshold, snapshot or check was weakened. That same §5
+holds the earlier 49/53 record with its line-by-line proof for `src/ui/audio.ts` and
+`src/engine/kernel/visitPlace.test.ts`.
 
 **Escort work now repeats without becoming a tap (2026-12-14):** a contract definition can
 carry `repeatable: true`, and acceptance clears the closed row first, so the ledger keeps one

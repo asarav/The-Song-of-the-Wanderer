@@ -1,0 +1,105 @@
+{
+  "id": "dlg.carchemish.walwa.temple",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.carchemish.walwa",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The temple's separate count and the court's copy are documented practice in general terms; Walwa, the store and this errand are invented."
+  },
+  "start": "store",
+  "nodes": {
+    "store": {
+      "text": "The store door stands open behind Walwa, and the jars inside are counted by the row on the wall. \"The storm god's count is at the end of the week,\" he says. \"What is not in the store by then is not given.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-count",
+          "intent": "probe",
+          "text": "Ask who reads the count.",
+          "next": "count"
+        },
+        {
+          "id": "i-have-the-two-measures",
+          "intent": "help",
+          "text": "Say you have the two measures.",
+          "conditions": {
+            "all": [
+              {
+                "contractStatus": {
+                  "contract": "contract.carchemish.temple-measure",
+                  "status": "open"
+                }
+              },
+              {
+                "itemAtLeast": {
+                  "item": "good.grain",
+                  "quantity": 2
+                }
+              }
+            ]
+          },
+          "unavailableNote": "You need the court's measure open and two measures of grain with you.",
+          "effects": [
+            {
+              "completeContract": {
+                "contract": "contract.carchemish.temple-measure"
+              }
+            }
+          ],
+          "next": "weighed"
+        },
+        {
+          "id": "leave-the-store",
+          "intent": "deflect",
+          "text": "Leave him to the jars.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero"]
+    },
+    "count": {
+      "text": "\"I write it, and the court's scribe copies it,\" he says. \"Two writings of one number, and if they differ, the market hears about it before the god does.\" He wipes his palms on the apron and lifts a measure to check its rim.",
+      "choices": [
+        {
+          "id": "ask-why-two-writings",
+          "intent": "probe",
+          "text": "Ask why the court needs a copy at all.",
+          "next": "copy"
+        },
+        {
+          "id": "back-to-the-store",
+          "intent": "deflect",
+          "text": "Look at the store again.",
+          "next": "store"
+        }
+      ],
+      "beatArt": ["art.carchemish.hero"]
+    },
+    "copy": {
+      "text": "\"Because the court takes a share of what the temple receives, and I would not trust a share I could not show,\" he says. \"A man who keeps one count keeps it for himself.\"",
+      "choices": [
+        {
+          "id": "leave-the-store",
+          "intent": "deflect",
+          "text": "Leave him to it.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero"]
+    },
+    "weighed": {
+      "text": "He sets the two measures on the store floor, one beside the other, and says the number twice. \"Two. The court's two.\" He marks the tally and puts the grain in the row against the wall.\n\n\"Tell Zida the count is right,\" he says. \"He will not believe it until the clay is dry, but tell him.\"",
+      "choices": [
+        {
+          "id": "go-back-to-the-gate",
+          "intent": "help",
+          "text": "Go back to the gate.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    }
+  },
+  "entries": []
+}

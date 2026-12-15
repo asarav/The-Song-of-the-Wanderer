@@ -42,6 +42,7 @@ export type Command =
   | { type: 'wildAction'; action: string }
   | { type: 'enterWild'; place: string }
   | { type: 'leaveWild' }
+  | { type: 'visitPlace'; place: string }
   | { type: 'honorDeed'; entry: string; caught: boolean }
   | { type: 'honorGate'; gate: string; escape?: string | undefined }
   | { type: 'crime'; entry: string }
@@ -61,6 +62,7 @@ export const COMMAND_SCHEMAS: Record<CommandType, ZodType<Command>> = {
   wildAction: z.object({ type: z.literal('wildAction'), action: z.string().min(1) }).strict(),
   enterWild: z.object({ type: z.literal('enterWild'), place: z.string().min(1) }).strict(),
   leaveWild: z.object({ type: z.literal('leaveWild') }).strict(),
+  visitPlace: z.object({ type: z.literal('visitPlace'), place: z.string().min(1) }).strict(),
   honorDeed: z
     .object({ type: z.literal('honorDeed'), entry: z.string().min(1), caught: z.boolean() })
     .strict(),

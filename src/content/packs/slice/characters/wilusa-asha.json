@@ -1,0 +1,60 @@
+{
+  "id": "char.wilusa.asha",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Asha",
+  "culture": "culture.anatolia.hittite",
+  "languages": ["lang.hittite"],
+  "home": "dest.wilusa",
+  "tier": "local",
+  "roles": ["wool broker"],
+  "dialogue": "dlg.wilusa.asha.market",
+  "wants": [
+    {
+      "id": "weighed-before-loading",
+      "text": "Her wool weighed at the beam before the island ship loads",
+      "stake": "Whether the count at the shrine decides the price",
+      "scene": "dlg.wilusa.asha.market"
+    },
+    {
+      "id": "the-mole-kept",
+      "text": "The mole repaired in the section the sea has taken",
+      "stake": "Whether the coaster can load in a south wind",
+      "scene": "dlg.wilusa.asha.market"
+    }
+  ],
+  "fears": [
+    "a count taken at the shrine instead of at the beam",
+    "a ship that loads at first light without her sack on the quay"
+  ],
+  "contradiction": "She sells wool and wears a cloak that has been mended more than once.",
+  "voice": {
+    "register": "Quick and practical, with the prices already worked out before the question is finished.",
+    "address": ["you"],
+    "tics": [
+      "pulling a tuft of wool free and rolling it between two fingers",
+      "naming a price, then the day, then the price again"
+    ],
+    "avoid": ["pity", "long words"],
+    "sampleLines": [
+      "Weigh it here and the price is the price. Weigh it there and we argue.",
+      "The ship does not wait for a count. The count waits for the ship.",
+      "Wool keeps. A debt does not."
+    ],
+    "maxSentenceWords": 22
+  },
+  "presence": ["dest.wilusa"],
+  "appearances": ["dlg.wilusa.asha.market"],
+  "knowledge": [
+    {
+      "fact": "wilusa.wool-count"
+    }
+  ],
+  "appearance": "A woman of about forty in a coarse brown wool tunic under a much-mended gray cloak, a linen head-wrap tied at the nape, a wooden wool comb in one hand and a sack cord over the other shoulder, wool sacks stacked behind her and the market beam beside her.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Wool as the town's trade is plausible from the Anatolian record; Asha, her prices and her market are invented."
+  },
+  "art": "art.hattusa.anna"
+}

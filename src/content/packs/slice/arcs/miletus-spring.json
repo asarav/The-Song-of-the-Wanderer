@@ -1,0 +1,58 @@
+{
+  "id": "arc.miletus.spring",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "owner": "char.miletus.iphianassa",
+  "title": "The spring and the kilns",
+  "premise": "Two kilns were built against the shrine wall in the spring, and the officer above the gate has said, \"The spring court will be shut if the water is fouled.\" The potters say the clay is better there and their fathers fired in that corner. Iphianassa counts every cup the town pours and has been told, politely, that a count is not a right. On the day the wall is argued over, someone who sells no pots and counts no cups has to say which claim stands.",
+  "stakes": "Whether the town keeps one place where nobody is asked to pay, or the spring court becomes a room the officer opens and shuts.",
+  "beats": [
+    {
+      "id": "stop",
+      "title": "The wall argued over",
+      "scene": "dlg.miletus.spring.stop",
+      "conditions": {
+        "flag": "miletus.kiln-disputed"
+      },
+      "once": true,
+      "next": ["shared", "sealed"]
+    },
+    {
+      "id": "shared",
+      "title": "A share of every firing",
+      "scene": "dlg.miletus.spring.end",
+      "conditions": {
+        "flag": "miletus.spring-shared"
+      },
+      "once": true
+    },
+    {
+      "id": "sealed",
+      "title": "The officer's month",
+      "scene": "dlg.miletus.spring.end",
+      "conditions": {
+        "flag": "miletus.kiln-closed"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "miletus.spring.resolved",
+      "beat": "shared",
+      "text": "The kilns kept their corner, the shrine took a share of every firing, and the cups are counted where the town can watch."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "miletus.spring.failed",
+      "beat": "sealed",
+      "text": "The officer's word shut the spring court for a month and pleased neither the potters nor the count."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "A dispute between a shrine and a potters' quarter is invented. The town, the office of the Hittite officer and the mixed Greek and Hittite administration are documented in general terms."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "evt.wilusa.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The wool count",
+  "description": "A sack of wool is weighed twice on the town beam and comes out two weights. The buyer will pay on the smaller, and the broker will not say the brass is wrong.",
+  "scope": { "destinations": ["dest.wilusa"] },
+  "conditions": {
+    "all": [{ "not": { "flag": "wilusa.seen.market" } }]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "market",
+  "tags": ["market"],
+  "cooldownDays": 4,
+  "effects": [{ "flag": "wilusa.seen.market" }],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Wool weighed at a town beam is plausible; the scene and the two weights are invented."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "scenario.m9l-aleppo-wool-count.07",
+  "seed": "m9l-aleppo-wool-count-07",
+  "start": {
+    "date": "1230-04-23",
+    "location": "dest.aleppo",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.hittite": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "visitPlace",
+      "place": "act.aleppo.market"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-them-their-count",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "short"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "turn-back",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "walk-away"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "stand-with-the-factor",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "both-counts"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-it-costs-her",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "recount"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-her-go",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "costs"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "id": "dest.miletus",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Miletus",
+  "kind": "port",
+  "size": "large",
+  "region": "region.aegean",
+  "intro": "The town stands on a spit of land at the mouth of a slow river, with four harbors cut into the shore and a wall that turns its back on the plain. The houses are stone and mudbrick in the island manner, the streets are set at right angles, and half the men in the market speak the Greek of the Aegean with the flat vowels of the coast.\n\nThe Hittite king calls this place Millawanda and counts it among his towns. The officer in the gatehouse writes his letters in Hittite and reads the harbor list in Greek. Between the two languages there is a plain of farmland that pays its grain to one court and its oil to the other, and nobody has yet decided which of them is owed the difference.",
+  "waterAccess": {
+    "kind": "coast",
+    "name": "the Lion Harbor"
+  },
+  "localMap": {
+    "water": {
+      "kind": "sea",
+      "name": "The Gulf of Miletus",
+      "shape": [
+        {
+          "x": 0,
+          "y": 52
+        },
+        {
+          "x": 24,
+          "y": 58
+        },
+        {
+          "x": 48,
+          "y": 66
+        },
+        {
+          "x": 74,
+          "y": 74
+        },
+        {
+          "x": 100,
+          "y": 80
+        },
+        {
+          "x": 126,
+          "y": 84
+        },
+        {
+          "x": 150,
+          "y": 86
+        },
+        {
+          "x": 150,
+          "y": 100
+        },
+        {
+          "x": 0,
+          "y": 100
+        }
+      ]
+    }
+  },
+  "languages": ["lang.mycenean-greek", "lang.akkadian"],
+  "mapPosition": {
+    "x": 28.3,
+    "y": 33.89285714285714
+  },
+  "geo": {
+    "lon": 27.28,
+    "lat": 37.53
+  },
+  "cultures": ["culture.aegean.palace"],
+  "currency": "currency.silver-levant",
+  "institutions": ["faction.aegean.palaces"],
+  "cast": ["char.miletus.iphianassa", "char.miletus.iasos"],
+  "places": [
+    {
+      "id": "act.miletus.landing",
+      "name": "The Lion Harbor",
+      "kind": "harbour",
+      "description": "A stone quay inside the spit, with a bar across the entrance and a clerk who writes every ship's name before he lets it tie up.",
+      "actions": ["passage", "trade"],
+      "mapPosition": {
+        "x": 62,
+        "y": 78
+      },
+      "cast": ["char.miletus.iasos"],
+      "art": "art.pylos.landing"
+    },
+    {
+      "id": "act.miletus.market",
+      "name": "The market square",
+      "kind": "market",
+      "description": "Oil, wine, pots and cloth on a paved square, with the town's weigh-beam set in the middle where everyone can watch it.",
+      "actions": ["trade"],
+      "mapPosition": {
+        "x": 44,
+        "y": 50
+      },
+      "cast": [],
+      "art": "art.knossos.market"
+    },
+    {
+      "id": "act.miletus.shrine",
+      "name": "The spring shrine",
+      "kind": "temple",
+      "description": "A spring in a walled court, with a stone bench, a hundred small cups, and a woman who keeps the count of what is poured.",
+      "actions": [],
+      "mapPosition": {
+        "x": 68,
+        "y": 34
+      },
+      "cast": ["char.miletus.iphianassa"],
+      "art": "art.pylos.temple"
+    },
+    {
+      "id": "act.miletus.workshop",
+      "name": "The potters' quarter",
+      "kind": "workshop",
+      "description": "Two rows of kilns behind a low wall, with the finished ware stacked by size and a boy watching the fires because someone must.",
+      "actions": [],
+      "mapPosition": {
+        "x": 30,
+        "y": 44
+      },
+      "cast": [],
+      "art": "art.knossos.workshop"
+    },
+    {
+      "id": "act.miletus.court",
+      "name": "The gatehouse",
+      "kind": "quarter",
+      "description": "The town's gate with a room above it, where the Hittite officer keeps his tablets and the town's own elders keep their patience.",
+      "actions": [],
+      "mapPosition": {
+        "x": 50,
+        "y": 24
+      },
+      "cast": [],
+      "art": "art.mycena.court"
+    }
+  ],
+  "market": {
+    "priceModifier": 1,
+    "goods": [
+      {
+        "item": "good.grain",
+        "basePrice": 4,
+        "stock": 20
+      },
+      {
+        "item": "good.olive-oil",
+        "basePrice": 5,
+        "stock": 14
+      },
+      {
+        "item": "good.wine",
+        "basePrice": 8,
+        "stock": 10
+      },
+      {
+        "item": "good.textile",
+        "basePrice": 7,
+        "stock": 12
+      },
+      {
+        "item": "good.pottery",
+        "basePrice": 4,
+        "stock": 16
+      },
+      {
+        "item": "good.copper",
+        "basePrice": 14,
+        "stock": 6
+      }
+    ]
+  },
+  "day": {
+    "events": [
+      {
+        "event": "evt.miletus.market",
+        "weight": 2
+      },
+      {
+        "event": "evt.miletus.landing",
+        "weight": 2
+      },
+      {
+        "event": "evt.miletus.shrine",
+        "weight": 1
+      }
+    ]
+  },
+  "routes": ["route.rhodes-miletus", "route.miletus-knossos"],
+  "onArrival": "evt.miletus.arrival",
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Miletus as Millawanda, a town named in Hittite complaints and in contact with the Aegean, is documented in general terms. The harbors, the officer, the spring shrine and every person here are authored for play."
+  },
+  "art": "art.knossos.hero",
+  "night": {
+    "text": "The spring is a black pool and the wall above it is the only thing the town keeps lit. A gull works the water where the ships are drawn up, and the reed bed moves without wind.",
+    "events": [
+      {
+        "event": "evt.miletus.evening",
+        "weight": 1
+      }
+    ],
+    "art": "art.ugarit.night",
+    "beatArt": ["art.ugarit.night"]
+  },
+  "beatArt": ["art.knossos.hero", "art.pylos.landing"],
+  "localPlan": {
+    "note": "The town on its headland above the bay: the wall round the flat top, the court at the north end, the spring below the shrine, and the ships drawn up on the shingle.",
+    "wall": [
+      {
+        "x": 18,
+        "y": 58
+      },
+      {
+        "x": 20,
+        "y": 34
+      },
+      {
+        "x": 32,
+        "y": 20
+      },
+      {
+        "x": 56,
+        "y": 14
+      },
+      {
+        "x": 76,
+        "y": 24
+      },
+      {
+        "x": 78,
+        "y": 42
+      },
+      {
+        "x": 72,
+        "y": 54
+      },
+      {
+        "x": 52,
+        "y": 62
+      },
+      {
+        "x": 30,
+        "y": 60
+      }
+    ],
+    "citadel": [
+      {
+        "x": 40,
+        "y": 22
+      },
+      {
+        "x": 60,
+        "y": 20
+      },
+      {
+        "x": 66,
+        "y": 28
+      },
+      {
+        "x": 60,
+        "y": 38
+      },
+      {
+        "x": 42,
+        "y": 38
+      },
+      {
+        "x": 36,
+        "y": 30
+      }
+    ],
+    "mole": [
+      {
+        "x": 56,
+        "y": 78
+      },
+      {
+        "x": 68,
+        "y": 76
+      },
+      {
+        "x": 80,
+        "y": 80
+      }
+    ],
+    "streets": [
+      [
+        {
+          "x": 46,
+          "y": 56
+        },
+        {
+          "x": 48,
+          "y": 44
+        },
+        {
+          "x": 50,
+          "y": 30
+        }
+      ],
+      [
+        {
+          "x": 46,
+          "y": 56
+        },
+        {
+          "x": 34,
+          "y": 48
+        },
+        {
+          "x": 26,
+          "y": 44
+        }
+      ],
+      [
+        {
+          "x": 46,
+          "y": 56
+        },
+        {
+          "x": 58,
+          "y": 46
+        },
+        {
+          "x": 66,
+          "y": 38
+        }
+      ],
+      [
+        {
+          "x": 46,
+          "y": 56
+        },
+        {
+          "x": 54,
+          "y": 68
+        },
+        {
+          "x": 60,
+          "y": 78
+        }
+      ]
+    ],
+    "towers": 8
+  }
+}

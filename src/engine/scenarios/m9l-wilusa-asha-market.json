@@ -1,0 +1,47 @@
+{
+  "id": "scenario.m9l.wilusa.asha.market",
+  "seed": "m9l-wilusa-asha-market",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.wilusa",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.wilusa.asha"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-wool",
+      "dialogue": "dlg.wilusa.asha.market",
+      "node": "market"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-which-count-is-paid",
+      "dialogue": "dlg.wilusa.asha.market",
+      "node": "wool"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "buy-a-measure",
+      "dialogue": "dlg.wilusa.asha.market",
+      "node": "count"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

@@ -21,6 +21,10 @@
   "dlg.act1.season": {
     "story": "a-borrowed-name"
   },
+  "dlg.aleppo.abdi-milku.market": {
+    "legacy": true,
+    "reason": "A market room where the wool factor explains his count; its want is his trade and its consequence is the temple's share, which the scene states rather than resolves."
+  },
   "dlg.byblos.abiram.meet": {
     "story": "m9-inland-road"
   },
@@ -195,5 +199,9 @@
   "dlg.ugarit.yada.lesson": {
     "legacy": true,
     "reason": "A lesson scene whose learning curve is the player's literacy; it has a card and a contract, and no arc to resolve."
+  },
+  "dlg.wilusa.tarkas.gate": {
+    "legacy": true,
+    "reason": "A gate conversation whose stakes are the written register; the writing itself is the gate's business and no arc turns on it."
   }
 }

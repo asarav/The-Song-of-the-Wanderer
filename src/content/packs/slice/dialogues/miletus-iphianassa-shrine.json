@@ -1,0 +1,156 @@
+{
+  "id": "dlg.miletus.iphianassa.shrine",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.miletus.iphianassa",
+  "start": "court",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The spring, the offering count and this woman are invented; the town and its double administration are documented in general terms."
+  },
+  "nodes": {
+    "court": {
+      "text": "The court is cool and low, with a spring in the middle of it and a stone bench along one wall. A hundred small cups stand in rows on the bench, most of them dry.\n\nA woman in a dark wool dress is setting them straight. \"You may drink,\" she says, without turning. \"You may pour, if you have something to pour. The count is mine either way.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-count",
+          "intent": "probe",
+          "text": "Ask what the count is for.",
+          "next": "count"
+        },
+        {
+          "id": "ask-about-the-smoke",
+          "intent": "probe",
+          "text": "Ask about the smoke coming over the wall.",
+          "next": "smoke"
+        },
+        {
+          "id": "drink-and-go",
+          "intent": "help",
+          "text": "Drink, thank her, and go.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+    },
+    "count": {
+      "text": "\"Every cup is a family,\" she says. \"The officer counts the town's grain. I count what the town gives away. When the two counts disagree, someone is called a thief, and it is usually a woman with a small house and a loud neighbor.\"\n\nShe sets a cup down. \"So I count, and I write it where the elders can see it, and I do not lose the page.\"",
+      "choices": [
+        {
+          "id": "ask-who-reads-it",
+          "intent": "probe",
+          "text": "Ask who reads her page.",
+          "next": "readers"
+        },
+        {
+          "id": "ask-about-the-smoke",
+          "intent": "probe",
+          "text": "Ask about the smoke from the kilns.",
+          "next": "smoke"
+        },
+        {
+          "id": "leave-the-shrine-to-its-readers",
+          "intent": "deflect",
+          "text": "Leave the shrine to its readers.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+    },
+    "readers": {
+      "text": "\"The elders, when there is a quarrel. The officer, when the officer is asked to look,\" she says. \"He reads it politely. He has never once corrected it, which I have decided to take as a kindness.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-smoke",
+          "intent": "probe",
+          "text": "Ask about the kilns.",
+          "next": "smoke"
+        },
+        {
+          "id": "drink-and-go",
+          "intent": "help",
+          "text": "Drink and leave her to the cups.",
+          "next": null,
+          "journal": "journal.miletus.shrine",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "miletus.spring-keeps-the-town",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ],
+          "outcome": "You drink, and the cup goes back on the ledge."
+        }
+      ],
+      "beatArt": ["art.knossos.hero"]
+    },
+    "smoke": {
+      "text": "She looks at the wall, where a gray thread is going up from the potters' quarter. \"Two kilns were built against my wall in the spring,\" she says. \"The potters say the clay is better there. The officer says the spring is the town's water, and a court that is fouled is a court that is shut.\"\n\n\"The potters are not wrong about the clay. I am not wrong about the water. Someone has to say which of us is wrong out loud, in front of both.\"",
+      "choices": [
+        {
+          "id": "ask-what-she-wants-done",
+          "intent": "probe",
+          "text": "Ask her what she wants done about it.",
+          "next": "wants",
+          "effects": [
+            {
+              "flag": "miletus.kiln-disputed"
+            }
+          ]
+        },
+        {
+          "id": "leave-it-to-the-officer",
+          "intent": "deflect",
+          "text": "Say the officer will settle it.",
+          "next": "wants",
+          "effects": [
+            {
+              "flag": "miletus.kiln-disputed"
+            }
+          ]
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+    },
+    "wants": {
+      "text": "\"A word said in front of both of them,\" she says. \"Not a ruling. A word, from someone who does not sell pots and does not count cups.\"\n\nShe fills a cup and sets it on the bench between you. \"They will be at the wall at the turn of the month. You will be here or you will not.\"",
+      "choices": [
+        {
+          "id": "say-you-will-come",
+          "intent": "help",
+          "text": "Say you will come to the wall.",
+          "next": null,
+          "journal": "journal.miletus.shrine",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "miletus.spring-keeps-the-town",
+                "source": "told",
+                "reliability": 1
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.miletus.iphianassa",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "You say you will come, and she writes nothing down."
+        },
+        {
+          "id": "do-not-promise",
+          "intent": "deflect",
+          "text": "Drink and promise nothing.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+    }
+  },
+  "entries": []
+}

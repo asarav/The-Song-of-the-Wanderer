@@ -1,0 +1,34 @@
+{
+  "id": "evt.carchemish.ferry-sealed",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The page sealed at the fifth hour",
+  "description": "The guard presses the seal on the day page, and the carter carries off a count another man wrote. Tiwata says nothing to either of them.",
+  "scope": {
+    "destinations": ["dest.carchemish"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "flag": "carchemish.ferry-page-sealed"
+      }
+    ]
+  },
+  "priority": 20,
+  "major": false,
+  "once": true,
+  "pool": "evening",
+  "tags": ["act1", "carchemish", "ferry"],
+  "effects": [
+    {
+      "flag": "carchemish.ferry-page-read"
+    }
+  ],
+  "journal": "journal.carchemish.ferry-count",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Euphrates crossing at Carchemish, general"],
+    "notes": "The sealed day page is documented practice in general terms; the people and the scene are invented."
+  }
+}

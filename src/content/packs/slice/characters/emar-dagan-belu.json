@@ -44,7 +44,11 @@
     ],
     "maxSentenceWords": 26
   },
-  "knowledge": [{ "fact": "emar.gate-keeps-a-name-list" }],
+  "knowledge": [
+    {
+      "fact": "emar.gate-keeps-a-name-list"
+    }
+  ],
   "appearances": ["dlg.emar.dagan-belu.gate"],
   "appearance": "A gate clerk in his fifties with short-cropped gray hair and a short gray-brown beard, a plain undyed linen tunic closed with a bronze toggle pin, a clay tablet flat on one palm and a cut reed stylus in the other, a guard's shadow behind him in the gate."
 }

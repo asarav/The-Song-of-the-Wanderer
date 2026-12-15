@@ -9,7 +9,11 @@
     "destinations": ["dest.cyprus"]
   },
   "conditions": {
-    "all": [{ "hasJournalEntry": "journal.slice.cyprus-arrival" }]
+    "all": [
+      {
+        "hasJournalEntry": "journal.slice.cyprus-arrival"
+      }
+    ]
   },
   "priority": 16,
   "major": false,

@@ -81,6 +81,12 @@ export const CrimeSchema = z
     when: condition.optional(),
     /** The authored condition under which there is a witness. */
     witnessed: condition,
+    /**
+     * The sentence the square gives when the same act is tried again on the same day. An
+     * act that paid every press was a slot machine, not a theft: the first press is the
+     * crime, and the second finds the stall already watched (M9r-T03).
+     */
+    repeat: z.string().min(1).optional(),
     offer: CrimeOfferSchema,
     payoff: CrimePayoffSchema.optional(),
     response: CrimeResponseSchema,

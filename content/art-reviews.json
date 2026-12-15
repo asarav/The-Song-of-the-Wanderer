@@ -92,6 +92,14 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "dialogue:dlg.byblos.abiram.meet:escort-teshub",
+          "hash": "30e96ea1ab721abf"
+        },
+        {
+          "passage": "dialogue:dlg.byblos.abiram.meet:escort-teshub-why",
+          "hash": "1583909fbf211be0"
+        },
+        {
           "passage": "dialogue:dlg.byblos.abiram.refused:close",
           "hash": "bf44710cd452ea54"
         },
@@ -102,14 +110,6 @@
         {
           "passage": "plate:art.byblos.abiram",
           "hash": "d33abaff36420f84"
-        },
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:escort-teshub",
-          "hash": "30e96ea1ab721abf"
-        },
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:escort-teshub-why",
-          "hash": "1583909fbf211be0"
         }
       ],
       "verdict": "pass",
@@ -252,12 +252,12 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "dialogue:dlg.byblos.abiram.settled:close",
-          "hash": "9a553a0d297dc558"
-        },
-        {
           "passage": "dialogue:dlg.byblos.abiram.meet:escort-teshub-lost",
           "hash": "e53e9ee08d19d0f8"
+        },
+        {
+          "passage": "dialogue:dlg.byblos.abiram.settled:close",
+          "hash": "9a553a0d297dc558"
         }
       ],
       "verdict": "pass",
@@ -306,6 +306,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.byblos",
+          "hash": "945dc735ebe3e116"
+        },
+        {
           "passage": "journal:journal.slice.byblos-arrival",
           "hash": "1a00d17b5274f26b"
         },
@@ -316,10 +320,6 @@
         {
           "passage": "plate:art.byblos.hero",
           "hash": "ab7c636254e8c5a0"
-        },
-        {
-          "passage": "codex:codex.byblos",
-          "hash": "945dc735ebe3e116"
         }
       ],
       "verdict": "residual",
@@ -361,16 +361,16 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.byblos",
+          "hash": "945dc735ebe3e116"
+        },
+        {
           "passage": "dialogue:dlg.byblos.nebet:account",
           "hash": "4d4a631f52b0485e"
         },
         {
           "passage": "plate:art.byblos.market",
           "hash": "9f695c8304a4afce"
-        },
-        {
-          "passage": "codex:codex.byblos",
-          "hash": "945dc735ebe3e116"
         }
       ],
       "verdict": "residual",
@@ -396,16 +396,16 @@
           "hash": "2fa0c5e11a827f66"
         },
         {
+          "passage": "dialogue:dlg.byblos.nebet:nebet-home",
+          "hash": "3724d6d232edc4f6"
+        },
+        {
           "passage": "dialogue:dlg.byblos.nebet.again:return",
           "hash": "959548bf3c000b2c"
         },
         {
           "passage": "plate:art.byblos.nebet",
           "hash": "ab63079ad3645cd2"
-        },
-        {
-          "passage": "dialogue:dlg.byblos.nebet:nebet-home",
-          "hash": "3724d6d232edc4f6"
         }
       ],
       "verdict": "pass",
@@ -440,13 +440,22 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.aleppo.day.temple-bales",
+          "hash": "1c58e9a384570b1f"
+        },
+        {
+          "passage": "codex:codex.aleppo",
+          "hash": "fe94f89e7bbe2a08"
+        },
+        {
           "passage": "plate:art.byblos.quarter",
           "hash": "e20a72d7d1b60855"
         }
       ],
       "verdict": "residual",
       "residuals": [
-        "the lane is in strong sun with hard shadows, where the alt calls it the dead hour"
+        "the lane is in strong sun with hard shadows, where the alt calls it the dead hour",
+        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-05"
     },
@@ -515,6 +524,14 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.aleppo.day.market-cloth",
+          "hash": "917f1e9db0c4f8a1"
+        },
+        {
+          "passage": "codex:codex.byblos",
+          "hash": "945dc735ebe3e116"
+        },
+        {
           "passage": "dialogue:dlg.byblos.nebet:account",
           "hash": "4d4a631f52b0485e"
         },
@@ -529,16 +546,13 @@
         {
           "passage": "plate:art.byblos.temple",
           "hash": "5386f943a37a8d70"
-        },
-        {
-          "passage": "codex:codex.byblos",
-          "hash": "945dc735ebe3e116"
         }
       ],
       "verdict": "residual",
       "residuals": [
         "the altar's carved face is unreadable at this size and must not read as a cross",
-        "the servant's pouring vessel may be water rather than the oil the alt names"
+        "the servant's pouring vessel may be water rather than the oil the alt names",
+        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-13"
     },
@@ -555,6 +569,10 @@
       "residuals": [],
       "reviewedAgainst": [
         {
+          "passage": "dialogue:dlg.carchemish.ferry-count.end:settled",
+          "hash": "b4040b18c0356469"
+        },
+        {
           "passage": "plate:art.carchemish.citadel",
           "hash": "be32332838c459ff"
         }
@@ -569,76 +587,46 @@
         "glass in a window",
         "any modern object or garment"
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Carchemish passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "reviewedAgainst": [
         {
-          "passage": "plate:art.carchemish.gate",
-          "hash": "2f18baed63e62843"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:gate",
-          "hash": "c783814a23c17d90"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:register",
-          "hash": "2faafb8ddc585154"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:readers",
-          "hash": "97c30dbc0082c960"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:paid",
-          "hash": "a1a612c38fa7a806"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:wanted",
-          "hash": "7b2e72ab89103377"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:given",
-          "hash": "98732c66ee375b14"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:plain",
-          "hash": "c64cb6044e31ccc3"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:decides",
-          "hash": "70559236bbacf6ae"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:trade",
-          "hash": "26d6b9f8abdb0620"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:taken-back",
-          "hash": "36eba45c523ae309"
-        },
-        {
-          "passage": "journal:journal.carchemish.gate",
-          "hash": "859ffcf939d1d508"
+          "passage": "ambient:ambient.carchemish.day.gate-loads",
+          "hash": "287b5af3349005bd"
         },
         {
           "passage": "codex:codex.carchemish",
           "hash": "f1a04d5d9d6e1bc4"
         },
         {
-          "passage": "ambient:ambient.carchemish.day.gate-loads",
-          "hash": "287b5af3349005bd"
+          "passage": "dialogue:dlg.carchemish.ferry-count.end:held",
+          "hash": "845883d18681404d"
         },
         {
-          "passage": "dialogue:dlg.carchemish.register.stop:stop",
-          "hash": "44fa344805e6162c"
+          "passage": "dialogue:dlg.carchemish.ferry-count.end:settled",
+          "hash": "b4040b18c0356469"
         },
         {
-          "passage": "dialogue:dlg.carchemish.register.stop:register",
-          "hash": "42a49dba878c02bd"
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:count",
+          "hash": "6052f0b796d0f6f1"
         },
         {
-          "passage": "dialogue:dlg.carchemish.register.stop:naming",
-          "hash": "f43851dcd3eda3f2"
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:paid",
+          "hash": "4eaf6b6b3d037927"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:read",
+          "hash": "ff49c2501d0dd35d"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:spoke",
+          "hash": "9620c57d13b742d0"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:stop",
+          "hash": "65a37f89b8fe8589"
         },
         {
           "passage": "dialogue:dlg.carchemish.register.end:settled",
@@ -647,6 +635,86 @@
         {
           "passage": "dialogue:dlg.carchemish.register.end:stayed",
           "hash": "5faf3dd075ee6f32"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:naming",
+          "hash": "f43851dcd3eda3f2"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:register",
+          "hash": "42a49dba878c02bd"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:stop",
+          "hash": "44fa344805e6162c"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tin-broker.market:east",
+          "hash": "0c158f3d44f6a979"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tin-broker.market:hands",
+          "hash": "774b2196d5c3f9bf"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tin-broker.market:price",
+          "hash": "ef640bb54c87f3e6"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.walwa.temple:weighed",
+          "hash": "0d1cf479174c1f34"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:decides",
+          "hash": "70559236bbacf6ae"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:errand",
+          "hash": "2dba3284e368ce40"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:gate",
+          "hash": "c783814a23c17d90"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:given",
+          "hash": "98732c66ee375b14"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:paid",
+          "hash": "a1a612c38fa7a806"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:plain",
+          "hash": "c64cb6044e31ccc3"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:readers",
+          "hash": "97c30dbc0082c960"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:register",
+          "hash": "2faafb8ddc585154"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:taken-back",
+          "hash": "36eba45c523ae309"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:trade",
+          "hash": "26d6b9f8abdb0620"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:wanted",
+          "hash": "7b2e72ab89103377"
+        },
+        {
+          "passage": "journal:journal.carchemish.gate",
+          "hash": "859ffcf939d1d508"
+        },
+        {
+          "passage": "plate:art.carchemish.gate",
+          "hash": "2f18baed63e62843"
         }
       ],
       "date": "2026-12-13"
@@ -660,20 +728,98 @@
         "glass in a window",
         "any modern object or garment"
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Carchemish passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "reviewedAgainst": [
         {
-          "passage": "plate:art.carchemish.hero",
-          "hash": "85839845b5448692"
+          "passage": "codex:codex.carchemish",
+          "hash": "f1a04d5d9d6e1bc4"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.end:held",
+          "hash": "845883d18681404d"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.end:settled",
+          "hash": "b4040b18c0356469"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:count",
+          "hash": "6052f0b796d0f6f1"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:paid",
+          "hash": "4eaf6b6b3d037927"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:read",
+          "hash": "ff49c2501d0dd35d"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:spoke",
+          "hash": "9620c57d13b742d0"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:stop",
+          "hash": "65a37f89b8fe8589"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tin-broker.market:east",
+          "hash": "0c158f3d44f6a979"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tin-broker.market:hands",
+          "hash": "774b2196d5c3f9bf"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tin-broker.market:price",
+          "hash": "ef640bb54c87f3e6"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tin-broker.market:stall",
+          "hash": "87ea4a35fcbd7157"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.walwa.temple:copy",
+          "hash": "05bc0d4174242037"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.walwa.temple:count",
+          "hash": "e518804c61d61a96"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.walwa.temple:store",
+          "hash": "bc4b62cf0f89b06f"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.walwa.temple:weighed",
+          "hash": "0d1cf479174c1f34"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:errand",
+          "hash": "2dba3284e368ce40"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:errand-taken",
+          "hash": "45b3ac3559031b0a"
+        },
+        {
+          "passage": "journal:journal.carchemish.ferry-count",
+          "hash": "6dc6079eadb80fa0"
+        },
+        {
+          "passage": "journal:journal.carchemish.tin",
+          "hash": "798239c18ac4af49"
         },
         {
           "passage": "place:dest.carchemish",
           "hash": "ccf989a84ca0e51d"
         },
         {
-          "passage": "codex:codex.carchemish",
-          "hash": "f1a04d5d9d6e1bc4"
+          "passage": "plate:art.carchemish.hero",
+          "hash": "85839845b5448692"
         }
       ]
     },
@@ -686,56 +832,90 @@
         "glass in a window",
         "any modern object or garment"
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Carchemish passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.landing",
-          "hash": "aaed1660b76b0cb0"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:landing",
-          "hash": "5765e251a13a4965"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:toll",
-          "hash": "8a938d0f51c65179"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:count",
-          "hash": "ec0bcafca891f3c6"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:paid",
-          "hash": "018c4b245b7492b7"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:helping",
-          "hash": "fca4a5d0c8bdc46d"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:far-bank",
-          "hash": "e4fe9532e0b9b084"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:queue",
-          "hash": "350f07f454465f8b"
-        },
-        {
-          "passage": "journal:journal.carchemish.ferry",
-          "hash": "5aa640c3fac1ab25"
-        },
         {
           "passage": "ambient:ambient.carchemish.day.quay-ferry",
           "hash": "c07125e05f38d85e"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.end:held",
+          "hash": "845883d18681404d"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.end:settled",
+          "hash": "b4040b18c0356469"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:count",
+          "hash": "6052f0b796d0f6f1"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:paid",
+          "hash": "4eaf6b6b3d037927"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:read",
+          "hash": "ff49c2501d0dd35d"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:spoke",
+          "hash": "9620c57d13b742d0"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:stop",
+          "hash": "65a37f89b8fe8589"
         },
         {
           "passage": "dialogue:dlg.carchemish.register.stop:register",
           "hash": "42a49dba878c02bd"
         },
         {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:count",
+          "hash": "ec0bcafca891f3c6"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:far-bank",
+          "hash": "e4fe9532e0b9b084"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:helping",
+          "hash": "fca4a5d0c8bdc46d"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:landing",
+          "hash": "5765e251a13a4965"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:paid",
+          "hash": "018c4b245b7492b7"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:queue",
+          "hash": "350f07f454465f8b"
+        },
+        {
           "passage": "dialogue:dlg.carchemish.tiwata.landing:tiwata-home",
           "hash": "9bc0f3073c9cae25"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:toll",
+          "hash": "8a938d0f51c65179"
+        },
+        {
+          "passage": "journal:journal.carchemish.ferry",
+          "hash": "5aa640c3fac1ab25"
+        },
+        {
+          "passage": "journal:journal.carchemish.ferry-count",
+          "hash": "6dc6079eadb80fa0"
+        },
+        {
+          "passage": "plate:art.carchemish.landing",
+          "hash": "aaed1660b76b0cb0"
         }
       ],
       "date": "2026-12-13"
@@ -749,20 +929,22 @@
         "glass in a window",
         "any modern object or garment"
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Carchemish passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "reviewedAgainst": [
         {
-          "passage": "plate:art.carchemish.market",
-          "hash": "92abca10e8a7133b"
+          "passage": "ambient:ambient.carchemish.day.market-weights",
+          "hash": "547426acfc900dfc"
         },
         {
           "passage": "codex:codex.carchemish",
           "hash": "f1a04d5d9d6e1bc4"
         },
         {
-          "passage": "ambient:ambient.carchemish.day.market-weights",
-          "hash": "547426acfc900dfc"
+          "passage": "plate:art.carchemish.market",
+          "hash": "92abca10e8a7133b"
         }
       ]
     },
@@ -775,16 +957,18 @@
         "glass in a window",
         "any modern object or garment"
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Carchemish passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.temple",
-          "hash": "87334e659569afea"
-        },
         {
           "passage": "ambient:ambient.carchemish.day.temple-smoke",
           "hash": "c2648d18c9bdc13a"
+        },
+        {
+          "passage": "plate:art.carchemish.temple",
+          "hash": "87334e659569afea"
         }
       ],
       "date": "2026-12-13"
@@ -802,6 +986,18 @@
       "residuals": [],
       "reviewedAgainst": [
         {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:count",
+          "hash": "6052f0b796d0f6f1"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:paid",
+          "hash": "4eaf6b6b3d037927"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.ferry-count.stop:read",
+          "hash": "ff49c2501d0dd35d"
+        },
+        {
           "passage": "plate:art.carchemish.tiwata",
           "hash": "a2f2d279c3155cc6"
         }
@@ -816,25 +1012,11 @@
         "glass in a window",
         "any modern object or garment"
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Carchemish passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "reviewedAgainst": [
-        {
-          "passage": "plate:art.carchemish.zida",
-          "hash": "f80055ef7aa8b4da"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:stop",
-          "hash": "44fa344805e6162c"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:register",
-          "hash": "42a49dba878c02bd"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.register.stop:naming",
-          "hash": "f43851dcd3eda3f2"
-        },
         {
           "passage": "dialogue:dlg.carchemish.register.end:settled",
           "hash": "ae4d5e66214bb97c"
@@ -842,6 +1024,22 @@
         {
           "passage": "dialogue:dlg.carchemish.register.end:stayed",
           "hash": "5faf3dd075ee6f32"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:naming",
+          "hash": "f43851dcd3eda3f2"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:register",
+          "hash": "42a49dba878c02bd"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.register.stop:stop",
+          "hash": "44fa344805e6162c"
+        },
+        {
+          "passage": "plate:art.carchemish.zida",
+          "hash": "f80055ef7aa8b4da"
         }
       ]
     },
@@ -1494,7 +1692,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.cyprus.amnit:answer-wedding",
-          "hash": "abe4f0b7729049bd"
+          "hash": "a247d773407afab1"
         }
       ],
       "verdict": "pass",
@@ -1545,7 +1743,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.cyprus.amnit:answer-wedding",
-          "hash": "abe4f0b7729049bd"
+          "hash": "a247d773407afab1"
         }
       ],
       "verdict": "residual",
@@ -1621,6 +1819,10 @@
           "hash": "29fce421c162dd92"
         },
         {
+          "passage": "dialogue:dlg.byblos.abiram.meet:refused-errand",
+          "hash": "ad33700cc2b18202"
+        },
+        {
           "passage": "dialogue:dlg.byblos.abiram.resolve:refused",
           "hash": "3a148670c973d1ad"
         },
@@ -1635,6 +1837,10 @@
         {
           "passage": "dialogue:dlg.cyprus.amnit:back-to-the-yard",
           "hash": "abcd9b17086a25dc"
+        },
+        {
+          "passage": "dialogue:dlg.cyprus.amnit:debt-cost",
+          "hash": "b3600302994d053a"
         },
         {
           "passage": "dialogue:dlg.cyprus.amnit:to-the-yard",
@@ -1693,6 +1899,10 @@
           "hash": "4529e0a7726fe500"
         },
         {
+          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:saw",
+          "hash": "cbf272fe1531bbe2"
+        },
+        {
           "passage": "dialogue:dlg.kadesh.teshub-milku.resolve:hearing",
           "hash": "34e4edde11b8c115"
         },
@@ -1707,18 +1917,6 @@
         {
           "passage": "plate:art.cyprus.copper-board",
           "hash": "c6336ca6843461b5"
-        },
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:refused-errand",
-          "hash": "ad33700cc2b18202"
-        },
-        {
-          "passage": "dialogue:dlg.cyprus.amnit:debt-cost",
-          "hash": "b3600302994d053a"
-        },
-        {
-          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:saw",
-          "hash": "cbf272fe1531bbe2"
         }
       ],
       "verdict": "residual",
@@ -2037,6 +2235,10 @@
           "hash": "4fccea958152aac3"
         },
         {
+          "passage": "dialogue:dlg.byblos.abiram.meet:refused-errand",
+          "hash": "ad33700cc2b18202"
+        },
+        {
           "passage": "dialogue:dlg.byblos.abiram.meet:yard",
           "hash": "7829897596966492"
         },
@@ -2091,10 +2293,6 @@
         {
           "passage": "plate:art.cyprus.inn-interior",
           "hash": "89f6c8a1f662fa14"
-        },
-        {
-          "passage": "dialogue:dlg.byblos.abiram.meet:refused-errand",
-          "hash": "ad33700cc2b18202"
         }
       ],
       "verdict": "pass",
@@ -2257,12 +2455,12 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "dialogue:dlg.cyprus.kinyras.settled:close",
-          "hash": "e973ef09cd74e932"
-        },
-        {
           "passage": "dialogue:dlg.cyprus.kinyras.meeting:share",
           "hash": "6a1c8cd244bfd272"
+        },
+        {
+          "passage": "dialogue:dlg.cyprus.kinyras.settled:close",
+          "hash": "e973ef09cd74e932"
         }
       ],
       "verdict": "pass",
@@ -3047,6 +3245,10 @@
           "hash": "abcd9b17086a25dc"
         },
         {
+          "passage": "dialogue:dlg.cyprus.amnit:debt-cost",
+          "hash": "b3600302994d053a"
+        },
+        {
           "passage": "dialogue:dlg.cyprus.amnit:sibtu-ashore",
           "hash": "3a4772fca70bf5ab"
         },
@@ -3157,10 +3359,6 @@
         {
           "passage": "plate:art.cyprus.yard",
           "hash": "3418bcb37902bfee"
-        },
-        {
-          "passage": "dialogue:dlg.cyprus.amnit:debt-cost",
-          "hash": "b3600302994d053a"
         }
       ],
       "verdict": "pass",
@@ -3364,6 +3562,18 @@
       "excludes": ["cats as the subject", "a niche"],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.aleppo.day.gate-board",
+          "hash": "61c7c6fad74bd7c0"
+        },
+        {
+          "passage": "codex:codex.aleppo",
+          "hash": "fe94f89e7bbe2a08"
+        },
+        {
+          "passage": "codex:codex.carchemish",
+          "hash": "f1a04d5d9d6e1bc4"
+        },
+        {
           "passage": "codex:codex.emar",
           "hash": "096a506347c8bb58"
         },
@@ -3376,30 +3586,208 @@
           "hash": "4a47878ebac94839"
         },
         {
+          "passage": "journal:journal.carchemish.gate",
+          "hash": "859ffcf939d1d508"
+        },
+        {
           "passage": "place:dest.emar",
           "hash": "3bdc4c924ba6fce9"
         },
         {
           "passage": "plate:art.emar.gate",
           "hash": "4d223a610cb4e505"
-        },
-        {
-          "passage": "journal:journal.carchemish.gate",
-          "hash": "859ffcf939d1d508"
-        },
-        {
-          "passage": "codex:codex.carchemish",
-          "hash": "f1a04d5d9d6e1bc4"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "date": "2026-12-13"
     },
     "art.emar.hero": {
       "depicts": "The road down to Emar through barley and lentil fields toward a plain-walled mudbrick city on the empty Euphrates bend; flat-topped gate tower, poplars and willows, ox cart, walkers, sheep, dust; no crenellations, tiles or boat.",
       "excludes": ["a bare ford"],
       "reviewedAgainst": [
+        {
+          "passage": "codex:codex.aleppo",
+          "hash": "fe94f89e7bbe2a08"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:count",
+          "hash": "1bd947b315f6c287"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:elder",
+          "hash": "8f0046d05aa30983"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:offer",
+          "hash": "e4bb8eaba7de44b9"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:settle",
+          "hash": "3048cd10dc07e888"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:temple-share",
+          "hash": "a04b8a5e2b00e3c2"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:weight",
+          "hash": "b42a63f176c14af8"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:wool",
+          "hash": "dcd0ed9efc3d566f"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:worth",
+          "hash": "c1bd3bafaf856f44"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.abdi-milku.market:wrong",
+          "hash": "4187f9408302d98a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:answer",
+          "hash": "401b7c632bcd89db"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:carry",
+          "hash": "62019a9283799622"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:clause",
+          "hash": "3673baa188cac54a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:do",
+          "hash": "10943d850b473844"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:elders",
+          "hash": "2a79c5ee4f217d95"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:hall",
+          "hash": "5c7d0a096a80ca66"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:order",
+          "hash": "51f2fc326338da95"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:thinks",
+          "hash": "89317b79171d58e0"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.citadel:worth",
+          "hash": "5c8084dd3c7a53fb"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:carries",
+          "hash": "f4c9daf24c130eb4"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:count",
+          "hash": "7bc2d27ef216bea2"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:gate",
+          "hash": "51827d94a0731f90"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:market-thinks",
+          "hash": "532937b8e57fdaf0"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:paid",
+          "hash": "bc462f78d803b99a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:readers",
+          "hash": "c76ba31f23c9b65a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:sealed",
+          "hash": "0d97dd3799836d38"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:tablet",
+          "hash": "736ada79b3ff120a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:treaty",
+          "hash": "5a42bd59100b4b2f"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:where-king",
+          "hash": "0476931acc1e22f3"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:writes",
+          "hash": "8c9899cbce4f43e1"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:both-counts",
+          "hash": "da63ccf6b3c5d413"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:costs",
+          "hash": "c0cbfac592857132"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:recount",
+          "hash": "9561f2435d055710"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:rows",
+          "hash": "2f05b5a0489f9e4e"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:settled-corrected",
+          "hash": "ef109d35728a0a8a"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:settled-loud",
+          "hash": "572fc3e559d2ac8c"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:share-back",
+          "hash": "54354f93c215fc50"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:short",
+          "hash": "150b55f4c8b65ea4"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:stair",
+          "hash": "436d86e1032114c5"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:stair-word",
+          "hash": "5f55d00e2a4e973d"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:storehouse",
+          "hash": "a120b0233526e5f2"
+        },
+        {
+          "passage": "dialogue:dlg.aleppo.wool-count:walk-away",
+          "hash": "377df2022edfe142"
+        },
+        {
+          "passage": "journal:journal.aleppo.gate",
+          "hash": "3da264910503a93e"
+        },
+        {
+          "passage": "journal:journal.aleppo.wool",
+          "hash": "ad64ae3b1fb5298c"
+        },
+        {
+          "passage": "place:dest.aleppo",
+          "hash": "c6e2b3d991ac6ebd"
+        },
         {
           "passage": "place:dest.emar",
           "hash": "3bdc4c924ba6fce9"
@@ -3409,8 +3797,10 @@
           "hash": "ea8af4ab29b1d3c4"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "date": "2026-12-04"
     },
     "art.emar.market": {
@@ -3471,16 +3861,20 @@
       "excludes": ["electric light", "a medieval castle"],
       "reviewedAgainst": [
         {
-          "passage": "night:dest.emar",
-          "hash": "d62bc7c5a2fda8e7"
+          "passage": "ambient:ambient.act1.wilusa.night.barred-gate",
+          "hash": "5f14f6173bdfd519"
         },
         {
-          "passage": "plate:art.emar.night",
-          "hash": "55b09bad3b493dd2"
+          "passage": "ambient:ambient.act1.wilusa.night.sea-line",
+          "hash": "a35c0a5fc0ff9ed5"
         },
         {
-          "passage": "night:dest.carchemish",
-          "hash": "7ca2940f5c262139"
+          "passage": "ambient:ambient.act1.wilusa.night.spring-water",
+          "hash": "fb6089e157398cc0"
+        },
+        {
+          "passage": "ambient:ambient.act1.wilusa.night.wool-covered",
+          "hash": "d5ccf8f4fbbe1c09"
         },
         {
           "passage": "ambient:ambient.carchemish.night.citadel-lamp",
@@ -3497,12 +3891,29 @@
         {
           "passage": "ambient:ambient.carchemish.night.night-river",
           "hash": "9617c51d93ea2a32"
+        },
+        {
+          "passage": "night:dest.carchemish",
+          "hash": "7ca2940f5c262139"
+        },
+        {
+          "passage": "night:dest.emar",
+          "hash": "d62bc7c5a2fda8e7"
+        },
+        {
+          "passage": "night:dest.wilusa",
+          "hash": "606fbc0eeb4d9594"
+        },
+        {
+          "passage": "plate:art.emar.night",
+          "hash": "55b09bad3b493dd2"
         }
       ],
       "verdict": "residual",
       "residuals": [
         "a glass-like window and thin chimney on the left roofline",
-        "the lamp stands read as later metal fixtures"
+        "the lamp stands read as later metal fixtures",
+        "Borrowed for Carchemish and Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-04"
     },
@@ -3975,6 +4386,14 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.wilusa.day.citadel-tablets",
+          "hash": "1b185a40837bef8a"
+        },
+        {
+          "passage": "codex:codex.hattusa",
+          "hash": "01e7176c1486f051"
+        },
+        {
           "passage": "dialogue:dlg.hattusa.kupanta:account",
           "hash": "131cc5f17f9f6e51"
         },
@@ -3989,15 +4408,12 @@
         {
           "passage": "plate:art.hattusa.archive",
           "hash": "b08512c0e889e5ce"
-        },
-        {
-          "passage": "codex:codex.hattusa",
-          "hash": "01e7176c1486f051"
         }
       ],
       "verdict": "residual",
       "residuals": [
-        "the scribe writes with a pen on a wooden board instead of pressing a stylus into clay"
+        "the scribe writes with a pen on a wooden board instead of pressing a stylus into clay",
+        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-09"
     },
@@ -4010,6 +4426,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.hattusa",
+          "hash": "01e7176c1486f051"
+        },
+        {
           "passage": "dialogue:dlg.hattusa.kupanta:account",
           "hash": "131cc5f17f9f6e51"
         },
@@ -4020,10 +4440,6 @@
         {
           "passage": "plate:art.hattusa.court",
           "hash": "3c27143f0b87b453"
-        },
-        {
-          "passage": "codex:codex.hattusa",
-          "hash": "01e7176c1486f051"
         }
       ],
       "verdict": "residual",
@@ -4042,21 +4458,122 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.hattusa",
+          "hash": "01e7176c1486f051"
+        },
+        {
+          "passage": "codex:codex.wilusa",
+          "hash": "5a8d0716f04e5435"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:beam",
+          "hash": "7d69e7356911067d"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:count",
+          "hash": "67d74a6b52bb752e"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:market",
+          "hash": "0bcdd469cd97d318"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:ship",
+          "hash": "01766267db397d43"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:south",
+          "hash": "305de2b1870769ca"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.asha.market:wool",
+          "hash": "231f824cc91dd946"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.end:sealed",
+          "hash": "fa61584bb1fbe01c"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.end:settled",
+          "hash": "6421d19c94dd84f6"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.stop:checked",
+          "hash": "57f4dcbd9efbe64c"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.stop:difference",
+          "hash": "dfcdd084e6e3d133"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.stop:read",
+          "hash": "d03b561186c1c56a"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.stop:stop",
+          "hash": "4f73d2bbeeb59d2b"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:agree",
+          "hash": "02e49654f8971606"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:envoy",
+          "hash": "a5f5778b56768b6a"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:gate",
+          "hash": "1364f16ba0cc609e"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:named",
+          "hash": "c42245202d83b585"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:readers",
+          "hash": "74815d847406c395"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:tablets",
+          "hash": "649e653b7d793719"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:twice",
+          "hash": "7986cc03edb20562"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.tarkas.gate:yours",
+          "hash": "304c3d4af0dfc45e"
+        },
+        {
+          "passage": "journal:journal.wilusa.gate",
+          "hash": "86f44278c38db22f"
+        },
+        {
+          "passage": "journal:journal.wilusa.oath",
+          "hash": "66a5799159cf2e38"
+        },
+        {
+          "passage": "journal:journal.wilusa.wool",
+          "hash": "ccfa3a8839dc534e"
+        },
+        {
           "passage": "place:dest.hattusa",
           "hash": "e0fd4b79404d535a"
         },
         {
-          "passage": "plate:art.hattusa.hero",
-          "hash": "3d84a868b649d70d"
+          "passage": "place:dest.wilusa",
+          "hash": "cfb1f69e7c07d96d"
         },
         {
-          "passage": "codex:codex.hattusa",
-          "hash": "01e7176c1486f051"
+          "passage": "plate:art.hattusa.hero",
+          "hash": "3d84a868b649d70d"
         }
       ],
       "verdict": "residual",
       "residuals": [
-        "the flanking lions read as naturalistic Classical guardian sculpture rather than Hittite relief"
+        "the flanking lions read as naturalistic Classical guardian sculpture rather than Hittite relief",
+        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-05"
     },
@@ -4127,16 +4644,26 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "plate:art.hattusa.market",
-          "hash": "3b18d6f5bc6b9e8c"
+          "passage": "ambient:ambient.act1.wilusa.day.wool-sacks",
+          "hash": "6ccb7f7f5770d060"
         },
         {
           "passage": "codex:codex.hattusa",
           "hash": "01e7176c1486f051"
+        },
+        {
+          "passage": "codex:codex.wilusa",
+          "hash": "5a8d0716f04e5435"
+        },
+        {
+          "passage": "plate:art.hattusa.market",
+          "hash": "3b18d6f5bc6b9e8c"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "date": "2026-12-05"
     },
     "art.hattusa.palace": {
@@ -4165,12 +4692,18 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.wilusa.day.gate-watch",
+          "hash": "e09711b842278d36"
+        },
+        {
           "passage": "plate:art.hattusa.temple",
           "hash": "1e53ca1dd9a1f1fe"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "date": "2026-12-05"
     },
     "art.hattusa.tudhaliya": {
@@ -4298,6 +4831,18 @@
           "hash": "d1ab93d81870fa5c"
         },
         {
+          "passage": "dialogue:dlg.kadesh.ahat-milku:escort-tiwata",
+          "hash": "705371a24f597ef0"
+        },
+        {
+          "passage": "dialogue:dlg.kadesh.ahat-milku:escort-tiwata-lost",
+          "hash": "68242a5ad04b2ae8"
+        },
+        {
+          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:sworn",
+          "hash": "cf0b7222fc2bdd97"
+        },
+        {
           "passage": "dialogue:dlg.kadesh.teshub.refused:close",
           "hash": "ad8532d63ec170bf"
         },
@@ -4312,18 +4857,6 @@
         {
           "passage": "plate:art.kadesh.ford",
           "hash": "2562668083bd879b"
-        },
-        {
-          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:sworn",
-          "hash": "cf0b7222fc2bdd97"
-        },
-        {
-          "passage": "dialogue:dlg.kadesh.ahat-milku:escort-tiwata",
-          "hash": "705371a24f597ef0"
-        },
-        {
-          "passage": "dialogue:dlg.kadesh.ahat-milku:escort-tiwata-lost",
-          "hash": "68242a5ad04b2ae8"
         }
       ],
       "verdict": "pass",
@@ -4343,12 +4876,20 @@
           "hash": "944026bc831ed84c"
         },
         {
+          "passage": "dialogue:dlg.kadesh.ahat-milku:escort-tiwata-why",
+          "hash": "978d7e33143e792b"
+        },
+        {
           "passage": "dialogue:dlg.kadesh.ahat-milku:greet",
           "hash": "4456da1303c2ce99"
         },
         {
           "passage": "dialogue:dlg.kadesh.ahat-milku:postern",
           "hash": "92d969e3097e2191"
+        },
+        {
+          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:declined-write",
+          "hash": "ed76462f437c5ecf"
         },
         {
           "passage": "dialogue:dlg.kadesh.teshub.refused:after",
@@ -4365,14 +4906,6 @@
         {
           "passage": "plate:art.kadesh.ford-low",
           "hash": "c0d6216bcafb551b"
-        },
-        {
-          "passage": "dialogue:dlg.kadesh.teshub-milku.meet:declined-write",
-          "hash": "ed76462f437c5ecf"
-        },
-        {
-          "passage": "dialogue:dlg.kadesh.ahat-milku:escort-tiwata-why",
-          "hash": "978d7e33143e792b"
         }
       ],
       "verdict": "pass",
@@ -4419,16 +4952,16 @@
           "hash": "3ce9fbe66ba1287d"
         },
         {
-          "passage": "plate:art.kadesh.gate",
-          "hash": "1ea71f61cc24f2ac"
+          "passage": "codex:codex.kadesh",
+          "hash": "59104e4749267d1b"
         },
         {
           "passage": "dialogue:dlg.kadesh.teshub-milku.meet:teshub-home",
           "hash": "3a53db2dbbf62a30"
         },
         {
-          "passage": "codex:codex.kadesh",
-          "hash": "59104e4749267d1b"
+          "passage": "plate:art.kadesh.gate",
+          "hash": "1ea71f61cc24f2ac"
         }
       ],
       "verdict": "pass",
@@ -4445,16 +4978,16 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.kadesh",
+          "hash": "59104e4749267d1b"
+        },
+        {
           "passage": "place:dest.kadesh",
           "hash": "80ecb9437beea684"
         },
         {
           "passage": "plate:art.kadesh.hero",
           "hash": "03ef8ea9ff15a7c1"
-        },
-        {
-          "passage": "codex:codex.kadesh",
-          "hash": "59104e4749267d1b"
         }
       ],
       "verdict": "pass",
@@ -4494,16 +5027,16 @@
           "hash": "432241e71574d9f7"
         },
         {
+          "passage": "codex:codex.kadesh",
+          "hash": "59104e4749267d1b"
+        },
+        {
           "passage": "dialogue:dlg.kadesh.ahat-milku:account",
           "hash": "d1ab93d81870fa5c"
         },
         {
           "passage": "plate:art.kadesh.market",
           "hash": "a0aa9e1ec350d3ae"
-        },
-        {
-          "passage": "codex:codex.kadesh",
-          "hash": "59104e4749267d1b"
         }
       ],
       "verdict": "residual",
@@ -4630,6 +5163,14 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.knossos",
+          "hash": "5c6adf7601938d67"
+        },
+        {
+          "passage": "codex:codex.miletus",
+          "hash": "c1ea652b62c21c1f"
+        },
+        {
           "passage": "dialogue:dlg.knossos.arrival:count",
           "hash": "e58703f9f852ba51"
         },
@@ -4646,6 +5187,82 @@
           "hash": "a1310b43891bc053"
         },
         {
+          "passage": "dialogue:dlg.miletus.iasos.landing:cargo",
+          "hash": "e7d26b7850a677b6"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:list",
+          "hash": "10257062f08faf72"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:officer",
+          "hash": "749a8b7d97ecc545"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:owes",
+          "hash": "3e55974f5e78e72f"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:spring",
+          "hash": "a20f743833a1314a"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:tin",
+          "hash": "a3d7f54a8c59fb5a"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
+          "hash": "6cd3a26459e1cbc1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
+          "hash": "c8785ef67dbf3db9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:readers",
+          "hash": "2d4c9b9b7fb5238c"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
+          "hash": "dc49ec9904161c32"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
+          "hash": "e9ccf51a87ce7430"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:sealed",
+          "hash": "04de05f41daefebb"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:shared",
+          "hash": "d45cefc5546183b1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:court",
+          "hash": "da706d8d9aaf25f9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:sealed",
+          "hash": "d7e2e9314c6aa734"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:shared",
+          "hash": "d63c1433896ff7b8"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:wall",
+          "hash": "c6fe61d3546be73c"
+        },
+        {
+          "passage": "journal:journal.miletus.landing",
+          "hash": "04924228f4730312"
+        },
+        {
+          "passage": "journal:journal.miletus.shrine",
+          "hash": "7d837c807b07c304"
+        },
+        {
           "passage": "journal:journal.slice.knossos-arrival",
           "hash": "3a3bc3e842c6729c"
         },
@@ -4654,16 +5271,40 @@
           "hash": "f540665bbb39b95f"
         },
         {
+          "passage": "place:dest.miletus",
+          "hash": "c446856c1e34f271"
+        },
+        {
           "passage": "plate:art.knossos.hero",
           "hash": "8cc641e1506cd070"
         },
         {
-          "passage": "codex:codex.knossos",
-          "hash": "5c6adf7601938d67"
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
+          "hash": "c8785ef67dbf3db9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
+          "hash": "6cd3a26459e1cbc1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:readers",
+          "hash": "2d4c9b9b7fb5238c"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
+          "hash": "dc49ec9904161c32"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
+          "hash": "e9ccf51a87ce7430"
         }
       ],
       "verdict": "residual",
-      "residuals": ["the woman works a long-handled rake, not the tally stick the alt names"],
+      "residuals": [
+        "the woman works a long-handled rake, not the tally stick the alt names",
+        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
+        "Named residual: this plate was painted for another passage and now also carries an Act I Miletus, Wilusa, Aleppo or Carchemish scene. It was not repainted for this pass, no plate was generated, and the visual judgement stays with the user."
+      ],
       "date": "2026-12-13"
     },
     "art.knossos.kore": {
@@ -4704,21 +5345,42 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.miletus.day.spring-queue",
+          "hash": "5612fdc5691a07ea"
+        },
+        {
+          "passage": "codex:codex.knossos",
+          "hash": "5c6adf7601938d67"
+        },
+        {
+          "passage": "codex:codex.miletus",
+          "hash": "c1ea652b62c21c1f"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:shared",
+          "hash": "d45cefc5546183b1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:shared",
+          "hash": "d63c1433896ff7b8"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:wall",
+          "hash": "c6fe61d3546be73c"
+        },
+        {
           "passage": "night:dest.knossos",
           "hash": "67df6f23300d8b33"
         },
         {
           "passage": "plate:art.knossos.market",
           "hash": "7e6401b08dac073d"
-        },
-        {
-          "passage": "codex:codex.knossos",
-          "hash": "5c6adf7601938d67"
         }
       ],
       "verdict": "residual",
       "residuals": [
-        "the plate is bright midday while its only prose is a night passage; no shut gate or carried lamp appears"
+        "the plate is bright midday while its only prose is a night passage; no shut gate or carried lamp appears",
+        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-05"
     },
@@ -4754,6 +5416,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.knossos",
+          "hash": "5c6adf7601938d67"
+        },
+        {
           "passage": "dialogue:dlg.knossos.arrival:count",
           "hash": "e58703f9f852ba51"
         },
@@ -4780,10 +5446,6 @@
         {
           "passage": "plate:art.knossos.palace",
           "hash": "dfa32c08f1fcd6c5"
-        },
-        {
-          "passage": "codex:codex.knossos",
-          "hash": "5c6adf7601938d67"
         }
       ],
       "verdict": "pass",
@@ -4868,6 +5530,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.miletus.day.kiln-smoke",
+          "hash": "d47bade9d1e4503f"
+        },
+        {
           "passage": "dialogue:dlg.knossos.kore:account",
           "hash": "d5da6298ef2b80dd"
         },
@@ -4884,8 +5550,10 @@
           "hash": "1b3be7df75d721b4"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "date": "2026-12-12"
     },
     "art.land.cyprus": {
@@ -5015,6 +5683,42 @@
           "hash": "92ffbef625af3709"
         },
         {
+          "passage": "ambient:ambient.act1.road.aleppo-emar.east-wind",
+          "hash": "b6b5055ecea06aac"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.miletus-knossos.water-low",
+          "hash": "42527682c54cade8"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.rhodes-miletus.cargo-check",
+          "hash": "971d31e6e9a135b8"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.ugarit-aleppo.hill-wind",
+          "hash": "4666c901352d0e53"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-hattusa.rain-line",
+          "hash": "e12e25d0c1a6b47f"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-miletus.harbor-smoke",
+          "hash": "b62b739d7c760bb0"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.day.gate-loads",
+          "hash": "287b5af3349005bd"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.day.market-weights",
+          "hash": "547426acfc900dfc"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.night.citadel-lamp",
+          "hash": "f27b0764ef30a245"
+        },
+        {
           "passage": "ambient:ambient.emar.day.river-smoke",
           "hash": "4bff28aa9e389c7b"
         },
@@ -5027,6 +5731,10 @@
           "hash": "e08210b3e8bd0b47"
         },
         {
+          "passage": "codex:codex.carchemish",
+          "hash": "f1a04d5d9d6e1bc4"
+        },
+        {
           "passage": "codex:codex.crossing",
           "hash": "dc45b19061073228"
         },
@@ -5035,8 +5743,56 @@
           "hash": "17c143c49cb1166b"
         },
         {
+          "passage": "dialogue:dlg.act1.dying-man:promise",
+          "hash": "8d8dbf93b20bd522"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:rock",
+          "hash": "f7596f290145b5bc"
+        },
+        {
           "passage": "dialogue:dlg.act1.naming:road",
           "hash": "536e76062063059a"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:decides",
+          "hash": "70559236bbacf6ae"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:gate",
+          "hash": "c783814a23c17d90"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:given",
+          "hash": "98732c66ee375b14"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:paid",
+          "hash": "a1a612c38fa7a806"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:plain",
+          "hash": "c64cb6044e31ccc3"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:readers",
+          "hash": "97c30dbc0082c960"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:register",
+          "hash": "2faafb8ddc585154"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:taken-back",
+          "hash": "36eba45c523ae309"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:trade",
+          "hash": "26d6b9f8abdb0620"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.zida.gate:wanted",
+          "hash": "7b2e72ab89103377"
         },
         {
           "passage": "dialogue:dlg.ugarit.tiro.passage:inland",
@@ -5071,6 +5827,10 @@
           "hash": "2fd8ca74cdaf2f5c"
         },
         {
+          "passage": "night:dest.carchemish",
+          "hash": "7ca2940f5c262139"
+        },
+        {
           "passage": "night:dest.hattusa",
           "hash": "f673511438b43121"
         },
@@ -5091,85 +5851,21 @@
           "hash": "a2b120b9409cba70"
         },
         {
-          "passage": "plate:art.land.levant",
-          "hash": "b65f942a7b4c5848"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:gate",
-          "hash": "c783814a23c17d90"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:register",
-          "hash": "2faafb8ddc585154"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:readers",
-          "hash": "97c30dbc0082c960"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:paid",
-          "hash": "a1a612c38fa7a806"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:wanted",
-          "hash": "7b2e72ab89103377"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:given",
-          "hash": "98732c66ee375b14"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:plain",
-          "hash": "c64cb6044e31ccc3"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:decides",
-          "hash": "70559236bbacf6ae"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:trade",
-          "hash": "26d6b9f8abdb0620"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.zida.gate:taken-back",
-          "hash": "36eba45c523ae309"
-        },
-        {
           "passage": "place:dest.carchemish",
           "hash": "ccf989a84ca0e51d"
         },
         {
-          "passage": "night:dest.carchemish",
-          "hash": "7ca2940f5c262139"
-        },
-        {
-          "passage": "codex:codex.carchemish",
-          "hash": "f1a04d5d9d6e1bc4"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.night.citadel-lamp",
-          "hash": "f27b0764ef30a245"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.day.market-weights",
-          "hash": "547426acfc900dfc"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.day.gate-loads",
-          "hash": "287b5af3349005bd"
-        },
-        {
-          "passage": "dialogue:dlg.act1.dying-man:rock",
-          "hash": "f7596f290145b5bc"
-        },
-        {
-          "passage": "dialogue:dlg.act1.dying-man:promise",
-          "hash": "8d8dbf93b20bd522"
+          "passage": "plate:art.land.levant",
+          "hash": "b65f942a7b4c5848"
         }
       ],
-      "verdict": "pass",
+      "verdict": "residual",
       "date": "2026-12-13",
-      "residuals": []
+      "residuals": [
+        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
+        "Borrowed for Aleppo and Miletus and Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
+        "Act I adds this beat (Miletus, Wilusa and Aleppo ambient and road travel) to the passage this plate already carried; the picture is not repainted for it and the visual judgement stays with the user."
+      ]
     },
     "art.land.reeds": {
       "depicts": "Two bare-chested fishermen in wrapped kilts stand in a reed bank with a pole and a hand net, a reed nest of pale eggs and a coiled rope on the sand, a square-sailed boat and a reed-roofed mudbrick house beyond.",
@@ -5180,52 +5876,32 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "dialogue:dlg.act1.dying-man:promise",
-          "hash": "8d8dbf93b20bd522"
+          "passage": "ambient:ambient.act1.road.aleppo-emar.night-camp",
+          "hash": "58f5cea8ae2c529b"
         },
         {
-          "passage": "dialogue:dlg.act1.dying-man:refused",
-          "hash": "f2e72c7e62cddf5d"
+          "passage": "ambient:ambient.act1.road.miletus-knossos.night-sea",
+          "hash": "b84bb0c95144ba80"
         },
         {
-          "passage": "dialogue:dlg.road.water:river-ford",
-          "hash": "ada2b233d89107f5"
+          "passage": "ambient:ambient.act1.road.rhodes-miletus.landfall",
+          "hash": "a24fb8dad5a730de"
         },
         {
-          "passage": "plate:art.land.reeds",
-          "hash": "2742bfccda2df8b1"
+          "passage": "ambient:ambient.act1.road.ugarit-aleppo.night-watch",
+          "hash": "08cc82da3660e2a5"
         },
         {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:landing",
-          "hash": "5765e251a13a4965"
+          "passage": "ambient:ambient.act1.road.wilusa-hattusa.night-camp",
+          "hash": "4d8c3b9261b7d75f"
         },
         {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:toll",
-          "hash": "8a938d0f51c65179"
+          "passage": "ambient:ambient.act1.road.wilusa-miletus.night-watch",
+          "hash": "f812f78e5fc5585b"
         },
         {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:count",
-          "hash": "ec0bcafca891f3c6"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:paid",
-          "hash": "018c4b245b7492b7"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:helping",
-          "hash": "fca4a5d0c8bdc46d"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:far-bank",
-          "hash": "e4fe9532e0b9b084"
-        },
-        {
-          "passage": "dialogue:dlg.carchemish.tiwata.landing:queue",
-          "hash": "350f07f454465f8b"
-        },
-        {
-          "passage": "journal:journal.carchemish.ferry",
-          "hash": "5aa640c3fac1ab25"
+          "passage": "ambient:ambient.carchemish.day.quay-ferry",
+          "hash": "c07125e05f38d85e"
         },
         {
           "passage": "ambient:ambient.carchemish.day.temple-smoke",
@@ -5244,14 +5920,59 @@
           "hash": "9617c51d93ea2a32"
         },
         {
-          "passage": "ambient:ambient.carchemish.day.quay-ferry",
-          "hash": "c07125e05f38d85e"
+          "passage": "dialogue:dlg.act1.dying-man:promise",
+          "hash": "8d8dbf93b20bd522"
+        },
+        {
+          "passage": "dialogue:dlg.act1.dying-man:refused",
+          "hash": "f2e72c7e62cddf5d"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:count",
+          "hash": "ec0bcafca891f3c6"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:far-bank",
+          "hash": "e4fe9532e0b9b084"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:helping",
+          "hash": "fca4a5d0c8bdc46d"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:landing",
+          "hash": "5765e251a13a4965"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:paid",
+          "hash": "018c4b245b7492b7"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:queue",
+          "hash": "350f07f454465f8b"
+        },
+        {
+          "passage": "dialogue:dlg.carchemish.tiwata.landing:toll",
+          "hash": "8a938d0f51c65179"
+        },
+        {
+          "passage": "dialogue:dlg.road.water:river-ford",
+          "hash": "ada2b233d89107f5"
+        },
+        {
+          "passage": "journal:journal.carchemish.ferry",
+          "hash": "5aa640c3fac1ab25"
+        },
+        {
+          "passage": "plate:art.land.reeds",
+          "hash": "2742bfccda2df8b1"
         }
       ],
       "verdict": "residual",
       "residuals": [
         "no caught marsh birds are in frame, though the beat's hunt takes two",
-        "the reeds stand well above waist height, taller than the beat says"
+        "the reeds stand well above waist height, taller than the beat says",
+        "Borrowed for Aleppo and Miletus and Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-13"
     },
@@ -5304,6 +6025,14 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.miletus.day.court-steps",
+          "hash": "7f088873d726d9d6"
+        },
+        {
+          "passage": "codex:codex.mycena",
+          "hash": "034a2b9da8184087"
+        },
+        {
           "passage": "dialogue:dlg.act1.borrowed-life:evening",
           "hash": "a7c4a80bb5c62b6a"
         },
@@ -5322,6 +6051,14 @@
         {
           "passage": "dialogue:dlg.act1.curtain:kept",
           "hash": "588d49cf188186f7"
+        },
+        {
+          "passage": "dialogue:dlg.act1.door:advice",
+          "hash": "b7c21159589248df"
+        },
+        {
+          "passage": "dialogue:dlg.act1.door:advice-bag",
+          "hash": "93a89c0d0c654d62"
         },
         {
           "passage": "dialogue:dlg.act1.door:ask",
@@ -5410,25 +6147,14 @@
         {
           "passage": "plate:art.mycena.court",
           "hash": "305716b2b8ed75bd"
-        },
-        {
-          "passage": "dialogue:dlg.act1.door:advice",
-          "hash": "b7c21159589248df"
-        },
-        {
-          "passage": "dialogue:dlg.act1.door:advice-bag",
-          "hash": "93a89c0d0c654d62"
-        },
-        {
-          "passage": "codex:codex.mycena",
-          "hash": "034a2b9da8184087"
         }
       ],
       "verdict": "residual",
       "residuals": [
         "the plate is the emptied outer court only, while the beat goes on to the palace inside and the view from the top of the citadel",
         "the matting is stacked outdoors by the doorway, where the alt places it",
-        "the steward counting jars and the smith arguing about tin are not in the emptied court plate"
+        "the steward counting jars and the smith arguing about tin are not in the emptied court plate",
+        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-13"
     },
@@ -5462,6 +6188,10 @@
         "iron weapons or armor"
       ],
       "reviewedAgainst": [
+        {
+          "passage": "codex:codex.mycena",
+          "hash": "034a2b9da8184087"
+        },
         {
           "passage": "dialogue:dlg.act1.borrowed-life:close",
           "hash": "20f202a8d89ac3fe"
@@ -5545,10 +6275,6 @@
         {
           "passage": "plate:art.mycena.gate",
           "hash": "8c5e790fdaf7975c"
-        },
-        {
-          "passage": "codex:codex.mycena",
-          "hash": "034a2b9da8184087"
         }
       ],
       "verdict": "residual",
@@ -5607,6 +6333,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.mycena",
+          "hash": "034a2b9da8184087"
+        },
+        {
           "passage": "dialogue:dlg.act1.curtain:gate",
           "hash": "4762f6953c5922ab"
         },
@@ -5629,10 +6359,6 @@
         {
           "passage": "plate:art.mycena.hero",
           "hash": "943804bf28831f0e"
-        },
-        {
-          "passage": "codex:codex.mycena",
-          "hash": "034a2b9da8184087"
         }
       ],
       "verdict": "pass",
@@ -5722,6 +6448,10 @@
           "hash": "f4dc03ded15428fb"
         },
         {
+          "passage": "dialogue:dlg.mycena.klymenos:blank-tag",
+          "hash": "fee9f4c4176f82bb"
+        },
+        {
           "passage": "dialogue:dlg.mycena.klymenos:close",
           "hash": "e56aa3f481d6504b"
         },
@@ -5740,10 +6470,6 @@
         {
           "passage": "plate:art.mycena.klymenos",
           "hash": "ffb6cd6cb7cbde18"
-        },
-        {
-          "passage": "dialogue:dlg.mycena.klymenos:blank-tag",
-          "hash": "fee9f4c4176f82bb"
         }
       ],
       "verdict": "pass",
@@ -6097,6 +6823,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.pylos",
+          "hash": "812af0b8f97a8ef3"
+        },
+        {
           "passage": "dialogue:dlg.pylos.echephron:account",
           "hash": "1e748eb853947683"
         },
@@ -6111,10 +6841,6 @@
         {
           "passage": "plate:art.pylos.archive",
           "hash": "9590cd2547ba791a"
-        },
-        {
-          "passage": "codex:codex.pylos",
-          "hash": "812af0b8f97a8ef3"
         }
       ],
       "verdict": "residual",
@@ -6205,6 +6931,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.pylos",
+          "hash": "812af0b8f97a8ef3"
+        },
+        {
           "passage": "dialogue:dlg.pylos.arrival:landing",
           "hash": "c208972d7dcc6b04"
         },
@@ -6219,10 +6949,6 @@
         {
           "passage": "plate:art.pylos.hero",
           "hash": "0a1dc7e61e778561"
-        },
-        {
-          "passage": "codex:codex.pylos",
-          "hash": "812af0b8f97a8ef3"
         }
       ],
       "verdict": "pass",
@@ -6258,8 +6984,72 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.miletus.day.tin-row",
+          "hash": "b6393caf8d64617d"
+        },
+        {
+          "passage": "codex:codex.miletus",
+          "hash": "c1ea652b62c21c1f"
+        },
+        {
+          "passage": "codex:codex.pylos",
+          "hash": "812af0b8f97a8ef3"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:list",
+          "hash": "10257062f08faf72"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iasos.landing:officer",
+          "hash": "749a8b7d97ecc545"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
+          "hash": "6cd3a26459e1cbc1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
+          "hash": "c8785ef67dbf3db9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
+          "hash": "dc49ec9904161c32"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
+          "hash": "e9ccf51a87ce7430"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:sealed",
+          "hash": "04de05f41daefebb"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.end:shared",
+          "hash": "d45cefc5546183b1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:court",
+          "hash": "da706d8d9aaf25f9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:sealed",
+          "hash": "d7e2e9314c6aa734"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:shared",
+          "hash": "d63c1433896ff7b8"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.spring.stop:wall",
+          "hash": "c6fe61d3546be73c"
+        },
+        {
           "passage": "dialogue:dlg.pylos.echephron:account",
           "hash": "1e748eb853947683"
+        },
+        {
+          "passage": "place:dest.miletus",
+          "hash": "c446856c1e34f271"
         },
         {
           "passage": "place:dest.pylos",
@@ -6270,12 +7060,27 @@
           "hash": "29bb8ea50fb58a6b"
         },
         {
-          "passage": "codex:codex.pylos",
-          "hash": "812af0b8f97a8ef3"
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:court",
+          "hash": "c8785ef67dbf3db9"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:count",
+          "hash": "6cd3a26459e1cbc1"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:smoke",
+          "hash": "dc49ec9904161c32"
+        },
+        {
+          "passage": "dialogue:dlg.miletus.iphianassa.shrine:wants",
+          "hash": "e9ccf51a87ce7430"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
+        "Named residual: this plate was painted for another passage and now also carries an Act I Miletus, Wilusa, Aleppo or Carchemish scene. It was not repainted for this pass, no plate was generated, and the visual judgement stays with the user."
+      ],
       "date": "2026-12-13"
     },
     "art.pylos.nestor": {
@@ -6311,6 +7116,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.pylos",
+          "hash": "812af0b8f97a8ef3"
+        },
+        {
           "passage": "dialogue:dlg.pylos.arrival:correct",
           "hash": "3e640461be47a495"
         },
@@ -6321,10 +7130,6 @@
         {
           "passage": "plate:art.pylos.palace",
           "hash": "3865e43353135bbf"
-        },
-        {
-          "passage": "codex:codex.pylos",
-          "hash": "812af0b8f97a8ef3"
         }
       ],
       "verdict": "residual",
@@ -6406,6 +7211,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.rhodes",
+          "hash": "708c0f1d39a4f179"
+        },
+        {
           "passage": "dialogue:dlg.rhodes.arrival:dues",
           "hash": "633a2ced85c176ee"
         },
@@ -6424,10 +7233,6 @@
         {
           "passage": "plate:art.rhodes.harbour",
           "hash": "008ee1551f0677c2"
-        },
-        {
-          "passage": "codex:codex.rhodes",
-          "hash": "708c0f1d39a4f179"
         }
       ],
       "verdict": "residual",
@@ -6446,6 +7251,10 @@
         "a horse and cart"
       ],
       "reviewedAgainst": [
+        {
+          "passage": "codex:codex.rhodes",
+          "hash": "708c0f1d39a4f179"
+        },
         {
           "passage": "dialogue:dlg.rhodes.arrival:book",
           "hash": "5ddee8f90780c0f5"
@@ -6473,10 +7282,6 @@
         {
           "passage": "plate:art.rhodes.hero",
           "hash": "7bff0abf7afc1ed5"
-        },
-        {
-          "passage": "codex:codex.rhodes",
-          "hash": "708c0f1d39a4f179"
         }
       ],
       "verdict": "pass",
@@ -6545,12 +7350,12 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "plate:art.rhodes.market",
-          "hash": "da64ac7658c9c60c"
-        },
-        {
           "passage": "codex:codex.rhodes",
           "hash": "708c0f1d39a4f179"
+        },
+        {
+          "passage": "plate:art.rhodes.market",
+          "hash": "da64ac7658c9c60c"
         }
       ],
       "verdict": "pass",
@@ -6623,12 +7428,12 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "plate:art.rhodes.shrine",
-          "hash": "9c2b1029e5e811af"
-        },
-        {
           "passage": "codex:codex.rhodes",
           "hash": "708c0f1d39a4f179"
+        },
+        {
+          "passage": "plate:art.rhodes.shrine",
+          "hash": "9c2b1029e5e811af"
         }
       ],
       "verdict": "residual",
@@ -6678,8 +7483,16 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.wilusa.day.shingle-mole",
+          "hash": "5aab0050878394a0"
+        },
+        {
           "passage": "ambient:ambient.tarsus.day.gate-count",
           "hash": "fbfec56e75ac5434"
+        },
+        {
+          "passage": "codex:codex.wilusa",
+          "hash": "5a8d0716f04e5435"
         },
         {
           "passage": "dialogue:dlg.tarsus.hapala.market:far-end",
@@ -6706,17 +7519,34 @@
           "hash": "2df2f3aecd41cc2d"
         },
         {
+          "passage": "dialogue:dlg.wilusa.oath.end:sealed",
+          "hash": "fa61584bb1fbe01c"
+        },
+        {
+          "passage": "dialogue:dlg.wilusa.oath.end:settled",
+          "hash": "6421d19c94dd84f6"
+        },
+        {
           "passage": "journal:journal.tarsus.road",
           "hash": "69f42dd5455c0092"
         },
         {
+          "passage": "journal:journal.wilusa.gate",
+          "hash": "86f44278c38db22f"
+        },
+        {
           "passage": "place:dest.tarsus",
           "hash": "b1fe04a4726ab854"
+        },
+        {
+          "passage": "place:dest.wilusa",
+          "hash": "cfb1f69e7c07d96d"
         }
       ],
       "verdict": "residual",
       "residuals": [
-        "The gatehouse is laid in dressed square stone blocks rather than the mudbrick and reed courses the other wall plates use; a repaint should carry coursed mudbrick with a stone socle only."
+        "The gatehouse is laid in dressed square stone blocks rather than the mudbrick and reed courses the other wall plates use; a repaint should carry coursed mudbrick with a stone socle only.",
+        "Borrowed for Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
       ],
       "date": "2026-12-14"
     },
@@ -7221,6 +8051,10 @@
           "hash": "4741c5ddfa949671"
         },
         {
+          "passage": "dialogue:dlg.road.departure:sea-short-b",
+          "hash": "bca208d5e77b9202"
+        },
+        {
           "passage": "dialogue:dlg.road.sea-help.boat-in-distress:after",
           "hash": "b1d06c68a722b422"
         },
@@ -7243,10 +8077,6 @@
         {
           "passage": "plate:art.travel.crew-bow",
           "hash": "2cf94c8fb8d827b4"
-        },
-        {
-          "passage": "dialogue:dlg.road.departure:sea-short-b",
-          "hash": "bca208d5e77b9202"
         }
       ],
       "verdict": "residual",
@@ -7270,8 +8100,8 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "dialogue:dlg.act1.dying-man:rock",
-          "hash": "f7596f290145b5bc"
+          "passage": "dialogue:dlg.act1.dying-man:dies",
+          "hash": "17c143c49cb1166b"
         },
         {
           "passage": "dialogue:dlg.act1.dying-man:meet",
@@ -7286,8 +8116,8 @@
           "hash": "8d8dbf93b20bd522"
         },
         {
-          "passage": "dialogue:dlg.act1.dying-man:dies",
-          "hash": "17c143c49cb1166b"
+          "passage": "dialogue:dlg.act1.dying-man:rock",
+          "hash": "f7596f290145b5bc"
         }
       ],
       "verdict": "residual",
@@ -7376,8 +8206,20 @@
           "hash": "5955ebb122bc96b2"
         },
         {
+          "passage": "dialogue:dlg.road.departure:sea-short-b-after",
+          "hash": "e8137715dfdc6c49"
+        },
+        {
           "passage": "dialogue:dlg.road.sea-help.boat-in-distress:boat-in-distress",
           "hash": "93aba3f562a93aad"
+        },
+        {
+          "passage": "dialogue:dlg.road.wreckage:after-oar-left",
+          "hash": "7aedb4d3d39dde7b"
+        },
+        {
+          "passage": "dialogue:dlg.road.wreckage:after-oar-took",
+          "hash": "c7d59deea5c85849"
         },
         {
           "passage": "dialogue:dlg.road.wreckage:lost-oar",
@@ -7386,18 +8228,6 @@
         {
           "passage": "plate:art.travel.fishing-hull",
           "hash": "6d7af1d541f2cb18"
-        },
-        {
-          "passage": "dialogue:dlg.road.wreckage:after-oar-took",
-          "hash": "c7d59deea5c85849"
-        },
-        {
-          "passage": "dialogue:dlg.road.wreckage:after-oar-left",
-          "hash": "7aedb4d3d39dde7b"
-        },
-        {
-          "passage": "dialogue:dlg.road.departure:sea-short-b-after",
-          "hash": "e8137715dfdc6c49"
         }
       ],
       "verdict": "residual",
@@ -7579,6 +8409,30 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.road.aleppo-emar.road-dust",
+          "hash": "c725c339457bb327"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.miletus-knossos.island-line",
+          "hash": "0c9831785b101bb7"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.rhodes-miletus.north-wind",
+          "hash": "d3706580f4a0614d"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.ugarit-aleppo.olive-road",
+          "hash": "2e2407d6046903b1"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-hattusa.long-climb",
+          "hash": "0c317210c1106799"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-miletus.coast-road",
+          "hash": "6d5d124de155189b"
+        },
+        {
           "passage": "ambient:ambient.travel.act1-road-camp",
           "hash": "3ef934090687121c"
         },
@@ -7601,6 +8455,30 @@
         {
           "passage": "ambient:ambient.travel.act1-road-weather",
           "hash": "53463814fc2aab61"
+        },
+        {
+          "passage": "ambient:ambient.travel.carchemish-bank-camp",
+          "hash": "42f9ed3a17761b59"
+        },
+        {
+          "passage": "ambient:ambient.travel.carchemish-ferry-wait",
+          "hash": "9860786f0e65b9be"
+        },
+        {
+          "passage": "ambient:ambient.travel.carchemish-field-work",
+          "hash": "0bd2c2b676edb46c"
+        },
+        {
+          "passage": "ambient:ambient.travel.carchemish-night-fire",
+          "hash": "f1aa5b88dc5430dd"
+        },
+        {
+          "passage": "ambient:ambient.travel.carchemish-stone-marker",
+          "hash": "8ce06aaf5149a6b1"
+        },
+        {
+          "passage": "ambient:ambient.travel.carchemish-toll-post",
+          "hash": "c697113070c20ab4"
         },
         {
           "passage": "dialogue:dlg.act1.bag:close",
@@ -7677,34 +8555,13 @@
         {
           "passage": "plate:art.travel.passenger",
           "hash": "400cd668d7178d95"
-        },
-        {
-          "passage": "ambient:ambient.travel.carchemish-bank-camp",
-          "hash": "42f9ed3a17761b59"
-        },
-        {
-          "passage": "ambient:ambient.travel.carchemish-ferry-wait",
-          "hash": "9860786f0e65b9be"
-        },
-        {
-          "passage": "ambient:ambient.travel.carchemish-field-work",
-          "hash": "0bd2c2b676edb46c"
-        },
-        {
-          "passage": "ambient:ambient.travel.carchemish-night-fire",
-          "hash": "f1aa5b88dc5430dd"
-        },
-        {
-          "passage": "ambient:ambient.travel.carchemish-stone-marker",
-          "hash": "8ce06aaf5149a6b1"
-        },
-        {
-          "passage": "ambient:ambient.travel.carchemish-toll-post",
-          "hash": "c697113070c20ab4"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Carchemish passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
+        "Borrowed for Aleppo and Carchemish and Miletus and Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "date": "2026-12-14"
     },
     "art.travel.patrol-hail": {
@@ -7843,6 +8700,30 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.road.aleppo-emar.shade-stop",
+          "hash": "cfc15c892a1cb12b"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.miletus-knossos.wind-change",
+          "hash": "764adde334696fb3"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.rhodes-miletus.deck-water",
+          "hash": "4858698ba8e256ac"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.ugarit-aleppo.dust-line",
+          "hash": "4b8eda5d0525f91a"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-hattusa.spring-road",
+          "hash": "2296abccf2c48630"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-miletus.salt-air",
+          "hash": "d83a96743e3e8845"
+        },
+        {
           "passage": "dialogue:dlg.road.sea-help.boat-in-distress:boat-in-distress",
           "hash": "93aba3f562a93aad"
         },
@@ -7851,8 +8732,10 @@
           "hash": "43d25b6679b0bb7f"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Aleppo and Miletus and Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "date": "2026-12-12"
     },
     "art.travel.squall": {
@@ -7864,6 +8747,30 @@
         "a storm jib, a winch or a compass"
       ],
       "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.act1.road.aleppo-emar.bale-count",
+          "hash": "6306acf52faab1d1"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.miletus-knossos.oar-count",
+          "hash": "7af275dc28af27f8"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.rhodes-miletus.bird-land",
+          "hash": "14f9a88b282392e2"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.ugarit-aleppo.well-stop",
+          "hash": "35f385aa868972b8"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-hattusa.cart-wheel",
+          "hash": "2658f5c01a8adc5b"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-miletus.headland",
+          "hash": "92b8ed97a620c903"
+        },
         {
           "passage": "codex:codex.power.yam",
           "hash": "bb41bcd7f60d2de0"
@@ -7883,7 +8790,9 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "the caught vessel is a small handled drinking jug rather than the broad water jar the beat and the alt name"
+        "the caught vessel is a small handled drinking jug rather than the broad water jar the beat and the alt name",
+        "Borrowed for Aleppo and Miletus and Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
+        "Act I adds this beat (Miletus, Wilusa and Aleppo ambient and road travel) to the passage this plate already carried; the picture is not repainted for it and the visual judgement stays with the user."
       ],
       "date": "2026-12-05"
     },
@@ -7936,20 +8845,20 @@
           "hash": "ada2b233d89107f5"
         },
         {
-          "passage": "dialogue:dlg.road.wreckage:floating-cargo",
-          "hash": "e782d6c2beaa5385"
-        },
-        {
-          "passage": "plate:art.travel.two-boats",
-          "hash": "15d9e22d9a32ebb8"
+          "passage": "dialogue:dlg.road.wreckage:after-cargo-left",
+          "hash": "f1713b534177bb16"
         },
         {
           "passage": "dialogue:dlg.road.wreckage:after-cargo-took",
           "hash": "08dbddf7c8c67a26"
         },
         {
-          "passage": "dialogue:dlg.road.wreckage:after-cargo-left",
-          "hash": "f1713b534177bb16"
+          "passage": "dialogue:dlg.road.wreckage:floating-cargo",
+          "hash": "e782d6c2beaa5385"
+        },
+        {
+          "passage": "plate:art.travel.two-boats",
+          "hash": "15d9e22d9a32ebb8"
         }
       ],
       "verdict": "residual",
@@ -8128,6 +9037,30 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.road.aleppo-emar.river-turn",
+          "hash": "cd7a4efc0045a719"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.miletus-knossos.long-wall",
+          "hash": "10cb61e8fbc0aff8"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.rhodes-miletus.harbor-shut",
+          "hash": "77a3352687f3981b"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.ugarit-aleppo.toll-stone",
+          "hash": "4fbf010a350f7677"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-hattusa.stone-mark",
+          "hash": "aa578d6347689307"
+        },
+        {
+          "passage": "ambient:ambient.act1.road.wilusa-miletus.ferry-cart",
+          "hash": "544897a3fa4d347c"
+        },
+        {
           "passage": "dialogue:dlg.act1.bag:gift",
           "hash": "b4fb2951a5783d69"
         },
@@ -8150,6 +9083,14 @@
         {
           "passage": "dialogue:dlg.road.ambush:after",
           "hash": "a4994bf33a90dbf6"
+        },
+        {
+          "passage": "dialogue:dlg.road.ambush:held-ford",
+          "hash": "4524820da859f8ab"
+        },
+        {
+          "passage": "dialogue:dlg.road.ambush:narrows",
+          "hash": "2c6b107362d38b81"
         },
         {
           "passage": "dialogue:dlg.road.cargo:axle-left",
@@ -8222,18 +9163,13 @@
         {
           "passage": "plate:art.travel.words",
           "hash": "74acb5299c8ca5bc"
-        },
-        {
-          "passage": "dialogue:dlg.road.ambush:narrows",
-          "hash": "2c6b107362d38b81"
-        },
-        {
-          "passage": "dialogue:dlg.road.ambush:held-ford",
-          "hash": "4524820da859f8ab"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Aleppo and Miletus and Wilusa passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
+        "Act I adds this beat (Miletus, Wilusa and Aleppo ambient and road travel) to the passage this plate already carried; the picture is not repainted for it and the visual judgement stays with the user."
+      ],
       "date": "2026-12-13"
     },
     "art.travel.work-passage": {
@@ -8374,6 +9310,14 @@
           "hash": "02ec3b04b5a8a2f1"
         },
         {
+          "passage": "dialogue:dlg.ugarit.amnit.meeting:escort-nebet",
+          "hash": "d6e5f2fe3806368f"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.amnit.meeting:escort-nebet-why",
+          "hash": "6ce74d34d1c817e4"
+        },
+        {
           "passage": "dialogue:dlg.ugarit.amnit.meeting:escort-sibtu",
           "hash": "a09b8daa5ca6ef78"
         },
@@ -8436,14 +9380,6 @@
         {
           "passage": "plate:art.ugarit.amnit",
           "hash": "d748a543ab8d381a"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.amnit.meeting:escort-nebet",
-          "hash": "d6e5f2fe3806368f"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.amnit.meeting:escort-nebet-why",
-          "hash": "6ce74d34d1c817e4"
         }
       ],
       "verdict": "pass",
@@ -9023,8 +9959,16 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid-kept",
+          "hash": "f8c8b5e53d9ebe77"
+        },
+        {
           "passage": "dialogue:dlg.ugarit.sibtu.arc:refused",
           "hash": "e5a3003d7cf1d13f"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:watched",
+          "hash": "1b26fc22a85bdc8f"
         },
         {
           "passage": "dialogue:dlg.ugarit.sibtu.ask:bundle-missing",
@@ -9033,14 +9977,6 @@
         {
           "passage": "plate:art.ugarit.cloth-missing",
           "hash": "9a7bc6d729406a9f"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid-kept",
-          "hash": "f8c8b5e53d9ebe77"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:watched",
-          "hash": "1b26fc22a85bdc8f"
         }
       ],
       "verdict": "pass",
@@ -9114,8 +10050,20 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid",
+          "hash": "3dcd22b0699b38ed"
+        },
+        {
           "passage": "dialogue:dlg.ugarit.sibtu.arc:shown",
           "hash": "8664e7c16cc1afb7"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:shown",
+          "hash": "8664e7c16cc1afb7"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:spoken",
+          "hash": "24baccf436a9d011"
         },
         {
           "passage": "dialogue:dlg.ugarit.sibtu.ask:settled",
@@ -9128,18 +10076,6 @@
         {
           "passage": "plate:art.ugarit.cloth-settled",
           "hash": "2d8f1c5ac0caf96d"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:shown",
-          "hash": "8664e7c16cc1afb7"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid",
-          "hash": "3dcd22b0699b38ed"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:spoken",
-          "hash": "24baccf436a9d011"
         }
       ],
       "verdict": "pass",
@@ -9164,6 +10100,10 @@
           "hash": "2ec9f5d2253d6e02"
         },
         {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:stake",
+          "hash": "de829d0937e26a18"
+        },
+        {
           "passage": "dialogue:dlg.ugarit.sibtu.ask:advice-cloth",
           "hash": "3e2816c1abd2c876"
         },
@@ -9172,20 +10112,16 @@
           "hash": "2c1dedaec4faf82b"
         },
         {
+          "passage": "dialogue:dlg.ugarit.sibtu.ask:need-now",
+          "hash": "636f8b6403be9a6e"
+        },
+        {
           "passage": "journal:journal.slice.refugee-helped",
           "hash": "12770ee013d27f3d"
         },
         {
           "passage": "plate:art.ugarit.cloth-table",
           "hash": "7de6ae752acb05a7"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:stake",
-          "hash": "de829d0937e26a18"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.ask:need-now",
-          "hash": "636f8b6403be9a6e"
         }
       ],
       "verdict": "pass",
@@ -9625,6 +10561,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "codex:codex.carchemish",
+          "hash": "f1a04d5d9d6e1bc4"
+        },
+        {
           "passage": "codex:codex.power.yam",
           "hash": "bb41bcd7f60d2de0"
         },
@@ -9671,10 +10611,6 @@
         {
           "passage": "plate:art.ugarit.harbour",
           "hash": "a957ba80e9d34c25"
-        },
-        {
-          "passage": "codex:codex.carchemish",
-          "hash": "f1a04d5d9d6e1bc4"
         }
       ],
       "verdict": "pass",
@@ -9753,6 +10689,10 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.aleppo.day.caravan-ropes",
+          "hash": "b91ecf5cf1d518f4"
+        },
+        {
           "passage": "ambient:ambient.emar.day.grain-measure",
           "hash": "910bad66b5d9bfe4"
         },
@@ -9803,6 +10743,10 @@
         {
           "passage": "dialogue:dlg.ugarit.amnit.meeting:copper",
           "hash": "02ec3b04b5a8a2f1"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.amnit.meeting:escort-nebet-lost",
+          "hash": "bafff22df5e0371d"
         },
         {
           "passage": "dialogue:dlg.ugarit.amnit.meeting:escort-sibtu-why",
@@ -9875,14 +10819,12 @@
         {
           "passage": "plate:art.ugarit.market",
           "hash": "cdc4bc1ed6e0632d"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.amnit.meeting:escort-nebet-lost",
-          "hash": "bafff22df5e0371d"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
+      "verdict": "residual",
+      "residuals": [
+        "Borrowed for Aleppo passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+      ],
       "date": "2026-12-14"
     },
     "art.ugarit.mole": {
@@ -9975,6 +10917,38 @@
       ],
       "reviewedAgainst": [
         {
+          "passage": "ambient:ambient.act1.aleppo.night.citadel-lamp",
+          "hash": "e1341983548ae376"
+        },
+        {
+          "passage": "ambient:ambient.act1.aleppo.night.road-wind",
+          "hash": "d68333be03bd3353"
+        },
+        {
+          "passage": "ambient:ambient.act1.aleppo.night.temple-door",
+          "hash": "618cd85398343bb6"
+        },
+        {
+          "passage": "ambient:ambient.act1.aleppo.night.yard-dogs",
+          "hash": "251895c5213f1b75"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.night.bay-water",
+          "hash": "65383791fe2d54cd"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.night.closed-doors",
+          "hash": "cb72a02c7cd19cb8"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.night.reed-noise",
+          "hash": "9fcf5af3cfa77bb4"
+        },
+        {
+          "passage": "ambient:ambient.act1.miletus.night.shrine-lamp",
+          "hash": "886c06ee31b7b6a2"
+        },
+        {
           "passage": "ambient:ambient.levant.night.stars",
           "hash": "e48a9f2b331ba058"
         },
@@ -10015,6 +10989,14 @@
           "hash": "ffcd10d381a61d17"
         },
         {
+          "passage": "night:dest.aleppo",
+          "hash": "4ecb0b462db93cd2"
+        },
+        {
+          "passage": "night:dest.miletus",
+          "hash": "6b139944705342be"
+        },
+        {
           "passage": "night:dest.ugarit",
           "hash": "43e7315c1e733fd9"
         },
@@ -10030,7 +11012,9 @@
       "verdict": "residual",
       "residuals": [
         "the quay paving carries a geometric mosaic-like pattern",
-        "the fixed lamp brackets read as street lighting rather than a hand-carried or shelf lamp"
+        "the fixed lamp brackets read as street lighting rather than a hand-carried or shelf lamp",
+        "Borrowed for Aleppo and Miletus passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user.",
+        "Act I adds this beat (Miletus, Wilusa and Aleppo ambient and road travel) to the passage this plate already carried; the picture is not repainted for it and the visual judgement stays with the user."
       ],
       "date": "2026-12-13"
     },
@@ -10130,6 +11114,14 @@
           "hash": "d42b290b143929c2"
         },
         {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:door",
+          "hash": "f10391c5106f065d"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid",
+          "hash": "3dcd22b0699b38ed"
+        },
+        {
           "passage": "dialogue:dlg.ugarit.sibtu.arc:paid",
           "hash": "3dcd22b0699b38ed"
         },
@@ -10152,14 +11144,6 @@
         {
           "passage": "plate:art.ugarit.sibtu",
           "hash": "28d856bd216cbbe7"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid",
-          "hash": "3dcd22b0699b38ed"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:door",
-          "hash": "f10391c5106f065d"
         }
       ],
       "verdict": "residual",
@@ -10203,18 +11187,6 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "dialogue:dlg.ugarit.sibtu.ask:after-cloth-kept",
-          "hash": "d785bddf2c62a996"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.settled:close",
-          "hash": "bed980984248326f"
-        },
-        {
-          "passage": "plate:art.ugarit.sibtu-after-loom",
-          "hash": "aa54d03c47ce305c"
-        },
-        {
           "passage": "dialogue:dlg.ugarit.sibtu.arc:folded",
           "hash": "f5d523cf6ff68f2f"
         },
@@ -10225,6 +11197,18 @@
         {
           "passage": "dialogue:dlg.ugarit.sibtu.arc:wool-bought",
           "hash": "a372a512c7129bd0"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.ask:after-cloth-kept",
+          "hash": "d785bddf2c62a996"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.settled:close",
+          "hash": "bed980984248326f"
+        },
+        {
+          "passage": "plate:art.ugarit.sibtu-after-loom",
+          "hash": "aa54d03c47ce305c"
         }
       ],
       "verdict": "pass",
@@ -10453,12 +11437,12 @@
           "hash": "bb5e16a352283f09"
         },
         {
-          "passage": "plate:art.ugarit.sibtu-need-loom",
-          "hash": "3cf086eb6d876843"
-        },
-        {
           "passage": "dialogue:dlg.ugarit.sibtu.ask:need-now",
           "hash": "636f8b6403be9a6e"
+        },
+        {
+          "passage": "plate:art.ugarit.sibtu-need-loom",
+          "hash": "3cf086eb6d876843"
         }
       ],
       "verdict": "pass",
@@ -10773,12 +11757,48 @@
           "hash": "a959cabd5ffa53e4"
         },
         {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:door",
+          "hash": "f10391c5106f065d"
+        },
+        {
           "passage": "dialogue:dlg.ugarit.sibtu.arc:open",
           "hash": "2ec9f5d2253d6e02"
         },
         {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid-given",
+          "hash": "0f2435f61fadc3b8"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid-kept",
+          "hash": "f8c8b5e53d9ebe77"
+        },
+        {
           "passage": "dialogue:dlg.ugarit.sibtu.arc:shown",
           "hash": "8664e7c16cc1afb7"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:shown",
+          "hash": "8664e7c16cc1afb7"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:spoken",
+          "hash": "24baccf436a9d011"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:stake",
+          "hash": "de829d0937e26a18"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:stood",
+          "hash": "2387a78f61af40f0"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:watched",
+          "hash": "1b26fc22a85bdc8f"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.arc:wool-bought",
+          "hash": "a372a512c7129bd0"
         },
         {
           "passage": "dialogue:dlg.ugarit.sibtu.ask:advice-quarter",
@@ -10803,42 +11823,6 @@
         {
           "passage": "plate:art.ugarit.workshops",
           "hash": "5fd01b1463588063"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:stake",
-          "hash": "de829d0937e26a18"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:shown",
-          "hash": "8664e7c16cc1afb7"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid-given",
-          "hash": "0f2435f61fadc3b8"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:paid-kept",
-          "hash": "f8c8b5e53d9ebe77"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:door",
-          "hash": "f10391c5106f065d"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:stood",
-          "hash": "2387a78f61af40f0"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:spoken",
-          "hash": "24baccf436a9d011"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:wool-bought",
-          "hash": "a372a512c7129bd0"
-        },
-        {
-          "passage": "dialogue:dlg.ugarit.sibtu.arc:watched",
-          "hash": "1b26fc22a85bdc8f"
         }
       ],
       "verdict": "residual",

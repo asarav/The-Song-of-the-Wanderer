@@ -1,0 +1,233 @@
+{
+  "id": "dlg.aleppo.kuwalanaziti.gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.aleppo.kuwalanaziti",
+  "counsel": {
+    "ask": "Ask what the tablet on his belt is.",
+    "node": "tablet"
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The gate tax and the Hittite officer's post are documented in general terms; the scene, the sums and the people are authored."
+  },
+  "start": "gate",
+  "nodes": {
+    "gate": {
+      "text": "The officer has counted your load before he looks at your face. \"One shekel for the man and one for the load,\" he says. \"The market is up the street. The temple is above it.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-load-count-is-for",
+          "intent": "probe",
+          "text": "Ask what the load count is for, if the tax is set.",
+          "next": "count"
+        },
+        {
+          "id": "pay-the-gate",
+          "intent": "cost",
+          "text": "Pay the two shekels.",
+          "next": "paid",
+          "conditions": {
+            "moneyAtLeast": 2
+          },
+          "unavailableNote": "Two shekels is the gate's sum; you do not have two.",
+          "effects": [
+            {
+              "money": -2
+            }
+          ]
+        },
+        {
+          "id": "ask-about-the-tablet",
+          "intent": "probe",
+          "text": "Ask what the tablet on his belt is.",
+          "next": "tablet"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "count": {
+      "text": "\"The tax is set,\" he says. \"The count is not. A cart is counted once by the treaty and twice by the gate, and the second count is called a tax.\" He writes a number on his board and keeps his face flat.",
+      "choices": [
+        {
+          "id": "ask-who-reads-the-count",
+          "intent": "probe",
+          "text": "Ask who reads the count after him.",
+          "next": "readers",
+          "journal": "journal.aleppo.gate"
+        },
+        {
+          "id": "ask-about-the-treaty",
+          "intent": "probe",
+          "text": "Ask which treaty he means.",
+          "next": "treaty"
+        },
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Leave him his count and go in.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "readers": {
+      "text": "\"The king of Halab reads it, and the king in Hattusa reads it a season later,\" he says. \"By then the cart is three valleys away and the number is all that is left of it.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-treaty",
+          "intent": "probe",
+          "text": "Ask which treaty binds the count.",
+          "next": "treaty"
+        },
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Go in to the market.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "treaty": {
+      "text": "He turns the board so you can see the columns. \"The treaty of the king with the king of Halab. Soldiers, tribute, and a gate that counts what passes. I read it here so that the market may hear it.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-market-thinks",
+          "intent": "probe",
+          "text": "Ask what the market thinks of the treaty.",
+          "next": "market-thinks"
+        },
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Thank him and go up the street.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "market-thinks": {
+      "text": "\"The market thinks a tax counted twice is a tax,\" he says. \"It is not wrong. It is also not the clause.\" He sets the board down against the gate post, finished with the conversation.",
+      "choices": [
+        {
+          "id": "leave-him-the-clause",
+          "intent": "help",
+          "text": "Leave him the clause and go in.",
+          "next": null
+        },
+        {
+          "id": "ask-what-he-will-write",
+          "intent": "probe",
+          "text": "Ask what he will write about today.",
+          "next": "writes"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "writes": {
+      "text": "\"That a cart came up from the coast with a load, and paid, and went in,\" he says. \"If the clause is broken by the gate, that is the gate's writing, not mine.\"",
+      "choices": [
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Go in.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "paid": {
+      "text": "He weighs the silver, marks the tablet, and lifts the bar himself. \"The count is mine,\" he says. \"The tax is the king's. Do not confuse the two in the market.\"",
+      "choices": [
+        {
+          "id": "ask-about-the-tablet",
+          "intent": "probe",
+          "text": "Ask what the tablet on his belt is.",
+          "next": "tablet"
+        },
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Go through the gate.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "tablet": {
+      "text": "He puts a hand over the case at his belt. \"A sealed order from Hattusa, waiting for the king of Halab to hear it read. It waits until the king sits, and the king sits when the elders sit.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-order-says",
+          "intent": "probe",
+          "text": "Ask what the sealed order says.",
+          "next": "sealed"
+        },
+        {
+          "id": "ask-why-he-carries-it",
+          "intent": "probe",
+          "text": "Ask why an officer carries another man's order.",
+          "next": "carries"
+        },
+        {
+          "id": "leave-the-gate-to-him",
+          "intent": "deflect",
+          "text": "Leave the gate to the officer.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "sealed": {
+      "text": "\"I have not broken the seal,\" he says. \"A man who reads an order before the king hears it has made himself the king.\" The board is still under his arm, and the line behind you has begun to shift.",
+      "choices": [
+        {
+          "id": "ask-why-he-carries-it",
+          "intent": "probe",
+          "text": "Ask why he carries it himself.",
+          "next": "carries"
+        },
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Let him keep his seal and go in.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "carries": {
+      "text": "\"Because a courier can be robbed and a seal cannot be argued with,\" he says. \"The tablet is safer in my hand than on the road. That is the whole of my office.\"",
+      "choices": [
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Go up to the market.",
+          "next": null
+        },
+        {
+          "id": "ask-where-the-king-sits",
+          "intent": "probe",
+          "text": "Ask where the king sits to hear it.",
+          "next": "where-king"
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    },
+    "where-king": {
+      "text": "\"In the citadel, above the elders' benches,\" he says, and points with his chin at the mound. \"A man who wants to hear the order read needs business there, or an elder to carry his name.\"",
+      "choices": [
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Go up the street.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.emar.hero"]
+    }
+  },
+  "entries": []
+}

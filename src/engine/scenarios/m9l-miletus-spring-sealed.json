@@ -1,0 +1,37 @@
+{
+  "id": "scenario.m9l.miletus.spring.sealed",
+  "seed": "m9l-miletus-spring-sealed",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.miletus",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": { "lang.akkadian": { "xp": 25, "tier": "basic" } }
+  },
+  "commands": [
+    { "kind": "presentArcScene", "arc": "arc.miletus.spring" },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-court-decide",
+      "dialogue": "dlg.miletus.spring.stop",
+      "node": "wall"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-court",
+      "dialogue": "dlg.miletus.spring.stop",
+      "node": "court"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-counting",
+      "dialogue": "dlg.miletus.spring.end",
+      "node": "sealed"
+    }
+  ],
+  "assert": [
+    { "path": "narrative.pending", "equals": null },
+    { "path": "player.flags.miletus.kiln-closed", "equals": true }
+  ]
+}

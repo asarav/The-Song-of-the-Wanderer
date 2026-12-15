@@ -1,0 +1,31 @@
+{
+  "id": "evt.aleppo.yard-landing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "Where the desert unloads",
+  "description": "The caravan yard is Aleppo's landing: bales come off the camels here, are weighed on the platform, and go on by cart. A porter shows you which side of the beam the wool waits on.",
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "aleppo.seen.yard"
+        }
+      }
+    ]
+  },
+  "priority": 12,
+  "major": false,
+  "pool": "harbor",
+  "tags": ["act1", "aleppo", "harbor"],
+  "cooldownDays": 5,
+  "effects": [{ "flag": "aleppo.seen.yard" }],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Kuhrt, The Ancient Near East (1995)", "Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "Aleppo as a caravan town on the road between the Euphrates and the Orontes is documented in general terms; the yard and its weighing platform are authored."
+  }
+}

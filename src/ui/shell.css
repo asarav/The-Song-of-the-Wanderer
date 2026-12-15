@@ -97,10 +97,15 @@
   line-height: 1.15;
 }
 
+/* The purse is money the player can spend, so it is read at once: the panel's own ink,
+   heavier, in the serif's number weight. Red is reserved for a warning. */
 .where .purse {
   margin: 0;
-  font-size: 0.9rem;
-  color: var(--ink-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .where .flag {
@@ -328,7 +333,8 @@
 }
 
 .sidebar .where .purse {
-  color: rgba(246, 236, 215, 0.66);
+  color: rgba(246, 236, 215, 0.94);
+  font-weight: 600;
 }
 
 .sidebar .where .weather {
@@ -351,10 +357,20 @@
 .sidebar .where .vitals {
   margin: 0.15rem 0 0;
   font-family: 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
+  font-size: 0.58rem;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: rgba(246, 236, 215, 0.5);
+  color: rgba(246, 236, 215, 0.58);
+  /* Three counts, one line: the rail is narrow, so the line is allowed to shrink
+     rather than wrap a label away from its number. */
+  white-space: nowrap;
+}
+
+/* The date is one reading too; it must not break between the month and the day. */
+.sidebar .where .eyebrow {
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 
 .sidebar .where .flag {
@@ -724,18 +740,26 @@
   transform: translateX(-50%);
 }
 
+/* At the chart the hint takes the band between the frame's foot and the legend, so it covers
+   no part of the map, the frame's edge or the legend line. The canvas keeps room for it. */
+.game-atlas .map-canvas {
+  padding-bottom: 8rem;
+}
+
 .game-atlas .first-step-hint {
   position: absolute;
   z-index: 12;
-  bottom: calc(var(--chart-gap) + 3.2rem);
+  bottom: 5.5rem;
   left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
-  width: min(30rem, calc(100vw - var(--rail-w) - 2rem));
+  width: min(52rem, calc(100vw - var(--rail-w) - 2rem));
   margin: 0;
-  font-size: 0.82rem;
-  padding: 0.55rem 0.8rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 0.4rem 0.85rem 0.45rem;
   transform: translateX(-50%);
-  border: 1px solid rgba(90, 74, 52, 0.22);
-  background: rgba(244, 234, 213, 0.94);
+  border: 0;
+  border-left: 3px solid var(--bronze);
+  background: rgba(244, 234, 213, 0.96);
   box-shadow: 0 12px 30px -24px #000;
 }
 
@@ -1160,16 +1184,13 @@
   order: 1;
 }
 
+/* The departure plate keeps its own 3:2 measure, so the band is exactly the picture: no
+   plain ground on either side of it. */
 .stage-scene .story-complete .passage-art {
   order: 2;
-  max-height: 24vh;
-  margin: 1rem 0 0;
+  width: min(100%, 40rem);
+  margin: 1rem auto 0;
   overflow: hidden;
-}
-
-.stage-scene .story-complete .passage-art .art-plate {
-  height: 100%;
-  object-fit: contain;
 }
 
 @media (max-width: 52rem) {

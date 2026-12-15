@@ -1,0 +1,17 @@
+{
+  "id": "codex.miletus",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "Miletus",
+  "category": "place",
+  "unlockedBy": {
+    "knowsFact": "miletus.hittite-claim"
+  },
+  "text": "Miletus stands on a spit of land at the mouth of a slow river, with four harbors cut into the shore and a wall that turns its back on the plain. Half the town speaks the Greek of the Aegean and builds in the island manner; the other half writes for the Hittite king.\n\nThe Hittite court calls the place Millawanda and counts it among its towns. An officer sits above the gate with his tablets, and the town's elders keep their own counsel below him. The harbor list is written in Greek and read in Hittite, and it is the one page both sides trust.\n\nTin comes up from the south with the traders and goes west from here to the palaces. Nobody in the town has seen the country it starts in, and the men who say they have are selling something.",
+  "provenance": {
+    "confidence": "strongly-supported",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Miletus as Millawanda, a town named in Hittite complaints and in contact with the Aegean, is documented in general terms. The harbors, the officer, the elders and the tin route through the town are authored."
+  },
+  "beatArt": ["art.knossos.hero", "art.pylos.landing", "art.knossos.market"]
+}

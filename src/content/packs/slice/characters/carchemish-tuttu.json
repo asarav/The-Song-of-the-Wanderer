@@ -1,0 +1,60 @@
+{
+  "id": "char.carchemish.tuttu",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Tuttu",
+  "culture": "culture.levant.canaanite",
+  "languages": ["lang.akkadian", "lang.hittite"],
+  "home": "dest.carchemish",
+  "tier": "local",
+  "roles": ["tin broker", "buyer for the eastern road"],
+  "dialogue": "dlg.carchemish.tin-broker.market",
+  "wants": [
+    {
+      "id": "the-price-held",
+      "text": "The tin price held until the caravan that bought it has gone east",
+      "stake": "Whether he still has a business when the caravan returns",
+      "scene": "dlg.carchemish.tin-broker.market"
+    },
+    {
+      "id": "a-buyer-who-asks",
+      "text": "A buyer who asks where the tin comes from before he asks the price",
+      "stake": "Whether the road east is understood by anyone at this crossing",
+      "scene": "dlg.carchemish.tin-broker.market"
+    }
+  ],
+  "fears": [
+    "a caravan that arrives with a load already sold to the court",
+    "a man who weighs tin with his thumb on the scale"
+  ],
+  "contradiction": "He sells tin by the weight and will not say what it is worth without naming the mountain it came from.",
+  "voice": {
+    "register": "Quick and precise about numbers, vague and careful about roads.",
+    "address": ["you"],
+    "tics": [
+      "turning a tin ingot over in one hand while he talks",
+      "counting on his fingers in a way that never matches what he says"
+    ],
+    "avoid": ["boasting", "haste"],
+    "sampleLines": [
+      "It is not from here. Nothing at this crossing is from here.",
+      "You are buying the road as much as the metal.",
+      "Ask me the price and I will tell you a number. Ask me where it came from and I will tell you a road."
+    ],
+    "maxSentenceWords": 26
+  },
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Kuhrt, The Ancient Near East (1995)", "Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "Tin reaching the Levant from the east by long-distance caravan trade is documented in general terms; Tuttu, his stall and his prices are invented."
+  },
+  "presence": ["dest.carchemish"],
+  "appearances": ["dlg.carchemish.tin-broker.market"],
+  "knowledge": [
+    {
+      "fact": "carchemish.tin-comes-from-the-east"
+    }
+  ],
+  "appearance": "A tin broker in his thirties, clean-shaven with a long narrow face and dark hair oiled flat under a close-fitting cap, a knee-length fringed tunic of faded red wool dyed a faded red with a woven border at the neck and hem, a leather belt with a small bronze weight hanging from it, one tin ingot held up in his right hand, and a market stall of stacked ingots and a balance behind him.",
+  "art": "art.byblos.qart"
+}

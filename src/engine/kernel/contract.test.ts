@@ -85,6 +85,7 @@ describe('kernel module public surface', () => {
       'survivalAction',
       'talkTo',
       'travel',
+      'visitPlace',
       'wildAction',
       'work',
     ])

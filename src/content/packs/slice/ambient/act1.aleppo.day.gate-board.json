@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.aleppo.day.gate-board",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "day", "gate-board"],
+  "text": "The gate scribe writes on a board at his knee and keeps the clay soft with his thumb.",
+  "beatArt": ["art.emar.gate"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Aleppo; daily detail is authored, the setting is documented in general terms."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.miletus.night.reed-noise",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.aegean.palace"],
+  "scope": {
+    "destinations": ["dest.miletus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "night", "reed-noise"],
+  "text": "The reed bed works all night at the top of the beach and sounds like somebody walking.",
+  "beatArt": ["art.ugarit.night"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Miletus; daily detail is authored, the setting is documented in general terms."
+  }
+}

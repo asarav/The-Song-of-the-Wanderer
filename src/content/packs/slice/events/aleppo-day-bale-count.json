@@ -1,0 +1,33 @@
+{
+  "id": "evt.aleppo.day-bale-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "The count in the square",
+  "description": "The elder's boy reads the bale count aloud in the morning square. Two men stop to hear it and one of them sighs at the number.",
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "aleppo.seen.day-count"
+        }
+      }
+    ]
+  },
+  "priority": 5,
+  "major": false,
+  "place": "act.aleppo.market",
+  "effects": [
+    {
+      "flag": "aleppo.seen.day-count"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The public reading of a market count is authored; the setting is documented."
+  }
+}

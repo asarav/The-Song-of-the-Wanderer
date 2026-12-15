@@ -1,0 +1,47 @@
+{
+  "id": "scenario.m9l.carchemish.walwa.temple",
+  "seed": "m9l-carchemish-walwa-temple",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.carchemish",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.carchemish.walwa"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-count",
+      "dialogue": "dlg.carchemish.walwa.temple",
+      "node": "store"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-why-two-writings",
+      "dialogue": "dlg.carchemish.walwa.temple",
+      "node": "count"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-store",
+      "dialogue": "dlg.carchemish.walwa.temple",
+      "node": "copy"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "scenario.m9l.aleppo.kuwalanaziti.gate",
+  "seed": "m9l-aleppo-kuwalanaziti-gate",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.aleppo",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.aleppo.kuwalanaziti"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-load-count-is-for",
+      "dialogue": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "gate"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-who-reads-the-count",
+      "dialogue": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "count"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-treaty",
+      "dialogue": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "readers"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-market-thinks",
+      "dialogue": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "treaty"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-him-the-clause",
+      "dialogue": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "market-thinks"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

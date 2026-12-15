@@ -52,6 +52,24 @@ describe('commitCrime refusals and variants', () => {
     })
   })
 
+  it('allows one attempt a day, and the second finds the stall watched', () => {
+    const state = createInitialState({ seed: 'crime-day', location: 'dest.ugarit' })
+    const first = commitCrime(context(state), 'crime.ugarit.market-steal')
+    expect('outcome' in first).toBe(true)
+    const paid = state.player.money
+
+    const second = commitCrime(context(state), 'crime.ugarit.market-steal')
+    expect(second).toEqual({
+      reason:
+        'The broker has his eyes on the stall now, and the scale hand has stopped counting. Not twice in one day.',
+    })
+    expect(state.player.money).toBe(paid)
+
+    state.calendar.day += 1
+    const tomorrow = commitCrime(context(state), 'crime.ugarit.market-steal')
+    expect('outcome' in tomorrow).toBe(true)
+  })
+
   it('records a witness with no standing band to lower, and no conflict when none is authored', () => {
     const state = createInitialState({ seed: 'crime-witness', location: 'dest.ugarit' })
     state.player.flags['market.busy'] = true
@@ -75,5 +93,17 @@ describe('commitCrime refusals and variants', () => {
     expect(missing.narrative.conflict).toBeNull()
     expect(missing.player.inventory.some((entry) => entry.item === 'good.grain')).toBe(true)
     index.crimes.delete('crime.test.no-conflict')
+  })
+
+  it('falls back to the square watching when a crime carries no repeat line', () => {
+    const state = createInitialState({ seed: 'crime-repeat-default', location: 'dest.ugarit' })
+    const plain = { ...index.crimes.get('crime.ugarit.market-steal')!, id: 'crime.test.no-repeat' }
+    delete plain.repeat
+    index.crimes.set('crime.test.no-repeat', plain)
+    const first = commitCrime(context(state), 'crime.test.no-repeat')
+    expect('outcome' in first).toBe(true)
+    const second = commitCrime(context(state), 'crime.test.no-repeat')
+    expect(second).toEqual({ reason: 'Not twice in one day, with the square watching.' })
+    index.crimes.delete('crime.test.no-repeat')
   })
 })

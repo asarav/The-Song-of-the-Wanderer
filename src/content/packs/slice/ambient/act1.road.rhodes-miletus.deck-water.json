@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.rhodes-miletus.deck-water",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.aegean.palace"],
+  "scope": {
+    "routes": ["route.rhodes-miletus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "deck-water"],
+  "text": "Spray comes over the bow once an hour and the deck is wet by noon.",
+  "beatArt": ["art.travel.seasick"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.rhodes-miletus; road detail is authored, the road is documented in general terms."
+  }
+}

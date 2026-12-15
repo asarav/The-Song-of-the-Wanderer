@@ -7,7 +7,7 @@
   "cultures": ["culture.aegean.palace"],
   "languages": ["lang.mycenean-greek", "lang.akkadian"],
   "tradeLanguage": "lang.akkadian",
-  "destinations": ["dest.rhodes", "dest.knossos", "dest.pylos", "dest.mycena"],
+  "destinations": ["dest.rhodes", "dest.knossos", "dest.pylos", "dest.mycena", "dest.miletus"],
   "routes": [
     "route.hattusa-rhodes",
     "route.rhodes-knossos",

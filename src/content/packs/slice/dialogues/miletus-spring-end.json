@@ -1,0 +1,46 @@
+{
+  "id": "dlg.miletus.spring.end",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.miletus.iphianassa",
+  "start": "shared",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The dispute and its endings are invented; the town and its double administration are documented in general terms."
+  },
+  "entries": [
+    {
+      "when": {
+        "flag": "miletus.kiln-closed"
+      },
+      "node": "sealed"
+    }
+  ],
+  "nodes": {
+    "shared": {
+      "text": "The court smells of wet clay and wood ash, and the cups are full. Iphianassa is counting them with a boy who has been told to say the numbers out loud.\n\n\"The potters pay a share and the wall gets its pointing,\" she says. \"I have written it on my page and the elders have read it. It will hold until the first man decides it does not.\"\n\nShe fills a cup and puts it in your hand. \"You may drink here now. You could drink here before. The difference is who has to be asked.\"",
+      "choices": [
+        {
+          "id": "drink-and-leave",
+          "intent": "help",
+          "text": "Drink and leave the court to its count.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing", "art.knossos.market"]
+    },
+    "sealed": {
+      "text": "The court is shut for washing and the wash has not been done. Iphianassa counts in the street, on a bench brought out from the shrine, with the cups set on the paving where anyone can see them.\n\n\"He gave the kilns their leave and took my court for a month,\" she says. \"I have written that down too. A page that only says what you won is a page nobody believes.\"",
+      "choices": [
+        {
+          "id": "leave-her-counting",
+          "intent": "help",
+          "text": "Leave her counting in the street.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.knossos.hero", "art.pylos.landing"]
+    }
+  }
+}

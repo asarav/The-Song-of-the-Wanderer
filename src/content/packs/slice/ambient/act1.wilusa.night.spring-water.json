@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.wilusa.night.spring-water",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.wilusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "night", "spring-water"],
+  "text": "The spring runs under the shrine wall all night and the town hears it from the street.",
+  "beatArt": ["art.emar.night"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Wilusa; daily detail is authored, the setting is documented in general terms."
+  }
+}

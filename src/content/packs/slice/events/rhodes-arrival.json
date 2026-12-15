@@ -21,7 +21,7 @@
   "once": true,
   "scene": "dlg.rhodes.arrival",
   "place": "anywhere",
-  "placeReason": "The crossing puts the traveller at whichever of Rhodes' two harbors the wind reaches first; the scene is the choice between them.",
+  "placeReason": "The crossing puts the traveler at whichever of Rhodes' two harbors the wind reaches first; the scene is the choice between them.",
   "effects": [
     {
       "journal": {

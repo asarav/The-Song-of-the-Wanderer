@@ -26,12 +26,15 @@ import { resolveChoice, startDialogue } from '../narrative'
 import { continueJourney, startJourney } from '../narrative'
 import {
   advanceGenerations,
+  applyEvent,
   expirePromises,
   fireDay,
   fireDue,
   fireNight,
+  isEligible,
   presentChainedEnding,
   runDirector,
+  stageableNow,
 } from '../narrative'
 import { RngCursor } from '../rng'
 import { blockingGate, expireObligations } from '../society'
@@ -737,6 +740,17 @@ const wildAction: Handler = (ctx, command) => {
   const def = ctx.content.wild(wild.place)
   if (!def) return 'That place is not in the content.'
   if (!def.actions.includes(command.action as never)) return 'That is not gathered here.'
+  /*
+   * A place gives one day's worth. The tomb paid 3 shekels, three foods and a measure of
+   * cloth on every press: three presses in a row filled the hold (M9r-T02). The yield is
+   * still seeded and still replayable; it is simply a day's gather, not a faucet. The day
+   * lives in the flag record, so no save field changes.
+   */
+  const gatherKey = `wild.day:${def.id}`
+  if (ctx.state.player.flags[gatherKey] === ctx.state.calendar.day) {
+    return 'You have taken what this place gives today. Come back when the light changes.'
+  }
+  ctx.state.player.flags[gatherKey] = ctx.state.calendar.day
   const gathered = resolveWildAction(def, command.action as never, ctx.rng)
   applyWildYield(ctx.state, def, wild, gathered)
   wild.taken += 1
@@ -771,6 +785,39 @@ const enterWild: Handler = (ctx, command) => {
   )
   ctx.events.push({ type: 'WildEntered', place: def.id, variant })
   return null
+}
+
+/**
+ * Walk into one place of the town the traveller is standing in (M9o).
+ *
+ * A place owns the scenes staged there, and until now only the day and night draws could
+ * open them, so a scene tied to one place (the market's count, the citadel's officer)
+ * could be reached by the interface but not by a scenario. This command opens the place's
+ * own scene, chosen by the same authored priority, eligibility and cooldown every other
+ * draw uses. The traveller does not move: `player.location` stays the destination.
+ */
+const visitPlace: Handler = (ctx, command) => {
+  if (command.type !== 'visitPlace') return 'Wrong command.'
+  if (ctx.state.narrative.journey) return 'You are on the road; there is no place to walk into.'
+  if (ctx.state.narrative.pending) return 'Finish what is in front of you first.'
+
+  const destination = ctx.index.destinations.get(ctx.state.player.location)
+  if (!destination) return 'You are not in a town.'
+  const place = destination.places.find((candidate) => candidate.id === command.place)
+  if (!place) return 'That place is not in this town.'
+
+  const waiting = [...ctx.index.events.values()]
+    .filter((event) => event.place === place.id && event.scene !== undefined)
+    .filter((event) => !event.major)
+    .filter((event) => stageableNow(ctx.state, event, ctx.index))
+    .filter((event) => isEligible(ctx.state, event, ctx.content, ctx.rng, ctx.index))
+    .sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id))
+
+  const event = waiting[0]
+  if (!event) return 'Nothing is waiting for you there just now.'
+
+  const { presented } = applyEvent(ctx, event)
+  return presented ? null : 'Nothing is waiting for you there just now.'
 }
 
 const leaveWild: Handler = (ctx, command) => {
@@ -879,6 +926,7 @@ export const COMMAND_REGISTRY: Record<CommandType, CommandDefinition> = {
   wildAction: { schema: COMMAND_SCHEMAS.wildAction, run: wildAction },
   enterWild: { schema: COMMAND_SCHEMAS.enterWild, run: enterWild },
   leaveWild: { schema: COMMAND_SCHEMAS.leaveWild, run: leaveWild },
+  visitPlace: { schema: COMMAND_SCHEMAS.visitPlace, run: visitPlace },
   honorDeed: { schema: COMMAND_SCHEMAS.honorDeed, run: honorDeed },
   honorGate: { schema: COMMAND_SCHEMAS.honorGate, run: honorGate },
   resolveEncounter: { schema: COMMAND_SCHEMAS.resolveEncounter, run: resolveEncounter },

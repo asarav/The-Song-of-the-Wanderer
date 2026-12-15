@@ -1,0 +1,196 @@
+{
+  "id": "dlg.wilusa.tarkas.gate",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.wilusa.tarkas",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Alaksandu treaty (c. 1280 BCE), general"
+    ],
+    "notes": "The two-copy oath and the Hittite envoy are built from the treaty record; the scene, the scribe and his words are invented."
+  },
+  "start": "gate",
+  "nodes": {
+    "gate": {
+      "text": "Tarkas has the gate watch's count in front of him and a stylus in his hand. \"Name, and the road you came by,\" he says. \"The count is for the citadel. It is not a toll.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-tablets-are",
+          "intent": "probe",
+          "text": "Ask what the wrapped tablets beside him are.",
+          "next": "tablets"
+        },
+        {
+          "id": "ask-who-he-writes-for",
+          "intent": "probe",
+          "text": "Ask who reads what he writes.",
+          "next": "readers"
+        },
+        {
+          "id": "give-your-name",
+          "intent": "help",
+          "text": "Give your name and go in.",
+          "next": "named"
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "tablets": {
+      "text": "He puts one hand flat on the nearer bundle. \"The oath,\" he says. \"The town swore it to the king in Hattusa, and it is written twice. One copy stays in the citadel. One stays in the shrine.\"",
+      "choices": [
+        {
+          "id": "ask-why-twice",
+          "intent": "probe",
+          "text": "Ask why a promise needs two copies.",
+          "next": "twice"
+        },
+        {
+          "id": "ask-about-the-envoy",
+          "intent": "probe",
+          "text": "Ask who reads them besides the town.",
+          "next": "envoy"
+        },
+        {
+          "id": "leave-the-gate",
+          "intent": "help",
+          "text": "Let him get back to his count.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "twice": {
+      "text": "\"So that the town can hear it read at the gate,\" he says, \"and the shrine can keep it where a king's man cannot carry it off in a cart.\" He squares the bundle to the table edge. \"That is the thought, at least.\"",
+      "choices": [
+        {
+          "id": "ask-if-the-copies-agree",
+          "intent": "probe",
+          "text": "Ask whether the two copies agree.",
+          "next": "agree",
+          "journal": "journal.wilusa.oath"
+        },
+        {
+          "id": "ask-about-the-envoy",
+          "intent": "probe",
+          "text": "Ask who else reads them.",
+          "next": "envoy"
+        },
+        {
+          "id": "leave-him-to-the-copies",
+          "intent": "deflect",
+          "text": "Leave him to the copies.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "agree": {
+      "text": "He lets the question sit before he answers. \"They are supposed to,\" he says. \"A word can change in a copy. A scribe who is tired, a sign that is worn. Then the town is sworn to one thing and the shrine keeps another.\"",
+      "choices": [
+        {
+          "id": "ask-to-have-them-read",
+          "intent": "help",
+          "text": "Offer to have both copies read together before the envoy comes.",
+          "next": "yours",
+          "effects": [
+            {
+              "flag": "wilusa.oath.heard"
+            },
+            {
+              "knowledge": {
+                "fact": "wilusa.alaksandu-oath",
+                "source": "witnessed",
+                "reliability": 1
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.wilusa.tarkas",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-the-gate",
+          "intent": "help",
+          "text": "Let the town keep its own copies.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "envoy": {
+      "text": "\"A man from Hattusa is coming for the tribute count,\" he says. \"He will ask to see the oath, because that is what he is sent for. He leaves again in three days, and I would rather he read a tablet I have read myself.\"",
+      "choices": [
+        {
+          "id": "ask-if-the-copies-agree",
+          "intent": "probe",
+          "text": "Ask whether the copies agree.",
+          "next": "agree",
+          "journal": "journal.wilusa.oath"
+        },
+        {
+          "id": "leave-the-gate",
+          "intent": "help",
+          "text": "Wish him a quiet three days.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "readers": {
+      "text": "\"The steward, when a name is wanted,\" he says. \"The gate, when a name is claimed. And the envoy, when he comes for the count.\" He writes a line and blows on it. \"None of them read it as often as I do.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-tablets-are",
+          "intent": "probe",
+          "text": "Ask what the wrapped tablets are.",
+          "next": "tablets"
+        },
+        {
+          "id": "give-your-name",
+          "intent": "help",
+          "text": "Give your name and go in.",
+          "next": "named"
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "named": {
+      "text": "He takes your name and the road in the same small hand, and says, \"The market is down the street. The water is at the spring under the citadel, and it is free.\"",
+      "choices": [
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Go in through the gate.",
+          "next": null,
+          "journal": "journal.wilusa.gate"
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "yours": {
+      "text": "He looks at you for the first time as something other than a line in a count. \"The shrine keeper will not open the chest for a stranger,\" he says. \"Come to the citadel when you have decided which copy the town should be reading from.\"",
+      "choices": [
+        {
+          "id": "go-in",
+          "intent": "help",
+          "text": "Go in through the gate.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    }
+  },
+  "entries": [],
+  "scene": {
+    "goal": "Have the traveler written in the gate register before the bar lifts.",
+    "obstacle": "A written name is a head the gate must answer for at the citadel.",
+    "turn": "The traveler can read the Hittite page, so a short entry is a choice the gate cannot hide.",
+    "stakes": "Whether the west gate keeps a written count or becomes a door that lets people through unwritten."
+  }
+}

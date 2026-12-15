@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.aleppo.day.caravan-ropes",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "day", "caravan-ropes"],
+  "text": "A carter ropes a load in the yard, pulls each knot twice, and counts the bales aloud.",
+  "beatArt": ["art.ugarit.market"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Aleppo; daily detail is authored, the setting is documented in general terms."
+  }
+}

@@ -1420,6 +1420,8 @@
 .map-cartouche {
   min-width: 11rem;
   max-width: 22rem;
+  max-height: 6.4rem;
+  overflow: hidden;
   padding: 0.7rem 0.95rem 0.75rem;
   border: 1px solid rgba(211, 170, 98, 0.34);
   background: var(--chart-panel);
@@ -1444,13 +1446,18 @@
   color: var(--chart-muted);
 }
 
+/* The cartouche is a caption, not a title page: one line keeps it inside the band above the
+   frame at every width, so the card cannot sit on the frame's edge. */
 .map-cartouche h2 {
+  overflow: hidden;
   margin: 0.12rem 0 0;
   color: var(--chart-ink);
-  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
   font-weight: 500;
   letter-spacing: 0.015em;
-  line-height: 1.05;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .map-cartouche h2::after {

@@ -1,0 +1,35 @@
+{
+  "id": "evt.aleppo.evening",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The gate at dusk",
+  "description": "The bar comes down at the gate and the last carts are counted in a hurry. A carter who is short a bale argues with the warden while the light goes, and the warden keeps counting.",
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "aleppo.seen.evening"
+        }
+      }
+    ]
+  },
+  "priority": 12,
+  "major": false,
+  "pool": "evening",
+  "tags": ["act1", "aleppo", "evening"],
+  "cooldownDays": 3,
+  "effects": [
+    {
+      "flag": "aleppo.seen.evening"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The closing of a caravan gate is documented in general terms; the scene is authored."
+  }
+}

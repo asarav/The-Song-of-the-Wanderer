@@ -1,0 +1,37 @@
+{
+  "id": "evt.aleppo.citadel",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "The officer's room",
+  "description": "A bench, a lamp and a case of tablets beside the empty king's hall. The Hittite officer says the king sits after the noon meal, and that you have until then.",
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "aleppo.seen.citadel"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "place": "act.aleppo.citadel",
+  "scene": "dlg.aleppo.kuwalanaziti.citadel",
+  "effects": [
+    {
+      "flag": "aleppo.seen.citadel"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Yamada, \"The Hittite Administration of Syria\" (Orient 55, 2020)"
+    ],
+    "notes": "A Hittite officer reading a treaty in a vassal court is documented in general terms; the scene is authored."
+  }
+}

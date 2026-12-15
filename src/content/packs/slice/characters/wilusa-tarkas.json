@@ -1,0 +1,63 @@
+{
+  "id": "char.wilusa.tarkas",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Tarkas",
+  "culture": "culture.anatolia.hittite",
+  "languages": ["lang.hittite", "lang.akkadian"],
+  "home": "dest.wilusa",
+  "tier": "recurring",
+  "roles": ["keeper of the oath tablets", "scribe of the citadel"],
+  "dialogue": "dlg.wilusa.tarkas.gate",
+  "wants": [
+    {
+      "id": "the-two-copies-read",
+      "text": "The two copies of the oath read side by side and sealed before the envoy leaves",
+      "stake": "Whether the town is bound by a promise it can show",
+      "scene": "dlg.wilusa.oath.stop"
+    },
+    {
+      "id": "the-strangers-counted",
+      "text": "Every stranger at the gate written down in the same hand",
+      "stake": "Whether the citadel can answer for who is in the town",
+      "scene": "dlg.wilusa.tarkas.gate"
+    }
+  ],
+  "fears": [
+    "a copy that differs from the other in a word that matters",
+    "an envoy who reads the tablet before the town has read it"
+  ],
+  "contradiction": "He keeps the town's oath and cannot read the god's name in it without help.",
+  "voice": {
+    "register": "Careful and level, in the way of a man who has been asked the same question twice.",
+    "address": ["you"],
+    "tics": [
+      "squaring the tablet to the edge of the table",
+      "saying a thing once and waiting before he says it again"
+    ],
+    "avoid": ["haste", "flattery"],
+    "sampleLines": [
+      "Two copies, and both of them spoken at the gate.",
+      "I do not write what I think. I write what the town will need.",
+      "The envoy is a patient man. That does not make him slow."
+    ],
+    "maxSentenceWords": 24
+  },
+  "presence": ["dest.wilusa"],
+  "appearances": ["dlg.wilusa.tarkas.gate", "dlg.wilusa.oath.stop", "dlg.wilusa.oath.end"],
+  "knowledge": [
+    {
+      "fact": "wilusa.alaksandu-oath"
+    }
+  ],
+  "appearance": "A middle-aged Hittite scribe in a long undyed wool robe with a dark border, pinned at the right shoulder with a bronze pin, a round linen cap, one hand flat on the wrapped tablets and a cut reed stylus in the other, standing beside a low table with two wrapped tablets on it, a stone court and a wall behind him.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Alaksandu treaty (c. 1280 BCE), general"
+    ],
+    "notes": "The scribal office and the two-copy practice are plausible from the treaty record; Tarkas, his voice and his habits are invented."
+  },
+  "art": "art.hattusa.huzziya"
+}

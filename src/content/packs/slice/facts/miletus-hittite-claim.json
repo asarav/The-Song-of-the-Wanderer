@@ -1,0 +1,14 @@
+{
+  "id": "miletus.hittite-claim",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.miletus",
+  "predicate": "claimed-by-the-hittite-king",
+  "value": true,
+  "certainty": "attested",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Millawanda appears in Hittite complaints and is treated as a town within the king's claim; the officer, the elders and the harbour list are authored."
+  }
+}

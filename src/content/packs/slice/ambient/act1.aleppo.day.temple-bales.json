@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.aleppo.day.temple-bales",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "day", "temple-bales"],
+  "text": "Two bales stand apart on the temple terrace, roped in undyed cord, and nobody walks between them and the door.",
+  "beatArt": ["art.byblos.quarter"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Aleppo; daily detail is authored, the setting is documented in general terms."
+  }
+}

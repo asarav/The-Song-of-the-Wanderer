@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.aleppo-emar.river-turn",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.levant.canaanite"],
+  "scope": {
+    "routes": ["route.aleppo-emar"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "river-turn"],
+  "text": "The road bends with the river and the water keeps the same distance all afternoon.",
+  "beatArt": ["art.travel.words"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.aleppo-emar; road detail is authored, the road is documented in general terms."
+  }
+}

@@ -1,6 +1,106 @@
 {
   "characters": [
     {
+      "id": "char.aleppo.abdi-milku",
+      "name": "Abdi-milku",
+      "tier": "recurring",
+      "dialogue": "dlg.aleppo.abdi-milku.market",
+      "wants": [
+        {
+          "id": "the-count-settled",
+          "text": "The bale count agreed before the caravan leaves for Emar",
+          "stake": "Whether a short count is written against his name",
+          "scene": "dlg.aleppo.wool-count"
+        },
+        {
+          "id": "the-buyer-kept",
+          "text": "The Emar buyer held to the price he shook hands on",
+          "stake": "Whether the wool goes east at all this season",
+          "scene": "dlg.aleppo.abdi-milku.market"
+        }
+      ],
+      "voice": {
+        "register": "Quick and exact, with the count always in his mouth and his hands on the bales.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "touching the bale he is talking about",
+          "saying a number twice, the second time more quietly"
+        ],
+        "avoid": [
+          "apology",
+          "boasting"
+        ],
+        "maxSentenceWords": 24,
+        "sampleLines": [
+          "Ten bales went out and nine came back. The difference is not a number, it is my name.",
+          "The temple counts its own fleece. It has begun counting mine.",
+          "A buyer who shakes hands at dawn will argue at noon."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "aleppo.wool-counted-by-bale"
+        }
+      ],
+      "appearances": [
+        "dlg.aleppo.abdi-milku.market",
+        "dlg.aleppo.wool-count"
+      ]
+    },
+    {
+      "id": "char.aleppo.kuwalanaziti",
+      "name": "Kuwalanaziti",
+      "tier": "local",
+      "dialogue": "dlg.aleppo.kuwalanaziti.gate",
+      "wants": [
+        {
+          "id": "the-terms-kept",
+          "text": "The treaty's terms kept in the market where he can see them",
+          "stake": "Whether Hattusa hears of a broken clause or of a kept one",
+          "scene": "dlg.aleppo.kuwalanaziti.citadel"
+        },
+        {
+          "id": "the-seal-read",
+          "text": "The king's sealed tablet answered before the next caravan leaves",
+          "stake": "Whether an order goes astray between two gates",
+          "scene": "dlg.aleppo.kuwalanaziti.citadel"
+        }
+      ],
+      "voice": {
+        "register": "Even and formal, in short sentences, with the treaty's own words left standing.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "resting a hand on the tablet case at his belt",
+          "naming the king's son and the king in the same breath"
+        ],
+        "avoid": [
+          "haste",
+          "flattery"
+        ],
+        "maxSentenceWords": 22,
+        "sampleLines": [
+          "The clause says, \"A cart is counted once.\" The gate counts it twice and calls the second a tax.",
+          "I write what I see. What is done with the writing is the king's.",
+          "A treaty read aloud in a market is a treaty the market can hold against you."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "aleppo.hittite-officer-watches-treaty"
+        }
+      ],
+      "appearances": [
+        "dlg.aleppo.kuwalanaziti.gate",
+        "dlg.aleppo.kuwalanaziti.citadel"
+      ]
+    },
+    {
       "id": "char.byblos.abiram",
       "name": "Abiram",
       "tier": "major",
@@ -179,6 +279,104 @@
       ],
       "appearances": [
         "dlg.carchemish.tiwata.landing"
+      ]
+    },
+    {
+      "id": "char.carchemish.tuttu",
+      "name": "Tuttu",
+      "tier": "local",
+      "dialogue": "dlg.carchemish.tin-broker.market",
+      "wants": [
+        {
+          "id": "the-price-held",
+          "text": "The tin price held until the caravan that bought it has gone east",
+          "stake": "Whether he still has a business when the caravan returns",
+          "scene": "dlg.carchemish.tin-broker.market"
+        },
+        {
+          "id": "a-buyer-who-asks",
+          "text": "A buyer who asks where the tin comes from before he asks the price",
+          "stake": "Whether the road east is understood by anyone at this crossing",
+          "scene": "dlg.carchemish.tin-broker.market"
+        }
+      ],
+      "voice": {
+        "register": "Quick and precise about numbers, vague and careful about roads.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "turning a tin ingot over in one hand while he talks",
+          "counting on his fingers in a way that never matches what he says"
+        ],
+        "avoid": [
+          "boasting",
+          "haste"
+        ],
+        "maxSentenceWords": 26,
+        "sampleLines": [
+          "It is not from here. Nothing at this crossing is from here.",
+          "You are buying the road as much as the metal.",
+          "Ask me the price and I will tell you a number. Ask me where it came from and I will tell you a road."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "carchemish.tin-comes-from-the-east"
+        }
+      ],
+      "appearances": [
+        "dlg.carchemish.tin-broker.market"
+      ]
+    },
+    {
+      "id": "char.carchemish.walwa",
+      "name": "Walwa",
+      "tier": "local",
+      "dialogue": "dlg.carchemish.walwa.temple",
+      "wants": [
+        {
+          "id": "the-count-written-once",
+          "text": "The temple's count and the court's copy to agree before the seal",
+          "stake": "Whether the temple has to answer for a measure it never held",
+          "scene": "dlg.carchemish.walwa.temple"
+        },
+        {
+          "id": "the-store-full-before-the-feast",
+          "text": "The store full of grain before the storm god's count",
+          "stake": "Whether the fire is kept through the month",
+          "scene": "dlg.carchemish.walwa.temple"
+        }
+      ],
+      "voice": {
+        "register": "Slow and careful, with the temple's habit of naming the god before any number.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "wiping his palms on his apron before he lifts a measure",
+          "saying the number twice, once to himself"
+        ],
+        "avoid": [
+          "haste",
+          "jokes"
+        ],
+        "maxSentenceWords": 26,
+        "sampleLines": [
+          "The storm god's count is written once, and a second writing is an argument.",
+          "A measure held in the hand is a measure the temple can show.",
+          "The court copies what I write. It does not read my mind."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "carchemish.ford-toll"
+        }
+      ],
+      "appearances": [
+        "dlg.carchemish.walwa.temple"
       ]
     },
     {
@@ -835,9 +1033,112 @@
       "appearances": []
     },
     {
+      "id": "char.miletus.iasos",
+      "name": "Iasos",
+      "tier": "local",
+      "dialogue": "dlg.miletus.iasos.landing",
+      "wants": [
+        {
+          "id": "every-ship-written",
+          "text": "Every ship written on the list before it ties up, and the list read by someone who will not sell it",
+          "stake": "Whether the harbor keeps its name for an honest count",
+          "scene": "dlg.miletus.iasos.landing"
+        },
+        {
+          "id": "the-officer-satisfied",
+          "text": "The Hittite officer satisfied without a gift changing hands",
+          "stake": "His own name, and what it is worth at the gatehouse",
+          "scene": "dlg.miletus.iasos.landing"
+        }
+      ],
+      "voice": {
+        "register": "Quick and exact, and every column comes out in the same order.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "tapping the stylus on the tablet twice before he writes",
+          "naming the ship instead of the man"
+        ],
+        "avoid": [
+          "flattery",
+          "guessing"
+        ],
+        "maxSentenceWords": 22,
+        "sampleLines": [
+          "The ship is written. The men are not. Men can be counted later.",
+          "A master says four hundred jars. The hold says three hundred and eighty.",
+          "The officer reads Hittite. I write Greek. The list is the only thing we share."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "miletus.hittite-claim"
+        }
+      ],
+      "appearances": [
+        "dlg.miletus.iasos.landing"
+      ]
+    },
+    {
+      "id": "char.miletus.iphianassa",
+      "name": "Iphianassa",
+      "tier": "local",
+      "dialogue": "dlg.miletus.iphianassa.shrine",
+      "wants": [
+        {
+          "id": "the-spring-clean",
+          "text": "The spring kept clean and the smoke of the kilns away from it",
+          "stake": "Whether the town keeps the water it drinks",
+          "scene": "dlg.miletus.iphianassa.shrine"
+        },
+        {
+          "id": "the-count-honest",
+          "text": "The cups counted honestly, so no family is shamed by a short offering",
+          "stake": "Who is owed a word at the shrine, and who is not",
+          "scene": "dlg.miletus.iphianassa.shrine"
+        }
+      ],
+      "voice": {
+        "register": "Plain and dry, with the patience of someone who has settled an argument before breakfast.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "wiping her hands on the same cloth",
+          "looking at the water when a question costs her something"
+        ],
+        "avoid": [
+          "secrecy",
+          "haste"
+        ],
+        "maxSentenceWords": 24,
+        "sampleLines": [
+          "The spring is not mine. I am the one who is here when it is asked for.",
+          "A cup poured is a cup counted. A cup carried off is a quarrel.",
+          "Smoke goes where the wind takes it. The wind does not read the town's rules."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "miletus.spring-keeps-the-town"
+        },
+        {
+          "fact": "miletus.hittite-claim"
+        }
+      ],
+      "appearances": [
+        "dlg.miletus.iphianassa.shrine",
+        "dlg.miletus.spring.stop",
+        "dlg.miletus.spring.end"
+      ]
+    },
+    {
       "id": "char.mycena.alkemene",
       "name": "Alkmene",
-      "tier": "local",
+      "tier": "recurring",
       "dialogue": "dlg.act1.door",
       "wants": [
         {
@@ -847,7 +1148,27 @@
           "scene": "dlg.act1.naming"
         }
       ],
-      "voice": null,
+      "voice": {
+        "register": "Plain and slow, with the yard in it and her son not in it.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "naming the household before she names a person",
+          "turning a question into a prayer for the son who is not there"
+        ],
+        "avoid": [
+          "tears",
+          "guessing",
+          "orders"
+        ],
+        "maxSentenceWords": 30,
+        "sampleLines": [
+          "You are at my door and my son is not, so you will sit and eat first.",
+          "The yard counts houses, not sons. I have told it so.",
+          "If you carry his name in, you carry it for me. I cannot carry it any more."
+        ]
+      },
       "ties": [
         {
           "character": "char.mycena.theano",
@@ -1607,6 +1928,106 @@
         "dlg.ugarit.yada.lesson",
         "dlg.ugarit.yada.archive",
         "dlg.ugarit.gate-queue"
+      ]
+    },
+    {
+      "id": "char.wilusa.asha",
+      "name": "Asha",
+      "tier": "local",
+      "dialogue": "dlg.wilusa.asha.market",
+      "wants": [
+        {
+          "id": "weighed-before-loading",
+          "text": "Her wool weighed at the beam before the island ship loads",
+          "stake": "Whether the count at the shrine decides the price",
+          "scene": "dlg.wilusa.asha.market"
+        },
+        {
+          "id": "the-mole-kept",
+          "text": "The mole repaired in the section the sea has taken",
+          "stake": "Whether the coaster can load in a south wind",
+          "scene": "dlg.wilusa.asha.market"
+        }
+      ],
+      "voice": {
+        "register": "Quick and practical, with the prices already worked out before the question is finished.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "pulling a tuft of wool free and rolling it between two fingers",
+          "naming a price, then the day, then the price again"
+        ],
+        "avoid": [
+          "pity",
+          "long words"
+        ],
+        "maxSentenceWords": 22,
+        "sampleLines": [
+          "Weigh it here and the price is the price. Weigh it there and we argue.",
+          "The ship does not wait for a count. The count waits for the ship.",
+          "Wool keeps. A debt does not."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "wilusa.wool-count"
+        }
+      ],
+      "appearances": [
+        "dlg.wilusa.asha.market"
+      ]
+    },
+    {
+      "id": "char.wilusa.tarkas",
+      "name": "Tarkas",
+      "tier": "recurring",
+      "dialogue": "dlg.wilusa.tarkas.gate",
+      "wants": [
+        {
+          "id": "the-two-copies-read",
+          "text": "The two copies of the oath read side by side and sealed before the envoy leaves",
+          "stake": "Whether the town is bound by a promise it can show",
+          "scene": "dlg.wilusa.oath.stop"
+        },
+        {
+          "id": "the-strangers-counted",
+          "text": "Every stranger at the gate written down in the same hand",
+          "stake": "Whether the citadel can answer for who is in the town",
+          "scene": "dlg.wilusa.tarkas.gate"
+        }
+      ],
+      "voice": {
+        "register": "Careful and level, in the way of a man who has been asked the same question twice.",
+        "address": [
+          "you"
+        ],
+        "tics": [
+          "squaring the tablet to the edge of the table",
+          "saying a thing once and waiting before he says it again"
+        ],
+        "avoid": [
+          "haste",
+          "flattery"
+        ],
+        "maxSentenceWords": 24,
+        "sampleLines": [
+          "Two copies, and both of them spoken at the gate.",
+          "I do not write what I think. I write what the town will need.",
+          "The envoy is a patient man. That does not make him slow."
+        ]
+      },
+      "ties": [],
+      "knowledge": [
+        {
+          "fact": "wilusa.alaksandu-oath"
+        }
+      ],
+      "appearances": [
+        "dlg.wilusa.tarkas.gate",
+        "dlg.wilusa.oath.stop",
+        "dlg.wilusa.oath.end"
       ]
     }
   ]

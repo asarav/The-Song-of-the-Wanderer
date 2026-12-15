@@ -1,0 +1,13 @@
+{
+  "id": "journal.miletus.shrine",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The counting at the spring",
+  "text": "Iphianassa counts every cup the town pours at the spring, and writes it where the elders can see it, because when the count and the town's grain disagree somebody is called a thief. Two kilns were built against her wall in the spring, and the officer has said, \"The court will be shut if the water is fouled.\"",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The spring, the count and the dispute are invented; the officer's authority over the town is documented in general terms."
+  },
+  "beatArt": ["art.knossos.hero"]
+}

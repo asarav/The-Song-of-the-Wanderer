@@ -86,6 +86,7 @@ collapse with no fate is a content bug.
       "contract.road.mule-train-copper": "lost",
       "contract.ugarit.escort-sibtu": "kept",
       "contract.ugarit.escort-nebet": "kept",
+      "contract.carchemish.temple-measure": "changed",
       "contract.byblos.escort-teshub": "kept",
       "contract.kadesh.escort-tiwata": "changed",
       "contract.ugarit.grain-palace": "kept",

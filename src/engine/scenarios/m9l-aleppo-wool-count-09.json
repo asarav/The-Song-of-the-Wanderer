@@ -1,0 +1,45 @@
+{
+  "id": "scenario.m9l-aleppo-wool-count.09",
+  "seed": "m9l-aleppo-wool-count-09",
+  "start": {
+    "date": "1230-04-23",
+    "location": "dest.aleppo",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      },
+      "lang.hittite": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "visitPlace",
+      "place": "act.aleppo.market"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-them-their-count",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "short"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "keep-walking",
+      "dialogue": "dlg.aleppo.wool-count",
+      "node": "walk-away"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

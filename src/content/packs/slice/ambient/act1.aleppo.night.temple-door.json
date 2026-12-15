@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.aleppo.night.temple-door",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "night", "temple-door"],
+  "text": "The temple door is shut and a steward sits outside it with a stick and a cup.",
+  "beatArt": ["art.ugarit.night"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Aleppo; daily detail is authored, the setting is documented in general terms."
+  }
+}

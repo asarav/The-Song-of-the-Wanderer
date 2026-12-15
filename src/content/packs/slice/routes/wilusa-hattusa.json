@@ -1,0 +1,120 @@
+{
+  "id": "route.wilusa-hattusa",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The plateau road",
+  "kind": "road",
+  "from": "dest.wilusa",
+  "to": "dest.hattusa",
+  "risk": "high",
+  "distance": 60,
+  "segments": [
+    {
+      "id": "leg.wilusa-troad-plain",
+      "name": "The plain behind the town",
+      "kind": "road",
+      "days": 4,
+      "notes": "Inland from the harbour, through sheep and stubble, with the strait behind you and the hills ahead."
+    },
+    {
+      "id": "leg.wilusa-plateau-climb",
+      "name": "The climb to the plateau",
+      "kind": "road",
+      "days": 7,
+      "notes": "Pine and limestone, then the long climb to the dry country the Hittite roads are cut through."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 11,
+      "pace": 5.4,
+      "baseCost": 12,
+      "capacity": 20,
+      "exertion": 3,
+      "hazardModifier": 2,
+      "description": "Join a wool caravan going up to the plateau. Slow, and the water is counted by the driver.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 16,
+      "pace": 3.8,
+      "baseCost": 5,
+      "capacity": 12,
+      "exertion": 4,
+      "hazardModifier": 4,
+      "description": "Walk it. Villages thin out above the plain, and the wells are further apart than the map suggests.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 7,
+      "pace": 8.6,
+      "baseCost": 10,
+      "capacity": 8,
+      "exertion": 2,
+      "hazardModifier": 3,
+      "description": "Ride it with a change of horse at the post road. Fast, and hard on the animals in the heat.",
+      "supplies": {
+        "food": 1,
+        "water": 3
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.people.mule-train",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 1,
+      "kind": "authority"
+    },
+    {
+      "event": "evt.road.quiet.calm-day",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 1,
+      "kind": "wildlife"
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "waypoints": [
+    {
+      "id": "way.wilusa-hattusa.hill-well",
+      "name": "The hill well",
+      "kind": "camp",
+      "afterDays": 5,
+      "geo": {
+        "lon": 28.4,
+        "lat": 39.6
+      },
+      "description": "A stone well with a rope and a trough, where the wool carts stop and the horses are watered before the climb."
+    }
+  ],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "A Hittite road from the northwest to the capital is plausible in general terms; the fare, the days and the waypoint are game abstraction."
+  }
+}

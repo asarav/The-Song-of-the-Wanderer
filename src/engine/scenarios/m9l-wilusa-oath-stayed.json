@@ -1,0 +1,31 @@
+{
+  "id": "scenario.m9l.wilusa.oath.stayed",
+  "seed": "m9l-wilusa-oath-stayed",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.wilusa",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": { "lang.akkadian": { "xp": 25, "tier": "basic" } }
+  },
+  "commands": [
+    { "kind": "presentArcScene", "arc": "arc.wilusa.oath" },
+    {
+      "type": "chooseChoice",
+      "choiceId": "tell-him-to-seal-what-he-has",
+      "dialogue": "dlg.wilusa.oath.stop",
+      "node": "stop"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-question",
+      "dialogue": "dlg.wilusa.oath.end",
+      "node": "sealed"
+    }
+  ],
+  "assert": [
+    { "path": "narrative.pending", "equals": null },
+    { "path": "player.flags.wilusa.oath.sealed", "equals": true }
+  ]
+}

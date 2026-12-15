@@ -1,0 +1,35 @@
+{
+  "id": "evt.miletus.landing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The hull from the west",
+  "description": "A ship comes in with a curved stern and a crew whose Greek the harbor clerk has to think about before he answers. The load is bronze, and the master has no Hittite and wants none.",
+  "scope": {
+    "destinations": ["dest.miletus"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "miletus.seen.landing"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "harbor",
+  "tags": ["harbor"],
+  "cooldownDays": 4,
+  "effects": [
+    {
+      "flag": "miletus.seen.landing"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Aegean ships at Millawanda are documented in general terms. The master, the crew and the load are invented."
+  }
+}

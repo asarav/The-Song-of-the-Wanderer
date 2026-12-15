@@ -9224,3 +9224,181 @@ open question about more escorts stays with the user.
   Carchemish's ambient and music beds until its own audio is authored; Carchemish still shows
   `art.emar.night`; and Miletus, Wilusa and Aleppo remain on `act1-m9l-cities`. The method is now
   written in `ASSETS.md` §2.12.3, so each of those three is a mechanical pass.
+
+## 2026-12-14 — Carchemish's ferry count lands; the plates wait on the image service
+
+**Accomplished:** the count at Carchemish's landing now has its own situation on `main`.
+`arc.carchemish.ferry-count` brings `dlg.carchemish.ferry-count.stop` and
+`dlg.carchemish.ferry-count.end`, a journal entry, a terminal declaration for
+`carchemish.ferry-page-sealed`, one price-allowlist line for the three shekels the guard takes, and
+five scenarios that reach every answer in both scenes (`m9l-carchemish-ferry-count`,
+`-spoke`, `-paid`, `-paid-open`, `-sealed`, `-sealed-count`).
+
+- **The plates.** Every beat sits on a Carchemish plate the city already ships (`landing`, `gate`,
+  `tiwata`, `citadel`), sealed by hash in `content/art-reviews.json`. No plate was painted,
+  borrowed from another city or faked for this pass.
+- **Held back, by name.** Carchemish's tin broker (Tuttu) and its temple-measure contract (Walwa,
+  `contract.carchemish.temple-measure`) are authored on `act1-m9l-cities` and stay there: each
+  names a new person, and a new person needs a portrait plate. Miletus, Wilusa and Aleppo need
+  their own 27 scene plates as well. The image service answered "The image is taking too long to
+  generate. Try again later." on every attempt this pass — ten prompts across three runner
+  restarts, scene and portrait alike — so no plate could be made. Nothing was committed in place
+  of one.
+- **Result:** `art:ledger 1322 beats, 0 missing, 0 stale, debt 79 (cap 257)`, `art:ownership
+341/341 pass`, `docs:check 0 problems`, `content:lint 0 errors`, `model:check 0 errors`,
+  `prose:lint 0 findings`, `map:accuracy 0 problems`, `ambient:check 96 observations, 0 problems`,
+  `price:check 0 errors`, `collapse:audit 0 problems`, `coverage:choices 0 unexpected`,
+  `vitest tools/simulate.test.ts 251 passed`.
+- **Open by name:** the two portrait plates (Tuttu, Walwa) and the twenty-seven city plates. Both
+  are plate work, not authoring work, and each is blocked only by image generation being
+  unavailable.
+
+## 2026-12-14 — M9r: the browser pass's four open items, settled
+
+- **What was asked.** Close the 2026-12-14 ten-playstyle pass's open items: the road block (F5),
+  the two paying defects (F4 theft, F6 wild), the layout judged only at 1440 × 900, and the
+  "missing s" in extracted control text.
+- **The road was not blocked.** At `road-conflict`, `The bay landing` → `See the roads you know` →
+  `Mycenae` → `Book a place` → `Join the caravan` → `Tell the guard the true road.` → `Take the
+place on the cart.` → `Wait your turn and fill carefully.` → `Go on with full skins.` releases the
+  node: day 11 → 12, food 1 → 2 days, water 0 → 3 days. The ford then prints `Pay the ford. Costs 2
+shekels` / `Wade past them. Costs 1 health`, and the health price is charged (`3/8` → `2/8`); day
+  15 opens the watched road (`Pay for the watching. Costs 2 shekels` / `Walk through them. Costs 1
+health`, `2/8` → `1/8`), which closes on the same beat. The pass's 17 identical presses were aimed
+  at the narrative paragraph above the answer — the same aim that left `Book a place` dead — so F5
+  is withdrawn in the folder and the milestone. Neither road beat opens a conflict and no
+  `road-ambush` event drew: a road fight is still unplayed, and said so.
+- **Theft now pays once a day.** `Take from the stall` gave 3 shekels a press. The crime schema
+  gains an optional authored `repeat` sentence; `market-steal.json` carries one; `commitCrime`
+  keeps the day in `player.flags['crime.day:<id>']` and refuses a second attempt the same day. Seen
+  in the app at `Ugarit — grain bought`: first press `Take from the stall: 3 shekels. No one raised
+a hand.`, purse 109 → 112; second press `The broker has his eyes on the stall now, and the scale
+hand has stopped counting. Not twice in one day.`, purse flat.
+- **A wild place now gives one gather a day.** `wildAction` keeps `player.flags['wild.day:<place>']`
+  and refuses the second gather with `You have taken what this place gives today. Come back when the
+light changes.` No save field, no migration; ADR-0105 records the choice.
+- **The "missing s" was the harness.** Button text read character by character: `Pass a day`,
+  `Rest three days`, `Close :: U+d7`. The page is correct; the earlier reader's cleaning step ate
+  the letter. T6 closed with no change.
+- **The picture, at two widths.** The same six screens were viewed at 1280 × 800 as well: the Ugarit
+  map holds there (card inside the frame, date on one line, legend fitting), fault 7 still shows,
+  and the other five need their own screens. M9r T5 keeps the seven numbered faults in one table.
+- **Tests and audits.** New: `src/engine/crime/engine.test.ts` "allows one attempt a day…" and
+  `src/content/wild-reach.test.ts` "gives one gather a day…"; the forage-then-hunt case advances
+  the day it needs. `pnpm crime:audit` 3 crimes, 5 conflicts, 0 problems; `pnpm wild:check` 6 wild
+  places, 12 variants, 0 problems.
+- **Docs.** `docs/playtests/agent/2026-12-14-ten-playstyles/` `00`, `11`, `12`, `13` rewritten for
+  the withdrawal and the two repairs; `M9r-browser-pass-defects.md` rewritten task by task;
+  ADR-0105 added; this entry.
+
+## 2026-12-14 — M9r verification: the wild refusal seen, the layout pinned, the gate attributed
+
+- **What was asked.** Finish the M9r verification: prove the wild once-a-day rule on screen, take the
+  six remaining layout faults through their own screens at 1280 × 800, settle the `pnpm check`
+  failures, and keep the docs in line with what was seen.
+- **Why a HEAD snapshot.** The working tree was being edited by another process during this pass and
+  its content errors turned the map labels into ids (`dest.cyprus`, `here`, no marks). Evidence runs
+  therefore used `git archive d3577ab` in a temp folder with `node_modules` junctioned in, at
+  `127.0.0.1:5174`, plus the one T2 rule added by hand.
+- **The wild refusal, seen.** `Cyprus — arrival`, month 4 · day 6, 91 shekels: the map mark
+  `The bench tomb` opens its card, `Go in` enters `wild.tomb`, the first `Mine` gives
+  `You take 3 shekels, 1 measure of Sibtu's cloth.` (91 → 94), and the second `Mine` reads
+  `You have taken what this place gives today. Come back when the light changes.` with the purse
+  flat at 94. The earlier failure to reach the card was two faults: the press aimed at the map
+  label rather than the mark's glyph, and the tree's content errors had put the map in a fallback
+  where the mark's accessible name was an id.
+- **The layout, pinned.** Faults 2, 3, 4, 5 and 7 show at 1280 × 800 on their own screens; fault 1
+  shows only at 1440 × 900, as an overlap of the frame's top edge and not a cut title as first
+  written; fault 6 needs a scene from before Sibtu's settle and was not captured. Seven captures
+  are in `docs/playtests/agent/2026-12-14-ten-playstyles/captures/`. None is repaired: the screens'
+  budgets and approved pages belong to the map milestone, and the tree was mid-edit.
+- **The gate, attributed.** 36/53. `src/ui/audio.ts:218–222` repeats destination keys the other
+  process's Miletus and Wilusa music rows introduced; `src/engine/kernel/visitPlace.test.ts` is
+  untracked M9o work with an unused `index`. `narrative:check`, `story:check`, `card:check`,
+  `collapse:audit`, `locale:check` and `format:check` fail on the same Aleppo, Miletus and Wilusa
+  content, and `test:coverage` hit the coverage-directory lock while that process ran vitest.
+- **Result.** `pnpm vitest run src/engine/crime src/content/wild-reach.test.ts
+src/content/crime-scenario.test.ts` 15/15; `pnpm crime:audit` 0 problems; `pnpm wild:check` 0
+  problems; prettier clean on the touched docs and code.
+
+## 2026-12-14 — M9r closed: the gather proved on 5173 and the gate settled
+
+- **The gather.** Witnessed on `127.0.0.1:5173` with `pnpm dev` and a checkpoint from
+  `pnpm playtest:build`: `wild.tomb` through `The bench tomb` → `Go in`, purse 91 → 94 on the first
+  `Mine`, and the second `Mine` refused with the once-a-day sentence at 94. Full record: `13-open-items.md` §3.
+- **The gate.** `pnpm check` 49/53 in 439.8 s, with no other vitest active; the four failing gates
+  are the other process's content. The file, line and whose-tree of each, plus the proof for
+  `src/ui/audio.ts` and `src/engine/kernel/visitPlace.test.ts`, are `13-open-items.md` §5.
+- **Result.** `pnpm docs:check` 0 problems; prettier clean on every doc this pass touched;
+  `src/engine/crime`, `src/content/wild-reach.test.ts` and `src/content/crime-scenario.test.ts`
+  15/15; `crime:audit` and `wild:check` 0 problems. Nothing committed.
+
+## 2026-12-15 — M9r T5 closed: six layout faults repaired on screen, fault 6 still blocked
+
+- **The repairs.** Purse given its own size, weight and colour (`shell.css`); date and status lines
+  set `nowrap` at 0.58 rem; the market's standing copy folded into one `How the prices work` line
+  and the dialog given a 12 px scrollbar (`MarketScreen.tsx`, `market.css`, `ground.css`); the
+  `road-short` plate band sized to the plate at 40 rem (`shell.css`); the map cartouche title set on
+  one line so the `HERE` card clears the frame's top edge (`map.css`); the `Next step` callout moved
+  to its own band between the frame and the legend, with the canvas reserving 8 rem below it.
+- **Seen.** Re-viewed at 1280 × 800 and 1440 × 900 on `127.0.0.1:5173`; `after-cyprus-*`,
+  `after-ugarit-*`, `after-market-*` and `after-road-*` stored in the playtest's `captures/`. The
+  road plate measures 640 × 427 inside a 640 × 427 figure. Faults 1, 2, 3, 4, 5 and 7 are closed in
+  `13-open-items.md` §4; fault 6 stays a named blocker. `docs/milestones/M9r-browser-pass-defects.md`
+  T5 now points to that table instead of repeating it.
+- **The gate.** `ui:check` 15 places, 21 roads, 0 problems; `bench:check` 0 problems (12 pages);
+  `pnpm check` 50/53 in 377.1 s with 225 test files and 3574 tests passing. The three failures are
+  the other process's: `format:check` (17 JSON content files), `locale:check`
+  (`evt.carchemish.ferry-sealed.description`) and `coverage:floors` at `visitPlace` in `reduce.ts`.
+  The crime floor the theft repair touched is covered by a new case in
+  `src/engine/crime/engine.test.ts`; `tools/coverage-thresholds.json` was not regenerated.
+- **Result.** Nothing committed; the shared tree still holds the other process's edits.
+
+## 2026-12-15 — M9r gate green: 53/53 on the shared tree
+
+- **The three failing gates at 50/53.** `format:check`: `prettier --write` on the 17 JSON content
+  files only. `locale:check`: the `event.evt.carchemish.ferry-sealed.description` entry in
+  `content/locale/en.json` brought to the event's authored sentence. `test:coverage`: a new
+  `src/engine/kernel/visitPlace-order.test.ts` (higher priority wins; a tie goes to the earlier id)
+  covers the sort comparator the other process's `visitPlace` handler never ran. Each edit is
+  additive inside the other process's uncommitted work; no threshold, snapshot or check is weakened
+  and `tools/coverage-thresholds.json` stays as `HEAD` has it.
+- **The run.** `pnpm check` on the final tree: **53/53 gates, 344.7 s, exit 0**; 226 test files and
+  3577 tests pass; slowest `ui:a11y` 179.4 s, `test:coverage` 163.0 s, `art:ownership` 48.6 s,
+  `format:check` 38.7 s, `ui:check` 17.8 s. Recorded in `13-open-items.md` §5, with the milestone and
+  `STATUS.md` pointing to it. Nothing committed.
+
+## 2026-12-15 — M9l — Miletus, Wilusa and Aleppo land on `main`; Act I reads fifteen destinations
+
+- **What landed.** The three cities and Carchemish's ferry count moved from `act1-m9l-cities` to
+  `main`: dossiers, places, market goods, roads, casts, dialogues, ambient beats, codex, journal,
+  facts, rumours, the Carchemish tin thread, and the new scenarios (273 in all). `char.miletus.melantho`
+  is now `char.miletus.iphianassa` (Rhodes' Melantho stayed). New: `visitPlace`, the runner command
+  that opens a place's own scene (`src/engine/kernel/commands.ts`, `reduce.ts`, 5 + 2 tests).
+- **What it fixed.** `visitPlace` took `aleppo-wool-count` (`act.aleppo.market`) and
+  `aleppo-citadel` (`act.aleppo.citadel`) through `simulate`; both entries left
+  `content/quality-baseline.json`, and `coverage:choices` passes with no unexpected baseline.
+  Copper base price 15 → 14 restores Ugarit as the best-sell port. The cast is 40 local and 14
+  recurring again (Alkmene, Tarkas and Abdi-milku promoted where the data already fitted; Kuwalanaziti,
+  Tuttu and Walwa local). `dlg.miletus.spring.end` and `dlg.wilusa.oath.end` open at `sealed` through
+  dialogue `entries`; `evt.carchemish.ferry-sealed` writes `journal.carchemish.ferry-count`; the
+  Miletus court route is `speech`, not `providence`. Attested names are declared exceptions in
+  `names.exceptions`; Aleppo gained `culture.anatolia.hittite` and Carchemish
+  `culture.levant.canaanite` for their ambient. Every new arc and place has an audio row.
+- **Plates.** No picture was generated or invented. Every new scene and person sits on an existing
+  plate sealed by hash in `content/art-reviews.json` with a named residual; `art:ledger` reads 341
+  reviewed, 1518 beats, 0 problems, debt 79 (cap 257); `art:ownership` 341/341.
+- **Tests and coverage.** `src/ui/portraitBriefs.test.ts` needed a real brief for Abdi-milku
+  (tally), Tuttu (fringed tunic) and Tarkas (pin and hands). The trip-card DOM test asserted a mark
+  both ways refuse; with fifteen places the authored chart has none, so it now proves the real case
+  at `18,2` from Ugarit: on foot open, by boat closed with the engine's own reason. Coverage counted
+  `src/engine/scenarios/*.json` (1416 lines of data, never executed) against the total floor, so each
+  new scenario lowered the total without a line of code losing its test; `vite.config.ts` now
+  measures `src/engine/**/*.ts` only and `tools/coverage-thresholds.json` is untouched (129 modules).
+- **Gate and timings.** `pnpm check` **53/53 gates, 380.9 s, exit 0**; 226 test files, 3577 tests;
+  coverage 90.51% statements, 80.79% branches, 94.66% functions, 94.26% lines; `content:lint` 15
+  destinations, 888 entities, 0 errors; `docs:check` 0 problems. Escort gate: full 5/5 in 3.4 s
+  (4.19 s wall), fast 1/1 in 3.5 s (4.28 s wall). The fast mode skips only the four whole-pack
+  scans (`content:lint`, `model:check`, `prose:lint`, `price:check`); the tests set the wall time,
+  so it saves the scans, not the proof, and it is never a handoff gate.
+- **Result.** Committed on local `main`, not pushed. `tools/tmp-*` helpers are gone.

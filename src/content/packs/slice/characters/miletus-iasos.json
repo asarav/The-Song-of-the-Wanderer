@@ -1,0 +1,60 @@
+{
+  "id": "char.miletus.iasos",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Iasos",
+  "culture": "culture.aegean.palace",
+  "languages": ["lang.mycenean-greek", "lang.akkadian", "lang.hittite"],
+  "home": "dest.miletus",
+  "tier": "local",
+  "roles": ["harbor clerk", "writer of the ship list"],
+  "dialogue": "dlg.miletus.iasos.landing",
+  "wants": [
+    {
+      "id": "every-ship-written",
+      "text": "Every ship written on the list before it ties up, and the list read by someone who will not sell it",
+      "stake": "Whether the harbor keeps its name for an honest count",
+      "scene": "dlg.miletus.iasos.landing"
+    },
+    {
+      "id": "the-officer-satisfied",
+      "text": "The Hittite officer satisfied without a gift changing hands",
+      "stake": "His own name, and what it is worth at the gatehouse",
+      "scene": "dlg.miletus.iasos.landing"
+    }
+  ],
+  "fears": [
+    "a ship leaving with a load unwritten and his name against the day",
+    "a gift noted in the officer's room that he did not make"
+  ],
+  "contradiction": "He writes down every ship that comes in and believes no master's account of his own load.",
+  "voice": {
+    "register": "Quick and exact, and every column comes out in the same order.",
+    "address": ["you"],
+    "tics": [
+      "tapping the stylus on the tablet twice before he writes",
+      "naming the ship instead of the man"
+    ],
+    "avoid": ["flattery", "guessing"],
+    "sampleLines": [
+      "The ship is written. The men are not. Men can be counted later.",
+      "A master says four hundred jars. The hold says three hundred and eighty.",
+      "The officer reads Hittite. I write Greek. The list is the only thing we share."
+    ],
+    "maxSentenceWords": 22
+  },
+  "knowledge": [
+    {
+      "fact": "miletus.hittite-claim"
+    }
+  ],
+  "presence": ["dest.miletus"],
+  "appearances": ["dlg.miletus.iasos.landing"],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The harbor, the mixed Greek and Hittite administration and the tin passing west are documented in general terms; this clerk and his list are invented."
+  },
+  "appearance": "A lean harbor clerk in his thirties with a brown braid coiled at the nape, a short goat-hair kilt over a sleeveless wool tunic pinned shut at the shoulders with two bone pins, a cut reed in one hand and a damp clay tablet balanced on the other forearm, the ruled ship list and a stack of tally sticks on the quay behind him.",
+  "art": "art.knossos.minos"
+}

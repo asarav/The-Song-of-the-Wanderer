@@ -1,0 +1,13 @@
+{
+  "id": "journal.aleppo.wool",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The bale count in the square",
+  "text": "The temple's steward said two bales were short and the market came to hear it. The steward read her tally: ten onto the terrace, eight off. Abdi-milku read the gate's count: ten in, ten out. The steward said, \"One of the counts is a lie, and it is not the god's.\" The bales were never short. The share had been counted twice.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The dispute is authored; the temple's share of wool is documented in general terms."
+  },
+  "beatArt": ["art.emar.hero"]
+}

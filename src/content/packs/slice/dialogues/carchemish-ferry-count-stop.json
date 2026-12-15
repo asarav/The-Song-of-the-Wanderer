@@ -1,0 +1,200 @@
+{
+  "id": "dlg.carchemish.ferry-count.stop",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.carchemish.tiwata",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing toll and the court's sealed day page are documented practice in general terms; the carter, the guard and this count are invented."
+  },
+  "start": "stop",
+  "nodes": {
+    "stop": {
+      "text": "The cart is half off the raft and the guard has his rod on the load. He has counted twenty-one bales twice, and Tiwata's manifest says twenty-two. She holds the sheet up without looking at it, and looks at the water instead.\n\n\"The page is sealed at the fifth hour,\" she says. \"Whatever is on it then is what the carter pays for. He has crossed with me for nine years.\"",
+      "choices": [
+        {
+          "id": "ask-what-the-count-is",
+          "intent": "probe",
+          "text": "Ask what the two counts say.",
+          "next": "count"
+        },
+        {
+          "id": "speak-for-the-carter",
+          "intent": "help",
+          "text": "Speak for the carter and name him to the guard.",
+          "next": "spoke",
+          "effects": [
+            {
+              "flag": "carchemish.ferry.spoke"
+            }
+          ]
+        },
+        {
+          "id": "pay-the-short",
+          "intent": "cost",
+          "text": "Pay the bale out of your own purse.",
+          "conditions": {
+            "moneyAtLeast": 3
+          },
+          "unavailableNote": "The guard wants three shekels for the missing bale, and you do not have three.",
+          "effects": [
+            {
+              "money": -3
+            },
+            {
+              "flag": "carchemish.ferry.paid"
+            }
+          ],
+          "next": "paid"
+        },
+        {
+          "id": "walk-on",
+          "intent": "deflect",
+          "text": "Leave the landing and the count with them.",
+          "effects": [
+            {
+              "flag": "carchemish.ferry-page-sealed"
+            }
+          ],
+          "next": null,
+          "outcome": "You let the count stand and go up from the water."
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    },
+    "count": {
+      "text": "She turns the sheet so you can see it: bales, jars, beasts, and the day written under them in a ferry hand. The guard's rod lies across the load at the twenty-first bale.\n\n\"He counts the bales on the bank,\" she says. \"I count what came aboard. One of us is counting the wrong thing, and I cannot tell him which.\"",
+      "choices": [
+        {
+          "id": "read-the-manifest",
+          "intent": "reveal",
+          "text": "Read the manifest aloud, column by column, as the ferry keeps it.",
+          "next": "read",
+          "effects": [
+            {
+              "flag": "carchemish.ferry.manifest-read"
+            }
+          ]
+        },
+        {
+          "id": "pay-the-short",
+          "intent": "cost",
+          "text": "Pay the bale out of your own purse.",
+          "conditions": {
+            "moneyAtLeast": 3
+          },
+          "unavailableNote": "The guard wants three shekels for the missing bale, and you do not have three.",
+          "effects": [
+            {
+              "money": -3
+            },
+            {
+              "flag": "carchemish.ferry.paid"
+            }
+          ],
+          "next": "paid"
+        },
+        {
+          "id": "walk-on",
+          "intent": "deflect",
+          "text": "Leave the landing and the count with them.",
+          "effects": [
+            {
+              "flag": "carchemish.ferry-page-sealed"
+            }
+          ],
+          "next": null,
+          "outcome": "You let the count stand and go up from the water."
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    },
+    "read": {
+      "text": "You read the sheet the way Tiwata keeps it: bales, then jars, then beasts, then the count of hands that came aboard. The guard follows the column with his rod and stops at the jars, which he has not counted at all.\n\nHe counts them now, out loud, and the load is twenty-two. \"The page was written for a man who reads all of it,\" he says, and writes the number down without an apology.",
+      "choices": [
+        {
+          "id": "let-the-count-stand",
+          "intent": "help",
+          "text": "Let the count stand.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    },
+    "spoke": {
+      "text": "\"His name is Kunda and he has crossed with you nine years,\" you say. \"If the load is short, ask him where he put the bale before you write a number he cannot answer.\"\n\nThe guard looks at the carter for the first time. The carter says, \"It is behind the second row, under the matting, where my boy put it.\" It is.",
+      "choices": [
+        {
+          "id": "leave-them-to-it",
+          "intent": "deflect",
+          "text": "Leave them to the counting.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    },
+    "paid": {
+      "text": "You put three shekels on the rod. The guard weighs them in his palm, writes twenty-two, and presses the page with his thumb before the clay is dry. Tiwata says nothing to him.\n\n\"You did not have to do that,\" she says, when the cart is moving. \"He did not have to take it either. That is the crossing.\"",
+      "choices": [
+        {
+          "id": "take-the-cart-up",
+          "intent": "help",
+          "text": "Walk up from the landing with the cart.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    }
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.carchemish.ferry-count",
+      "beat": "stop"
+    },
+    "kind": "time-critical",
+    "deadline": {
+      "when": "The guard seals the day's page at the fifth hour",
+      "consequence": "The cart pays for a bale that is on the raft, and the landing loses a carter's trust."
+    },
+    "exit": {
+      "node": "stop",
+      "choice": "walk-on",
+      "returnTo": "the landing at Carchemish",
+      "trace": "journal.carchemish.ferry-count"
+    },
+    "routes": [
+      {
+        "node": "count",
+        "choice": "read-the-manifest",
+        "family": "knowledge",
+        "reads": "the ferry's manifest, read column by column",
+        "cost": "the guard learns that a traveler reads the court's own paperwork",
+        "consequence": "the count is made from the sheet, and the short bale is the guard's mistake"
+      },
+      {
+        "node": "stop",
+        "choice": "speak-for-the-carter",
+        "family": "speech",
+        "reads": "the carter's name and nine years at this landing",
+        "cost": "your word is now on the count beside the guard's",
+        "consequence": "the guard looks for the bale instead of writing the number"
+      },
+      {
+        "node": "stop",
+        "choice": "pay-the-short",
+        "family": "silver",
+        "reads": "three shekels, and no argument",
+        "cost": "three shekels, with nothing paid back",
+        "consequence": "the page is sealed whole and the carter owes you a debt he did not ask for"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "knowledge",
+        "path": "Ask Tiwata what the two counts say before you speak to the guard."
+      }
+    ]
+  },
+  "entries": []
+}

@@ -1,0 +1,61 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.wilusa.oath",
+  "owner": "char.wilusa.tarkas",
+  "title": "The two copies of the oath",
+  "premise": "The town's oath to the Hittite king is kept twice, in the citadel and in the shrine. A Hittite envoy comes at noon for the tribute count and will ask to see it. Tarkas has read the citadel's copy many times and the shrine's never, and he suspects the two say different things.",
+  "stakes": "Whether the town meets the envoy with one promise it has read aloud, or with two copies that disagree and a question sent north to be decided in Hattusa's own time.",
+  "beats": [
+    {
+      "id": "stop",
+      "title": "Both tablets on the table",
+      "scene": "dlg.wilusa.oath.stop",
+      "conditions": {
+        "flag": "wilusa.oath.heard"
+      },
+      "once": true,
+      "next": ["settled", "stayed"]
+    },
+    {
+      "id": "settled",
+      "title": "The copies read together",
+      "scene": "dlg.wilusa.oath.end",
+      "conditions": {
+        "flag": "wilusa.oath.checked"
+      },
+      "once": true
+    },
+    {
+      "id": "stayed",
+      "title": "The question goes north",
+      "scene": "dlg.wilusa.oath.end",
+      "conditions": {
+        "flag": "wilusa.oath.sealed"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "wilusa.oath.resolved",
+      "beat": "settled",
+      "text": "The town met the envoy with two copies it had read in the same hour, and a tablet in plain writing beside them."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "wilusa.oath.failed",
+      "beat": "stayed",
+      "text": "The envoy found the difference himself, and the town's answer went north to be decided in Hattusa's own time."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Alaksandu treaty (c. 1280 BCE), general"
+    ],
+    "notes": "The two-copy oath, the envoy and the tribute count are built from documented Hittite vassal practice; the dispute, the people and its words are invented."
+  }
+}

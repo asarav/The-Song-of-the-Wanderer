@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.wilusa-hattusa.cart-wheel",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "routes": ["route.wilusa-hattusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "cart-wheel"],
+  "text": "A wheel is taken off at midday, mended with a wedge, and put back.",
+  "beatArt": ["art.travel.squall"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.wilusa-hattusa; road detail is authored, the road is documented in general terms."
+  }
+}

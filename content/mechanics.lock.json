@@ -197,9 +197,9 @@
       "updatedAt": "2026-12-06T23:07:54.161Z"
     },
     "dlg.ugarit.hospitality": {
-      "hash": "056ced6617973d98",
-      "reason": "Act I audit: moved promise settlements out of counsel into ordinary scene choices, added second wants, an Emar arrival storylet and Shipti's brother promise scene, and rewrote stock outcome prose; no new effect kind, region, currency or screen.",
-      "updatedAt": "2026-12-06T23:07:54.161Z"
+      "hash": "5bb702635e543e02",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
     },
     "dlg.ugarit.law": {
       "hash": "e62758a2ef16e258",
@@ -532,9 +532,9 @@
       "updatedAt": "2026-12-08T03:31:13.138Z"
     },
     "dlg.road.merchant": {
-      "hash": "b159749a2dccc147",
-      "reason": "the mule train now offers a copper errand and Emar settles it",
-      "updatedAt": "2026-12-10T19:17:13.037Z"
+      "hash": "d599e15e1b86c86a",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
     },
     "dlg.road.departure": {
       "hash": "2f3e21dfaa3c0764",
@@ -572,9 +572,9 @@
       "updatedAt": "2026-12-12T16:00:34.763Z"
     },
     "dlg.carchemish.zida.gate": {
-      "hash": "b344f3c6cf523bd1",
-      "reason": "Carchemish adds two new dialogue graphs; the mechanics are the shipped choice, flag and journal effects",
-      "updatedAt": "2026-12-12T19:30:19.366Z"
+      "hash": "9d2d7f835446e0ad",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
     },
     "dlg.carchemish.tiwata.landing": {
       "hash": "affdaca1a0cd395d",
@@ -600,6 +600,86 @@
       "hash": "d804a98d606c2488",
       "reason": "Tarsus ships as the twelfth destination: two new dialogue graphs, two walking scenarios, eight ambient beats and one night event.",
       "updatedAt": "2026-12-14T16:05:56.299Z"
+    },
+    "dlg.carchemish.ferry-count.end": {
+      "hash": "b111370a949decf2",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.carchemish.ferry-count.stop": {
+      "hash": "d6577ae497f80c5b",
+      "reason": "Carchemish's ferry-count situation is new authored material: its two scenes and their answers are locked now.",
+      "updatedAt": "2026-12-14T18:16:13.073Z"
+    },
+    "dlg.aleppo.abdi-milku.market": {
+      "hash": "767acabddb941278",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.aleppo.kuwalanaziti.citadel": {
+      "hash": "3c9c1e879aedb1df",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.aleppo.kuwalanaziti.gate": {
+      "hash": "4665bd049e54c90a",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.aleppo.wool-count": {
+      "hash": "4efe4279fe1299bf",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.carchemish.tin-broker.market": {
+      "hash": "146a86e1b2173e5c",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.carchemish.walwa.temple": {
+      "hash": "57df10804c755474",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.miletus.iasos.landing": {
+      "hash": "f07e8b5856dfa611",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.miletus.iphianassa.shrine": {
+      "hash": "daaee22f6e5693fe",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.miletus.spring.end": {
+      "hash": "f048ea415b88c2c8",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.miletus.spring.stop": {
+      "hash": "083f1dedd9286f6d",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.wilusa.tarkas.gate": {
+      "hash": "09f11e3edab6ac5a",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.wilusa.asha.market": {
+      "hash": "2517bf0dd49a6ca8",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.wilusa.oath.end": {
+      "hash": "8a04bf6391e03fe2",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
+    },
+    "dlg.wilusa.oath.stop": {
+      "hash": "4d6f9701ff3cc09d",
+      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
+      "updatedAt": "2026-12-14T23:47:34.972Z"
     }
   }
 }

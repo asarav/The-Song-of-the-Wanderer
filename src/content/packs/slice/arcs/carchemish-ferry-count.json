@@ -1,0 +1,71 @@
+{
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "id": "arc.carchemish.ferry-count",
+  "owner": "char.carchemish.tiwata",
+  "title": "The count at the landing",
+  "premise": "A carter comes off the raft with a load the guard counts one bale short of the ferry's manifest. The page is sealed at the fifth hour, and a short count at Carchemish is the carter's loss, not the guard's. Tiwata keeps the manifest and cannot read the guard's mind; the traveler can speak, read or pay before the clay is pressed.",
+  "stakes": "Whether a carter who has crossed the river all his life loses a bale to a count he cannot argue with, and whether the landing's manifest is worth keeping at all.",
+  "beats": [
+    {
+      "id": "stop",
+      "title": "The short count",
+      "scene": "dlg.carchemish.ferry-count.stop",
+      "conditions": {
+        "flag": "carchemish.seen.arrival"
+      },
+      "once": true,
+      "next": ["settled", "held"],
+      "window": {
+        "from": "1230-04-22"
+      }
+    },
+    {
+      "id": "settled",
+      "title": "The count made right",
+      "scene": "dlg.carchemish.ferry-count.end",
+      "conditions": {
+        "any": [
+          {
+            "flag": "carchemish.ferry.manifest-read"
+          },
+          {
+            "flag": "carchemish.ferry.spoke"
+          },
+          {
+            "flag": "carchemish.ferry.paid"
+          }
+        ]
+      },
+      "once": true
+    },
+    {
+      "id": "held",
+      "title": "The page sealed short",
+      "scene": "dlg.carchemish.ferry-count.end",
+      "conditions": {
+        "flag": "carchemish.ferry-page-sealed"
+      },
+      "once": true
+    }
+  ],
+  "resolutionStates": [
+    {
+      "id": "carchemish.ferry-count.resolved",
+      "beat": "settled",
+      "text": "The cart came off the raft with its load whole, and the landing's manifest was worth the reed it was written on."
+    }
+  ],
+  "failureStates": [
+    {
+      "id": "carchemish.ferry-count.failed",
+      "beat": "held",
+      "text": "The page was sealed one bale short, and the carter paid for a count he had watched all his life."
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The crossing toll and the court's sealed day page are documented practice in general terms; the carter, the guard and the short count are invented."
+  }
+}

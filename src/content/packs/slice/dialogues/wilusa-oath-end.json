@@ -1,0 +1,49 @@
+{
+  "id": "dlg.wilusa.oath.end",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.wilusa.tarkas",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Alaksandu treaty (c. 1280 BCE), general"
+    ],
+    "notes": "The envoy and the oath copies are built from the treaty record; the scene and its words are invented."
+  },
+  "start": "settled",
+  "entries": [
+    {
+      "when": {
+        "flag": "wilusa.oath.sealed"
+      },
+      "node": "sealed"
+    }
+  ],
+  "nodes": {
+    "settled": {
+      "text": "The envoy reads the new tablet twice, asks two questions, and writes the town's answer in his own hand. Tarkas stands beside him the whole time with his fingers on the table edge.\n\n\"The copies agree now,\" he says afterwards, \"because a man from the shrine and a man from the citadel read them in the same hour. That is not the same as agreeing for ever.\"",
+      "choices": [
+        {
+          "id": "take-the-town-word",
+          "intent": "help",
+          "text": "Take the town's word and go down to the market.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero", "art.tarsus.gate"]
+    },
+    "sealed": {
+      "text": "The noon bell rings while the envoy is still reading. He finds the difference himself, at the third line, and asks the steward which copy the town means. The steward says the citadel's. The shrine keeper says the shrine's.\n\nTarkas writes both answers down and seals the tablet with the dispute on it. \"Hattusa will decide,\" he says. \"In its own time, and in its own hand.\"",
+      "choices": [
+        {
+          "id": "leave-the-question",
+          "intent": "help",
+          "text": "Leave the question with Hattusa.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero", "art.tarsus.gate"]
+    }
+  }
+}

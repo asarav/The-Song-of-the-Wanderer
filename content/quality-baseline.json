@@ -172,6 +172,312 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "count/ask-why-bale-and-weight",
+      "message": "answer \"ask-why-bale-and-weight\" at node \"count\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "count/let-the-bales-settle",
+      "message": "answer \"let-the-bales-settle\" at node \"count\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "elder/offer-to-find-the-bale",
+      "message": "answer \"offer-to-find-the-bale\" at node \"elder\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "offer/ask-what-the-bale-is-worth",
+      "message": "answer \"ask-what-the-bale-is-worth\" at node \"offer\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "offer/leave-the-wool",
+      "message": "answer \"leave-the-wool\" at node \"offer\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "settle/leave-the-wool",
+      "message": "answer \"leave-the-wool\" at node \"settle\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "temple-share/ask-why-bale-and-weight",
+      "message": "answer \"ask-why-bale-and-weight\" at node \"temple-share\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "temple-share/offer-to-find-the-bale",
+      "message": "answer \"offer-to-find-the-bale\" at node \"temple-share\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "weight/ask-about-the-temple-share",
+      "message": "answer \"ask-about-the-temple-share\" at node \"weight\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "weight/ask-how-the-count-went-short",
+      "message": "answer \"ask-how-the-count-went-short\" at node \"weight\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "weight/let-the-beam-settle",
+      "message": "answer \"let-the-beam-settle\" at node \"weight\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "wool/ask-why-bale-and-weight",
+      "message": "answer \"ask-why-bale-and-weight\" at node \"wool\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "wool/offer-to-find-the-bale",
+      "message": "answer \"offer-to-find-the-bale\" at node \"wool\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "worth/leave-the-wool",
+      "message": "answer \"leave-the-wool\" at node \"worth\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "worth/take-the-terms",
+      "message": "answer \"take-the-terms\" at node \"worth\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.abdi-milku.market",
+      "node": "wrong/offer-to-find-the-bale",
+      "message": "answer \"offer-to-find-the-bale\" at node \"wrong\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "carries/ask-where-the-king-sits",
+      "message": "answer \"ask-where-the-king-sits\" at node \"carries\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "carries/go-in",
+      "message": "answer \"go-in\" at node \"carries\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "count/ask-about-the-treaty",
+      "message": "answer \"ask-about-the-treaty\" at node \"count\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "count/go-in",
+      "message": "answer \"go-in\" at node \"count\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "gate/ask-about-the-tablet",
+      "message": "answer \"ask-about-the-tablet\" at node \"gate\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "gate/pay-the-gate",
+      "message": "answer \"pay-the-gate\" at node \"gate\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "market-thinks/ask-what-he-will-write",
+      "message": "answer \"ask-what-he-will-write\" at node \"market-thinks\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "paid/ask-about-the-tablet",
+      "message": "answer \"ask-about-the-tablet\" at node \"paid\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "paid/go-in",
+      "message": "answer \"go-in\" at node \"paid\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "readers/go-in",
+      "message": "answer \"go-in\" at node \"readers\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "sealed/ask-why-he-carries-it",
+      "message": "answer \"ask-why-he-carries-it\" at node \"sealed\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "sealed/go-in",
+      "message": "answer \"go-in\" at node \"sealed\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "tablet/ask-what-the-order-says",
+      "message": "answer \"ask-what-the-order-says\" at node \"tablet\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "tablet/ask-why-he-carries-it",
+      "message": "answer \"ask-why-he-carries-it\" at node \"tablet\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "tablet/leave-the-gate-to-him",
+      "message": "answer \"leave-the-gate-to-him\" at node \"tablet\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "treaty/go-in",
+      "message": "answer \"go-in\" at node \"treaty\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "where-king/go-in",
+      "message": "answer \"go-in\" at node \"where-king\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.aleppo.kuwalanaziti.gate",
+      "node": "writes/go-in",
+      "message": "answer \"go-in\" at node \"writes\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.byblos.abiram.meet",
       "node": "brother/ask-why-you",
       "message": "answer \"ask-why-you\" at node \"brother\" is never chosen by a scenario",
@@ -595,6 +901,69 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.carchemish.tin-broker.market",
+      "node": "east/ask-why-it-is-dear",
+      "message": "answer \"ask-why-it-is-dear\" at node \"east\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tin-broker.market",
+      "node": "east/let-him-get-back-to-the-ingots",
+      "message": "answer \"let-him-get-back-to-the-ingots\" at node \"east\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tin-broker.market",
+      "node": "hands/leave-the-stall",
+      "message": "answer \"leave-the-stall\" at node \"hands\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tin-broker.market",
+      "node": "price/ask-where-the-tin-comes-from",
+      "message": "answer \"ask-where-the-tin-comes-from\" at node \"price\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tin-broker.market",
+      "node": "stall/ask-who-carried-it",
+      "message": "answer \"ask-who-carried-it\" at node \"stall\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tin-broker.market",
+      "node": "stall/ask-why-it-is-dear",
+      "message": "answer \"ask-why-it-is-dear\" at node \"stall\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.tin-broker.market",
+      "node": "stall/leave-the-stall",
+      "message": "answer \"leave-the-stall\" at node \"stall\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.carchemish.tiwata.landing",
       "node": "far-bank/leave-the-bank",
       "message": "answer \"leave-the-bank\" at node \"far-bank\" is never chosen by a scenario",
@@ -694,11 +1063,83 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
+      "entity": "dlg.carchemish.walwa.temple",
+      "node": "count/back-to-the-store",
+      "message": "answer \"back-to-the-store\" at node \"count\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.walwa.temple",
+      "node": "store/i-have-the-two-measures",
+      "message": "answer \"i-have-the-two-measures\" at node \"store\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.walwa.temple",
+      "node": "store/leave-the-store",
+      "message": "answer \"leave-the-store\" at node \"store\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.walwa.temple",
+      "node": "weighed/go-back-to-the-gate",
+      "message": "answer \"go-back-to-the-gate\" at node \"weighed\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
       "entity": "dlg.carchemish.zida.gate",
       "node": "decides/leave-the-gate",
       "message": "answer \"leave-the-gate\" at node \"decides\" is never chosen by a scenario",
       "reason": "Act I and route answers whose branches no checked-in scenario walks yet; baselined with the rest of the untried-answer backlog until their scenarios land",
       "reviewBy": "2027-06-11"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "errand-taken/go-to-the-market",
+      "message": "answer \"go-to-the-market\" at node \"errand-taken\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "errand/not-this-week",
+      "message": "answer \"not-this-week\" at node \"errand\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "errand/take-the-temple-measure",
+      "message": "answer \"take-the-temple-measure\" at node \"errand\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.carchemish.zida.gate",
+      "node": "gate/ask-whether-the-court-needs-a-hand",
+      "message": "answer \"ask-whether-the-court-needs-a-hand\" at node \"gate\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -2913,6 +3354,168 @@
       "message": "answer \"say-you-are-passing\" at node \"greet\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "cargo/ask-about-the-spring",
+      "message": "answer \"ask-about-the-spring\" at node \"cargo\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "cargo/ask-where-the-tin-goes",
+      "message": "answer \"ask-where-the-tin-goes\" at node \"cargo\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "cargo/let-the-tally-take-the-rest",
+      "message": "answer \"let-the-tally-take-the-rest\" at node \"cargo\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "list/ask-what-the-ships-carry",
+      "message": "answer \"ask-what-the-ships-carry\" at node \"list\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "list/ask-where-the-tin-goes",
+      "message": "answer \"ask-where-the-tin-goes\" at node \"list\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "list/sign-and-go",
+      "message": "answer \"sign-and-go\" at node \"list\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "officer/write-it-down",
+      "message": "answer \"write-it-down\" at node \"officer\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "spring/write-it-down",
+      "message": "answer \"write-it-down\" at node \"spring\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "tin/ask-about-the-spring",
+      "message": "answer \"ask-about-the-spring\" at node \"tin\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iasos.landing",
+      "node": "tin/write-it-down",
+      "message": "answer \"write-it-down\" at node \"tin\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iphianassa.shrine",
+      "node": "count/ask-about-the-smoke",
+      "message": "answer \"ask-about-the-smoke\" at node \"count\" is never chosen by a scenario",
+      "reason": "The two Aleppo event scenes and the Miletus and Wilusa failure endings are scripted through visitPlace and their entries, and the new sealed-page storylet adds no untried answer, so the baseline shrinks.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iphianassa.shrine",
+      "node": "count/leave-the-shrine-to-its-readers",
+      "message": "answer \"leave-the-shrine-to-its-readers\" at node \"count\" is never chosen by a scenario",
+      "reason": "The two Aleppo event scenes and the Miletus and Wilusa failure endings are scripted through visitPlace and their entries, and the new sealed-page storylet adds no untried answer, so the baseline shrinks.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iphianassa.shrine",
+      "node": "court/ask-about-the-smoke",
+      "message": "answer \"ask-about-the-smoke\" at node \"court\" is never chosen by a scenario",
+      "reason": "The two Aleppo event scenes and the Miletus and Wilusa failure endings are scripted through visitPlace and their entries, and the new sealed-page storylet adds no untried answer, so the baseline shrinks.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iphianassa.shrine",
+      "node": "court/drink-and-go",
+      "message": "answer \"drink-and-go\" at node \"court\" is never chosen by a scenario",
+      "reason": "The two Aleppo event scenes and the Miletus and Wilusa failure endings are scripted through visitPlace and their entries, and the new sealed-page storylet adds no untried answer, so the baseline shrinks.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iphianassa.shrine",
+      "node": "readers/drink-and-go",
+      "message": "answer \"drink-and-go\" at node \"readers\" is never chosen by a scenario",
+      "reason": "The two Aleppo event scenes and the Miletus and Wilusa failure endings are scripted through visitPlace and their entries, and the new sealed-page storylet adds no untried answer, so the baseline shrinks.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iphianassa.shrine",
+      "node": "smoke/leave-it-to-the-officer",
+      "message": "answer \"leave-it-to-the-officer\" at node \"smoke\" is never chosen by a scenario",
+      "reason": "The two Aleppo event scenes and the Miletus and Wilusa failure endings are scripted through visitPlace and their entries, and the new sealed-page storylet adds no untried answer, so the baseline shrinks.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.iphianassa.shrine",
+      "node": "wants/do-not-promise",
+      "message": "answer \"do-not-promise\" at node \"wants\" is never chosen by a scenario",
+      "reason": "The two Aleppo event scenes and the Miletus and Wilusa failure endings are scripted through visitPlace and their entries, and the new sealed-page storylet adds no untried answer, so the baseline shrinks.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.miletus.spring.stop",
+      "node": "sealed/read-the-line",
+      "message": "answer \"read-the-line\" at node \"sealed\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage:choices",
@@ -6477,6 +7080,303 @@
       "message": "answer \"ask-him-to-teach\" at node \"return\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "beam/ask-about-the-ship",
+      "message": "answer \"ask-about-the-ship\" at node \"beam\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "beam/ask-which-count-is-paid",
+      "message": "answer \"ask-which-count-is-paid\" at node \"beam\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "beam/walk-on-to-the-sheds",
+      "message": "answer \"walk-on-to-the-sheds\" at node \"beam\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "count/ask-about-the-ship",
+      "message": "answer \"ask-about-the-ship\" at node \"count\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "market/ask-about-the-beam",
+      "message": "answer \"ask-about-the-beam\" at node \"market\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "market/ask-about-the-ship",
+      "message": "answer \"ask-about-the-ship\" at node \"market\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "market/walk-on-to-the-wool",
+      "message": "answer \"walk-on-to-the-wool\" at node \"market\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "ship/ask-about-the-wool",
+      "message": "answer \"ask-about-the-wool\" at node \"ship\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "ship/ask-where-it-goes",
+      "message": "answer \"ask-where-it-goes\" at node \"ship\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "ship/walk-on-south",
+      "message": "answer \"walk-on-south\" at node \"ship\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "south/leave-the-market",
+      "message": "answer \"leave-the-market\" at node \"south\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "wool/ask-about-the-beam",
+      "message": "answer \"ask-about-the-beam\" at node \"wool\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.asha.market",
+      "node": "wool/walk-on-to-the-beam",
+      "message": "answer \"walk-on-to-the-beam\" at node \"wool\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.oath.stop",
+      "node": "difference/have-the-two-read-side-by-side",
+      "message": "answer \"have-the-two-read-side-by-side\" at node \"difference\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.oath.stop",
+      "node": "difference/leave-it-to-the-envoy",
+      "message": "answer \"leave-it-to-the-envoy\" at node \"difference\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.oath.stop",
+      "node": "read/ask-what-the-difference-is",
+      "message": "answer \"ask-what-the-difference-is\" at node \"read\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "agree/ask-to-have-them-read",
+      "message": "answer \"ask-to-have-them-read\" at node \"agree\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "agree/leave-the-gate",
+      "message": "answer \"leave-the-gate\" at node \"agree\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "envoy/ask-if-the-copies-agree",
+      "message": "answer \"ask-if-the-copies-agree\" at node \"envoy\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "envoy/leave-the-gate",
+      "message": "answer \"leave-the-gate\" at node \"envoy\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "gate/ask-what-the-tablets-are",
+      "message": "answer \"ask-what-the-tablets-are\" at node \"gate\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "gate/ask-who-he-writes-for",
+      "message": "answer \"ask-who-he-writes-for\" at node \"gate\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "gate/give-your-name",
+      "message": "answer \"give-your-name\" at node \"gate\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "named/go-in",
+      "message": "answer \"go-in\" at node \"named\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "readers/ask-what-the-tablets-are",
+      "message": "answer \"ask-what-the-tablets-are\" at node \"readers\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "readers/give-your-name",
+      "message": "answer \"give-your-name\" at node \"readers\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "tablets/ask-about-the-envoy",
+      "message": "answer \"ask-about-the-envoy\" at node \"tablets\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "tablets/ask-why-twice",
+      "message": "answer \"ask-why-twice\" at node \"tablets\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "tablets/leave-the-gate",
+      "message": "answer \"leave-the-gate\" at node \"tablets\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "twice/ask-about-the-envoy",
+      "message": "answer \"ask-about-the-envoy\" at node \"twice\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "twice/ask-if-the-copies-agree",
+      "message": "answer \"ask-if-the-copies-agree\" at node \"twice\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "twice/leave-him-to-the-copies",
+      "message": "answer \"leave-him-to-the-copies\" at node \"twice\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.wilusa.tarkas.gate",
+      "node": "yours/go-in",
+      "message": "answer \"go-in\" at node \"yours\" is never chosen by a scenario",
+      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
+      "reviewBy": "2027-06-12"
     },
     {
       "tool": "coverage",

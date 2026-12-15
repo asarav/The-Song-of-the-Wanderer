@@ -96,7 +96,8 @@ tensions, before the collapse.
 
 **Destinations (candidates, to be researched):** Mycenae, Pylos or Tiryns, Knossos or
 Chania, Hattusa, Ugarit (expanded inland ties), Byblos, a Canaanite inland town, Enkomi
-or Kition on Cyprus, a Rhodes or coastal Anatolian stop.
+or Kition on Cyprus, a Rhodes or coastal Anatolian stop. **The five added by M9l (shipped on
+`main` 2026-12-15):** Carchemish, Aleppo, Tarsus, Miletus (Millawanda) and Wilusa (Troy).
 
 **Languages:** Mycenaean Greek (Linear B), Hittite, Ugaritic, Akkadian, Canaanite
 dialects, Hurrian where appropriate.

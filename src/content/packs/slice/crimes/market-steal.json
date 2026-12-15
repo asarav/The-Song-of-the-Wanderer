@@ -13,6 +13,7 @@
   "witnessed": {
     "flag": "market.busy"
   },
+  "repeat": "The broker has his eyes on the stall now, and the scale hand has stopped counting. Not twice in one day.",
   "payoff": {
     "silver": 3
   },

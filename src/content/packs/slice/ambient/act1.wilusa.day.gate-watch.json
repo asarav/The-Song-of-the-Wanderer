@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.wilusa.day.gate-watch",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "day",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.wilusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "day", "gate-watch"],
+  "text": "The gate watch counts everyone who comes up the road aloud, and writes the count when it reaches ten.",
+  "beatArt": ["art.hattusa.temple"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Wilusa; daily detail is authored, the setting is documented in general terms."
+  }
+}

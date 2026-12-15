@@ -1,0 +1,17 @@
+{
+  "id": "aleppo.hittite-officer-watches-treaty",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.aleppo",
+  "predicate": "hittite-officer-reads-the-treaty",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Yamada, \"The Hittite Administration of Syria\" (Orient 55, 2020)"
+    ],
+    "notes": "A Hittite officer in a vassal court is documented in general terms; this post and its reading are authored."
+  }
+}

@@ -103,6 +103,11 @@
       "thread": "contract.tarsus.tin-sample",
       "fate": "kept",
       "note": "The tin sample still goes down the Cydnus; the yard keeps its count after the reset."
+    },
+    {
+      "thread": "contract.carchemish.temple-measure",
+      "fate": "changed",
+      "note": "The temple keeps its measure, but the store is counted by the court after the reset."
     }
   ],
   "provenance": {

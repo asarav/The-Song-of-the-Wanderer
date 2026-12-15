@@ -1,0 +1,49 @@
+{
+  "id": "scenario.m9l.carchemish.ferry.paid-open",
+  "seed": "m9l-carchemish-ferry-paid-open",
+  "start": {
+    "date": "1230-04-23",
+    "location": "dest.carchemish",
+    "money": 20,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.carchemish.ferry-count"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "pay-the-short",
+      "dialogue": "dlg.carchemish.ferry-count.stop",
+      "node": "stop"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-cart-up",
+      "dialogue": "dlg.carchemish.ferry-count.stop",
+      "node": "paid"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-from-the-water",
+      "dialogue": "dlg.carchemish.ferry-count.end",
+      "node": "settled"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.carchemish.ferry.paid",
+      "equals": true
+    },
+    {
+      "path": "player.money",
+      "equals": 17
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

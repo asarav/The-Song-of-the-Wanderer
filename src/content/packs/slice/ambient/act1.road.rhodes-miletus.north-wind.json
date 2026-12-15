@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.rhodes-miletus.north-wind",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.aegean.palace"],
+  "scope": {
+    "routes": ["route.rhodes-miletus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "north-wind"],
+  "text": "The north wind stands behind the ship and the sail is full all day.",
+  "beatArt": ["art.travel.passenger"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.rhodes-miletus; road detail is authored, the road is documented in general terms."
+  }
+}

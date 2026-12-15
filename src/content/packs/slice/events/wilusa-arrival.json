@@ -1,0 +1,36 @@
+{
+  "id": "evt.wilusa.arrival",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The west gate",
+  "description": "The gate watch counts you in aloud, and the scribe beside him writes your name and the road you came by before the bar is lifted.",
+  "scope": {
+    "destinations": ["dest.wilusa"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "wilusa.seen.arrival"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "arrival",
+  "tags": ["act1", "wilusa", "arrival"],
+  "place": "act.wilusa.gate",
+  "scene": "dlg.wilusa.tarkas.gate",
+  "effects": [
+    {
+      "flag": "wilusa.seen.arrival"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Alaksandu treaty (c. 1280 BCE), general"],
+    "notes": "A Hittite vassal gate with a written count is plausible; the watch, the scribe and the scene are invented."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "scenario.m9l.aleppo.abdi.milku.market",
+  "seed": "m9l-aleppo-abdi-milku-market",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.aleppo",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.aleppo.abdi-milku"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-how-the-count-went-short",
+      "dialogue": "dlg.aleppo.abdi-milku.market",
+      "node": "wool"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-temple-share",
+      "dialogue": "dlg.aleppo.abdi-milku.market",
+      "node": "count"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-elder-does",
+      "dialogue": "dlg.aleppo.abdi-milku.market",
+      "node": "temple-share"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-if-the-count-can-be-settled",
+      "dialogue": "dlg.aleppo.abdi-milku.market",
+      "node": "elder"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-who-counted-wrong",
+      "dialogue": "dlg.aleppo.abdi-milku.market",
+      "node": "settle"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-wool",
+      "dialogue": "dlg.aleppo.abdi-milku.market",
+      "node": "wrong"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

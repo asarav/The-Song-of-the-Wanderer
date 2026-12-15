@@ -1,0 +1,53 @@
+{
+  "id": "scenario.m9l.wilusa.oath.stop",
+  "seed": "m9l-wilusa-oath-stop",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.wilusa",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.wilusa.oath"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-the-shrine-keeper-to-read-them",
+      "dialogue": "dlg.wilusa.oath.stop",
+      "node": "stop"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "have-the-two-read-side-by-side",
+      "dialogue": "dlg.wilusa.oath.stop",
+      "node": "read"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-the-citadel",
+      "dialogue": "dlg.wilusa.oath.stop",
+      "node": "checked"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "take-the-town-word",
+      "dialogue": "dlg.wilusa.oath.end",
+      "node": "settled"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

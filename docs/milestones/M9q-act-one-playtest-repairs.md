@@ -217,6 +217,10 @@ Finding G33.
 - [x] Make work reachable where a leg lands, or price the leg so the purse survives it. At Kadesh,
       day 26, the purse was 0, water 0 and health 1, every way onward read "Fare short" or "Health 1
       of 2", and the nearest quay work was ten days back (G33: P1, Kadesh).
+- A second case of the same class appeared on 2026-12-14 and is not this task: the Argolid road
+  was reported to stop at `dlg.road.water` → `spring-filled`. It was filed as **M9r T1** (finding
+  F5) and then withdrawn: the same build leaves the spring when the press lands on the answer, so
+  no road repair was needed. This task stays closed on its own evidence.
 
 ### M9q-T21 — The plates load, so the art shows
 
@@ -281,6 +285,70 @@ Finding G35. Owner of the design question: the Kadesh destination file.
   since M9 (`90ed553`), with its own mark on the local map and Amat in it; the Orontes gives water.
   No repair is needed. The run that reached Kadesh with 0 shekels and health 1 is G33, and that was
   fixed under T20.
+
+### M9q-T26 — Two checkpoint cards disagreed with their saves — **fixed**
+
+Finding F1, from the ten-playstyle pass of 2026-12-14
+(`docs/playtests/agent/2026-12-14-ten-playstyles/12-findings.md`).
+
+- [x] `ugarit-arrival`: the card said 120 silver; the save and the screen show 117. The card
+      now reads 117 (`tools/playtest/checkpoints.json`, rebuilt). The description was wrong;
+      the save and the game were right.
+- [x] `crossing-journey`: the card promised "a journey scene is waiting on the boat". The save
+      holds a paid booking — `Place held: The master's packet · Ugarit → The Cypriot harbor ·
+sails today · fare paid 14 shekels` — and no pending scene. The card now names the
+      booking and says to board at the harbour.
+- [x] Withdrawn: "`sibtu-offer` opens nothing". It opens Sibtu at the loom with a `Continue`.
+      The earlier report was a harness fault (it waited for a choice button or a day-pass).
+- [ ] Add a test that reads every checkpoint save and fails when a description's purse,
+      location or booking disagrees with the state.
+- [x] Reopen the ledger after a delivery. It was read on 2026-12-14 and shows the row
+      `delivery · completed`, the cargo `2 × Grain to Ugarit for Hannu. 18 shekels`, and the payment
+      day `paid Year 1230 BCE · month 4 · day 1` (`06-orhan.md`). Honor stayed
+      `An ordinary traveler.` The "did not open" was a press aimed while the scene-exit card was
+      still settling, not a fault in the ledger.
+- [ ] Add a test that reads a delivered save and asserts the contract row renders `completed`.
+
+### M9q-T27 — An answer that cannot work returns the same scene
+
+Finding F2, from the ten-playstyle pass of 2026-12-14
+(`docs/playtests/agent/2026-12-14-ten-playstyles/12-findings.md`, session 09).
+
+- [ ] Make `dlg.ugarit.yada.queue`'s `Read the tablet yourself.` answer leave the scene or
+      cost something. Today it carries the note "You know too little Ugaritic to read a
+      petitioner's hand" and still returns the identical queue with the identical six
+      answers; one browser session pressed it eleven times in eighteen presses.
+- [ ] Apply the same rule to the two priced answers that loop: `Take the steering oar and
+bring her round. Costs 1 health` (`05-nadia.md`, four presses) and `Take an oar.
+Costs 1 health` (two presses) each returned the identical scene, and health stayed 5/8
+      through both. A priced answer that neither charges nor moves is the same defect.
+- [ ] Add a test that no scene answer whose note announces a limit returns the same node
+      unchanged; it must redirect, refuse with a cost, or be absent. Add a second test that
+      any answer labelled `Costs N health` either spends N health or does not appear.
+
+### M9q-T28 — Theft pays every press and no one answers
+
+Finding F4, from the ten-playstyle pass of 2026-12-14
+(`docs/playtests/agent/2026-12-14-ten-playstyles/08-tarek.md`).
+
+- [ ] Give the market place card's `Take from the stall` a consequence. Today it prints
+      `Take from the stall: 3 shekels. No one raised a hand.` and pays 3 shekels on every
+      press: nine presses gave +27 shekels with no witness, guard, refusal or cooldown. Honor
+      moves once, to `A person to count the goods after`; deeds stay empty.
+- [ ] It must at least answer the crime pillar: a witness, a guard response, a regard loss, a
+      ban from the stall, or a run-end risk. The audit for that pillar is `pnpm crime:audit`.
+- [ ] Add a test that a theft action cannot be taken twice in one day without a recorded
+      consequence.
+
+### M9q-T29 — Withdrawn: the two checkpoints open and advance
+
+Filed from sessions 07 and 10 as "no scene and no way out", then withdrawn on the same day.
+Both checkpoints open on their maps, and `Pass a day` moves the calendar: Pylos day 10 → 11,
+Carchemish day 4 → 6. The earlier "eighteen presses changed nothing" was the harness pressing
+at stale coordinates. Nothing is repaired; the row stays as testimony.
+
+- [ ] One design question outlived the withdrawal: `Rest three days` at Pylos did nothing with
+      water 0 and food 1, and said nothing. If the refusal is intended, it should say so.
 
 ## Outcomes, 2026-12-14
 

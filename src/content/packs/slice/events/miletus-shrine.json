@@ -1,0 +1,35 @@
+{
+  "id": "evt.miletus.shrine",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The cups counted twice",
+  "description": "A woman brings a cup of oil to the spring and stays to watch Iphianassa write it down. She wants the line put beside her husband's name, and the page is already full for that month.",
+  "scope": {
+    "destinations": ["dest.miletus"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "miletus.seen.temple"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "temple",
+  "tags": ["temple"],
+  "cooldownDays": 4,
+  "effects": [
+    {
+      "flag": "miletus.seen.temple"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The offering count and this woman are invented; the spring shrine is a play device, tagged plausible where it touches the record."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "scenario.m9l.miletus.iphianassa.shrine",
+  "seed": "m9l-miletus-iphianassa-shrine",
+  "start": {
+    "date": "1230-04-21",
+    "location": "dest.miletus",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "type": "talkTo",
+      "character": "char.miletus.iphianassa"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-count",
+      "dialogue": "dlg.miletus.iphianassa.shrine",
+      "node": "court"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-who-reads-it",
+      "dialogue": "dlg.miletus.iphianassa.shrine",
+      "node": "count"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-about-the-smoke",
+      "dialogue": "dlg.miletus.iphianassa.shrine",
+      "node": "readers"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-she-wants-done",
+      "dialogue": "dlg.miletus.iphianassa.shrine",
+      "node": "smoke"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "say-you-will-come",
+      "dialogue": "dlg.miletus.iphianassa.shrine",
+      "node": "wants"
+    }
+  ],
+  "assert": [
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

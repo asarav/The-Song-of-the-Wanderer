@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.miletus-knossos.wind-change",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.aegean.palace"],
+  "scope": {
+    "routes": ["route.miletus-knossos"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "wind-change"],
+  "text": "The wind comes round in the afternoon and the sail is taken in and set again.",
+  "beatArt": ["art.travel.seasick"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.miletus-knossos; road detail is authored, the road is documented in general terms."
+  }
+}

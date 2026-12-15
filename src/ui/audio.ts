@@ -192,6 +192,27 @@ const PLACE_MUSIC: Record<string, string> = {
   'act.ugarit.workshops': 'audio.music.smithy',
   'act.ugarit.archive': 'audio.music.register',
   'act.ugarit.high-city': 'audio.music.hearth',
+
+  // Miletus: the Lion Harbour, the court's list and the shrine on the hill.
+  'act.miletus.landing': 'audio.music.road',
+  'act.miletus.market': 'audio.music.market',
+  'act.miletus.shrine': 'audio.music.temple',
+  'act.miletus.workshop': 'audio.music.smithy',
+  'act.miletus.court': 'audio.music.register',
+
+  // Wilusa: the west gate, the wool market, the shrine and the citadel.
+  'act.wilusa.gate': 'audio.music.road',
+  'act.wilusa.market': 'audio.music.market',
+  'act.wilusa.shrine': 'audio.music.temple',
+  'act.wilusa.citadel': 'audio.music.register',
+  'act.wilusa.landing': 'audio.music.road',
+
+  // Aleppo: the gate, the caravan yard, the market, the citadel and the temple.
+  'act.aleppo.gate': 'audio.music.road',
+  'act.aleppo.caravan-yard': 'audio.music.register',
+  'act.aleppo.market': 'audio.music.market',
+  'act.aleppo.citadel': 'audio.music.register',
+  'act.aleppo.temple': 'audio.music.temple',
 }
 
 /** The piece a whole city carries on the map or at no named place. */
@@ -208,6 +229,9 @@ const DESTINATION_MUSIC: Record<string, string> = {
   'dest.pylos': 'audio.music.register',
   'dest.rhodes': 'audio.music.market',
   'dest.ugarit': 'audio.music.title',
+  'dest.miletus': 'audio.music.market',
+  'dest.wilusa': 'audio.music.road',
+  'dest.aleppo': 'audio.music.register',
 }
 
 /**
@@ -218,6 +242,7 @@ const DESTINATION_MUSIC: Record<string, string> = {
 const ARC_MUSIC: Record<string, string> = {
   'arc.amnit.ledger': 'audio.music.hearth',
   'arc.byblos.cedar-debt': 'audio.music.market',
+  'arc.carchemish.ferry-count': 'audio.music.register',
   'arc.carchemish.register': 'audio.music.register',
   'arc.cyprus.kinyras-share': 'audio.music.smithy',
   'arc.emar.temple-count': 'audio.music.temple',
@@ -225,6 +250,8 @@ const ARC_MUSIC: Record<string, string> = {
   'arc.ugarit.belet-votive': 'audio.music.temple',
   'arc.ugarit.hannu-gate': 'audio.music.register',
   'arc.ugarit.sibtu-house': 'audio.music.hearth',
+  'arc.miletus.spring': 'audio.music.temple',
+  'arc.wilusa.oath': 'audio.music.road',
 }
 
 /** The road has its own cue: water's falling fifth under the traveler's walk. */

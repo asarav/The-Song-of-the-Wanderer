@@ -1,0 +1,128 @@
+{
+  "id": "dlg.carchemish.tin-broker.market",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.carchemish.tuttu",
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Kuhrt, The Ancient Near East (1995)", "Bryce, The Kingdom of the Hittites (2005)"],
+    "notes": "Tin reaching the Levant from the east by long-distance caravan trade is documented in general terms; Tuttu, his stall and the sums are invented."
+  },
+  "start": "stall",
+  "nodes": {
+    "stall": {
+      "text": "The tin is stacked in flat bars, dull as pewter, with a mark pressed in each one that is not a Hittite sign. Tuttu turns a bar over while he talks. \"Eighteen shekels the bar,\" he says. \"The court's share is on the page, not on the price.\"",
+      "choices": [
+        {
+          "id": "ask-where-the-tin-comes-from",
+          "intent": "probe",
+          "text": "Ask where the tin comes from.",
+          "next": "east",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "carchemish.tin-comes-from-the-east",
+                "source": "told",
+                "reliability": 1
+              }
+            },
+            {
+              "journal": {
+                "entry": "journal.carchemish.tin"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ask-who-carried-it",
+          "intent": "probe",
+          "text": "Ask how far it has come.",
+          "next": "hands"
+        },
+        {
+          "id": "ask-why-it-is-dear",
+          "intent": "probe",
+          "text": "Ask why tin costs more than copper.",
+          "next": "price"
+        },
+        {
+          "id": "leave-the-stall",
+          "intent": "deflect",
+          "text": "Thank him and go.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero"]
+    },
+    "east": {
+      "text": "\"It comes from beyond the eastern mountains, by the Assyrian road,\" he says. \"A caravan brings it down to the crossing, and it has changed hands many times before it reaches mine. No boat carries it here from the sea, and no king on this river owns the mountain it is dug from.\"\n\nHe sets the bar down. \"A man who wants to know what tin is should ask where the road starts. No one at Carchemish has seen the start of it.\"",
+      "choices": [
+        {
+          "id": "ask-how-many-hands",
+          "intent": "probe",
+          "text": "Ask how many hands it passes through.",
+          "next": "hands"
+        },
+        {
+          "id": "ask-why-it-is-dear",
+          "intent": "probe",
+          "text": "Ask why tin costs more than copper.",
+          "next": "price"
+        },
+        {
+          "id": "let-him-get-back-to-the-ingots",
+          "intent": "deflect",
+          "text": "Let him get back to the ingots.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    },
+    "hands": {
+      "text": "\"A caravan master buys it from a man who bought it from a man who met the men who dug it,\" he says. \"By the time it is weighed here, the price has been counted six or seven times. Every count was honest when it was made.\"\n\nHe turns the bar again, and the pressed mark shows. \"Each hand puts a mark on it, or a weight, or a debt. That is what the bar is made of besides tin.\"",
+      "choices": [
+        {
+          "id": "ask-why-it-is-dear",
+          "intent": "probe",
+          "text": "Ask why tin costs more than copper.",
+          "next": "price"
+        },
+        {
+          "id": "leave-the-stall",
+          "intent": "deflect",
+          "text": "Thank him and go.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    },
+    "price": {
+      "text": "\"Copper comes down the river and is dug by men the court can count,\" he says. \"Tin comes over the mountains on the backs of animals that eat and men who want paying. You are buying the road as much as the metal, and the road is long.\"\n\nHe taps the bar on the stall. \"Eighteen. It will be nineteen when the caravan is late.\"",
+      "choices": [
+        {
+          "id": "ask-where-the-tin-comes-from",
+          "intent": "probe",
+          "text": "Ask where the tin comes from.",
+          "next": "east",
+          "effects": [
+            {
+              "knowledge": {
+                "fact": "carchemish.tin-comes-from-the-east",
+                "source": "told",
+                "reliability": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-the-stall",
+          "intent": "deflect",
+          "text": "Thank him and go.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    }
+  },
+  "entries": []
+}

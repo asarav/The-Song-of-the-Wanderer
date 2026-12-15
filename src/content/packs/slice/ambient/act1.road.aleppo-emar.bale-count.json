@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.aleppo-emar.bale-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.levant.canaanite"],
+  "scope": {
+    "routes": ["route.aleppo-emar"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "bale-count"],
+  "text": "A carter counts his bales at every stop, and the count comes out the same.",
+  "beatArt": ["art.travel.squall"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.aleppo-emar; road detail is authored, the road is documented in general terms."
+  }
+}

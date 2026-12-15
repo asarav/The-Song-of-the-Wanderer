@@ -44,8 +44,59 @@
           "intent": "probe",
           "text": "Ask who reads the register after him.",
           "next": "readers"
+        },
+        {
+          "id": "ask-whether-the-court-needs-a-hand",
+          "intent": "probe",
+          "text": "Ask whether the court needs a hand with anything.",
+          "conditions": {
+            "not": {
+              "contractStatus": {
+                "contract": "contract.carchemish.temple-measure"
+              }
+            }
+          },
+          "unavailableNote": "The temple's measure is already in your hands.",
+          "next": "errand"
         }
       ]
+    },
+    "errand": {
+      "text": "He looks at the gate before he answers. \"The court has bought two measures of grain from the plain, and they are not in the temple store,\" he says. \"Walwa writes the god's count at the end of the week, and what is not in the store by then is not given.\"\n\nHe turns the tablet a quarter turn. \"Sixteen shekels, and the measure weighed by Walwa himself. The grain is in the market. The errand is the walk.\"",
+      "choices": [
+        {
+          "id": "take-the-temple-measure",
+          "intent": "bargain",
+          "text": "Take the order.",
+          "effects": [
+            {
+              "acceptContract": {
+                "contract": "contract.carchemish.temple-measure"
+              }
+            }
+          ],
+          "next": "errand-taken"
+        },
+        {
+          "id": "not-this-week",
+          "intent": "deflect",
+          "text": "Say the week is not yours to give.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero", "art.carchemish.gate"]
+    },
+    "errand-taken": {
+      "text": "He writes the order on a sherd and presses it into your hand. \"Eight days,\" he says. \"After that the count is written, and the court takes its share of what is not there. A clay tally is a hard thing to argue with.\"",
+      "choices": [
+        {
+          "id": "go-to-the-market",
+          "intent": "help",
+          "text": "Go to the market for the grain.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.carchemish.hero"]
     },
     "register": {
       "text": "The tablet comes round so you can see the columns. Every name, every load, every side of the river. \"The court reads it when a man is missing,\" he says. \"The king's son reads it when a man is wanted.\"",

@@ -133,18 +133,22 @@ export function Market({ onClose }: { onClose: () => void }) {
           </button>
         </div>
       </div>
-      <p className="note">
-        {view.hagglingTier === 'unfamiliar'
-          ? 'You have no language for this market, so you cannot bargain: you pay the buying price and take the selling price shown.'
-          : `Your bargaining gets you ${Math.round(view.hagglingDiscount * 100)}% off what you buy and ${Math.round(view.hagglingDiscount * 100)}% more for what you sell.`}{' '}
-        Prices are in shekels of silver, per unit. Your purse is silver by weight, so it spends at
-        every harbor; only the asking price changes. {view.currencyNote ?? ''}
-        {view.estimated
-          ? tradedBefore
-            ? ' You have traded in a market before, so each row shows what you paid and what it would bring today.'
-            : ' These are the prices the stalls ask today. Buy once, and the row remembers what you paid.'
-          : ''}
-      </p>
+      {/* The standing explanation is read once and folded away; the table is the screen. */}
+      <details className="market-notes">
+        <summary>How the prices work</summary>
+        <p className="note">
+          {view.hagglingTier === 'unfamiliar'
+            ? 'You have no language for this market, so you cannot bargain: you pay the buying price and take the selling price shown.'
+            : `Your bargaining gets you ${Math.round(view.hagglingDiscount * 100)}% off what you buy and ${Math.round(view.hagglingDiscount * 100)}% more for what you sell.`}{' '}
+          Prices are in shekels of silver, per unit. Your purse is silver by weight, so it spends at
+          every harbor; only the asking price changes. {view.currencyNote ?? ''}
+          {view.estimated
+            ? tradedBefore
+              ? ' You have traded in a market before, so each row shows what you paid and what it would bring today.'
+              : ' These are the prices the stalls ask today. Buy once, and the row remembers what you paid.'
+            : ''}
+        </p>
+      </details>
 
       <table className="table market-table">
         <thead>

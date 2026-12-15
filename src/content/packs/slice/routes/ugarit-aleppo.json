@@ -1,0 +1,130 @@
+{
+  "id": "route.ugarit-aleppo",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "The upland road",
+  "kind": "road",
+  "from": "dest.ugarit",
+  "to": "dest.aleppo",
+  "risk": "moderate",
+  "distance": 24,
+  "segments": [
+    {
+      "id": "leg.ugarit-orontes-crossing",
+      "name": "The Orontes crossing",
+      "kind": "road",
+      "days": 2,
+      "notes": "Up from the coast through the orchards, over the Orontes at a stone ford, and into the limestone hills."
+    },
+    {
+      "id": "leg.aleppo-upland",
+      "name": "The upland",
+      "kind": "road",
+      "days": 3,
+      "notes": "Grey rock and thin soil, sheep on the slopes, and the tell of Aleppo standing up over the plain ahead."
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode.caravan",
+      "name": "Caravan",
+      "days": 5,
+      "pace": 4.8,
+      "baseCost": 7,
+      "capacity": 20,
+      "exertion": 2,
+      "hazardModifier": 0,
+      "description": "Join a wool caravan going up to the market. Slow, and the camels set the hours.",
+      "supplies": {
+        "food": 1,
+        "water": 2
+      }
+    },
+    {
+      "id": "mode.own-pace",
+      "name": "On your own pace",
+      "days": 8,
+      "pace": 3,
+      "baseCost": 3,
+      "capacity": 12,
+      "exertion": 3,
+      "hazardModifier": 1,
+      "description": "Walk the upland yourself. Wells are far apart and the hills have no shade.",
+      "supplies": {
+        "food": 1,
+        "water": 3
+      }
+    },
+    {
+      "id": "mode.horse",
+      "name": "Horse",
+      "days": 4,
+      "pace": 6,
+      "baseCost": 11,
+      "capacity": 8,
+      "exertion": 2,
+      "hazardModifier": 2,
+      "description": "Ride the hill road. The horse needs water as much as you do, and the road is stony.",
+      "supplies": {
+        "food": 1,
+        "water": 3
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "event": "evt.road.people.mule-train",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.people.driver-parcel",
+      "weight": 2
+    },
+    {
+      "event": "evt.road.water.dry-well",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.toll.gate-clerk",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.ambush.rockslide",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-short",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.departure.road-long",
+      "weight": 1
+    },
+    {
+      "event": "evt.road.people.passing-messenger",
+      "weight": 0.06
+    }
+  ],
+  "encountersPerJourney": {
+    "min": 1,
+    "max": 2
+  },
+  "waypoints": [
+    {
+      "id": "way.ugarit-aleppo.well",
+      "name": "The well in the rock",
+      "kind": "calm",
+      "afterDays": 2,
+      "geo": {
+        "lon": 36.55,
+        "lat": 35.98
+      },
+      "description": "A stone well under a thorn tree where the road comes up off the ford, with room for two carts and a change of watch."
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The road from the coast to Halab and the Orontes crossing are documented in general terms; the days, fares and waypoints are authored."
+  }
+}

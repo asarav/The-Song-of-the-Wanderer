@@ -1,0 +1,43 @@
+{
+  "id": "scenario.m9l.carchemish.ferry-count",
+  "seed": "m9l-carchemish-ferry-count",
+  "start": {
+    "date": "1230-04-23",
+    "location": "dest.carchemish",
+    "money": 20,
+    "capacity": 40,
+    "health": 8
+  },
+  "commands": [
+    { "kind": "presentArcScene", "arc": "arc.carchemish.ferry-count" },
+    {
+      "type": "chooseChoice",
+      "choiceId": "ask-what-the-count-is",
+      "dialogue": "dlg.carchemish.ferry-count.stop",
+      "node": "stop"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "read-the-manifest",
+      "dialogue": "dlg.carchemish.ferry-count.stop",
+      "node": "count"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "let-the-count-stand",
+      "dialogue": "dlg.carchemish.ferry-count.stop",
+      "node": "read"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-from-the-water",
+      "dialogue": "dlg.carchemish.ferry-count.end",
+      "node": "settled"
+    }
+  ],
+  "assert": [
+    { "path": "player.flags.carchemish.ferry.manifest-read", "equals": true },
+    { "path": "narrative.pending", "equals": null },
+    { "path": "narrative.arcStates.arc.carchemish.ferry-count.current", "equals": "settled" }
+  ]
+}

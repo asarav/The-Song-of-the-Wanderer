@@ -1,0 +1,14 @@
+{
+  "id": "wilusa.wool-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "subject": "dest.wilusa",
+  "predicate": "wool-weighed-on-the-town-beam",
+  "value": true,
+  "certainty": "authored",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Wool is the town's plausible trade; the beam, the shrine count and the broker are invented."
+  }
+}

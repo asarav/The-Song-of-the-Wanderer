@@ -1534,5 +1534,49 @@
     "understand": "the water is hers and the crossing is the court's, and the difference is the whole arrangement",
     "voice": "Tiwata talks about the river as a neighbour with habits",
     "forbidden": "a pilot who is only transport; a crossing with no cost; a queue that resolves without waiting"
+  },
+  "dlg.aleppo.abdi-milku.market": {
+    "who": "Abdi-milku, a wool factor, with his hand flat on a bale in the Aleppo market; the town watches from the square and the temple steward is not in the room.",
+    "nodes": [
+      "wool",
+      "count",
+      "temple-share",
+      "elder",
+      "settle",
+      "wrong",
+      "weight",
+      "offer",
+      "worth"
+    ],
+    "wants": "He wants the count to come out in his favour without naming which of the two other men counted wrong.",
+    "knows": "Ten bales went east, nine came back, and the temple takes two in ten off her terrace before the court counts again.",
+    "conceals": "That he would rather the shortfall stay a number in his name than be settled publicly and cost him the market square.",
+    "wontSay": "He will not say the steward took the share early, because the accusation is the thing the town has waited four years to hear.",
+    "changes": [
+      {
+        "effect": "knowledge",
+        "text": "The traveller learns that fleece is sold by the bale and cloth by weight, and that the shortfall sits between two written counts."
+      }
+    ],
+    "understand": "The count is not a mistake to solve but a public argument nobody wants to win.",
+    "voice": "Quick, concrete, and always counting something in his hands; short sentences, no metaphor.",
+    "forbidden": "Never let him confess a wrong count, and never make the temple steward the villain of a room she is not in."
+  },
+  "dlg.wilusa.tarkas.gate": {
+    "who": "Tarkas, the Wilusa gate watch with a stylus and the day count, and the traveller at the bar.",
+    "nodes": ["gate", "tablets", "twice", "agree", "envoy", "readers", "named", "yours"],
+    "wants": "He wants a name and a road written before the bar lifts, and the oath read by someone who will not misread it.",
+    "knows": "The oath is written twice, one copy in the citadel and one in the shrine, and a Hattusa envoy comes for the tribute count in three days.",
+    "conceals": "That he trusts neither copy and would rather have read both himself than send a king's man to either.",
+    "wontSay": "He will not say which copy he thinks is wrong, because a gate that names a bad tablet is a gate that has chosen a side.",
+    "changes": [
+      {
+        "effect": "flag",
+        "text": "The traveller is written into the gate count with the road they came by."
+      }
+    ],
+    "understand": "The gate writes people down, and the writing is the town's claim on them.",
+    "voice": "Flat and procedural, with the count in front of him; he answers questions with what the record needs.",
+    "forbidden": "Never let him refuse a name, and never turn the register into a toll."
   }
 }

@@ -1,0 +1,37 @@
+{
+  "id": "evt.aleppo.wool-count",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "local",
+  "title": "Two bales short",
+  "description": "The temple's steward says two bales are short of her tally and the whole market has come to watch the count read out. Abdi-milku has his hand on the end bale and has not spoken.",
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "aleppo.wool.staged"
+        }
+      }
+    ]
+  },
+  "priority": 30,
+  "major": false,
+  "place": "act.aleppo.market",
+  "scene": "dlg.aleppo.wool-count",
+  "effects": [
+    {
+      "flag": "aleppo.wool.staged"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": [
+      "Kuhrt, The Ancient Near East (1995)",
+      "Yamada, \"The Hittite Administration of Syria\" (Orient 55, 2020)"
+    ],
+    "notes": "Temple shares of wool and a count heard in public are documented in general terms; the dispute and its people are authored."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "scenario.m9l.carchemish.ferry.spoke",
+  "seed": "m9l-carchemish-ferry-spoke",
+  "start": {
+    "date": "1230-04-23",
+    "location": "dest.carchemish",
+    "money": 20,
+    "capacity": 40,
+    "health": 8,
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    }
+  },
+  "commands": [
+    {
+      "kind": "presentArcScene",
+      "arc": "arc.carchemish.ferry-count"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "speak-for-the-carter",
+      "dialogue": "dlg.carchemish.ferry-count.stop",
+      "node": "stop"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-them-to-it",
+      "dialogue": "dlg.carchemish.ferry-count.stop",
+      "node": "spoke"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "go-up-from-the-water",
+      "dialogue": "dlg.carchemish.ferry-count.end",
+      "node": "settled"
+    }
+  ],
+  "assert": [
+    {
+      "path": "player.flags.carchemish.ferry.spoke",
+      "equals": true
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    },
+    {
+      "path": "narrative.arcStates.arc.carchemish.ferry-count.current",
+      "equals": "settled"
+    }
+  ]
+}

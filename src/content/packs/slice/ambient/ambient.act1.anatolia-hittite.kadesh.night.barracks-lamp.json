@@ -3,7 +3,7 @@
   "pack": "pack.slice",
   "contentVersion": 1,
   "context": "night",
-  "cultures": ["culture.anatolia.hittite"],
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite"],
   "scope": {
     "destinations": ["dest.kadesh"]
   },

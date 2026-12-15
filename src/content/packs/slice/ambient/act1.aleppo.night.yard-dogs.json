@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.aleppo.night.yard-dogs",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "night",
+  "cultures": ["culture.levant.canaanite", "culture.anatolia.hittite"],
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "night", "yard-dogs"],
+  "text": "The caravan yard is quiet and the dogs work the wall in turns.",
+  "beatArt": ["art.ugarit.night"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Ambient beat for Aleppo; daily detail is authored, the setting is documented in general terms."
+  }
+}

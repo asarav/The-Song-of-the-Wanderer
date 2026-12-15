@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.wilusa-miletus.harbor-smoke",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.anatolia.hittite", "culture.aegean.palace"],
+  "scope": {
+    "routes": ["route.wilusa-miletus"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "harbor-smoke"],
+  "text": "Smoke stands over a harbor ahead and the master says, \"The town is near.\"",
+  "beatArt": ["art.land.levant"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.wilusa-miletus; road detail is authored, the road is documented in general terms."
+  }
+}

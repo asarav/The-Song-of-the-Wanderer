@@ -834,5 +834,29 @@
   {
     "flag": "yada.archive-tag",
     "reason": "Terminal slice flag: records which version of the story the player chose; no later slice condition branches on it yet."
+  },
+  {
+    "flag": "carchemish.ferry-page-sealed",
+    "reason": "Terminal M9 flag: the ferry page is sealed at the fifth hour, so the count stands as written; later prose and the journal describe it and no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "miletus.kiln-disputed",
+    "reason": "Terminal Act I flag: the town records that the kilns are in dispute, so later prose and the journal can describe it; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "miletus.spring-shared",
+    "reason": "Terminal Act I flag: the spring is shared between town and temple, which later prose describes; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "wilusa.oath.heard",
+    "reason": "Terminal Act I flag: the traveller has heard the oath read, which later prose describes; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "wilusa.oath.checked",
+    "reason": "Terminal Act I flag: the two copies of the oath were read side by side, which later prose describes; no dialogue entry branches on it yet."
+  },
+  {
+    "flag": "carchemish.ferry-page-read",
+    "reason": "The traveller reads the sealed day page once; nothing later in the slice asks about it."
   }
 ]

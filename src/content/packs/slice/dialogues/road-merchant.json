@@ -178,7 +178,7 @@
   },
   "scene": {
     "goal": "Sell copper, water and word on the road",
-    "obstacle": "Two drivers who must decide what kind of traveller you are",
+    "obstacle": "Two drivers who must decide what kind of traveler you are",
     "turn": "The meeting can become a purchase, a lesson, a rumour or a robbery",
     "stakes": "Your purse, your honor, and the road ahead",
     "want": "silver"

@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.aleppo-emar.shade-stop",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.levant.canaanite"],
+  "scope": {
+    "routes": ["route.aleppo-emar"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "shade-stop"],
+  "text": "The carts stop in the shade of a wall that is the only shade for an hour.",
+  "beatArt": ["art.travel.seasick"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.aleppo-emar; road detail is authored, the road is documented in general terms."
+  }
+}

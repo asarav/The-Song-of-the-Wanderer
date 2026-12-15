@@ -1,0 +1,22 @@
+{
+  "id": "ambient.act1.road.wilusa-hattusa.spring-road",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "context": "travel",
+  "cultures": ["culture.anatolia.hittite"],
+  "scope": {
+    "routes": ["route.wilusa-hattusa"]
+  },
+  "conditions": {
+    "all": []
+  },
+  "weight": 1,
+  "tags": ["act1", "travel", "spring-road"],
+  "text": "A spring comes out of the hillside and the animals are watered there.",
+  "beatArt": ["art.travel.seasick"],
+  "provenance": {
+    "confidence": "plausible",
+    "sources": ["M9 destination dossiers, general"],
+    "notes": "Travel beat for route.wilusa-hattusa; road detail is authored, the road is documented in general terms."
+  }
+}

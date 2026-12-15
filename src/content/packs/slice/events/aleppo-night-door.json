@@ -1,0 +1,35 @@
+{
+  "id": "evt.aleppo.night-door",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The lamp at the stair",
+  "description": "The market shuts by degrees and the last awnings come down over the bales. One lamp burns in the temple court, and a dog sleeps against the warm stone of the stair.",
+  "scope": {
+    "destinations": ["dest.aleppo"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "aleppo.seen.night"
+        }
+      }
+    ]
+  },
+  "priority": 12,
+  "major": false,
+  "pool": "evening",
+  "tags": ["act1", "aleppo", "evening"],
+  "cooldownDays": 3,
+  "effects": [
+    {
+      "flag": "aleppo.seen.night"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The night detail is authored; the setting is documented."
+  }
+}

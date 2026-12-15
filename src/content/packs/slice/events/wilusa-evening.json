@@ -1,0 +1,35 @@
+{
+  "id": "evt.wilusa.evening",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The gate at dusk",
+  "description": "The bar comes down and the watch takes the count of strangers up to the citadel. The wool sacks are covered, and the sea goes gray.",
+  "scope": {
+    "destinations": ["dest.wilusa"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "wilusa.seen.evening"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "evening",
+  "tags": ["evening"],
+  "cooldownDays": 3,
+  "effects": [
+    {
+      "flag": "wilusa.seen.evening"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Alaksandu treaty (c. 1280 BCE), general"],
+    "notes": "The evening count is plausible for a vassal town; the scene is invented."
+  }
+}

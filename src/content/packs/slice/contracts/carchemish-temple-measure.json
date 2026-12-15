@@ -1,0 +1,57 @@
+{
+  "id": "contract.carchemish.temple-measure",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "name": "Two measures for the temple count",
+  "issuer": {
+    "kind": "character",
+    "id": "char.carchemish.zida"
+  },
+  "kind": "delivery",
+  "summary": "Carry two measures of grain to Walwa at the temple store before the storm god's count is written.",
+  "goal": {
+    "goods": [
+      {
+        "item": "good.grain",
+        "quantity": 2
+      }
+    ],
+    "destination": "dest.carchemish",
+    "recipient": "char.carchemish.walwa"
+  },
+  "terms": [
+    {
+      "reward": 16,
+      "deadlineDays": 8,
+      "penalty": 4
+    }
+  ],
+  "onAccept": [
+    {
+      "flag": "carchemish.temple-measure-taken"
+    }
+  ],
+  "onComplete": [
+    {
+      "flag": "carchemish.temple-measure-weighed"
+    },
+    {
+      "relationship": {
+        "character": "char.carchemish.zida",
+        "dimension": "trust",
+        "delta": 1
+      }
+    }
+  ],
+  "onFail": [
+    {
+      "flag": "carchemish.temple-measure-late"
+    }
+  ],
+  "provenance": {
+    "confidence": "documented",
+    "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],
+    "notes": "The court taking grain in kind at the crossing, and the temple keeping its own count, are documented practice in general terms. Walwa, this errand and the sums are invented."
+  },
+  "postCollapseFate": "changed"
+}

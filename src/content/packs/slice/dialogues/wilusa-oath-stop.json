@@ -1,0 +1,170 @@
+{
+  "id": "dlg.wilusa.oath.stop",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "speaker": "char.wilusa.tarkas",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [
+      "Bryce, The Kingdom of the Hittites (2005)",
+      "Alaksandu treaty (c. 1280 BCE), general"
+    ],
+    "notes": "The two-copy oath and the envoy are built from the treaty record; the dispute and the people are invented."
+  },
+  "start": "stop",
+  "nodes": {
+    "stop": {
+      "text": "Both tablets are out on the table, the shrine's and the citadel's, and Tarkas has his hands on the edge of it. \"The envoy comes at noon,\" he says. \"I have read the citadel's copy eleven times. I want the other one read beside it before he asks.\"",
+      "choices": [
+        {
+          "id": "ask-the-shrine-keeper-to-read-them",
+          "intent": "probe",
+          "text": "Ask the shrine keeper to read the two copies together.",
+          "next": "read"
+        },
+        {
+          "id": "tell-him-to-seal-what-he-has",
+          "intent": "refuse",
+          "text": "Tell him to seal the copy he has and meet the envoy.",
+          "next": null,
+          "effects": [
+            {
+              "flag": "wilusa.oath.sealed"
+            }
+          ],
+          "outcome": "He sets the shrine's copy back in its cloth without opening it, and the seal goes on the citadel's tablet at the noon bell."
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "read": {
+      "text": "The shrine keeper is a thin man who reads with a finger under the line. He reads the citadel's copy first, then the shrine's, and stops twice. \"Here,\" he says. \"And here. The same word, and not the same word.\"",
+      "choices": [
+        {
+          "id": "have-the-two-read-side-by-side",
+          "intent": "help",
+          "text": "Have the two copies read side by side, word for word.",
+          "next": "checked",
+          "journal": "journal.wilusa.oath",
+          "effects": [
+            {
+              "flag": "wilusa.oath.checked"
+            },
+            {
+              "knowledge": {
+                "fact": "wilusa.alaksandu-oath",
+                "source": "witnessed",
+                "reliability": 1
+              }
+            },
+            {
+              "relationship": {
+                "character": "char.wilusa.tarkas",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "ask-what-the-difference-is",
+          "intent": "probe",
+          "text": "Ask what the difference does to the promise.",
+          "next": "difference"
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "difference": {
+      "text": "\"One word is for the men the town sends,\" the keeper says. \"The other is for the men it keeps back. A scribe changed a sign, or a sign wore out. I cannot tell which.\"",
+      "choices": [
+        {
+          "id": "have-the-two-read-side-by-side",
+          "intent": "help",
+          "text": "Have both copies read as one promise and sealed together.",
+          "next": "checked",
+          "journal": "journal.wilusa.oath",
+          "effects": [
+            {
+              "flag": "wilusa.oath.checked"
+            },
+            {
+              "relationship": {
+                "character": "char.wilusa.tarkas",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave-it-to-the-envoy",
+          "intent": "deflect",
+          "text": "Leave the difference for the envoy to find.",
+          "next": null,
+          "effects": [
+            {
+              "flag": "wilusa.oath.sealed"
+            }
+          ],
+          "outcome": "The tablets go back into their cloth, and the difference goes north in the envoy's hands at noon."
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    },
+    "checked": {
+      "text": "They read the two copies aloud in turn, and Tarkas writes the differences on a fresh tablet in the plain hand a scribe at Hattusa will read. He seals both copies with the town's seal and sets the new tablet between them.",
+      "choices": [
+        {
+          "id": "leave-the-citadel",
+          "intent": "help",
+          "text": "Leave them to the envoy.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.hattusa.hero"]
+    }
+  },
+  "situation": {
+    "anchor": {
+      "arc": "arc.wilusa.oath",
+      "beat": "stop"
+    },
+    "kind": "time-critical",
+    "deadline": {
+      "when": "The Hittite envoy comes for the count at noon",
+      "consequence": "The copies go north unread, and the town argues about them for another year."
+    },
+    "exit": {
+      "node": "difference",
+      "choice": "leave-it-to-the-envoy",
+      "returnTo": "the citadel at Wilusa",
+      "trace": "journal.wilusa.oath"
+    },
+    "routes": [
+      {
+        "node": "stop",
+        "choice": "ask-the-shrine-keeper-to-read-them",
+        "family": "knowledge",
+        "reads": "what the shrine's copy says beside the citadel's",
+        "cost": "a morning at the shrine and the keeper's patience",
+        "consequence": "the two copies are read as one promise"
+      },
+      {
+        "node": "stop",
+        "choice": "tell-him-to-seal-what-he-has",
+        "family": "speech",
+        "reads": "the steward's authority to seal the copy he holds",
+        "cost": "whatever the envoy finds when he reads it",
+        "consequence": "the town is sworn to a tablet no one has checked"
+      }
+    ],
+    "preparation": [
+      {
+        "family": "knowledge",
+        "path": "Ask Tarkas at the gate which copy the town reads aloud."
+      }
+    ]
+  },
+  "entries": []
+}

@@ -6,7 +6,14 @@
   "region": "region.levant",
   "from": "1230-01-01",
   "to": "1185-01-01",
-  "destinations": ["dest.ugarit", "dest.emar", "dest.byblos", "dest.kadesh", "dest.carchemish"],
+  "destinations": [
+    "dest.ugarit",
+    "dest.emar",
+    "dest.byblos",
+    "dest.kadesh",
+    "dest.carchemish",
+    "dest.aleppo"
+  ],
   "climate": "climate.levant-coast",
   "description": "The harbor works, the palace writes, and the roads inland are open.",
   "provenance": {

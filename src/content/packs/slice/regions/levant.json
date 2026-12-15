@@ -8,7 +8,14 @@
   "languages": ["lang.akkadian", "lang.ugaritic", "lang.canaanite"],
   "tradeLanguage": "lang.akkadian",
   "economy": "economy.levant-coast",
-  "destinations": ["dest.ugarit", "dest.emar", "dest.byblos", "dest.kadesh"],
+  "destinations": [
+    "dest.ugarit",
+    "dest.emar",
+    "dest.byblos",
+    "dest.kadesh",
+    "dest.aleppo",
+    "dest.carchemish"
+  ],
   "routes": [
     "route.ugarit-cyprus",
     "route.ugarit-emar",

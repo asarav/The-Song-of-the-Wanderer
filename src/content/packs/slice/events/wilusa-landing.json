@@ -1,0 +1,35 @@
+{
+  "id": "evt.wilusa.landing",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "kind": "storylet",
+  "title": "The coaster loads",
+  "description": "A wool coaster works onto the shingle with the flat of its oar, and the harbor man counts sacks over the side before he counts the fare.",
+  "scope": {
+    "destinations": ["dest.wilusa"]
+  },
+  "conditions": {
+    "all": [
+      {
+        "not": {
+          "flag": "wilusa.seen.landing"
+        }
+      }
+    ]
+  },
+  "priority": 15,
+  "major": false,
+  "pool": "harbor",
+  "tags": ["harbor"],
+  "cooldownDays": 4,
+  "effects": [
+    {
+      "flag": "wilusa.seen.landing"
+    }
+  ],
+  "provenance": {
+    "confidence": "fictional",
+    "sources": ["Kuhrt, The Ancient Near East (1995)"],
+    "notes": "Coastal wool shipping is plausible; the coaster, the harbor man and the scene are invented."
+  }
+}
