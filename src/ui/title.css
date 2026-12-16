@@ -208,6 +208,39 @@
   border-radius: 6px;
 }
 
+/* The title settings panel holds five controls and a way back; keep it inside a laptop
+   viewport without a scroll hunt. */
+.title-settings {
+  justify-content: flex-start;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.title-settings .masthead {
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.title-settings .masthead h1 {
+  margin: 0.15rem 0 0;
+}
+
+.title-settings .panel {
+  padding: 1.15rem 1.5rem 1.2rem;
+}
+
+.title-settings .form {
+  gap: 0.55rem;
+}
+
+.title-settings .form h3 {
+  margin: 0.45rem 0 0;
+}
+
+.title-settings .actions {
+  margin-top: 0.5rem;
+}
+
 .menu {
   position: relative;
   z-index: 1;
@@ -632,7 +665,7 @@
     left: 0;
     justify-content: center;
     margin: 0;
-    padding: 0.65rem 1.15rem calc(0.65rem + env(safe-area-inset-bottom));
+    padding: 0.65rem calc(1.15rem + 7rem) calc(0.65rem + env(safe-area-inset-bottom)) 1.15rem;
     border-top: 1px solid rgba(196, 154, 74, 0.32);
     background: rgba(14, 11, 8, 0.93);
     box-shadow: 0 -12px 34px -24px #000;

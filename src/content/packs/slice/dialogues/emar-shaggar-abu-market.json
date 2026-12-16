@@ -234,7 +234,7 @@
         {
           "id": "remember-the-elders",
           "intent": "probe",
-          "text": "Remember how the elders hear a dispute.",
+          "text": "Thank him and leave.",
           "effects": [
             {
               "knowledge": {

@@ -44,8 +44,8 @@ export function SceneExitCard() {
   if (!exit) return null
 
   return (
-    <aside className="scene-exit" aria-label="The moment closes">
-      <p className="eyebrow">The moment closes</p>
+    <aside className="scene-exit" aria-label="Scene result">
+      <p className="eyebrow">Scene result</p>
       <h2>{exit.speaker ?? 'The road'}</h2>
       {exit.outcome ? <p className="scene-exit-outcome">{exit.outcome}</p> : null}
       {actClosed ? <p className="scene-exit-act">Act I is complete; the roads stay open.</p> : null}
@@ -349,11 +349,11 @@ function CrimeOffers({ offers }: { offers: readonly CrimeOfferView[] }) {
           </span>
           <button
             type="button"
-            className="btn small"
+            className="btn small crime"
             title={crime.text}
             onClick={() => dispatch({ type: 'crime', entry: crime.id })}
           >
-            Attempt it
+            <span className="crime-tag">Crime</span> Attempt it
           </button>
         </li>
       ))}
@@ -458,7 +458,8 @@ export function Scene() {
               <div key={choice.index} className="choice-row">
                 <button
                   type="button"
-                  className="choice"
+                  className={`choice${choice.intent ? ` intent-${choice.intent}` : ''}`}
+                  data-intent={choice.intent}
                   disabled={!choice.available}
                   title={note}
                   aria-describedby={note ? noteId : undefined}

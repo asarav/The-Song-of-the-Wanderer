@@ -116,6 +116,8 @@
     "art:ownership:derive": "tsx tools/art-ownership.ts --derive",
     "art:sheet": "tsx tools/art-review.ts --sheet",
     "ui:check": "tsx tools/ui-check.ts",
+    "ui:tour": "tsx tools/ui-tour.ts",
+    "ui:flow": "tsx tools/ui-flow.ts",
     "ui:a11y": "tsx tools/ui-a11y.ts",
     "ui:pointer": "tsx tools/ui-pointer.ts",
     "theme:capture": "tsx tools/theme-capture.ts",

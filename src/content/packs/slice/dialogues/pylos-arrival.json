@@ -52,7 +52,7 @@
       "beatArt": ["art.pylos.palace", "art.pylos.harbour"],
       "choices": [
         {
-          "text": "Remember the month.",
+          "text": "Step back and go.",
           "next": null,
           "id": "remember-the-month",
           "intent": "reveal",

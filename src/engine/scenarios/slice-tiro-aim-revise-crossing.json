@@ -5,6 +5,10 @@
   "start": {
     "date": "1230-04-01",
     "location": "dest.ugarit",
+    "flags": {
+      "aim.house": true,
+      "aim.letters": true
+    },
     "money": 120,
     "capacity": 20,
     "languages": {
@@ -17,21 +21,9 @@
   "commands": [
     {
       "type": "chooseChoice",
-      "choiceId": "name-what-i-came-for",
+      "choiceId": "go-up-the-hill",
       "dialogue": "dlg.slice.opening",
       "node": "shore"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "aim-house",
-      "dialogue": "dlg.slice.opening",
-      "node": "aim"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "aim-second-letters",
-      "dialogue": "dlg.slice.opening",
-      "node": "aim-second"
     },
     {
       "type": "chooseChoice",

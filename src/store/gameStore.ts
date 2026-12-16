@@ -642,9 +642,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
   openQuarter: () => {
     const state = get().state
     if (!state || mustStay(state)) return false
+    const destination = state.narrative.journey?.destination ?? state.player.location
     set({
       screen: 'map',
       placeId: null,
+      mapPlace: get().index.destinations.has(destination) ? destination : null,
       mapDepth: 'local',
       travelRoute: null,
       feedback: null,
@@ -737,17 +739,28 @@ export const useGameStore = create<GameStore>((set, get) => ({
     // A visit belongs to the place; changing where the player is ends it.
     const placeId = result.state.player.location === state.player.location ? get().placeId : null
     const screen = screenAfter(result.state, get().screen)
-    const sceneExit = sceneExitAfter(
+    const answeredIndex =
+      command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
+        ? command.choice
+        : null
+    const localClosed =
+      previousScreen === 'scene' &&
+      placeId !== null &&
+      !result.state.narrative.pending &&
+      !result.state.narrative.conflict &&
+      !result.state.narrative.journey
+    const rawExit = sceneExitAfter(
       state,
       result.state,
       index,
       previousScreen,
       get().nightPending || to > from,
-      command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
-        ? command.choice
-        : null,
+      answeredIndex,
       result.events.some((entry) => entry.event.type === 'EffectSkipped'),
     )
+    // A local conversation lands back on its place card with the outcome in the status
+    // line. Only travel and act transitions keep the separate result card.
+    const sceneExit = localClosed ? null : rawExit
     /*
      * An answer whose scene stays open still says what it did. The line it carries is the
      * one the reader gets; without it a job on the work list changed a counter and left the
@@ -762,7 +775,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const answerLine =
       answered === null || !openNode ? undefined : openNode.choices[answered]?.outcome
     const answerOutcome = answerLine && before ? { node: before.node, text: answerLine } : null
+    const localOutcome =
+      localClosed && rawExit?.outcome && answeredIndex !== null ? rawExit.outcome : null
     const confirmation = [
+      localOutcome,
       survivalConfirmation(result.events),
       wildConfirmation(result.events, index),
       grainConfirmation(result.events),

@@ -490,7 +490,7 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
       }
       const allTerminal =
         node.choices.length > 0 &&
-        node.choices.every((choice) => !choice.next) &&
+        node.choices.every((choice) => !choice.next && !choice.nextDialogue) &&
         !node.nextDialogue
       if (
         allTerminal &&
@@ -832,6 +832,7 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
           (choice.effects ?? []).length > 0 &&
           !choice.outcome &&
           !choice.next &&
+          !choice.nextDialogue &&
           !node.nextDialogue
         ) {
           add(

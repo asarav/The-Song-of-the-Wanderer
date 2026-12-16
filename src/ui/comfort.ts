@@ -72,7 +72,7 @@ export function readAudioMuted(storage?: Pick<Storage, 'getItem'> | null): boole
 export const MUSIC_VOLUME_KEY = 'song-of-the-wanderer.music-volume.v1'
 export const AMBIENCE_VOLUME_KEY = 'song-of-the-wanderer.ambience-volume.v1'
 export const DEFAULT_MUSIC_VOLUME = 0.7
-export const DEFAULT_AMBIENCE_VOLUME = 0.8
+export const DEFAULT_AMBIENCE_VOLUME = 0.35
 
 /** The event the settings control raises so the running player changes level at once. */
 export const AUDIO_LEVELS_EVENT = 'song-of-the-wanderer:audio-levels'

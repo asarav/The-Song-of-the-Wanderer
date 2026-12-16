@@ -67,6 +67,8 @@ in this list wins.
   the merchant/palace tension.
 - `escort-work.md` — escort work: the four escorts, the repeatable rule and what failing costs.
 - `clarity-rubric.md` — the seven rules a scene has to pass before a reader sees it.
+- `act-one-character-art-briefs.md` — the canonical look for recurring Act I speakers and
+  the Sibtu plate audit, including the rejected residual plates.
 - `writing-guardrails.md` — the rules our design added: no ledger framing, history does not
   bend, short Act I lines, earned access, one voice, and the four proof lines on a scene card.
 - `copy-review.md` — the editorial pass: economy, AI-slop shapes, scene contracts and the forest/tree review pipeline.

@@ -46,65 +46,68 @@ function choose(ctx: KernelContext, choiceId: string): void {
   expect(resolveChoice(ctx, choiceIndex)).toBeNull()
 }
 
-function open(ctx: KernelContext): void {
+function atGate(ctx: KernelContext): void {
   expect(startDialogue(ctx, 'dlg.slice.opening')).toBeNull()
-  choose(ctx, 'name-what-i-came-for')
-  expect(ctx.state.narrative.pending?.node).toBe('aim')
+  choose(ctx, 'go-up-the-hill')
+  expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.ugarit.arrival')
+  choose(ctx, 'give-your-name-and')
+  expect(ctx.state.narrative.pending?.node).toBe('ledger')
 }
 
 describe('the first aims', () => {
-  it('can be skipped; the opening still reaches the gate', () => {
+  it('can be skipped; the gate still lets the traveller up the hill', () => {
     const ctx = context()
-    expect(startDialogue(ctx, 'dlg.slice.opening')).toBeNull()
+    atGate(ctx)
     choose(ctx, 'go-up-the-hill')
-    expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.ugarit.arrival')
+    expect(ctx.state.narrative.pending).toBeNull()
     expect(Object.keys(ctx.state.player.flags).filter((flag) => flag.startsWith('aim.'))).toEqual(
       [],
     )
     expect(ctx.state.knowledge.journalEntries).toEqual([])
   })
 
-  it('keeps the aim choice after asking the harbor what oil fetches', () => {
+  it('offers the first step after Hannu’s gate, not before it', () => {
     const ctx = context()
     expect(startDialogue(ctx, 'dlg.slice.opening')).toBeNull()
+    const openingChoices = deriveScene(ctx.state, index, ctx.content)?.choices.map((c) => c.id)
+    expect(openingChoices).not.toContain('name-what-i-came-for')
     choose(ctx, 'ask-the-man-with')
     expect(ctx.state.narrative.pending?.node).toBe('price')
-
-    choose(ctx, 'name-what-i-came-for-after-price')
-    expect(ctx.state.narrative.pending?.node).toBe('aim')
-    choose(ctx, 'aim-house')
-    choose(ctx, 'aim-second-enough')
-
-    expect(ctx.state.player.flags['aim.house']).toBe(true)
-    expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.ugarit.arrival')
+    choose(ctx, 'go-up-the-hill')
+    choose(ctx, 'give-your-name-and')
+    expect(ctx.state.narrative.pending?.node).toBe('ledger')
+    const gateChoices = deriveScene(ctx.state, index, ctx.content)?.choices.map((c) => c.id)
+    expect(gateChoices).toEqual(
+      expect.arrayContaining(['first-market', 'first-archive', 'first-workshop']),
+    )
   })
 
-  it('records one chosen aim in the journal', () => {
+  it('opens the market scene and records the trading aim', () => {
     const ctx = context()
-    open(ctx)
-    choose(ctx, 'aim-crossing')
+    atGate(ctx)
+    choose(ctx, 'first-market')
     expect(ctx.state.player.flags['aim.crossing']).toBe(true)
     expect(ctx.state.knowledge.journalEntries).toContain('journal.slice.aim-crossing')
-
-    choose(ctx, 'aim-second-enough')
-    expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.ugarit.arrival')
+    expect(ctx.state.narrative.pending?.dialogue).toBe('dlg.ugarit.amnit.meeting')
     expect(ctx.state.player.flags['aim.letters']).toBeUndefined()
     expect(ctx.state.player.flags['aim.house']).toBeUndefined()
+    expect(ctx.state.narrative).not.toHaveProperty('aims')
   })
 
-  it('allows a second aim without opening a points track or class', () => {
-    const ctx = context()
-    open(ctx)
-    choose(ctx, 'aim-crossing')
-    choose(ctx, 'aim-second-letters')
+  it('opens the archive scene for the letters aim and the workshop scene for the house aim', () => {
+    const archive = context()
+    atGate(archive)
+    choose(archive, 'first-archive')
+    expect(archive.state.player.flags['aim.letters']).toBe(true)
+    expect(archive.state.narrative.pending?.dialogue).toBe('dlg.ugarit.yada.lesson')
+    expect(archive.state.knowledge.journalEntries).toContain('journal.slice.aim-letters')
 
-    expect(ctx.state.player.flags['aim.crossing']).toBe(true)
-    expect(ctx.state.player.flags['aim.letters']).toBe(true)
-    expect(ctx.state.knowledge.journalEntries).toEqual([
-      'journal.slice.aim-crossing',
-      'journal.slice.aim-letters',
-    ])
-    expect(ctx.state.narrative).not.toHaveProperty('aims')
+    const workshop = context()
+    atGate(workshop)
+    choose(workshop, 'first-workshop')
+    expect(workshop.state.player.flags['aim.house']).toBe(true)
+    expect(workshop.state.narrative.pending?.dialogue).toBe('dlg.ugarit.sibtu.ask')
+    expect(workshop.state.knowledge.journalEntries).toContain('journal.slice.aim-house')
   })
 
   it('names a next person or place in each aim entry', () => {

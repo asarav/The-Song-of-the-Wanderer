@@ -160,6 +160,7 @@ const scenarios = [
   'slice-belet-person',
   'slice-belet-teach',
   'slice-cargo-hold',
+  'slice-cold-act-one',
   'slice-crossing-amnit',
   'slice-crossing-customs',
   'slice-crossing-guide-favor',

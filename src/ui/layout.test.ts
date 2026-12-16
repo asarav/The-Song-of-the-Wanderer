@@ -60,12 +60,23 @@ describe('viewport layout', () => {
     expect(focused).toMatch(/top: \d/)
   })
 
-  it('lets the picture fill its column and leaves the ratio to the image', () => {
+  it('bounds the picture inside its column while leaving its ratio to the image', () => {
     const plate = block('.art-plate')
     expect(plate).toContain('width: 100%')
     expect(plate).toContain('height: auto')
-    expect(plate).not.toContain('max-height')
+    expect(plate).toContain('max-height: min(44svh, 28rem)')
+    expect(plate).toContain('object-fit: cover')
     expect(CSS).toContain('grid-template-columns: minmax(0, clamp(12rem, 27vw, 27rem))')
+  })
+
+  it('scrolls the scene itself on narrow screens instead of clipping its end', () => {
+    expect(block('.stage-scene .scene')).toContain('overflow-y: auto')
+    expect(block('.stage-scene .scene')).not.toContain('justify-content: center')
+    expect(CSS).toContain('@media (max-width: 64rem) { .stage-scene .scene {')
+    expect(CSS).toContain('.stage-scene .scene > .story { flex: 0 0 auto; overflow-y: visible;')
+    expect(CSS).toContain(
+      '.stage-scene .beat-art .art-plate { width: 100%; height: auto; max-height: min(28svh, 14rem);',
+    )
   })
 
   it('lets the local sketch fill the canvas rather than letterboxing a square', () => {

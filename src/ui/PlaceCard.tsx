@@ -45,6 +45,7 @@ export function PlaceCard({
   const index = useGameStore((s) => s.index)
   const placeId = useGameStore((s) => s.placeId)
   const dispatch = useGameStore((s) => s.dispatch)
+  const feedback = useGameStore((s) => s.feedback)
 
   if (!state) return null
   const destination = index.destinations.get(state.player.location)
@@ -75,6 +76,8 @@ export function PlaceCard({
           ×
         </button>
       </header>
+
+      {feedback ? <p className="place-outcome">{feedback}</p> : null}
 
       <div className="place-card-body">
         <div className="place-card-main">
@@ -196,11 +199,11 @@ export function PlaceCard({
                   <button
                     key={crime.id}
                     type="button"
-                    className="btn small"
+                    className="btn small crime"
                     title={`${crime.text} ${crime.requirement ? `Requires: ${crime.requirement}. ` : ''}Risk: ${crime.risk} Payoff: ${crime.payoff}`}
                     onClick={() => dispatch({ type: 'crime', entry: crime.id })}
                   >
-                    {crime.title}
+                    <span className="crime-tag">Crime</span> {crime.title}
                   </button>
                 ))}
               </div>

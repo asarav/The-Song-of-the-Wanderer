@@ -57,8 +57,9 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   thirty-six variants across nine route decks; no Port page, Place page, required
   checkpoint, route requirement or fixed waypoint event; patrol and scripted trouble
   follow their authored placement rules.
-- **Health:** `pnpm check` passes **53/53** gates; the latest run recorded on 2026-12-15
-  took **351.6 s** (352.1 s wall; 277.7 s at reference speed, inside its 340 s budget). The exact test count,
+- **Health:** `pnpm check` passes **55/55** gates; the latest run recorded on 2026-12-16
+  exited 0 in **730.1 s** wall (343.7 s at reference speed, 3.7 s over its 340 s budget on a
+  loaded host). The exact test count,
   coverage floors, bundle size, accessibility totals and later runs are in
   `docs/STATUS.md`; this file does not repeat them, so they cannot drift here.
 
@@ -92,8 +93,7 @@ Do not read the whole specification. It is 2,000 lines; grep the section you nee
   lint, continuity, locale) and `pnpm test:changed` (`vitest run --changed HEAD`).
   `pnpm affected --run` maps the dirty tree to the checks it needs. These shorten the
   loop; they do not replace the full gate.
-- **Full loop.** Before handing off, run `pnpm check`. It runs all 53 gates, including
-  the 1280/768 UI measurement. `pnpm check -- --sequential` is the diagnostic mode.
+- **Full loop.** Before handing off, run `pnpm check`. It runs all 55 gates, including the 1280/768 UI measurement. `pnpm check -- --sequential` is the diagnostic mode.
 - Commit only when the user or the task authorizes it; otherwise leave the tree for
   review.
 
@@ -135,7 +135,7 @@ tools/                linters, simulators, generators, save tools
 
 ```
 pnpm dev            # run the app
-pnpm check          # all 53 gates: typecheck, lint, the suite with per-module floors, the floor registry, content and current audits
+pnpm check          # all 55 gates: typecheck, lint, the suite with per-module floors, the floor registry, content and current audits
 pnpm check:fast     # small-edit tier: typecheck, lint, content:lint, continuity, locale
 pnpm check:dev      # inner loop: check:fast plus the suite without coverage (~31 s)
 pnpm test:changed   # vitest, only tests affected by the edited files

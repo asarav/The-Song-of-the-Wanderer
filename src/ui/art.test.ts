@@ -5,7 +5,7 @@
  * as a silent blank space.
  */
 
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -128,7 +128,7 @@ describe('art catalog', () => {
     expect(artFor(undefined)).toBeNull()
   })
 
-  it('serves every catalog file and leaves no orphan plate in public/art', () => {
+  it('serves every catalog file and leaves no orphan plate in public/art except a rejected residual plate', () => {
     const served = new Set(Object.values(ART).map((asset) => basename(publicPath(asset.src))))
     const present = readdirSync(join(process.cwd(), 'public', 'art')).filter((file) =>
       file.endsWith('.jpg'),
@@ -150,7 +150,7 @@ describe('art catalog', () => {
     expect(new Set(assets.map((asset) => asset.horizon))).toEqual(new Set(['A']))
   })
 
-  it('has no catalog entry that nothing references', () => {
+  it('has no catalog entry that nothing references except a rejected residual plate', () => {
     const used = new Set([
       ...referenced.map((entry) => entry.art),
       ...marketArt.map((entry) => entry.art),
@@ -159,8 +159,15 @@ describe('art catalog', () => {
       ...authoredBeatArt,
       ...conflictArt,
     ])
-    const orphans = Object.keys(ART).filter((id) => !used.has(id))
+    // This plate shows a bearded man, not Sibtu. It stays in the catalog so its file and
+    // review record remain traceable, but no beat routes it while the verdict is residual.
+    const rejected = new Set(['art.ugarit.sibtu-need-loom'])
+    const orphans = Object.keys(ART).filter((id) => !used.has(id) && !rejected.has(id))
     expect(orphans).toEqual([])
+    const reviews = JSON.parse(
+      readFileSync(join(process.cwd(), 'content', 'art-reviews.json'), 'utf8'),
+    ) as { reviews: Record<string, { verdict?: string }> }
+    for (const id of rejected) expect(reviews.reviews[id]?.verdict, id).toBe('residual')
   })
 
   it('resolves every conflict plate and portrait', () => {

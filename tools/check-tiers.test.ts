@@ -51,8 +51,14 @@ describe('check tiers', () => {
     for (const excluded of tiers.stage.excludes) expect(tasks).toContain(excluded)
     expect(tiers.stage.adds).toEqual(['test'])
     for (const excluded of tiers.stage.excludes) expect(tiers.stage.adds).not.toContain(excluded)
-    // The three handoff measurements are the only gates a stage run leaves out.
-    expect([...tiers.stage.excludes].sort()).toEqual(['test:coverage', 'ui:a11y', 'ui:check'])
+    // The handoff browser measurements are the only gates a stage run leaves out.
+    expect([...tiers.stage.excludes].sort()).toEqual([
+      'test:coverage',
+      'ui:a11y',
+      'ui:check',
+      'ui:flow',
+      'ui:tour',
+    ])
   })
 
   it('keeps docs:check in the fast tier, because docs edits route to tier 0', () => {

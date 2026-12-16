@@ -120,6 +120,12 @@ describe('volume preferences', () => {
     })
   })
 
+  it('keeps the score above the room at the default mix', () => {
+    expect(DEFAULT_MUSIC_VOLUME).toBeGreaterThan(DEFAULT_AMBIENCE_VOLUME)
+    expect(DEFAULT_AMBIENCE_VOLUME).toBeLessThanOrEqual(0.4)
+    expect(readAudioLevels(null).music).toBeGreaterThan(readAudioLevels(null).ambience)
+  })
+
   it('survives a blocked storage', () => {
     const blocked = {
       getItem: () => {

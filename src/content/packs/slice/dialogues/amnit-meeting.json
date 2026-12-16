@@ -155,7 +155,7 @@
       ]
     },
     "greet": {
-      "text": "The woman at the scale reads the beam and lets it settle. She has a scoop of grain in one hand, a weight in the other, and she watches the pan. A boy waits beside her with a tally board and the patience of someone paid by the day. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
+      "text": "The woman at the scale reads the beam and lets it settle. She has a scoop of grain in one hand, a weight in the other, and she watches the pan. A boy waits beside her with a tally board and the patience of someone paid by the day. A board beside the scale lists the winter grain share: three shekels or a name on the tally, one measure back within five days. \"You have the look of someone who slept on a boat,\" she says, to the grain. \"**Stand at the end of the mat**. Not that end. The end where I can see your hands.\"",
       "choices": [
         {
           "text": "Only the last three nights.",
@@ -215,7 +215,7 @@
           "unavailableNote": "You have already taken the palace's grain contract."
         },
         {
-          "text": "Ask about the winter lot.",
+          "text": "Ask about the winter grain share: three shekels or a name.",
           "conditions": {
             "not": {
               "contractStatus": {
@@ -226,7 +226,7 @@
           "next": "grain-share",
           "id": "ask-about-the-winter",
           "intent": "probe",
-          "unavailableNote": "You have already taken a share in the winter lot."
+          "unavailableNote": "You have already taken a share in the winter grain."
         },
         {
           "text": "(Say nothing.)",
@@ -388,7 +388,7 @@
       ]
     },
     "again": {
-      "text": "The jar has moved and the mat has not. She has a new bruise across the back of her hand and has not bothered to explain it; the boy with the board is gone, and the scale is turned so the beam faces the wall.\n\n\"You again. The light is still good, and I am still counting.\" She tips the scale with one finger and watches it settle. \"Ask me something worth the interruption, or get off my mat.\"",
+      "text": "The jar has moved and the mat has not. She has a new bruise across the back of her hand and has not bothered to explain it; the boy with the board is gone, and the scale is turned so the beam faces the wall. The winter grain share board still stands beside it: three shekels or a name, one measure back within five days.\n\n\"You again. The light is still good, and I am still counting.\" She tips the scale with one finger and watches it settle. \"Ask me something worth the interruption, or get off my mat.\"",
       "choices": [
         {
           "text": "I have copper to sell.",
@@ -460,7 +460,7 @@
           "unavailableNote": "You have already taken the palace's grain contract."
         },
         {
-          "text": "Ask about the winter lot.",
+          "text": "Ask about the winter grain share: three shekels or a name.",
           "conditions": {
             "not": {
               "contractStatus": {
@@ -471,7 +471,7 @@
           "next": "grain-share",
           "id": "ask-about-the-winter",
           "intent": "probe",
-          "unavailableNote": "You have already taken a share in the winter lot."
+          "unavailableNote": "You have already taken a share in the winter grain."
         },
         {
           "text": "I have the measure for the share.",
@@ -528,7 +528,7 @@
       ]
     },
     "again-harbour": {
-      "text": "\"You have already had the harbor news.\" She turns a jar so the potter's mark faces the wall, and the movement is final. \"Ask me something I have not answered, or go and let me finish before the light goes.\"",
+      "text": "\"You have already had the harbor news.\" She turns a jar so the potter's mark faces the wall, and the movement is final. The winter grain share board is still beside the scale: three shekels or a name, one measure back within five days. \"Ask me something I have not answered, or go and let me finish before the light goes.\"",
       "choices": [
         {
           "text": "Any word of Sibtu?",
@@ -569,7 +569,7 @@
           "intent": "reveal"
         },
         {
-          "text": "Ask about the winter lot.",
+          "text": "Ask about the winter grain share: three shekels or a name.",
           "conditions": {
             "not": {
               "contractStatus": {
@@ -580,7 +580,7 @@
           "next": "grain-share",
           "id": "ask-about-the-winter",
           "intent": "probe",
-          "unavailableNote": "You have already taken a share in the winter lot."
+          "unavailableNote": "You have already taken a share in the winter grain."
         },
         {
           "text": "I have the measure for the share.",
@@ -637,7 +637,7 @@
       ]
     },
     "laughs": {
-      "text": "She moves a jar off the mat with her foot and leaves the mat to you. \"Then sit,\" she says. \"The good end of the table is for people who pay, but you can have the end where the wind is not.\"",
+      "text": "She moves a jar off the mat with her foot and leaves the mat to you. \"Then sit,\" she says. \"The good end of the table is for people who pay, but you can have the end where the wind is not.\" The board beside the scale still lists the winter grain share: three shekels or a name, one measure back within five days.",
       "textByLanguage": {
         "lang.akkadian": {
           "basic": "Then sit where the light is. The good end of the table is for people who pay; the end by the wall is for people who are still deciding.",
@@ -706,7 +706,7 @@
           "intent": "probe"
         },
         {
-          "text": "Ask about the winter lot.",
+          "text": "Ask about the winter grain share: three shekels or a name.",
           "conditions": {
             "not": {
               "contractStatus": {
@@ -717,7 +717,7 @@
           "next": "grain-share",
           "id": "ask-about-the-winter",
           "intent": "probe",
-          "unavailableNote": "You have already taken a share in the winter lot."
+          "unavailableNote": "You have already taken a share in the winter grain."
         },
         {
           "text": "Another time.",
@@ -787,10 +787,11 @@
       "text": "\"East, up the Orontes and past Aleppo, then down to the river at Emar.\" She keeps the weight moving. \"A caravan goes when it is full, not when you are ready. The Hittite king's peace keeps the road, and the elders at Emar keep the yard. It is a slower way to be somewhere. But it is a way.\"\n\nShe sets the weight down and looks at you for the first time. \"Now you know a road you did not know. Do not make me say it twice.\"",
       "choices": [
         {
-          "text": "Remember the road.",
+          "text": "Thank her for the road and leave.",
           "next": null,
           "id": "remember-the-road",
-          "intent": "reveal"
+          "intent": "reveal",
+          "outcome": "You leave with the road east clear in your mind."
         },
         {
           "text": "Ask about the market instead.",
@@ -808,7 +809,7 @@
       "text": "\"**A weaver called Sibtu**. She is in the workshop quarter. She will not ask you for anything, which is how you will know she needs it.\" Amnit sets the weight down. \"If you go, go because you want to. I have already done my part, and my part has a limit.\"\n\nShe takes up the next weight, and the yard closes around the sound.",
       "choices": [
         {
-          "text": "Remember the name.",
+          "text": "Thank her for the name and leave.",
           "effects": [
             {
               "knowledge": {

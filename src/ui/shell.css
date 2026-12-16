@@ -766,7 +766,8 @@
 .game-atlas .feedback {
   left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
   bottom: calc(var(--chart-gap) + 3.2rem);
-  z-index: 20;
+  /* Above the modal wash (100) and its place card so a local outcome is read on the card. */
+  z-index: 120;
 }
 
 @media (max-width: 52rem) {
@@ -1040,16 +1041,18 @@
   min-height: 0;
   max-height: 100%;
   margin: 0 auto;
-  padding: clamp(1rem, 2.5vh, 2rem) clamp(1rem, 3vw, 3rem);
-  overflow: hidden;
+  padding: clamp(1rem, 2.5vh, 2rem) clamp(1rem, 3vw, 3rem) clamp(2rem, 5vh, 3.5rem);
+  overflow-x: clip;
+  overflow-y: auto;
   border: 0;
   border-radius: 0;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .stage-scene .scene > .story {
   flex: 0 1 auto;
   min-height: 0;
+  overflow-x: clip;
   overflow-y: auto;
   padding-right: 0.35rem;
   scrollbar-width: thin;
@@ -1058,6 +1061,7 @@
 .stage-scene .scene > .choices {
   flex: 0 0 auto;
   max-height: 38vh;
+  overflow-x: clip;
   overflow-y: auto;
   margin-top: 0.8rem;
 }
@@ -1136,8 +1140,10 @@
 }
 
 .stage-scene .beat-art .art-plate {
+  width: 100%;
   height: 100%;
   min-height: 0;
+  max-height: min(32svh, 20rem);
   object-fit: cover;
 }
 
@@ -1156,8 +1162,41 @@
 
 @media (max-width: 64rem) {
   .stage-scene .beat-art .art-plate {
+    width: 100%;
     height: auto;
+    max-height: min(28svh, 14rem);
     object-fit: contain;
+  }
+}
+
+/* On narrow and short screens the scene itself is the scroll surface. The story and
+   choices flow inside it, Continue is in the flow rather than pinned over the last
+   line, and the bottom padding keeps the last answer clear of the edge. */
+@media (max-width: 64rem) {
+  .stage-scene .scene {
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding-bottom: 2.5rem;
+  }
+
+  .stage-scene .scene > .story {
+    flex: 0 0 auto;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .stage-scene .scene > .choices {
+    max-height: none;
+    overflow-x: clip;
+    overflow-y: visible;
+    padding-bottom: 0.75rem;
+  }
+
+  .stage-scene .scene .story-next {
+    position: static;
+    margin-top: 0.9rem;
+    padding: 0.5rem 0;
+    background: none;
   }
 }
 
@@ -1381,7 +1420,9 @@
 }
 
 :is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) .choice:hover:not(:disabled) {
-  box-shadow: -3px 0 0 0 #9b6245;
+  box-shadow:
+    inset 3px 0 0 0 #9b6245,
+    0 10px 22px -18px rgba(40, 24, 10, 0.8);
 }
 
 :is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(input, select, textarea) {

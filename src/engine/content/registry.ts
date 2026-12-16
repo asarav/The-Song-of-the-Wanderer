@@ -461,6 +461,16 @@ function checkDialogue(
           queue.push(choice.next)
         }
       }
+      if (choice.nextDialogue) {
+        requireRef(
+          index,
+          issues,
+          'dialogues',
+          choice.nextDialogue,
+          path,
+          `${nodeId} choice nextDialogue`,
+        )
+      }
     }
     if (node.nextDialogue) {
       requireRef(index, issues, 'dialogues', node.nextDialogue, path, `${nodeId} nextDialogue`)

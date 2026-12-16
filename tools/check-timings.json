@@ -52,5 +52,7 @@
   "typecheck": 2.9,
   "ui:a11y": 222.1,
   "ui:check": 19.7,
+  "ui:flow": 18,
+  "ui:tour": 120,
   "wild:check": 1.9
 }

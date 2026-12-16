@@ -2151,6 +2151,8 @@ export const DialogueChoiceSchema = z
     outcome: z.string().min(1).optional(),
     /** `null` or omitted ends the conversation. */
     next: z.string().nullable().optional(),
+    /** Enter another conversation directly once this answer is taken. */
+    nextDialogue: z.string().optional(),
     /** Optional journal entry added when the choice is taken. */
     journal: z.string().optional(),
     /** Why this answer is unavailable, written for the player. */

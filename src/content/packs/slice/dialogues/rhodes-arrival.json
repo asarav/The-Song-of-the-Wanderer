@@ -61,7 +61,7 @@
       "beatArt": ["art.rhodes.hero"],
       "choices": [
         {
-          "text": "Remember the two books.",
+          "text": "Thank him and go.",
           "next": null,
           "id": "remember-two-books",
           "intent": "reveal"

@@ -82,7 +82,7 @@
         {
           "id": "remember-the-toll",
           "intent": "help",
-          "text": "Remember it and go.",
+          "text": "Thank her and go.",
           "next": null
         }
       ]

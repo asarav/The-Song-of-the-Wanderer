@@ -9700,3 +9700,12 @@ src/content/arrival-openings.test.ts` passed **3/3** (2.11 s): the Knossos gate 
 - **Checks:** `pnpm art:ledger -- --check`, `pnpm art:ownership`, `pnpm docs:check`,
   `pnpm format:check` and the G37 test all pass after this note. `public/art/mycena-workshop.jpg`
   was not touched. Committed on local `main`, not pushed.
+
+## 2026-12-16 — Act I cold-pass plan — systemic fixes, Ugarit audit and browser guards
+
+- Implemented the approved plan: ambience default 0.35 with a mix test; Title Settings panel; copy fixes for ancestors, tongues, Giza and the winter grain share; bounded art frame and scrolling reading layout; non-displacing choice hover with a cue for all 7 intents; post-gate first-step choices via choice-level `nextDialogue`; local scenes return to the place card with `.place-outcome`; Open quarter lands on the city card; crime buttons styled terracotta with a visible "Crime" tag.
+- Sibtu: audited the plates, rerouted the bearded-man `art.ugarit.sibtu-need-loom` to residual, and added the canonical brief `docs/design/act-one-character-art-briefs.md` (registered in canon, 32 documents); replacement art stays blocked on the `generate_image` timeout.
+- Guards/content: added `tools/clarity-audit.ts` with 4 tests, `src/content/character-art-consistency.test.ts`, `src/ui/choice-semantics.test.tsx`, `tools/ui-tour.ts` (740 nodes × 4 viewports), `tools/ui-flow.ts`, the cold scenario `slice-cold-act-one.json` with `act-one-flow.test.ts`; fixed 8 phrase/label findings; added clarity rubric rules 8–10 and the playtest README cold-pass rule.
+- Evidence: the cold real-browser run from the default Wanderer start leaves Ugarit and reaches the Mycenae Act I curtain; 24 screenshots at 360, 768 and 1280 are in `docs/playtests/agent/2026-12-16-cold-act-one/` with report `00-cold-act-one.md`.
+- Verification: `pnpm check` **55/55 gates, exit 0** (234 files, 3648 tests; 274 scenarios); `art:review` 368/368; `art:ledger` 1515 beats, debt 79/257; clarity 0 errors/0 warnings; `ui:flow` 0 failures; `ui:tour` 740×4 0 failures; G37 `arrival-openings.test.ts` 3/3; G38 closed as non-issue; `escort:gate:fast` 1/1 step, 39 cases. The run took 730.1 s wall (343.7 s at reference speed, 3.7 s over the 340 s budget on a loaded host).
+- Residuals: replacement Sibtu art is blocked on `generate_image`; audio owner sign-off is still pending with the user (not claimed); a human Act I play session is pending; M9r fault 6 stays a named blocker; `public/art/mycena-workshop.jpg` and the smith plates were not touched. Committed on local `main`, not pushed.

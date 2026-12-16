@@ -40,9 +40,25 @@ export interface AllowEntry {
   reason: string
 }
 
+export interface ClarityChoice {
+  id: string
+  text: string
+  outcome?: string
+  next?: string | null
+  nextDialogue?: string
+  /** True when the authored JSON carries `next` or `nextDialogue`; loaded files always set it. */
+  exitDeclared?: boolean
+}
+
+export interface ClarityBeat {
+  text: string
+  choices: ClarityChoice[]
+  nextDialogue?: string
+}
+
 export interface ClarityInput {
-  /** Dialogue id → node id → { text, choices: { id, text }[] }. */
-  dialogues: Map<string, Map<string, { text: string; choices: { id: string; text: string }[] }>>
+  /** Dialogue id → node id → { text, choices, nextDialogue }. */
+  dialogues: Map<string, Map<string, ClarityBeat>>
   /** Character and place names; a beat that names one is not ambiguous. */
   names: string[]
   allowlist: AllowEntry[]
@@ -55,13 +71,54 @@ const NARRATOR_KNOWLEDGE =
 const TIME_JUMP =
   /^(later|afterwards|eventually|some time later|days later|hours later|by the time)\b/i
 
+/**
+ * Labels and phrases the playtest found unclear, plus the internal “Remember…” endings.
+ * A label the player reads has to name a concrete action, person or place.
+ */
+export const VAGUE_LABELS: readonly RegExp[] = [
+  /^the moment closes\.?$/i,
+  /^choose what you came for\.?$/i,
+  /^stand a moment, and name what i am here for\.?$/i,
+  /^ask about the winter lot\.?$/i,
+  /^remember\b/i,
+]
+
+/** Words retired from player-facing copy because they were never introduced or were renamed. */
+export const RETIRED_PHRASES: readonly RegExp[] = [/the moment closes/i, /winter lot/i]
+
+/** Terms a choice may use only after the scene (this beat or an earlier one) has named them. */
+export const INTRODUCED_TERMS: readonly string[] = ['winter grain share']
+
+function ancestorsOf(nodes: Map<string, ClarityBeat>, target: string): Set<string> {
+  const previous = new Map<string, Set<string>>()
+  for (const [id, beat] of nodes) {
+    for (const choice of beat.choices) {
+      if (typeof choice.next !== 'string') continue
+      const set = previous.get(choice.next) ?? new Set<string>()
+      set.add(id)
+      previous.set(choice.next, set)
+    }
+  }
+  const seen = new Set<string>([target])
+  const queue = [target]
+  while (queue.length > 0) {
+    const current = queue.pop() as string
+    for (const parent of previous.get(current) ?? []) {
+      if (seen.has(parent)) continue
+      seen.add(parent)
+      queue.push(parent)
+    }
+  }
+  return seen
+}
+
 function stripQuotes(text: string): string {
   return text.replace(/[“"][\s\S]*?[”"]/g, '""')
 }
 
 export function auditDialogue(
   dialogue: string,
-  nodes: Map<string, { text: string; choices: { id: string; text: string }[] }>,
+  nodes: Map<string, ClarityBeat>,
   names: string[] = [],
 ): Finding[] {
   const findings: Finding[] = []
@@ -100,8 +157,43 @@ export function auditDialogue(
         hint: 'anchor the jump to a day mark, a place, or a thing that changed',
       })
     }
+    for (const phrase of RETIRED_PHRASES) {
+      if (phrase.test(beat.text)) {
+        findings.push({
+          dialogue,
+          node,
+          rule: 'retired-copy',
+          severity: 'error',
+          message: `the beat still says "${beat.text.match(phrase)?.[0] ?? phrase.source}"`,
+          hint: 'replace the retired phrase with the concrete fact or action the scene shows',
+        })
+      }
+    }
+    if (beat.nextDialogue !== undefined && beat.nextDialogue.length === 0) {
+      findings.push({
+        dialogue,
+        node,
+        rule: 'missing-exit',
+        severity: 'error',
+        message: 'the node names an empty nextDialogue',
+        hint: 'name a real dialogue or remove the key',
+      })
+    }
+    const introduced = new Set<string>()
+    if (INTRODUCED_TERMS.some((term) => beat.text.toLowerCase().includes(term))) {
+      for (const ancestor of ancestorsOf(nodes, node)) {
+        const text = nodes.get(ancestor)?.text.toLowerCase() ?? ''
+        for (const term of INTRODUCED_TERMS) if (text.includes(term)) introduced.add(term)
+      }
+    } else {
+      for (const ancestor of ancestorsOf(nodes, node)) {
+        const text = nodes.get(ancestor)?.text.toLowerCase() ?? ''
+        for (const term of INTRODUCED_TERMS) if (text.includes(term)) introduced.add(term)
+      }
+    }
     for (const choice of beat.choices) {
-      if (POLARITY.test(choice.text.trim())) {
+      const text = choice.text.trim()
+      if (POLARITY.test(text)) {
         findings.push({
           dialogue,
           node,
@@ -109,6 +201,60 @@ export function auditDialogue(
           severity: 'error',
           message: `answer "${choice.id}" says only yes or no`,
           hint: 'say what the traveler actually does or agrees to',
+        })
+      }
+      if (VAGUE_LABELS.some((pattern) => pattern.test(text))) {
+        findings.push({
+          dialogue,
+          node,
+          rule: 'vague-label',
+          severity: 'error',
+          message: `answer "${choice.id}" uses a vague or retired label ("${text}")`,
+          hint: 'name the action, person or place the traveller chooses',
+        })
+      }
+      for (const phrase of RETIRED_PHRASES) {
+        if (phrase.test(choice.text) || phrase.test(choice.outcome ?? '')) {
+          findings.push({
+            dialogue,
+            node,
+            rule: 'retired-copy',
+            severity: 'error',
+            message: `answer "${choice.id}" still says "${(choice.text.match(phrase) ?? choice.outcome?.match(phrase) ?? [phrase.source])[0]}"`,
+            hint: 'replace the retired phrase with the concrete fact or action the scene shows',
+          })
+        }
+      }
+      for (const term of INTRODUCED_TERMS) {
+        if (text.toLowerCase().includes(term) && !introduced.has(term)) {
+          findings.push({
+            dialogue,
+            node,
+            rule: 'introduced-term',
+            severity: 'error',
+            message: `answer "${choice.id}" uses "${term}" before the scene names it`,
+            hint: 'introduce the term in the beat or an earlier beat the player must pass through',
+          })
+        }
+      }
+      if (choice.exitDeclared === false) {
+        findings.push({
+          dialogue,
+          node,
+          rule: 'missing-exit',
+          severity: 'error',
+          message: `answer "${choice.id}" has no next or nextDialogue exit`,
+          hint: 'set next to a node id, nextDialogue to a dialogue id, or null to close the conversation',
+        })
+      }
+      if (typeof choice.next === 'string' && !nodes.has(choice.next)) {
+        findings.push({
+          dialogue,
+          node,
+          rule: 'dangling-exit',
+          severity: 'error',
+          message: `answer "${choice.id}" points at missing node "${choice.next}"`,
+          hint: 'point next at a node in this dialogue or null to close the conversation',
         })
       }
     }
@@ -119,8 +265,27 @@ export function auditDialogue(
 export function audit(input: ClarityInput): { findings: Finding[]; problems: string[] } {
   const problems: string[] = []
   const findings: Finding[] = []
-  for (const [dialogue, nodes] of input.dialogues)
+  for (const [dialogue, nodes] of input.dialogues) {
     findings.push(...auditDialogue(dialogue, nodes, input.names))
+    for (const [node, beat] of nodes) {
+      const targets = [
+        ...(beat.nextDialogue ? [beat.nextDialogue] : []),
+        ...beat.choices.flatMap((choice) => (choice.nextDialogue ? [choice.nextDialogue] : [])),
+      ]
+      for (const target of targets) {
+        if (!input.dialogues.has(target)) {
+          findings.push({
+            dialogue,
+            node,
+            rule: 'dangling-dialogue',
+            severity: 'error',
+            message: `the beat points at missing dialogue "${target}"`,
+            hint: 'point nextDialogue at a dialogue id in the pack',
+          })
+        }
+      }
+    }
+  }
 
   const keys = new Set(
     findings.map((finding) => `${finding.dialogue}|${finding.node}|${finding.rule}`),
@@ -162,14 +327,35 @@ async function loadDialogues(): Promise<{ dialogues: ClarityInput['dialogues']; 
       if (!file.endsWith('.json')) continue
       const doc = JSON.parse(await readFile(join(dir, file), 'utf8')) as {
         id?: string
-        nodes?: Record<string, { text?: string; choices?: { id: string; text: string }[] }>
+        nodes?: Record<
+          string,
+          {
+            text?: string
+            nextDialogue?: string
+            choices?: {
+              id: string
+              text: string
+              outcome?: string
+              next?: string | null
+              nextDialogue?: string
+            }[]
+          }
+        >
       }
       if (!doc.id) continue
-      const nodes = new Map<string, { text: string; choices: { id: string; text: string }[] }>()
+      const nodes = new Map<string, ClarityBeat>()
       for (const [node, beat] of Object.entries(doc.nodes ?? {})) {
         nodes.set(node, {
           text: beat.text ?? '',
-          choices: (beat.choices ?? []).map((choice) => ({ id: choice.id, text: choice.text })),
+          ...(beat.nextDialogue ? { nextDialogue: beat.nextDialogue } : {}),
+          choices: (beat.choices ?? []).map((choice) => ({
+            id: choice.id,
+            text: choice.text,
+            ...(choice.outcome ? { outcome: choice.outcome } : {}),
+            ...('next' in choice ? { next: choice.next ?? null } : {}),
+            ...(choice.nextDialogue ? { nextDialogue: choice.nextDialogue } : {}),
+            exitDeclared: 'next' in choice || 'nextDialogue' in choice,
+          })),
         })
       }
       dialogues.set(doc.id, nodes)

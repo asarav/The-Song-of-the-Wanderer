@@ -57,7 +57,7 @@ const arrivals = [
     node: 'landing',
     location: 'dest.pylos',
     firstBeat: /bay is shallow and warm/,
-    choices: ['Give your name and cargo.', 'Correct the number.', 'Remember the month.'],
+    choices: ['Give your name and cargo.', 'Correct the number.', 'Step back and go.'],
     outcome: 'You keep the month in mind: the bay record is read at the palace once a month.',
     fact: 'pylos.the-bay-record-is-read-monthly',
     retiredFlag: 'pylos.bay-record',

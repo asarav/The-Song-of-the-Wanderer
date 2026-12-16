@@ -70,5 +70,21 @@
   {
     "place": "dlg.aleppo.abdi-milku.market:worth",
     "reason": "The six shekels are the temple's earlier share, named as the sum already taken; the count scene moves no new money, so no price effect belongs on the node."
+  },
+  {
+    "place": "dlg.ugarit.amnit.meeting:greet",
+    "reason": "The board beside the scale states the winter grain share's terms; the choice only asks about the share, and the three shekels are paid later through the contract, not on this node."
+  },
+  {
+    "place": "dlg.ugarit.amnit.meeting:again",
+    "reason": "The board beside the scale states the winter grain share's terms; the choice only asks about the share, and the three shekels are paid later through the contract, not on this node."
+  },
+  {
+    "place": "dlg.ugarit.amnit.meeting:again-harbour",
+    "reason": "The board beside the scale states the winter grain share's terms; the choice only asks about the share, and the three shekels are paid later through the contract, not on this node."
+  },
+  {
+    "place": "dlg.ugarit.amnit.meeting:laughs",
+    "reason": "The board beside the scale states the winter grain share's terms; the choice only asks about the share, and the three shekels are paid later through the contract, not on this node."
   }
 ]

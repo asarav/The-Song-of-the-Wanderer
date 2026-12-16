@@ -32,21 +32,9 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "name-what-i-came-for-after-price",
+      "choiceId": "go-up-the-hill",
       "dialogue": "dlg.slice.opening",
       "node": "price"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "aim-letters",
-      "dialogue": "dlg.slice.opening",
-      "node": "aim"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "aim-second-house",
-      "dialogue": "dlg.slice.opening",
-      "node": "aim-second"
     },
     {
       "type": "chooseChoice",
@@ -56,15 +44,15 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "ask-where-a-person",
+      "choiceId": "first-market",
       "dialogue": "dlg.ugarit.arrival",
       "node": "silence"
     },
     {
       "type": "chooseChoice",
-      "choiceId": "remember-it",
-      "dialogue": "dlg.ugarit.arrival",
-      "node": "work"
+      "choiceId": "say-nothing",
+      "dialogue": "dlg.ugarit.amnit.meeting",
+      "node": "greet"
     }
   ],
   "assert": [

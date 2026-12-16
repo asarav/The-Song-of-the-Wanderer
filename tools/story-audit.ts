@@ -670,14 +670,18 @@ export function coverageProblems(docs: StoryDoc[]): string[] {
     if (localEvents.length === 0) problems.push(`${place}: no event happens here`)
   }
 
-  const opening = byId(forFolder(docs, 'dialogues')).get('dlg.slice.opening')
+  const dialogueDocs = forFolder(docs, 'dialogues')
+  const opening = byId(dialogueDocs).get('dlg.slice.opening')
   if (!opening) problems.push('the opening dialogue does not exist')
   else {
     const nodes = (opening.doc.nodes as Record<string, { choices?: unknown[] }> | undefined) ?? {}
     const start = nodes[String(opening.doc.start)]
     if (!start || (start.choices ?? []).length < 2)
       problems.push('the opening offers fewer than two ways in')
-    const openingText = JSON.stringify(opening.doc)
+    // The opening sequence now carries its aim entry in the arrival dialogue after the gate;
+    // the first scene sets the aim choice and the ledger records it there.
+    const arrival = byId(dialogueDocs).get('dlg.ugarit.arrival')
+    const openingText = `${JSON.stringify(opening.doc)}${arrival ? JSON.stringify(arrival.doc) : ''}`
     if (!/journal\.[a-z0-9.-]+/.test(openingText))
       problems.push('the opening writes no journal entry')
   }

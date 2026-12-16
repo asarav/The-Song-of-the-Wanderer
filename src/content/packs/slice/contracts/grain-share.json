@@ -2,10 +2,10 @@
   "id": "contract.ugarit.grain-share",
   "pack": "pack.slice",
   "contentVersion": 1,
-  "name": "A measure in the winter lot",
+  "name": "One measure in the winter grain share",
   "issuer": { "kind": "character", "id": "char.ugarit.amnit" },
   "kind": "delivery",
-  "summary": "Put a stake into Amnit's grain lot and bring one measure back before the tally closes.",
+  "summary": "Put a stake into Amnit's winter grain share and bring one measure back before the tally closes.",
   "goal": {
     "goods": [{ "item": "good.grain", "quantity": 1 }],
     "destination": "dest.ugarit",

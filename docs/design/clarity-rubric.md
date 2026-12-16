@@ -48,6 +48,17 @@ the allowlist cannot outlive the prose it excuses.
    a day mark, a place, a thing that changed. Enforced: `unexplained-time` (warning).
 7. **Mystery is a decision.** If something is deliberately withheld, the card says what is
    withheld and the allowlist carries the reason. If nobody decided, it is a clarity bug.
+8. **The label is an action, not a mood.** Vague labels are errors: `The moment closes`,
+   `Choose what you came for`, `Stand a moment...`, `Ask about the winter lot`, and
+   `Remember ...` closing lines. Say what the traveller does to the person or place in
+   front of them. Enforced: `vague-label` (error).
+9. **Every exit exists.** A choice either names a real next node or dialogue, or declares
+   its exit with `next: null`; no node may fall off the graph. The retired phrases
+   `the moment closes` and `winter lot` are errors in beats, choices and outcomes.
+   Enforced: `missing-exit`, `dangling-exit`, `dangling-dialogue`, `retired-copy` (errors).
+10. **Introduce a term before the choice that uses it.** A named stake, contract or custom
+    (for example `winter grain share`) must appear in the beat or an earlier beat of the
+    same dialogue before an answer names it. Enforced: `introduced-term` (error).
 
 ## Severity
 
@@ -62,3 +73,7 @@ the allowlist cannot outlive the prose it excuses.
 At adoption (2026-11-28): 0 errors, 0 warnings, 0 allowlist entries across 43 dialogues.
 The allowlist is empty because nothing needed excusing — the two findings that did were
 prose that wanted rewriting, not mystery that wanted protecting.
+
+On 2026-12-16, after the Act I audit and the choice/exit/term guards: 0 errors, 0 warnings,
+0 allowlist entries across the full slice dialogue pack. The wording, exit and term
+checks now run on every dialogue in the pack, not only the opening.

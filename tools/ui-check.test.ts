@@ -102,7 +102,9 @@ describe('picture contract', () => {
 
   it('rejects a height limit on a reading picture', () => {
     const errors = pictureProblems({}, '.art-plate { max-height: 28rem; }')
-    expect(errors.join('\n')).toContain('sets max-height, which is not in the size contract')
+    expect(errors.join('\n')).toContain(
+      'picture rule .art-plate sets max-height: 28rem; the contract is min(44svh, 28rem)',
+    )
   })
 
   it('rejects a height limit behind a comment above the rule', () => {
@@ -110,7 +112,9 @@ describe('picture contract', () => {
       {},
       '/* one measure for every reading picture. */\n.art-plate { max-height: 20rem; }',
     )
-    expect(errors.join('\n')).toContain('sets max-height, which is not in the size contract')
+    expect(errors.join('\n')).toContain(
+      'picture rule .art-plate sets max-height: 20rem; the contract is min(44svh, 28rem)',
+    )
   })
 
   it('rejects a height limit behind a comment containing braces', () => {
@@ -118,7 +122,9 @@ describe('picture contract', () => {
       {},
       '/* the frame { fixed } */\n.art-plate { max-height: 20rem; }',
     )
-    expect(errors.join('\n')).toContain('sets max-height, which is not in the size contract')
+    expect(errors.join('\n')).toContain(
+      'picture rule .art-plate sets max-height: 20rem; the contract is min(44svh, 28rem)',
+    )
   })
 
   it('rejects a reading picture that does not take its column width', () => {

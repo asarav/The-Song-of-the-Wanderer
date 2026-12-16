@@ -55,6 +55,7 @@ export const MENU = {
   landsNote:
     'The coast you come ashore on, and the island across the water. The rest of the world you learn from the people who have been there.',
   world: 'The world in 1230 BCE',
+  settings: 'Settings',
   worldPlaces: 'Ten places named at quays and in courtyards',
   worldNote:
     'Ten places named at quays and in temple courtyards: cities older than any kingdom now standing, courts raising their own monuments, fleets loading at dawn, caravans crossing the dry ground between rivers, and one city already a ruin. Every court keeps its own gods, every road has a divine claim on it, and every horizon belongs to somebody. You will not sail to all of them. They are the scale against which the world you enter is measured. The world is not one desert: reed marsh, irrigated barley, oak and pine hills, olive terraces and dry steppe lie within a few days of one another.',
@@ -125,7 +126,7 @@ export const WORLD_WONDERS: readonly WorldWonder[] = [
     name: 'Giza',
     where: 'Egypt, downriver',
     art: 'art.world.giza',
-    line: 'The three pyramids and the Sphinx were ancient before your grandmother’s grandmother was born. Guides, water-sellers and a village of stonemasons live in their shadow, and travelers come a long way to stand at the base of a tomb nobody can explain.',
+    line: 'The three pyramids and the Sphinx were ancient before your forefathers’ forefathers were born. Guides, water-sellers and a village of stonemasons live in their shadow, and travelers come a long way to stand at the base of a tomb nobody can explain.',
   },
   {
     name: 'Hattusa',
@@ -210,7 +211,7 @@ export function titleBackdropAt(index: number): string {
 export const PROLOGUE_BEATS = [
   {
     art: 'art.prologue.gate',
-    text: 'Before you, the world is already old. There are cities older than any kingdom now standing, law that turns a favor into a debt with a number on it, temples that take the first of the harvest, and **writing**, which lets a promise outlive the man who made it. None of it was invented in your lifetime, or your grandmother’s. It was inherited.',
+    text: 'Before you, the world is already old. There are cities older than any kingdom now standing, law that turns a favor into a debt with a number on it, temples that take the first of the harvest, and **writing**, which lets a promise outlive the man who made it. None of it was invented in your lifetime, or your forefathers’. It was inherited.',
   },
   {
     art: 'art.prologue.bronze',
@@ -226,7 +227,7 @@ export const PROLOGUE_BEATS = [
   },
   {
     art: 'art.prologue.purse',
-    text: 'The name on the tablet is yours, though the harbor may write it differently. You come ashore as a **trader** with two jars of oil and a little Akkadian: courier, translator and creditor, in whatever order the day asks. Buy low, carry the goods across the water, sell them, and find out who remembers you when you come back. What you were before this shore is yours to keep or spend.',
+    text: 'The name on the tablet is yours, though the harbor writes it in another tongue. You come ashore as a **trader** with two jars of oil and a little Akkadian: courier, translator and creditor, in whatever order the day asks. Buy low, carry the goods across the water, sell them, and find out who remembers you when you come back. What you were before this shore is yours to keep or spend.',
   },
 ] as const satisfies readonly [PrologueBeat, ...PrologueBeat[]]
 

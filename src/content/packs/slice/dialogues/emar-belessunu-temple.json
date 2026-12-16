@@ -114,7 +114,7 @@
         {
           "id": "remember-the-two-kings",
           "intent": "probe",
-          "text": "Remember the difference.",
+          "text": "Thank her and leave.",
           "effects": [
             {
               "knowledge": {

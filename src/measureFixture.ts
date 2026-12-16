@@ -20,6 +20,8 @@ export type MeasureScreen = (typeof MEASURE_SCREENS)[number]
 export interface MeasureFixture {
   /** The state for one screen, cloned from the opening or the chart-reading seed. */
   stateFor(screen: MeasureScreen, card: boolean, destination: string | null): GameState
+  /** Any authored dialogue beat, staged at Ugarit so a browser can audit its layout. */
+  dialogueScene(dialogue: string, node: string, place?: string): GameState
   /** The People Record tab with an open contract, so "Set it down" is measured. */
   peopleRecord(): GameState
   /** The Roads sheet with a place held today, so the boarding control is measured. */
@@ -152,6 +154,18 @@ export function createMeasureFixture(index: ContentIndex): MeasureFixture {
 
   return {
     stateFor,
+
+    dialogueScene(dialogue: string, node: string, place?: string): GameState {
+      const state = stateFor('scene', false, null)
+      state.player.location = 'dest.ugarit'
+      state.narrative.pending = {
+        kind: 'dialogue',
+        dialogue,
+        node,
+        ...(place ? { place } : {}),
+      }
+      return state
+    },
 
     peopleRecord(): GameState {
       const state = stateFor('characters', false, null)

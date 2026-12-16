@@ -695,7 +695,7 @@ describe('the rendered interface over a seeded save', () => {
 
     useGameStore.setState({ screen: 'map' })
     const html = render('map')
-    expect(visibleText(html)).toContain('The moment closes')
+    expect(visibleText(html)).toContain('Scene result')
     expect(visibleText(html)).toContain('Shipti')
     expect(visibleText(html)).toContain('The Cypriot harbor')
     expect(visibleText(html)).toContain('Act I is complete')
@@ -986,7 +986,7 @@ describe('the rendered interface over a seeded save', () => {
     expect(visibleText(html)).toContain('Ambience volume')
     // The readout is part of the control, so a player can see the level he set.
     expect(html).toContain('70%')
-    expect(html).toContain('80%')
+    expect(html).toContain('35%')
   })
 
   it('renders every seeded screen without a British spelling or a note about the drawing', () => {

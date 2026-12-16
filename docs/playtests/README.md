@@ -92,6 +92,30 @@ not a lost scene, and both halves were observed by E4 and E5. The act curtain, r
 acknowledgement, silent booking lapse, Emar refusal path and the no-op “Step back” answer
 are closed at the closeout tree with fixtures; see the reaudit.
 
+## Before handoff — mandatory cold browser pass
+
+A green unit suite, a green scenario run or a green `ui:check` does **not** prove that Ugarit
+or Act I is tested. Before a handoff, run the real app cold from the title on a fresh seed
+to the Act I curtain, and review the screens at 360, 768 and 1280 widths. Save the
+screenshots and the screen-by-screen note under `docs/playtests/agent/YYYY-MM-DD-<name>/`,
+with the seed, commit and widths checked. State any screen or width that was not viewed.
+
+The automated browser gates support this pass but do not replace it:
+
+- `pnpm ui:tour` renders every authored dialogue node/beat and every choice at 360×640,
+  390×844, 768×640 and 1280×800, and fails on art/text overlap, clipped or unreachable
+  text and controls, unbounded plates, page or inner horizontal overflow at rest or
+  hover/focus, and unreadable contrast.
+- `pnpm ui:flow` runs in the real browser: the title **Settings** panel and **Back to the
+  title**, the post-gate first-step choices opening Amnit/Yada/Sibtu, a local conversation
+  returning to its place card with its outcome line and no result card, **Open quarter**
+  landing on the quarter/city card, and the cold Act I run (`scenario.slice.cold-act-one`)
+  from the default Wanderer start out of Ugarit to the Mycenae curtain.
+
+Both gates run in the full `pnpm check` (they are handoff measurements and stay out of the
+stage tier). A handoff still needs the viewed screenshots: a passing browser gate is
+machine evidence, not a visual read.
+
 ## Starting a session
 
 The slice is played in the browser build, not through the scenario runner.

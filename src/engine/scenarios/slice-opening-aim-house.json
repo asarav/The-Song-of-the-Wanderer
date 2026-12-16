@@ -26,21 +26,9 @@
   "commands": [
     {
       "type": "chooseChoice",
-      "choiceId": "name-what-i-came-for",
+      "choiceId": "go-up-the-hill",
       "dialogue": "dlg.slice.opening",
       "node": "shore"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "aim-house",
-      "dialogue": "dlg.slice.opening",
-      "node": "aim"
-    },
-    {
-      "type": "chooseChoice",
-      "choiceId": "aim-second-crossing",
-      "dialogue": "dlg.slice.opening",
-      "node": "aim-second"
     },
     {
       "type": "chooseChoice",
@@ -50,9 +38,15 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "go-up-the-hill",
+      "choiceId": "first-workshop",
       "dialogue": "dlg.ugarit.arrival",
       "node": "ledger"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-the",
+      "dialogue": "dlg.ugarit.sibtu.ask",
+      "node": "greet"
     }
   ],
   "assert": [

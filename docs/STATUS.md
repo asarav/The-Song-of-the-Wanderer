@@ -2,10 +2,10 @@
 
 **Act I ships fifteen destinations and the whole act can be played now.** Carchemish, Tarsus,
 Aleppo, Miletus and Wilusa are all on `main`. **Miletus, Wilusa and Aleppo landed on `main` on
-2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-15 is
-**53/53 gates in 351.6 s, exit 0** (352.1 s wall including the `pnpm` start; 277.7 s at
-reference speed, inside the 340 s budget). The gate reads 15 destinations and 888 entities and the
-suite runs 273 scenarios and 3617 tests, with every coverage floor held (129 engine modules).
+2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-16 is
+**55/55 gates in 730.1 s, exit 0** (343.7 s at reference speed, 3.7 s over the 340 s budget
+on a loaded host). The gate reads 15 destinations and 888 entities and the suite runs 274
+scenarios and 3648 tests in 234 files, with every coverage floor held (129 engine modules).
 **Knossos is now a post-palace town in every reachable text and in its codex (2026-12-15):**
 its destination intro, old palace court, arrival, journal, events, faction and recurring people
 name a local lord and his steward, and the old fact is
@@ -28,6 +28,26 @@ Aleppo each got four beds (`audio.ambient.<city>.gate`, `.market`, `.temple`, `.
 longer silent and their nights no longer fall back to the sea bed; routing tests cover all
 three. `audio:check` reads 42 assets, 0 errors. The local-water art and the audio owner
 sign-off for each new place are still human sign-off items.
+
+**The 2026-12-16 cold-pass plan landed:** ambience defaults to 0.35 and a mix test holds music
+above ambience; the title screen has its own Settings panel (music, ambience, text size, name
+colour, Back); narrator copy names forefathers and distinct tongues; scene art sits in one
+bounded frame with a scrolling reading column and choices keep their place on hover; every
+choice intent has a cue (including `bargain`) and crimes carry a visible "Crime" tag; the
+redundant opening aim screen is gone and the three first-step arrival choices open their
+places directly through choice-level `nextDialogue`; local conversations return to the place
+card with the outcome line, and Open quarter lands on the city card; the winter grain share
+is named before its choice. Sibtu's bearded-man plate `art.ugarit.sibtu-need-loom` is rerouted
+and recorded as residual with a canonical brief in `docs/design/act-one-character-art-briefs.md`
+(now canon); replacement art waits on the image tool. The full Act I audit added
+`pnpm clarity:audit` with tests, `src/content/character-art-consistency.test.ts`,
+`src/ui/choice-semantics.test.tsx`, the cold scenario `slice-cold-act-one.json` and flow test,
+`pnpm ui:tour` (740 nodes × 4 viewports), `pnpm ui:flow` (cold title-to-curtain flow,
+first-step choices, local return, Open quarter), clarity rubric rules 8–10 and the playtest
+README cold browser pass. Cold real-browser evidence is in
+`docs/playtests/agent/2026-12-16-cold-act-one/` (24 screenshots at 360, 768 and 1280; report
+`00-cold-act-one.md`). Blocked or human items stay as named: replacement Sibtu art
+(`generate_image` timeout), audio owner sign-off, and a human Act I play session.
 **Every destination now has its own plates
 (2026-12-15):** 27 new plates, nine each for Miletus, Wilusa and Aleppo, replace all borrowed
 scenes and people, sealed in `content/art-reviews.json`; the ledger reads 368 reviewed plates,
@@ -1107,7 +1127,7 @@ on this tree:
 ## Blockers
 
 No delivery blocker. The branch is ready for a human Act I playtest: `pnpm check` is
-53/53 on this tree, `pnpm playtest:build` writes 36 checkpoints to `public/playtests`, and
+55/55 on this tree, `pnpm playtest:build` writes 36 checkpoints to `public/playtests`, and
 `playtest:review` reports **0 errors and 0 warnings**; its six notes are accepted
 observations (long scenes, quiet regard moves, a declared repeat, clamped water costs and
 expected refusals), none of them a defect. The two causes of the old review

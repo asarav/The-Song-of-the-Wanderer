@@ -6290,10 +6290,7 @@
           "passage": "dialogue:dlg.cyprus.copper-offer:done",
           "hash": "4ab2d4aeab71e8ac"
         },
-        {
-          "passage": "dialogue:dlg.slice.opening:aim",
-          "hash": "6331e6a03a66be6a"
-        },
+
         {
           "passage": "dialogue:dlg.ugarit.faction-request:what",
           "hash": "26838389005973d0"
@@ -8787,7 +8784,7 @@
         },
         {
           "passage": "journal:journal.slice.grain-share",
-          "hash": "86ee7226bc7641e3"
+          "hash": "e4f490920f0ff5bc"
         },
         {
           "passage": "journal:journal.slice.grain-share-late",
@@ -8949,7 +8946,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.temple.hymn-short:choice",
-          "hash": "3f5f9c6398d9864c"
+          "hash": "999441fb1fdfdacc"
         },
         {
           "passage": "plate:art.ugarit.belet-cloth",
@@ -9536,6 +9533,10 @@
           "hash": "2c1dedaec4faf82b"
         },
         {
+          "passage": "dialogue:dlg.ugarit.sibtu.ask:need",
+          "hash": "bb5e16a352283f09"
+        },
+        {
           "passage": "dialogue:dlg.ugarit.sibtu.ask:need-now",
           "hash": "636f8b6403be9a6e"
         },
@@ -10004,10 +10005,7 @@
           "passage": "dialogue:dlg.journey.exhaustion:stock",
           "hash": "af3fbf1451751a42"
         },
-        {
-          "passage": "dialogue:dlg.slice.opening:aim-second",
-          "hash": "7bf603301a33e397"
-        },
+
         {
           "passage": "dialogue:dlg.ugarit.letter:burn",
           "hash": "2739bb9667eadb14"
@@ -10524,7 +10522,7 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "she reads nearer sixty than the forty the alt gives",
+        "she reads nearer sixty than the mid-thirties woman in the canonical brief",
         "the loom behind is a jointed four-post frame with pegged rails, not the warp-weighted loom of the workshop's other plates",
         "prose rewritten under the v12 pivot; the picture was not reopened"
       ],
@@ -10800,7 +10798,7 @@
       "date": "2026-12-12"
     },
     "art.ugarit.sibtu-need-loom": {
-      "depicts": "A weaver seen from behind in a white headcloth and fringed tunic, kneeling at a warp-weighted loom with one hand on the warp, clay weights hanging at the left and a large red jar beside the bench.",
+      "depicts": "A bearded man in a white headcloth and fringed tunic, kneeling at a warp-weighted loom with one hand on the warp, clay weights hanging at the left and a large red jar beside the bench.",
       "excludes": [
         "a figure standing on water",
         "text or lettering",
@@ -10821,9 +10819,11 @@
           "hash": "3cf086eb6d876843"
         }
       ],
-      "verdict": "pass",
-      "residuals": [],
-      "date": "2026-12-12"
+      "verdict": "residual",
+      "residuals": [
+        "the figure is a bearded man, not Sibtu, the mid-thirties woman weaver of the character brief; rejected for her beats and rerouted to neutral plates"
+      ],
+      "date": "2026-12-16"
     },
     "art.ugarit.sibtu-need-warp": {
       "depicts": "A close vertical view of a plastered workshop wall and the loom's timber upright: bare hemp warp threads, a red-banded length of woven cloth hanging at the right and a clay weight on its cord.",
@@ -11113,10 +11113,6 @@
       ],
       "reviewedAgainst": [
         {
-          "passage": "dialogue:dlg.slice.opening:aim-second",
-          "hash": "7bf603301a33e397"
-        },
-        {
           "passage": "dialogue:dlg.ugarit.hospitality:roof",
           "hash": "926a044afb73e837"
         },
@@ -11183,6 +11179,10 @@
         {
           "passage": "dialogue:dlg.ugarit.sibtu.ask:advice-roof",
           "hash": "40e1a0039a88d4fa"
+        },
+        {
+          "passage": "dialogue:dlg.ugarit.sibtu.ask:need-now",
+          "hash": "636f8b6403be9a6e"
         },
         {
           "passage": "dialogue:dlg.ugarit.water-line:answer",
@@ -11432,7 +11432,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:lesson",
-          "hash": "31656eec1c259656"
+          "hash": "20ff7436906b571f"
         },
         {
           "passage": "plate:art.ugarit.yada-line",
@@ -11458,7 +11458,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:lesson",
-          "hash": "31656eec1c259656"
+          "hash": "20ff7436906b571f"
         },
         {
           "passage": "plate:art.ugarit.yada-reed",

@@ -1,6 +1,6 @@
 {
   "stage": {
-    "excludes": ["test:coverage", "ui:check", "ui:a11y"],
+    "excludes": ["test:coverage", "ui:check", "ui:a11y", "ui:tour", "ui:flow"],
     "adds": ["test"]
   },
   "paths": [

@@ -11,7 +11,7 @@ import { hasSavedJourney, useGameStore } from '@store/gameStore'
 import { artFor } from './art'
 import { ArtPlate } from './ArtPlate'
 import { playGateSfx } from './audioPlayer'
-import { TextSizeControl } from './ComfortControls'
+import { NameToneControl, TextSizeControl, VolumeControl } from './ComfortControls'
 import { Rich } from './reading'
 import {
   CREDITS,
@@ -58,6 +58,9 @@ export function Menu() {
           <button type="button" className="btn small" onClick={() => setScreen('world')}>
             {MENU.world}
           </button>
+          <button type="button" className="btn small" onClick={() => setScreen('settings')}>
+            {MENU.settings}
+          </button>
           <button type="button" className="btn small" onClick={() => setScreen('credits')}>
             {CREDITS.label}
           </button>
@@ -68,8 +71,48 @@ export function Menu() {
           </p>
         ) : null}
       </header>
+    </main>
+  )
+}
 
-      <TextSizeControl />
+/**
+ * Comfort settings before a journey starts: the same controls the in-run Settings screen
+ * uses, on the title's own surface. Nothing here enters a save.
+ */
+export function TitleSettings() {
+  const setScreen = useGameStore((s) => s.setScreen)
+
+  return (
+    <main className="shell title-shell title-settings">
+      <header className="masthead">
+        <p className="eyebrow">{MENU.settings}</p>
+        <h1>{MENU.settings}</h1>
+      </header>
+
+      <section className="panel form" aria-label="Settings">
+        <p className="note">
+          Comfort preferences stay on this device. They are not part of your saved game and do not
+          change the world.
+        </p>
+
+        <h3>Sound</h3>
+        <VolumeControl channel="music" />
+        <VolumeControl channel="ambience" />
+
+        <h3>Reading</h3>
+        <TextSizeControl />
+        <NameToneControl />
+        <p className="note">
+          Color names sets places in bronze and people in ink-blue wherever they are named in the
+          prose. Turn it off for plain text.
+        </p>
+
+        <div className="actions">
+          <button type="button" className="btn primary" onClick={() => setScreen('title')}>
+            Back to the title
+          </button>
+        </div>
+      </section>
     </main>
   )
 }

@@ -417,6 +417,10 @@ export function resolveChoice(ctx: KernelContext, choiceIndex: number): string |
     return null
   }
 
+  if (choice.nextDialogue) {
+    return startDialogue(ctx, choice.nextDialogue)
+  }
+
   if (node.nextDialogue) {
     return startDialogue(ctx, node.nextDialogue)
   }

@@ -381,7 +381,10 @@ code {
   display: block;
   width: 100%;
   height: auto;
+  max-height: min(44svh, 28rem);
   margin-inline: 0;
+  object-fit: cover;
+  object-position: center;
   border-radius: 2px;
   border: 1px solid var(--line);
 }
@@ -401,7 +404,7 @@ code {
 .art-plate-portrait {
   width: auto;
   max-width: min(100%, 26rem);
-  max-height: 62vh;
+  max-height: min(44svh, 28rem);
   margin-inline: auto;
   object-fit: contain;
 }

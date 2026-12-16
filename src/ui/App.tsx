@@ -43,7 +43,7 @@ import { RunOverScreen } from './RunOverScreen'
 import { Scene, SceneExitCard } from './SceneScreen'
 import { Settings } from './SettingsScreen'
 import { DayNote, DedicatedScreen, Feedback, FirstSteps, Sidebar } from './Shell'
-import { Credits, Menu, NewGame, Prologue, World } from './TitleScreens'
+import { Credits, Menu, NewGame, Prologue, TitleSettings, World } from './TitleScreens'
 
 // Kept as a named export for the rendered-market fixtures and existing imports.
 export { Market } from './MarketScreen'
@@ -124,6 +124,8 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
           <World />
         ) : screen === 'credits' ? (
           <Credits sound={sound} />
+        ) : screen === 'settings' ? (
+          <TitleSettings />
         ) : (
           <Menu />
         )}

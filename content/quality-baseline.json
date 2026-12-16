@@ -5374,24 +5374,6 @@
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
-      "entity": "dlg.slice.opening",
-      "node": "aim-second/aim-second-enough",
-      "message": "answer \"aim-second-enough\" at node \"aim-second\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.slice.opening",
-      "node": "price/go-up-the-hill",
-      "message": "answer \"go-up-the-hill\" at node \"price\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
       "entity": "dlg.tarsus.hapala.market",
       "node": "far-end/ask-if-she-has-lost-one",
       "message": "answer \"ask-if-she-has-lost-one\" at node \"far-end\" is never chosen by a scenario",
@@ -5942,10 +5924,118 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.arrival",
+      "node": "ledger/first-archive",
+      "message": "answer \"first-archive\" at node \"ledger\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "ledger/first-market",
+      "message": "answer \"first-market\" at node \"ledger\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "seal/first-archive",
+      "message": "answer \"first-archive\" at node \"seal\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "seal/first-market",
+      "message": "answer \"first-market\" at node \"seal\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "seal/first-workshop",
+      "message": "answer \"first-workshop\" at node \"seal\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "silence/ask-where-a-person",
+      "message": "answer \"ask-where-a-person\" at node \"silence\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "silence/first-archive",
+      "message": "answer \"first-archive\" at node \"silence\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "silence/first-workshop",
+      "message": "answer \"first-workshop\" at node \"silence\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
       "node": "silence/go-up-the-hill",
       "message": "answer \"go-up-the-hill\" at node \"silence\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "work/first-archive",
+      "message": "answer \"first-archive\" at node \"work\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "work/first-market",
+      "message": "answer \"first-market\" at node \"work\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "work/first-workshop",
+      "message": "answer \"first-workshop\" at node \"work\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.arrival",
+      "node": "work/remember-it",
+      "message": "answer \"remember-it\" at node \"work\" is never chosen by a scenario",
+      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
+      "reviewBy": "2027-06-14"
     },
     {
       "tool": "coverage:choices",

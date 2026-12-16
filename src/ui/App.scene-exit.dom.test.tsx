@@ -59,6 +59,7 @@ describe('the closing card', () => {
     expect(store.state?.player.location).toBe('dest.ugarit')
     expect(store.screen).toBe('map')
     expect(store.mapDepth).toBe('local')
+    expect(store.mapPlace).toBe('dest.ugarit')
     expect(store.placeId).toBeNull()
     expect(store.sceneExit).toBeNull()
   })

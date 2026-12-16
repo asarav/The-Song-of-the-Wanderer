@@ -47,6 +47,8 @@ const TASKS = [
   'crime:audit',
   'wild:check',
   'ui:check',
+  'ui:tour',
+  'ui:flow',
   // The two widths walk side by side in one process, one browser each. Splitting them into
   // two gates was measured on 2026-12-12: the second Vite server and the extra browser cost
   // more than the split saved, and the run went from 298s to 405s, so the gate stays whole.

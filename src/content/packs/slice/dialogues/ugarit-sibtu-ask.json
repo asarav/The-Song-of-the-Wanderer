@@ -567,7 +567,7 @@
     },
     "need": {
       "text": "\"Tomorrow. **Ask me tomorrow**, when the children are out and I can say it without them hearing.\" She looks at the loom, not at you. \"And come in the morning, when I have not yet decided to be proud.\"\n\nShe lifts the shuttle, and the conversation is over.",
-      "beatArt": ["art.ugarit.sibtu-need-loom", "art.ugarit.sibtu-need-warp"],
+      "beatArt": ["art.ugarit.cloth-table", "art.ugarit.sibtu-need-warp"],
       "choices": [
         {
           "id": "need-offer-now",
@@ -593,7 +593,7 @@
       ]
     },
     "need-now": {
-      "beatArt": ["art.ugarit.cloth-table", "art.ugarit.sibtu-need-loom"],
+      "beatArt": ["art.ugarit.cloth-table", "art.ugarit.workshops"],
       "text": "\"Now, then.\" She sets the shuttle down and lifts a bundle from under the loom.\n\n\"Sell it at the market. What it fetches is what I am owed, and the rest is yours for the carrying. Do not tell the quarter I gave it to you easy.\"",
       "choices": [
         {

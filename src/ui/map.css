@@ -1737,6 +1737,18 @@
   color: var(--bronze);
 }
 
+/* The answer to a conversation or a place action sits in the place card itself; the fixed
+   chart status line is behind a modal's portal and cannot be read there. */
+.place-outcome {
+  margin: 0.75rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--bronze);
+  background: rgba(143, 79, 30, 0.09);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
 .place-card-head h2 {
   margin: 0.18rem 0 0;
   color: var(--ink);
@@ -3467,7 +3479,8 @@
   position: absolute;
   right: 1.25rem;
   bottom: 1.25rem;
-  z-index: 3;
+  /* Above the map footer key (7): at medium widths the key shares the foot of the chart. */
+  z-index: 8;
   width: min(24rem, calc(100% - 2.5rem));
   border: 1px solid var(--line);
   border-left: 3px solid var(--bronze);

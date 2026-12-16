@@ -58,6 +58,7 @@ function mechanics(dialogue: DialogueDef): unknown {
             conditions: choice.conditions ?? null,
             effects: choice.effects ?? [],
             next: choice.next ?? null,
+            ...(choice.nextDialogue ? { nextDialogue: choice.nextDialogue } : {}),
             journal: choice.journal ?? null,
           })),
         },

@@ -18,11 +18,13 @@ describe('paced reader layout', () => {
     )
   })
 
-  it('lets whole art take the reading column instead of a fixed plate measure', () => {
-    // `<ArtPlate>` owns frame and size. The column gives it width; the image keeps its
-    // own ratio, so a wider screen draws a larger picture and a long portrait scrolls
-    // inside the reading column rather than growing the page.
+  it('bounds whole art inside the reading column instead of letting a tall plate take over', () => {
+    // `<ArtPlate>` owns frame and size. The column gives it width; the frame bounds height
+    // relative to the viewport and object-fit keeps the picture from distorting, so a tall
+    // portrait can never cover the prose or push the controls out of reach.
     expect(css).toContain('.art-plate { display: block; width: 100%; height: auto;')
+    expect(css).toMatch(/\.art-plate \{[^}]*max-height: min\(44svh, 28rem\);/)
+    expect(css).toMatch(/\.art-plate \{[^}]*object-fit: cover;/)
     expect(css).toMatch(/\.art-plate-place,\s*\.art-plate-good\s*\{\s*width: 100%;/)
     // A portrait keeps its own ratio instead of filling the reading column (G19).
     expect(css).toMatch(/\.art-plate-portrait\s*\{\s*width: auto;/)
@@ -31,6 +33,13 @@ describe('paced reader layout', () => {
     expect(css).not.toContain('.passage-art img {')
     expect(css).not.toMatch(/\.hero-art img \{[^}]*max-height/)
     expect(css).not.toContain('aspect-ratio: 16 / 9')
+  })
+
+  it('does not let a hovered choice push the list sideways', () => {
+    expect(css).toContain('.choices { display: flex; flex-direction: column;')
+    expect(css).toMatch(/\.choices \{[^}]*overflow-x: clip;/)
+    expect(css).not.toContain('transform: translateX(3px)')
+    expect(css).not.toContain('box-shadow: -3px 0 0 0 #9b6245')
   })
 
   it('gives a text-only passage the whole width', () => {

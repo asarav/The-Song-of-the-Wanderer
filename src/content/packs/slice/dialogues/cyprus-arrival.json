@@ -92,7 +92,7 @@
       "beatArt": ["art.cyprus.smithy"],
       "choices": [
         {
-          "text": "Remember the smithy.",
+          "text": "Go to the smithy and sleep behind it.",
           "next": null,
           "id": "remember-the-smithy",
           "intent": "reveal"

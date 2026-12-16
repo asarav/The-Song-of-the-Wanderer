@@ -168,6 +168,7 @@ describe('game store', () => {
     expect(useGameStore.getState().state?.narrative.pending).toBeFalsy()
     expect(useGameStore.getState().screen).toBe('map')
     expect(useGameStore.getState().placeId).toBe('act.ugarit.market')
+    expect(useGameStore.getState().sceneExit).toBeNull()
   })
 
   /** Put one node of the road-water scene in front of the player, as the road does. */
@@ -203,20 +204,13 @@ describe('game store', () => {
       }
     }
 
-    // One scene that ends with nothing behind it: the man at the market closes the scene.
-    useGameStore.getState().visitPlace('act.ugarit.market')
-    useGameStore.getState().dispatch({ type: 'talkTo', character: 'char.ugarit.amnit' })
+    // A non-local scene (the road spring, with no place chosen) keeps the result card.
+    openWaterScene('spring-filled')
     const pending = useGameStore.getState().state?.narrative.pending
     const node = pending
       ? useGameStore.getState().index.dialogues.get(pending.dialogue)?.nodes[pending.node]
       : undefined
-    expect(node?.choices.length).toBeGreaterThan(0)
-    // A closing answer is one with no scene behind it; the offer answers lead elsewhere.
-    const closing = [...(node?.choices ?? [])]
-      .map((choice, index) => ({ choice, index }))
-      .filter((entry) => entry.choice.next === null)
-    expect(closing.length).toBeGreaterThan(0)
-    const answer = closing[closing.length - 1]!.index
+    const answer = 0
     useGameStore.getState().dispatch({ type: 'chooseDialogue', choice: answer })
 
     const exit = useGameStore.getState().sceneExit

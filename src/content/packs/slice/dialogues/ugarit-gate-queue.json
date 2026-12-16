@@ -19,6 +19,7 @@
           "id": "ask-who-holds-the-city",
           "intent": "probe",
           "text": "Ask who holds the city.",
+          "next": null,
           "effects": [
             {
               "knowledge": {
