@@ -1,8 +1,9 @@
 /**
  * Character art consistency guard for Act I recurring speakers.
  *
- * Sibtu is a mid-thirties woman weaver. The bearded-man `sibtu-need-loom` plate is marked
- * residual in the art record and must not be routed on her beats while it stands.
+ * Sibtu is a mid-thirties woman weaver. The replacement `sibtu-need-loom` plate shows her
+ * but carries named residuals (modern button placket, jointed frame loom) and stays
+ * unrouted on her beats while it stands.
  */
 
 import { readFileSync } from 'node:fs'
@@ -27,10 +28,10 @@ describe('Act I character art consistency', () => {
     expect(sibtu.appearance?.toLowerCase()).toContain('mid-thirties')
   })
 
-  it('marks the bearded-man loom plate residual and does not route it on Sibtu beats', () => {
+  it('marks the replacement loom plate residual and does not route it on Sibtu beats', () => {
     const plate = reviews.reviews['art.ugarit.sibtu-need-loom']
     expect(plate?.verdict).toBe('residual')
-    expect((plate?.residuals ?? []).join(' ').toLowerCase()).toContain('bearded man')
+    expect((plate?.residuals ?? []).join(' ').toLowerCase()).toContain('button placket')
 
     const dialogue = index.dialogues.get('dlg.ugarit.sibtu.ask')
     expect(dialogue).toBeDefined()

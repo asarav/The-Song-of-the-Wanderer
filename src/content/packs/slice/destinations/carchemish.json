@@ -350,7 +350,7 @@
     ]
   },
   "night": {
-    "art": "art.emar.night",
+    "art": "art.carchemish.night",
     "text": "The river is a broad darkness with clay lamps on it. The gate is shut, the market is empty, and one lamp still burns behind the citadel gate.",
     "events": [
       {
@@ -358,7 +358,7 @@
         "weight": 1
       }
     ],
-    "beatArt": ["art.emar.night"]
+    "beatArt": ["art.carchemish.night"]
   },
   "routes": ["route.carchemish-emar", "route.carchemish-hattusa"],
   "onArrival": "evt.carchemish.arrival",

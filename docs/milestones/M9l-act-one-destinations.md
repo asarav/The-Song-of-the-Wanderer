@@ -123,10 +123,13 @@ rumors and market goods.
 
 - [x] A hero plate for each new destination, or a recorded refusal with a route in
       `docs/ASSETS.md`, as the shipped seven did. Done: nine plates per city, 36 in all
-      (`art.carchemish.*`, `.tarsus.*`, `.miletus.*`, `.wilusa.*`, `.aleppo.*`). All 36 read
-      `residual`; the repaint needs new images from the image tool and is blocked on that
-      tool (`docs/ASSETS.md` §1.6). The user must decide whether to retry the tool later or
-      accept the current plates.
+      (`art.carchemish.*`, `.tarsus.*`, `.miletus.*`, `.wilusa.*`, `.aleppo.*`). The
+      2026-12-16 repaint pass through `pnpm art:prompt` replaced 35 of the 36 city plates
+      and added a new Carchemish night plate (`docs/ASSETS.md` §1.6); three takes were
+      rejected and old plates kept. `art.tarsus.temple`, `.landing`, `.tuwatta` and
+      `art.miletus.iasos` now pass; the other installed city plates stay `residual` with
+      named defects and the generator reached its 42-image limit, so further retries and
+      human art sign-off stay open.
 - [x] Place art for the new texture nodes: gate, temple, market, harbor, workshop, ford.
       Done: each city has gate, market, temple/shrine, landing and a workshop, citadel or yard
       plate; Carchemish has `.gate`, `.landing`, `.market`, `.citadel`, `.temple`.
@@ -138,39 +141,20 @@ rumors and market goods.
       `pnpm audio:build` and wired in `src/ui/audio.ts`; `audio:check` 42 assets, 0 errors;
       `audio.routing.test.ts` covers all three cities day and night). **Open:** local-water
       art and an audio owner sign-off for each new place; both are product calls for the
-      user. Local-water art needs a new image from the image tool if one is authored, so it
-      is blocked on that tool; the user decides whether to retry later or accept the current
-      treatment.
+      user. Local-water art is still unauthored; the image tool worked on 2026-12-16 for
+      plates, but choosing the water treatment is still a product call and the user decides
+      whether to author it later or accept the current treatment.
 - [ ] `pnpm asset:check` and the art budget pass; no plate is reused for two cities.
-      **Open on one plate: Carchemish night.** The city still uses `art.emar.night`, so one plate
-      serves two cities and this box stays unticked. What was tried, in order: 1. Three generated night scenes (a lamp-lit wall, a two-hue palette, a "no metal" scene).
-      Each was opened at full size; all three read as a generic Near Eastern wall, not as
-      Carchemish on its river, and two showed a metal hanging lantern that the reject rules
-      forbid. 2. `ffmpeg` grading of the best candidate: `unsharp`, `eq` saturation, `colorbalance`
-      warm/cool shifts, luminance curves, and a left-bright gradient to move the light
-      direction from NW to W. Best result: every band inside range except `hueJSD`
-      (0.29 against a maximum of 0.22) and `paintedS10`. 3. Per-channel colour transfer from the shipped night palette, and a two-hue remap
-      (warm 12°, cool 212°). Both failed `hueJSD` (0.84 and 1.15). 4. A hue fit that assigns the shipped palette's own bin shares by luminance rank across
-      the whole frame. This **passed every night band** (`meanS` 0.375, `paintedS90` 0.715,
-      `meanV` 0.316, `dark` 0.549, `warm` 0.232, `cool` 0.483, `edge` 0.070, light `W`,
-      `hueJSD` inside range), but on the full-size review the plate showed a magenta sunset
-      sky and a metal lantern, and did not show Carchemish as the night copy claims. It was
-      not installed: a numeric pass with a wrong picture is not a pass. 5. A class-preserving variant of the same fit on a new metal-free base. Best result missed
-      `cool` (0.34 against 0.375) and `hueJSD` (0.60).
-
-      Conclusion: the night band is a five-plate palette contract with a narrow hue distance
-      (`maxJSD` 0.22) and a value and edge floor. Neither a generated raster nor a drawn
-      primitive scene can be inside it and still be a painted plate of this city: the raster
-      loses the scene to the hue remap, and the drawing gains the band's value and edge spread
-      only by adding the detail that turns it into a poster. The image tool still answers
-      "The image is taking too long to generate. Try again later.", so a new generated night
-      plate is blocked on that tool; the user must decide whether to retry the tool later,
-      commission a hand-painted night plate, or accept the current borrowed plate
-      (`art.emar.night`).
-      One line, for the reader in a hurry: the nearest pass read `edge 0.061` against a
-      `0.0593` floor and `highlight 0.006` against a `0.0050` floor — inside the band by a
-      hair — while the full-size plate showed a flat elevation with no river and no depth,
-      so the band was met by the picture that does not show Carchemish.
+      **Carchemish night is no longer shared (2026-12-16):** the 2026-12-16 repaint pass
+      installed `art.carchemish.night` (`carchemish-night.jpg`), wired it to the destination
+      night passage and four night ambient passages, and made `art.emar.night` Emar-only; no
+      plate is reused for two cities now, and `art:review --check` (373 reviewed, 0 problems),
+      `art:ledger --check` (1515 beats, debt 79/257) and `art:ownership` (373/373) pass. The
+      box stays unticked only because the named `pnpm asset:check` script does not exist in
+      `package.json`; the earlier palette-contract attempts (all rejected on a full-size look)
+      remain recorded in `docs/WORKLOG.md` and `docs/ASSETS.md` §1.6. The new night plate
+      itself is `residual` (crenellated wall and towers, thatched gatehouse, triangular
+      lateen-style ferry sail, lower-corner signature), so human sign-off stays open.
 
 ### M9l-T06 — Copy
 
@@ -199,13 +183,13 @@ rumors and market goods.
       **Prose done (2026-12-15):** the destination intro, `act.knossos.palace`, the arrival
       dialogue, the codex, the journal, the events, the faction and the recurring characters now
       present a post-palace town around a ruin; the old fact is
-      `knossos.wool-is-counted-in-the-old-storerooms`. **Art open:** `art.knossos.hero`,
-      `art.knossos.palace` and `art.knossos.record` still show a working palace court or a
-      standing record room; all three read `residual` in `content/art-reviews.json` with the
-      named defect and the blocker: the image generator answered "The image is taking too long
-      to generate. Try again later." on 2026-12-15 (`docs/ASSETS.md` §1.6). The repaint needs
-      new images from the image tool, so it is blocked on that tool; the user must decide
-      whether to retry the tool later or accept the current plates.
+      `knossos.wool-is-counted-in-the-old-storerooms`. **Art improved but still open:** on
+      2026-12-16 `art.knossos.hero` and `art.knossos.palace` were replaced with post-palace
+      ruin takes (`hero`: rooftop aerial, thatched lean-to, short-sleeved blouse; `palace`: red
+      tiled roofs behind, straw hats, surviving roof or lean-to), both still `residual`. The
+      new `art.knossos.record` take was rejected (writing boards, script, roofed room), so the
+      old take stays and that plate still reads `residual`. The generator hit its 42-image
+      limit; further retries and human sign-off stay open (`docs/ASSETS.md` §1.6).
 - [x] The date status is `unresolved` where the sources disagree, and the copy does not settle
       it. Done: the dossier marks the destruction date debated and `unresolved`.
 
@@ -239,11 +223,12 @@ rumors and market goods.
       `map:accuracy` and `ambient:check` pass. The acceptance box stays unticked until the full
       check is green.
 - [ ] Knossos is a post-palace town in every scene, in its dossier and in its art. **Prose and
-      dossier done; art open:** every reachable Knossos text and the codex now describe the
-      post-palace town; `art.knossos.hero`, `.palace` and `.record` read `residual` and need
-      repaint, blocked by the image generator (T07). The repaint needs new images from the
-      image tool and is blocked on that tool; the user must decide whether to retry the tool
-      later or accept the current plates.
+      dossier done; art improved but still residual:** every reachable Knossos text and the
+      codex now describe the post-palace town. On 2026-12-16 new `art.knossos.hero` and
+      `.palace` takes showed a roofless ruin in a post-palace town but stay `residual` with
+      named defects; the new `.record` take was rejected (writing boards, script, roofed room)
+      and the old take kept. The generator reached its limit after 42 images, so further
+      retries and human sign-off wait (T07).
 - [x] Wilusa carries the Alaksandu treaty as its Hittite evidence and does not foreshadow the
       Trojan War. Done: `docs/design/dossiers/wilusa.md` and `dest.wilusa` name the treaty and
       say the war is legend and a later decade.
@@ -255,47 +240,48 @@ rumors and market goods.
 
 These need a person, not a gate:
 
-- **Art sign-off (M9l-T05).** The 36 plates for Tarsus, Miletus, Wilusa and Aleppo were
-  hand-prompted and all read `residual`: they show later-period objects (classical temples,
-  tiles or thatch, crenellations, medieval dress, paper, books, quills, lettering). The repaint
-  needs new images from the image tool, which still answers "The image is taking too long to
-  generate. Try again later.", so it is blocked on that tool. The user must decide whether to
-  retry the tool later or accept the current plates, and a human still has to accept or reject
-  the look on screen.
-- **Carchemish night plate (M9l-T05).** The city's night passage still uses `art.emar.night`,
-  so one plate serves two cities. It needs a new night image from the image tool or a
-  hand-painted plate, and the image tool returns the same timeout, so it is blocked on that
-  tool. The user must decide whether to retry the tool later, commission a hand-painted plate,
-  or accept the current borrowed plate.
+- **Art sign-off (M9l-T05).** The 2026-12-16 repaint pass through `pnpm art:prompt` installed
+  39 images (35 city plates, Knossos `hero` and `palace`, Sibtu `need-loom`, and the new
+  Carchemish night plate) and rejected 3 worse takes, keeping their old plates. Only four
+  city plates now pass (`art.tarsus.temple`, `.landing`, `.tuwatta`, `art.miletus.iasos`);
+  the rest stay `residual` with named defects (crenellated walls, thatch, tiled roofs,
+  triangular sails, columned temples, paper/books/quills, later dress, signatures). The image
+  generator hit its 42-image limit during the pass, so further retries wait; a human still
+  has to accept or reject the look on screen.
+- **Carchemish night plate (M9l-T05).** Closed as a shared-plate gap on 2026-12-16:
+  `art.carchemish.night` now serves the destination night passage and four night ambient
+  passages; `art.emar.night` is Emar-only with no Carchemish mention or borrowing residual.
+  The new plate is `residual` (crenellated wall and towers, thatched gatehouse, triangular
+  lateen-style ferry sail, lower-corner signature) and needs human sign-off or a later retry.
 - **Local-water art and the audio owner.** No local-water plate and no audio owner were
-  authored; choosing the water treatment and the sound are product calls. Local-water art
-  needs a new image from the image tool if authored, so it faces the same timeout and the user
-  decides whether to retry later or accept the current treatment. The audio owner is a user
-  sign-off. All five new places have their own four beds now (Tarsus since 2026-12-15;
+  authored; choosing the water treatment and the sound are product calls. The image tool
+  worked on 2026-12-16 for plates, but local-water art is still unauthored and the user
+  decides whether to author it later or accept the current treatment. The audio owner is a
+  user sign-off. All five new places have their own four beds now (Tarsus since 2026-12-15;
   Miletus, Wilusa and Aleppo since 2026-12-16); the owner sign-off is still pending.
 - **Copy read (M9l-T06, boxes 1–3).** The gates pass, but the CONTENT §4 budget, the codex
   unlock order and the ruler-reference rules need a human read; the user owns it.
-- **Knossos and city-plate repaint (M9l-T05, T07).** The prose is corrected and the three
-  Knossos palace plates (`hero`, `palace`, `record`) are named residuals; the 36 city plates
-  are named residuals too. The repaint needs new images from the image tool, which answered
-  "The image is taking too long to generate. Try again later." on every attempt on 2026-12-15
-  (two further attempts recorded in `docs/WORKLOG.md`); it is blocked on that tool. The user
-  must decide whether to retry the tool later or accept the current plates.
+- **Knossos and city-plate repaint (M9l-T05, T07).** The prose is corrected. On 2026-12-16
+  `art.knossos.hero` and `.palace` were replaced with post-palace ruin takes (both still
+  residual: rooftop aerial, thatch lean-to and short-sleeved blouse; red tiled roofs, straw
+  hats and a surviving roof/lean-to), `art.knossos.record` kept its old take after the new
+  take showed writing boards/script, and 35 city plates were replaced with new takes (four
+  city plates now pass, the rest carry named residuals). The generator limit stopped further
+  retries; human art sign-off stays open.
 - **Human play session.** The acceptance boxes for Act I as a whole, the leg-length read, and
   the 1280/768 viewport read; the user owns it.
 
 ## Open work (authorable, not blocked)
 
-**Current state (2026-12-15).** Fifteen destinations ship. The 36 plates for Tarsus, Miletus,
-Wilusa and Aleppo exist but all read `residual`; the three Knossos palace plates (`hero`,
-`palace`, `record`) also read `residual` because the prose is now post-palace. Those repaints
-need new images from the image tool and are blocked on that tool (`docs/ASSETS.md` §1.6): it
-still answers "The image is taking too long to generate. Try again later.", and the user must
-decide whether to retry the tool later or accept the current plates. Carchemish's night plate
-is still `art.emar.night`; it needs the same tool or a hand-painted plate, and its
-palette-contract attempts are recorded under T05. The 79-beat art debt stays within its 257
-cap and needs the same image tool if it is to shrink; the user decides whether to retry later
-or leave the debt. **All five new cities own their ambience:** Tarsus got four beds on
+**Current state (2026-12-16).** Fifteen destinations ship. The 2026-12-16 repaint pass
+installed 39 generated images (373 plates total): 4 city plates pass (`art.tarsus.temple`,
+`.landing`, `.tuwatta`, `art.miletus.iasos`), the rest of the replaced city plates stay
+`residual` with named defects, and the three Knossos palace plates still read `residual`
+(`hero` and `palace` now show the ruin with new named defects; `record` kept its old take
+after the new take was rejected). Carchemish now has its own `art.carchemish.night` plate
+(`residual`); `art.emar.night` serves Emar only. The generator hit its 42-image limit during
+the pass, so further retries wait and human art sign-off stays open (`docs/ASSETS.md` §1.6).
+The 79-beat art debt stays within its 257 cap. **All five new cities own their ambience:** Tarsus got four beds on
 2026-12-15, and Miletus, Wilusa and Aleppo got four each on 2026-12-16 (42 assets in total,
 `audio:check` 0 errors). The audio owner sign-off for each new place is still pending. Aleppo's
 wool-count thread is recorded; Knossos text and codex are post-palace. The 1280/768 read, the

@@ -22,16 +22,27 @@ superseded takes, and content references the plates by `art.*` ID through `src/u
 - **Regional dress and objects:** dress, hair, beards, ornaments, pottery wares and
   furniture must follow the region in `docs/ASSETS.md` §2.11, not a generic Mediterranean
   or classical default. Occupation and class change the clothing within the same place.
-- **Files:** 293 served plates in `public/art/` (75 places, 47 portraits, 151 scene/beat
-  plates and 20 goods). This folder holds 165 generation copies plus 24 superseded takes;
-  it is not a second copy of every served plate.
+- **Files:** 373 served plates in `public/art/` (110 places, 62 portraits, 181 scene/beat
+  plates and 20 goods). This folder holds generation copies and superseded takes; it is not
+  a second copy of every served plate.
 - **Where used:** Place screen hero, activity cards, speaker portraits, People list, a
   scene's beat card and the finished passage it settles into, the main menu's land cards,
   the prologue's beats, every travel dialogue beat, and the journal and codex entries.
-- **Review status:** 293 reviewed, 0 legacy entries, **200 pass / 93 residual / 163 named
+- **Review status:** 373 reviewed, 0 legacy entries, **213 pass / 160 residual / 321 named
   residual notes** (21 of those residuals are visible at the shipped crop; the rest are precautionary notes). A residual is not a pass; current verdicts live in
   `content/art-reviews.json`, and promotion still needs the M18 manifest and human
   historical sign-off.
+- **2026-12-16 repaint pass:** 42 images were generated through `pnpm art:prompt` (style v8
+  compact, city and date, anatomy rule) as `art-2026-12-16/`; 42 attempts are kept there. 39
+  were installed: 35 of the 36 Tarsus/Miletus/Wilusa/Aleppo plates, Knossos `hero` and
+  `palace`, the Sibtu `need-loom` plate, and the new `carchemish-night.jpg`
+  (`art.carchemish.night`, wired into the destination and four night ambient passages; the
+  old takes of the 38 replaced plates are in `superseded/2026-12-16-art-repaint/`). Three
+  takes were rejected and their old plates kept: `sibtu-portrait.jpg`, `knossos-record.jpg`
+  and `aleppo-abdi-milku.jpg`. Four plates now pass (`tarsus.temple`, `tarsus.landing`,
+  `tarsus.tuwatta`, `miletus.iasos`); the other 35 installed plates carry named residuals
+  in `content/art-reviews.json` and `docs/ASSETS.md` §1.6. The image generator reached its
+  limit after 42 takes, so further retries wait.
 - **2026-12-12 audit:** all 293 plates were viewed in contact sheets and 149 were
   repainted under style v7 (`docs/ASSETS.md` §1.2, ADR-0093). Their superseded takes are in
   `superseded/2026-12-12-art-audit/`: `world-giza`, `world-karnak`, `world-hattusa`,

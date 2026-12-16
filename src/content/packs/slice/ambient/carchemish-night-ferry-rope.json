@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["night", "carchemish"],
   "text": "A rope creaks against the landing post all night, and nobody comes down to check it.",
-  "beatArt": ["art.emar.night"],
+  "beatArt": ["art.carchemish.night"],
   "provenance": {
     "confidence": "fictional",
     "sources": ["Euphrates crossing at Carchemish, general"],

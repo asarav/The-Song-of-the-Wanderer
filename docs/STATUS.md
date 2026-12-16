@@ -2,26 +2,35 @@
 
 **Act I ships fifteen destinations and the whole act can be played now.** Carchemish, Tarsus,
 Aleppo, Miletus and Wilusa are all on `main`. **Miletus, Wilusa and Aleppo landed on `main` on
-2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-16 after the Act I repair pass is
-**55/55 gates in 374.6 s, exit 0** (316.6 s at reference speed, inside the 340 s budget).
-The gate reads 15 destinations and 888 entities and the suite runs 274 scenarios and 3660
+2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-16 after the Act I repair pass and the art repaint pass is
+**55/55 gates in 535.3 s, exit 0** (301.6 s at reference speed, inside the 340 s budget).
+The gate reads 15 destinations and 888 entities and the suite runs 274 scenarios and 3661
 tests in 234 files, with every coverage floor held (129 engine modules).
 **Knossos is now a post-palace town in every reachable text and in its codex (2026-12-15):**
 its destination intro, old palace court, arrival, journal, events, faction and recurring people
 name a local lord and his steward, and the old fact is
-`knossos.wool-is-counted-in-the-old-storerooms`; `art.knossos.hero`, `.palace` and `.record`
-still show the old palace or a standing record room, so all three read `residual` with the
-blocker. **Aleppo's wool-count thread is recorded end to end:** `evt.aleppo.wool-count` →
+`knossos.wool-is-counted-in-the-old-storerooms`. On 2026-12-16 `art.knossos.hero` and
+`.palace` were replaced with post-palace ruin takes (still `residual` with named defects),
+while `art.knossos.record` kept its old take after the new take showed writing boards and a
+roofed room; all three still read `residual` and human art sign-off stays open. **Aleppo's wool-count thread is recorded end to end:** `evt.aleppo.wool-count` →
 `dlg.aleppo.wool-count`, nine scenarios, outcome flags `aleppo.wool-count.settled` / `.left`,
 `journal.aleppo.wool`, `aleppo.wool-counted-by-bale`, `cast-threads.md` and
 `act-one-threads-rebuilt.md` §10, pinned by `src/content/aleppo-wool-count.test.ts` (5 cases).
-The image tool (`generate_image`) still answers "The image is taking too long to
-generate. Try again later." on every attempt, including two further retries on 2026-12-15.
-The 36 city plates, the three Knossos plates and Carchemish's night plate (`art.emar.night`)
-all need new images from that tool, so they stay blocked with named defects and the user as
-owner; the user must decide whether to retry the tool later or accept the current plates. The
-79-beat art debt stays within its 257 cap and needs the same tool if it is to shrink; the user
-decides whether to retry later or leave the debt. **All five new cities own their ambience
+**The 2026-12-16 repaint pass installed 39 generated images** (42 built through `pnpm art:prompt`
+with style v8 compact; 38 replacements plus the new `art.carchemish.night` plate; 3 rejected
+takes kept their old plates). The catalog now has 373 plates: **213 pass, 160 residual, 321
+named residual notes**. Four city plates now pass (`art.tarsus.temple`, `.landing`, `.tuwatta`,
+`art.miletus.iasos`); the other installed plates stay `residual` with named defects
+(crenellated walls, thatch or tiled roofs, triangular sails, columned temples, paper/books/
+quills, later dress, signatures). The new `art.ugarit.sibtu-need-loom` now shows a mid-thirties
+woman but stays residual (button placket, jointed frame loom, doorway ship) and unrouted.
+`art.carchemish.night` serves Carchemish's night passage and four ambient passages; `art.emar.night`
+is Emar-only. The image generator reached its 42-image limit during the pass, so further
+retries wait; the 79-beat art debt stays within its 257 cap. All 42 attempts are under
+`assets/exploratory/art-2026-12-16/` and the 38 replaced old plates under
+`assets/exploratory/superseded/2026-12-16-art-repaint/`. `art:review --check` reads 373 plates,
+373 reviewed, 0 problems; `art:ownership` passes 373/373; `art:ledger --check` reads 1515
+beats, 0 missing, 0 stale, debt 79 (cap 257). **All five new cities own their ambience
 since 2026-12-16:** Tarsus's four beds were built on 2026-12-15, and Miletus, Wilusa and
 Aleppo each got four beds (`audio.ambient.<city>.gate`, `.market`, `.temple`, `.night`) from
 `pnpm audio:build` on 2026-12-16 and wired in `src/ui/audio.ts`, so their day places are no
@@ -46,8 +55,8 @@ and recorded as residual with a canonical brief in `docs/design/act-one-characte
 first-step choices, local return, Open quarter), clarity rubric rules 8–10 and the playtest
 README cold browser pass. Cold real-browser evidence is in
 `docs/playtests/agent/2026-12-16-cold-act-one/` (24 screenshots at 360, 768 and 1280; report
-`00-cold-act-one.md`). Blocked or human items stay as named: replacement Sibtu art
-(`generate_image` timeout), audio owner sign-off, and a human Act I play session.
+`00-cold-act-one.md`). Blocked or human items stay as named: Sibtu replacement art (the
+2026-12-16 retake stays residual), audio owner sign-off, and a human Act I play session.
 **The 2026-12-16 Act I whole-content repair pass landed:** terminal scenes close inside the
 scene with a closing step and one button (`Leave Amnit`, `End talk`), a visible and
 accessible "Ends conversation" tag, no "Scene result" card, no top toast for dialogue
@@ -57,15 +66,18 @@ behind an open scene in the scheduler, ending a scene does not force the next da
 shows a sticky note of pay, health and day, arrival follow-ups exist for every destination,
 help hints dismiss and persist, multi-leg routes show legs and totals, wild map landmarks
 open a place card, and route shortfalls show in red with the missing goods named. Four
-terrain-matched land-road plates were added (372 plates total, 209 pass, 163 residual, 247
-residual notes); `dry-well` passes and three carry named residuals. Browser captures of the
+terrain-matched land-road plates were added, then the 2026-12-16 repaint pass added one new
+Carchemish night plate and replaced 38 takes (373 plates total, 213 pass, 160 residual, 321
+residual notes); `dry-well` and four city plates pass, the rest of the new takes carry named
+residuals. Browser captures of the
 closing step, multi-leg card and wild card at 360 and 768 are in
 `docs/playtests/agent/2026-12-16-act-one-repair/` with report `00-act-one-repair.md`.
 Deferred payoffs and promise settling files are recorded in
 `docs/design/act-one-deferred-payoffs.md`. G37 is proven by `arrival-openings.test.ts` (4/4
 at `f72cbd7`); G38 is recorded as a non-issue; `pnpm escort:gate:fast` (1/1, 39 cases) and
-`pnpm escort:gate` (5/5, 39 cases) both pass at `f72cbd7`. Human items stay open: replacement city plates (image tool timeout), audio owner sign-off and a human Act I
-play session.
+`pnpm escort:gate` (5/5, 39 cases) both pass at `f72cbd7`. Human items stay open: city and
+Knossos art residuals and sign-off (image generator limit reached after 42 takes), local-water
+art, audio owner sign-off and a human Act I play session.
 
 **Every destination now has its own plates
 (2026-12-15):** 27 new plates, nine each for Miletus, Wilusa and Aleppo, replace all borrowed
@@ -78,17 +90,20 @@ limbs.**
 All 36 reviews now read `residual` with the named defect (`docs/ASSETS.md` §1.6), the old takes
 are archived under `assets/exploratory/superseded/2026-12-15-art-repaint/`, and style v8 adds
 the anatomy rule, extra-limb negatives and city+date place contracts for the four towns
-(ADR-0106). **The repaint is blocked:** the image generator answered "The image is taking too
-long to generate. Try again later." on every attempt on 2026-12-15, so the plates still need
-their repaint through `pnpm art:prompt`. The reachability guarantee now runs on the real
+(ADR-0106). **The repaint ran on 2026-12-16:** the image tool worked; 42 takes were built
+through `pnpm art:prompt` (style v8 compact), 39 were installed (35 of the 36 city plates,
+Knossos `hero`/`palace`, Sibtu `need-loom`, new Carchemish night) and 3 were rejected. The
+early 2026-12-15 attempts timed out; the 2026-12-16 pass ended at the image generator's
+42-image limit. The reachability guarantee now runs on the real
 travel path: `src/content/destination-reachability.test.ts` starts from
 `STARTING_PLACES` (`src/store/startingPlaces.ts`) through `newGame`, then takes each road
 through `resolveExploreLeg`, `routeProblem` and `quoteTravel` (the checks behind the map's
 `explore` command) on a day the road is open. That test found a real gate: roads whose first
 mode is a caravan with no authored caravan service were refused on foot, which cut Aleppo and
 Carchemish off from the chart. `footMode` in `src/engine/world/unknown.ts` now picks own pace
-first (no caravan unless it is the only way), and the test passes 3/3. Carchemish's night plate
-is still `art.emar.night`. The escort gate passes both ways from a clean tree at `8affff0`
+first (no caravan unless it is the only way), and the test passes 3/3. Carchemish's night
+plate is now its own `art.carchemish.night` (2026-12-16; `art.emar.night` is Emar-only).
+The escort gate passes both ways from a clean tree at `8affff0`
 (2026-12-16): full 5/5 in 3.4 s (4.05 s wall), fast 1/1 in 3.0 s (3.79 s wall), 39 cases
 each; the fast path skips only `content:lint`, `model:check`, `prose:lint` and `price:check`.
 See `docs/TOOLING.md` §14.7 and `M9l-act-one-destinations.md` §"Open work".

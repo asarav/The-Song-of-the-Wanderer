@@ -3657,26 +3657,6 @@
       "excludes": ["electric light", "a medieval castle"],
       "reviewedAgainst": [
         {
-          "passage": "ambient:ambient.carchemish.night.citadel-lamp",
-          "hash": "f27b0764ef30a245"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.night.ferry-rope",
-          "hash": "32b8565fe6272ba3"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.night.gate-bar",
-          "hash": "55c8bdbfbb457fbb"
-        },
-        {
-          "passage": "ambient:ambient.carchemish.night.night-river",
-          "hash": "9617c51d93ea2a32"
-        },
-        {
-          "passage": "night:dest.carchemish",
-          "hash": "7ca2940f5c262139"
-        },
-        {
           "passage": "night:dest.emar",
           "hash": "d62bc7c5a2fda8e7"
         },
@@ -3688,10 +3668,9 @@
       "verdict": "residual",
       "residuals": [
         "a glass-like window and thin chimney on the left roofline",
-        "the lamp stands read as later metal fixtures",
-        "Borrowed for Carchemish passages: the plate shows its own town or person, not theirs. A reviewer must judge whether the picture can stand for the beat until an M18 plate exists; the owner of that judgement is the user."
+        "the lamp stands read as later metal fixtures"
       ],
-      "date": "2026-12-04"
+      "date": "2026-12-16"
     },
     "art.emar.road": {
       "depicts": "the caravan road below Emar, with the walled city distant at the bend of the river",
@@ -4809,7 +4788,7 @@
       "date": "2026-12-05"
     },
     "art.knossos.hero": {
-      "depicts": "A palace court of ashlar and paving holds great pithoi in the shadow of storeroom doors, a stair climbing between ranges, a woman raking herbs and children and cats among the green bundles.",
+      "depicts": "Knossos as a post-palace town around a roofless ruin: fallen blocks and low broken walls in an open old court, great pithos jars in the shadow of reused storeroom walls, flat-roofed and reed-roofed town houses on the mound, a woman with a basket, children and cats on the paving, olive hills beyond.",
       "excludes": [
         "text or a painted sign",
         "a Roman column or Classical portico",
@@ -4846,15 +4825,16 @@
         },
         {
           "passage": "plate:art.knossos.hero",
-          "hash": "8cc641e1506cd070"
+          "hash": "82f9037cc643e6ca"
         }
       ],
       "verdict": "residual",
       "residuals": [
-        "the woman works a long-handled rake, not the tally stick the alt names",
-        "shows a working palace court with storeroom doors and a stair between ranges; the text is now a post-palace town; repaint blocked by the image generator"
+        "A thin rooftop aerial stands on one flat-roofed house.",
+        "One house has a thatched lean-to roof.",
+        "The woman wears a short-sleeved modern-style blouse."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.knossos.kore": {
       "depicts": "Kore in a blue headscarf, holding a wooden tablet and blue cloth, with a thatched mudbrick house and a small boat behind her.",
@@ -4936,7 +4916,7 @@
       "date": "2026-12-12"
     },
     "art.knossos.palace": {
-      "depicts": "A sunlit paved court at Knossos: three great pithos jars against a cream plastered wall, a pale squared stone on a low step, a stone stair to a thatched storeroom, two scribes with wooden tablets beside grain and wool, two porters with a jar, a cat asleep on the paving and a bundle of herbs.",
+      "depicts": "The roofless old palace court at Knossos in a post-palace town: open sky over a paved court, fallen blocks, a plain sacred stone on a low step, great pithos jars against a patched wall and reused storeroom door, a townsman weighing wool on a beam balance, a porter with a jar, a cat asleep on the paving, town houses with red tiled roofs and olive hills beyond.",
       "excludes": [
         "a classical columned portico",
         "a tiled roof or later Greek dressed stone",
@@ -4973,14 +4953,16 @@
         },
         {
           "passage": "plate:art.knossos.palace",
-          "hash": "dfa32c08f1fcd6c5"
+          "hash": "f411b51f7235740b"
         }
       ],
       "verdict": "residual",
       "residuals": [
-        "shows a working palace court with two scribes and storerooms; the text is now a post-palace town; repaint blocked by the image generator"
+        "The town houses behind have red tiled roofs.",
+        "The two men wear wide-brimmed straw hats and short-sleeved tunics.",
+        "Part of the court still has a surviving roof or lean-to."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.knossos.phaedra": {
       "depicts": "A young weaver kneels at an upright warp-weighted loom, one hand at the heddle and a shuttle in the other, three rows of clay weights below, her hair bound in a cloth.",
@@ -6960,9 +6942,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The plate shows medieval stone masonry, a conical helmet, leather boots, buckled belts, iron-strapped doors and a crossguard dagger; a repaint uses coursed mudbrick on a stone socle, wrapped cloth and a bronze-tipped spear."
+        "The gate tower and town wall carry crenellations.",
+        "The range on the left has a thatched roof.",
+        "The guard wears leather boots and the horse wears a modern-style strapped harness."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.tarsus.hapala": {
       "depicts": "Hapala, the horse carter of Tarsus: a broad, sun-darkened woman in a faded madder-red wool wrap over a pale linen shift and a leather apron, a coiled whip at her belt, her hand on a bay horse shoulder, barley stubble and low hills behind her.",
@@ -6985,9 +6969,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The carter wears a modern gathered-neck blouse and a leather apron, and the face has a photographic polish; a repaint uses a wrapped wool tunic and painted brushwork."
+        "A thatched hut still stands behind her.",
+        "She wears a modern-looking white scoop-neck dress, grey socks and modern sandals.",
+        "The horse wears a modern-style strapped halter."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.tarsus.hero": {
       "depicts": "Tarsus on the Cilician plain: flat-roofed mudbrick houses with reed-and-earth roofs packed inside a long earthen rampart, a pale river with reed beds below the west wall, a beaten road leaving the town past a low gate, carts waiting on the road, barley stubble and low hills beyond under a hard midday sun.",
@@ -7013,10 +6999,8 @@
         }
       ],
       "verdict": "residual",
-      "residuals": [
-        "The plate carries thatched roofs and a signature in the lower corner; a repaint uses flat reed-and-earth roofs and leaves the lower frame plain."
-      ],
-      "date": "2026-12-15"
+      "residuals": ["The town roofs read as thick thatch, not flat reed-and-earth roofs."],
+      "date": "2026-12-16"
     },
     "art.tarsus.landing": {
       "depicts": "The river landing at Tarsus: two flat-bottomed plank boats moored at a mud bank among tall reeds, a pole and a gangplank of planks, bales and three clay jars stacked on the bank, two boatmen standing in a boat with poles in their hands, pale green water and a reed bank behind.",
@@ -7033,11 +7017,9 @@
           "hash": "697977d1b67ebe6a"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "A small generator mark sits at the lower edge of the water; a repaint leaves the foreground plain."
-      ],
-      "date": "2026-12-15"
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-16"
     },
     "art.tarsus.market": {
       "depicts": "The market yard of Tarsus: mudbrick walls and flat roofs with a fringe of straw, heaps of gray wool fleeces and squat barley sacks, a stall of coarse cloth, three clay jars on the ground, two men weighing grain with a beam balance, a third carrying a sack, a bay horse tied at the wall.",
@@ -7064,9 +7046,10 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The market shows thatched roofs, leather boots, belted tunics and a signature in the lower corner; a repaint uses flat reed-and-earth roofs and wrapped cloth."
+        "The stalls and houses have thatched roofs, not flat reed roofs.",
+        "The men wear later-period vests and knee-length trousers."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.tarsus.night": {
       "depicts": "The wall of Tarsus at night: a mudbrick gate tower and rampart under stars, two clay lamps burning at the gate and one in a doorway inside the wall, a cart halted outside the gate, the river and reeds dark beyond the wall.",
@@ -7101,9 +7084,12 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The gate towers are crenellated, wall torches are mounted on the wall, a signature sits in the lower corner and the moon has a ring artefact; a repaint uses plain parapets and clay oil lamps only."
+        "The gate tower and wall are crenellated.",
+        "The lamps are mounted wall torches on brackets, not clay lamps on the ground.",
+        "A bright full moon has a glowing halo.",
+        "A painted signature sits in the lower corner."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.tarsus.temple": {
       "depicts": "The temple of Tarsus: a pale cella on a stone platform fronted by two square pillars under a plain cornice and a wide dark doorway, a low stone basin in the forecourt, a priest in a long pale tunic pouring from a jar while a child holds a bowl, packed earth and stubble beyond.",
@@ -7120,14 +7106,12 @@
           "hash": "741e3b93c9085ede"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "The temple shows a classical pediment and columns with capitals, lettering on the frieze and basin, and leather boots; a repaint uses a plain mudbrick cella on a stone socle and no lettering."
-      ],
-      "date": "2026-12-15"
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-16"
     },
     "art.tarsus.tuwatta": {
-      "depicts": "Tuwatta, the weighing clerk of Tarsus: a lean gray-haired man with a shaved chin in an undyed wool tunic and a striped shoulder-cloth, a bronze pan balance in one hand and a clay tag in the other, sealed sacks behind him in a dim storeroom.",
+      "depicts": "Tuwatta, the weighing clerk of Tarsus: a lean gray-haired man with a short white beard in an undyed wool tunic and a striped shoulder-cloth, a bronze pan balance in one hand and a clay tag in the other, plain sealed grain sacks behind him in a dim thatched storeroom.",
       "excludes": [
         "iron tools or weapons",
         "glass in a window",
@@ -7149,11 +7133,9 @@
           "hash": "99f56feacb2d212b"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "Lettering is painted on the grain sacks and a signature sits in the lower corner; a repaint leaves the sacks plain."
-      ],
-      "date": "2026-12-15"
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-16"
     },
     "art.tarsus.yard": {
       "depicts": "A caravan yard at Tarsus: a mudbrick storehouse with a straw-fringed flat roof and a dark doorway, roped seal sacks stacked to either side, a tall wooden balance with a stone counterweight, a low table with three gray oxhide-shaped ingots and a clay tablet, a laden donkey at the rail.",
@@ -7196,9 +7178,12 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The yard shows a thatched roof, a planed table, a saddle with a stirrup, a pencil-like object on the ground and a signature; a repaint uses flat roofs, a simple pad saddle and plain ground."
+        "The storehouse roof is thick thatch.",
+        "The table is planed timber.",
+        "A river boat beyond the wall carries a triangular lateen-style sail.",
+        "The donkey wears a strapped saddle with metal fittings."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.title.gate-arrival": {
       "depicts": "A caravan of loaded pack animals and porters entering a monumental mudbrick gate between two plain square towers with lime-washed plaster, a reed awning over the passage, market stalls and a crowded street within, a child and a dog at the gate, dry ochre hills beyond.",
@@ -10881,12 +10866,13 @@
       "date": "2026-12-12"
     },
     "art.ugarit.sibtu-need-loom": {
-      "depicts": "A bearded man in a white headcloth and fringed tunic, kneeling at a warp-weighted loom with one hand on the warp, clay weights hanging at the left and a large red jar beside the bench.",
+      "depicts": "Sibtu, a woman weaver in her mid-thirties in a striped head-cloth and undyed dress, kneeling at a wooden frame loom with blue-stained hands, a large red clay jar beside her and a small ship on the water beyond the doorway.",
       "excludes": [
-        "a figure standing on water",
-        "text or lettering",
-        "a modern object",
-        "a photographic or 3D render look"
+        "a bearded man",
+        "an older grey-haired woman",
+        "modern buttons or fastenings",
+        "a working palace",
+        "text or lettering"
       ],
       "reviewedAgainst": [
         {
@@ -10899,12 +10885,14 @@
         },
         {
           "passage": "plate:art.ugarit.sibtu-need-loom",
-          "hash": "3cf086eb6d876843"
+          "hash": "bd7e9133b22b3e21"
         }
       ],
       "verdict": "residual",
       "residuals": [
-        "the figure is a bearded man, not Sibtu, the mid-thirties woman weaver of the character brief; rejected for her beats and rerouted to neutral plates"
+        "The dress has a modern button placket.",
+        "The loom is a jointed upright frame, not a warp-weighted loom with hanging clay weights.",
+        "The doorway shows a ship with two pale sails, one triangular."
       ],
       "date": "2026-12-16"
     },
@@ -11914,9 +11902,10 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The plate shows a classical temple with a pediment and columns, thatched roofs, veiled later-period dress and a triangular sail; a repaint uses flat mudbrick roofs, wrapped cloth and one square sail on a horizontal yard."
+        "The shrine has a columned porch.",
+        "The boat carries a single triangular lateen-style sail."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.miletus.landing": {
       "depicts": "The landing of Miletus on a sheltered bay: a round-hulled merchant ship with a single square sail by a rubble-stone quay, a smaller boat on the shingle, sailors and porters carrying bales and clay jars, a clerk with a clay tablet, flat-roofed mudbrick houses and olive trees behind, sea and headlands beyond.",
@@ -11969,9 +11958,12 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "A clerk writes on a clipboard and paper, the figures wear later-period dress, the ship hull has a row of ringed oar ports and a signature sits in the lower corner; a repaint uses a clay tablet and plain hull."
+        "The merchant ship has ringed oar ports and a raked lateen-style yard.",
+        "The clerk holds a wooden writing board rather than a clay tablet.",
+        "The houses behind have red tiled roofs.",
+        "Some garments read as later-period cloaks or wraps."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.miletus.market": {
       "depicts": "The market of Miletus on packed earth: stalls under reed awnings with coarse wool cloth, baskets of dried figs and olives, jars of oil and a potter's cups, two men weighing fleece on a beam balance, a woman bargaining with a seller, flat-roofed mudbrick houses behind.",
@@ -12000,9 +11992,12 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The lane shows a classical cornice, wall-mounted lamps, veiled later-period dress, an arched window and a signature; a repaint uses plain lintelled openings and wrapped cloth."
+        "The background houses have red tiled roofs.",
+        "Green glass-like bottles and glazed jars sit on the stall table.",
+        "A boat behind the market carries a triangular sail.",
+        "The stall awnings read as thatch."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.miletus.shrine": {
       "depicts": "The spring shrine of Miletus: a small plain rectangular stone temple with two square pillars and a painted lintel, a stone basin and a spring channel, a priestess in pale linen and a head-cloth pouring from a clay jug, worshippers waiting with offerings, olive trees behind.",
@@ -12027,9 +12022,12 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The shrine shows classical columns and capitals with a carved frieze, stone-block masonry and a figure holding paper; a repaint uses a plain mudbrick temple with two square pillars and a clay tablet."
+        "The temple has a columned porch, capitals, a pediment and a carved frieze.",
+        "The walls are dressed stone blocks.",
+        "The priestess's white head-cloth reads as a veil.",
+        "The background roofs are thatched."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.miletus.workshop": {
       "depicts": "Inside a potter's workshop at Miletus: a clay kiln with a fire glowing in its lower opening, a potter shaping a tall jar on a low wheel, cups and bowls drying on stone shelves, a heap of clay and a bucket, a smoke-blackened reed roof and a sunlit doorway.",
@@ -12042,9 +12040,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "A steel pail and a metal stovepipe sit by the kiln, whose opening is an arch, and the figure wears later-period dress; a repaint uses a wooden bucket and a plain clay kiln."
+        "The kiln has an arched opening and a metal vent pipe on top.",
+        "The bucket has metal bands.",
+        "A painted signature sits in the lower corner."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.miletus.court": {
       "depicts": "The court of Miletus: an open yard of packed earth before a plain rubble-stone gatehouse, an officer in a leather belt and short linen tunic with a staff, two elders seated on stone blocks, a petitioner waiting with a clay tablet, a wooden bench, flat-roofed mudbrick houses and olive trees beyond.",
@@ -12057,9 +12057,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "A television aerial stands on the roof, the figures wear buckled belts and later-period dress; a repaint removes the aerial and uses wrapped cloth."
+        "The gatehouse has a thatched roof and wall-mounted lanterns.",
+        "An elder reads a bound book.",
+        "The bench and table are planed timber."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.miletus.night": {
       "depicts": "Miletus at night: flat-roofed mudbrick houses under a deep blue starry sky, clay lamps burning in doorways and on a rooftop, a plain lamp-lit shrine on the rise, the harbour bay reflecting the stars, one single-masted ship on the shingle, olive trees dark against the sky.",
@@ -12088,9 +12090,12 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The boats carry lateen sails, houses show tiled roofs, wall lamps and glass-paned windows, and the figure wears later-period dress; a repaint uses one square sail and clay oil lamps only."
+        "The windows and wall lanterns glow like glass-paned lamps.",
+        "The boat carries a triangular sail.",
+        "The full moon has a bright halo.",
+        "A painted signature sits in the lower corner."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.miletus.iasos": {
       "depicts": "Iasos, a Mycenaean harbour officer of Miletus: a bearded man in a linen head-band, undyed linen tunic, leather belt and shawl, a reed stylus behind one ear, against a plain paper-coloured ground.",
@@ -12113,11 +12118,9 @@
           "hash": "a20f743833a1314a"
         }
       ],
-      "verdict": "residual",
-      "residuals": [
-        "Two rods cross behind the head-band and the tunic is held by a modern belt buckle; a repaint keeps one reed stylus and a leather thong."
-      ],
-      "date": "2026-12-15"
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-16"
     },
     "art.miletus.iphianassa": {
       "depicts": "Iphianassa, the priestess of the spring shrine at Miletus: a woman in a pale linen head-cloth and long undyed tunic with a striped woven shawl, a thin bronze armlet, a small clay jug held in both hands, against a plain paper-coloured ground.",
@@ -12146,9 +12149,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The head-cloth reads as a modern veil and the dress has a later-period cut; a repaint uses a plain linen head-cloth and wrapped tunic."
+        "The white head-cloth still reads as a modern veil.",
+        "The bodice has a laced modern-style opening.",
+        "A small triangular-sailed boat appears behind her on the water."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.wilusa.hero": {
       "depicts": "Wilusa in the Troad from above the coast road: a low ridge ringed by a stone wall with flat-roofed houses inside, a plain flat-roofed shrine on the rise, an open shingle bay below with a stone mole repaired in sections and two single-masted ships beside it, wool sacks under matting along the shore road, oak and pine, sea and islands.",
@@ -12229,9 +12234,10 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The ships carry triangular lateen sails, the roofs are thickly thatched and the figures wear later-period dress; a repaint uses one square sail per ship, flat roofs and wrapped cloth."
+        "The ships carry triangular lateen-style sails.",
+        "The shrine on the rise has a columned porch."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.wilusa.gate": {
       "depicts": "The gate of Wilusa: a square flat-topped stone gate tower in a tall rubble-stone town wall, a timber-linted gateway with a stone ramp, a gate watch in a wool cap with a tally stick, a scribe in a long wool robe with wrapped clay tablets on a stone bench, traders with a donkey and wool sacks waiting, the lower town roofs and the sea beyond.",
@@ -12260,9 +12266,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The gate tower is crenellated, the gateway reads as a portcullis, a scribe uses scrolls and a quill, the figures wear conical hats, boots and buckled pouches, and tiled roofs stand behind; a repaint uses plain parapets, clay tablets and wrapped cloth."
+        "The gate tower and town wall are crenellated.",
+        "The ships in the bay carry triangular sails.",
+        "The gate watch's cap reads as a wrapped or conical hat."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.wilusa.market": {
       "depicts": "The market street of Wilusa: a sloping lane between flat-roofed stone houses, stalls under reed matting stacked with tied wool sacks, a wooden beam balance where a woman in a brown wool tunic and gray cloak weighs wool against stone weights, a seller with clay tags, baskets of figs and cheese, and the bay with a single-masted ship behind the roofs.",
@@ -12279,9 +12287,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The figures wear veiled later-period dress and the lane shows tiled roofs; a repaint uses wrapped cloth and flat roofs."
+        "The background houses have red tiled roofs.",
+        "The awnings are thick thatch.",
+        "The women's head-cloths read as veils."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.wilusa.shrine": {
       "depicts": "The open-air shrine of Wilusa on the rise inside the wall: a small plain flat-roofed stone shrine with a plain doorway, a low stone altar with a clay lamp and a bowl of barley, a priestess in a pale linen shawl and head-cloth pouring a libation from a clay jug, two sailors holding a woollen cloak as an offering, the town roofs and sea beyond.",
@@ -12294,9 +12304,12 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The shrine carries a classical cornice and plinth, tiled roofs stand behind and the figures wear veils; a repaint uses a plain flat-roofed shrine and wrapped cloth."
+        "The shrine roof is thick thatch, not flat stone.",
+        "The priestess's white head-cloth reads as a veil.",
+        "One sailor wears tall leather boots.",
+        "The ships beyond carry triangular sails."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.wilusa.citadel": {
       "depicts": "The hall of the citadel of Wilusa: a plain timber-roofed stone hall with rough wooden posts, two scribes in long undyed wool robes at low wooden tables with wrapped clay tablets and reed styli, tall baskets and shelves of tablets, an open doorway showing the stone court, the town roofs and the sea far below.",
@@ -12309,9 +12322,12 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "A scribe writes in a bound book with a quill before shelves of bound books, on paper, in a turban and medieval robe, with tiled roofs through the doorway; a repaint uses wrapped clay tablets and reed styli only."
+        "The scribes write on long paper or parchment sheets with brushes or quills.",
+        "The shelves and baskets hold scroll-like rolls and stacked boards instead of clay tablets.",
+        "The town roofs through the doorway are red tiles.",
+        "The scribes wear leather shoes."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.wilusa.landing": {
       "depicts": "The landing of Wilusa: a shingle bay below the rubble-stone town wall, a stone mole repaired in sections, round-hulled merchant ships tied at the mole, a smaller boat in the surf, sailors and porters rolling bales and carrying clay jars up the strand, a scribe with wrapped tablets at the mole head, flat-roofed houses and wool sacks above the bay.",
@@ -12324,9 +12340,10 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The larger ship shows two masts, the gate is an arch, paper lies on the mole, a figure wears a wide-brimmed hat and the houses have tiled roofs; a repaint uses one mast per ship and flat roofs."
+        "The town houses above the bay have thick thatched roofs.",
+        "The scribe at the mole head holds a stack of pale paper sheets or boards."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.wilusa.night": {
       "depicts": "Wilusa at night: the walled town on its ridge under a deep blue starry sky, the square gate tower dark and the gate barred, one clay lamp in a niche by the gate and one at the plain flat-roofed shrine, wool sacks covered under matting on the market street, the shingle mole under a gray sea with ships dark on the water, a watchman with a lamp on the wall.",
@@ -12355,9 +12372,13 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The tower is crenellated, houses show tiled roofs and glass-paned windows, a wall lamp and a painted sign with lettering appear, the ships carry lateen sails and a figure wears a veil; a repaint uses plain parapets, clay lamps and one square sail per ship."
+        "The gate tower and town wall are crenellated.",
+        "The gate has a barred grille or portcullis.",
+        "A wall-mounted lamp burns by the gate.",
+        "The roofs are thick thatch.",
+        "The full moon has a halo."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.wilusa.asha": {
       "depicts": "Asha, a wool merchant of Wilusa about forty: a woman in a coarse brown wool tunic under a much-mended gray cloak, a linen head-wrap tied at the nape, a wooden wool comb in one hand, looking at the viewer against a plain paper-coloured ground.",
@@ -12378,9 +12399,10 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The comb reads as a modern fine-toothed comb and the cloak is a medieval hood; a repaint uses a simple wooden wool comb and a wrapped cloak."
+        "The comb reads as a handled brush.",
+        "The ship behind her carries a small triangular staysail beside its square sail."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.wilusa.tarkas": {
       "depicts": "Tarkas, a Hittite scribe of Wilusa: a middle-aged man in a long undyed wool robe with a dark border, bronze shoulder pin and a round linen cap, a cut reed stylus in one hand and a wrapped clay tablet under the other arm, against a plain paper-coloured ground.",
@@ -12405,9 +12427,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The scribe holds a leather-bound book with lettering and wears a modern satchel with a metal fitting and a drawstring neckline; a repaint uses a wrapped clay tablet, reed stylus and thong belt."
+        "He holds a thick bound codex with page lines rather than a wrapped clay tablet.",
+        "He wears leather ankle boots.",
+        "Faint markings appear on the book cover."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.aleppo.hero": {
       "depicts": "Aleppo on its steep tell: a walled inland city of blocky flat-roofed mudbrick houses climbing a high earth mound crowned by a citadel wall, a temple court of stacked wool bales, market awnings in the lane, olive trees and dry golden plain with low hills beyond under bright dry morning light.",
@@ -12528,9 +12552,10 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The temple shows a classical pediment and columns, the citadel walls are crenellated, roofs are tiled and the figures wear later-period dress; a repaint uses a plain mudbrick cella, plain parapets and wrapped cloth."
+        "The temple on the citadel has a classical pediment and columns.",
+        "The citadel walls and towers are crenellated."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.aleppo.gate": {
       "depicts": "The gate of Aleppo: a wide timber-linted gateway between two square mudbrick towers in the city wall with the timber doors open, an officer in a grey wool robe and conical felt cap, a scribe at a stool, a guard with a tally board, donkeys loaded with fleece bales waiting, the steep tell and citadel behind.",
@@ -12547,9 +12572,13 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The towers are crenellated, the treaty slab reads as a dressed stone stele covered in carved letters, the figures wear medieval dress with boots and buckles, and an arched doorway stands behind; a repaint uses a plain baked-clay tablet and plain parapets."
+        "The gate towers and walls are crenellated.",
+        "The guard wears a metal helmet and armor.",
+        "A dressed blank stone slab stands beside the gate.",
+        "The officer holds a wooden tally frame.",
+        "Some figures wear leather boots or later-period dress."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.aleppo.market": {
       "depicts": "The fleece market of Aleppo: a lane between flat-roofed mudbrick houses, reed awnings over piled grey-white wool and bound bales, a wool factor in a striped shawl with one hand flat on a bale, a woman in a shawl, a seller weighing fleece on a beam balance, baskets of figs and jars of oil, a loaded donkey, the wall and tell beyond.",
@@ -12566,9 +12595,13 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "A glass bottle of oil sits in the foreground, a house shows an arched opening, the figures wear veils and later-period dress, and the wall is crenellated; a repaint uses clay jars, lintelled doors and wrapped cloth."
+        "The city walls and citadel towers are crenellated.",
+        "The lead jugs read as green glass bottles.",
+        "A triangular-sailed boat shows over the wall.",
+        "The women's head-cloths read as later veils.",
+        "The man's tunic has a later-period cut."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.aleppo.temple": {
       "depicts": "The temple court of Aleppo: a plain mudbrick temple on its low platform at the back of a paved court, a low stone altar with one clay lamp and a bowl of barley, a priest in a pale linen robe pouring a libation from a clay jar, porters stacking bound wool bales, a merchant woman in a striped shawl with a folded cloth, the town roofs and the citadel wall on the tell behind.",
@@ -12581,9 +12614,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The citadel wall is crenellated, houses have tiled roofs and the figures wear veils and later-period dress; a repaint uses plain parapets, flat roofs and wrapped cloth."
+        "The citadel tower behind is crenellated.",
+        "The background houses have red tiled roofs.",
+        "The woman's striped head-shawl reads as a veil."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.aleppo.citadel": {
       "depicts": "A storehouse room of the citadel of Aleppo on the tell: plain mudbrick and stone walls, an officer in a long grey felted wool robe, conical cap and belt with a sealed tablet case standing in a stone doorway holding a writing tablet, a scribe at a low table with a clay tablet and reed stylus, shelves of rolled fleece, tall clay jars, and the plain below through the doorway.",
@@ -12604,9 +12639,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The officer writes on paper with a quill, a frame hangs on the wall, the floor is tiled, and the figures wear leather boots and metal buckles; a repaint uses clay tablets and reed styli, plain plaster and wrapped cloth."
+        "The officer and scribe work on pale paper sheets with a quill.",
+        "The officer wears leather boots and carries a leather case at his belt.",
+        "The table is planed timber with a later-period cut."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.aleppo.yard": {
       "depicts": "The caravan yard of Aleppo: a yard of packed earth inside a low mudbrick wall, rows of bound wool bales under reed awnings, porters rolling bales to a plain storehouse door, a loaded donkey and a two-wheeled wooden cart, a wool factor counting bales with a wooden tally, a scribe with clay tablets at a low table, the tell and citadel wall above the flat roofs.",
@@ -12619,9 +12656,12 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The citadel wall is crenellated and the horse has a modern saddle with metal fittings; a repaint uses a plain parapet and a simple pad saddle."
+        "A wall behind the yard is crenellated.",
+        "The store awning and roof read as thick thatch.",
+        "The scribe writes on a white paper sheet.",
+        "A triangular-sailed boat shows beyond the wall."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.aleppo.night": {
       "depicts": "Aleppo at night: flat-roofed mudbrick houses inside a dark city wall under a deep blue starry sky, the gate shut, market awnings closed over stacked bales, one clay lamp burning in the temple court, one lamp in a house window, the high dark tell and its black citadel wall against the stars, a watchman with a lamp on the wall.",
@@ -12650,9 +12690,11 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The walls are crenellated, wall torches and glass-paned windows glow, and the guard wears boots and a later-period hat; a repaint uses plain parapets, clay oil lamps and wrapped cloth."
+        "The city wall and citadel towers are crenellated.",
+        "The watchman carries a hanging metal-style lantern.",
+        "The windows and doorways glow like glass-paned openings."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "art.aleppo.abdi-milku": {
       "depicts": "Abdi-milku, a wool factor of Aleppo: a compact middle-aged man with a trimmed gray-black beard in a plain undyed linen tunic belted with a leather thong, a striped wool shawl over one shoulder, a wooden tally of bales and a knife sheath in his belt, one hand resting flat on a bound bale of white fleece, against a plain paper-coloured ground.",
@@ -12694,7 +12736,7 @@
       "date": "2026-12-15"
     },
     "art.aleppo.kuwalanaziti": {
-      "depicts": "Kuwalanaziti, a Hittite officer of Aleppo: a lean man in his forties with a close-cropped dark beard, a long gray-felted woollen robe with a woven hem border, a plain conical felt cap, a broad leather belt carrying a small sealed tablet case, a bronze pin at the shoulder and a writing tablet under one arm, against a plain paper-coloured ground.",
+      "depicts": "Kuwalanaziti, a Hittite officer of Aleppo: a lean bearded man in his forties in a gray knitted cap and a long gray robe tied with a cord, a crossbody leather satchel with a flap and buckle, leather boots, holding a folded clay packet under one arm.",
       "excludes": ["modern objects", "readable text", "a classical temple front", "a tiled roof"],
       "reviewedAgainst": [
         {
@@ -12728,9 +12770,56 @@
       ],
       "verdict": "residual",
       "residuals": [
-        "The officer holds a bound book and wears a buckled leather satchel, a metal belt buckle and a medieval robe cut; a repaint uses a wrapped clay tablet, a thong belt and a wrapped felted robe."
+        "The cap is a knitted beanie with a ribbed brim.",
+        "He wears a crossbody leather satchel with a flap and buckle.",
+        "He wears leather boots.",
+        "The folded packet reads as a leather envelope or paper, not a clay tablet."
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-16"
+    },
+    "art.carchemish.night": {
+      "depicts": "Carchemish at night on the Euphrates: a low mudbrick city wall and gatehouse lit by clay bowl lamps, a dark timber gate, flat-roofed houses, a dark tell and citadel wall under a starry sky, one lamp at the landing and a round-hulled ferry on the dark river.",
+      "excludes": [
+        "electric light",
+        "a medieval castle",
+        "a wall torch or metal lantern",
+        "lateen sails",
+        "written text or a signature"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "ambient:ambient.carchemish.night.citadel-lamp",
+          "hash": "f27b0764ef30a245"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.night.ferry-rope",
+          "hash": "32b8565fe6272ba3"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.night.gate-bar",
+          "hash": "55c8bdbfbb457fbb"
+        },
+        {
+          "passage": "ambient:ambient.carchemish.night.night-river",
+          "hash": "9617c51d93ea2a32"
+        },
+        {
+          "passage": "night:dest.carchemish",
+          "hash": "7ca2940f5c262139"
+        },
+        {
+          "passage": "plate:art.carchemish.night",
+          "hash": "8e0fe56b58f97be3"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "The city wall and gate towers are crenellated.",
+        "The gatehouse roof is thick thatch.",
+        "The ferry carries a triangular lateen-style sail.",
+        "A painted signature sits in the lower corner."
+      ],
+      "date": "2026-12-16"
     }
   }
 }

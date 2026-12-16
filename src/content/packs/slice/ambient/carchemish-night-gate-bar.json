@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["night", "carchemish"],
   "text": "The bar comes down on the river gate with a sound that carries to the landing, and the queue outside becomes a camp.",
-  "beatArt": ["art.emar.night"],
+  "beatArt": ["art.carchemish.night"],
   "provenance": {
     "confidence": "fictional",
     "sources": ["Euphrates crossing at Carchemish, general"],

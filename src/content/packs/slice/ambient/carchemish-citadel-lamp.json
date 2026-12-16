@@ -13,7 +13,7 @@
   "weight": 1,
   "tags": ["night", "carchemish"],
   "text": "One lamp burns behind the citadel gate after the lower town has put its fires out, and someone is still writing by it.",
-  "beatArt": ["art.emar.night"],
+  "beatArt": ["art.carchemish.night"],
   "provenance": {
     "confidence": "fictional",
     "sources": ["Euphrates crossing at Carchemish, general"],

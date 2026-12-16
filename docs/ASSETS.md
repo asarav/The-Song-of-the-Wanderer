@@ -7,24 +7,24 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 
 ## 1. Current state
 
-- The slice shows **293 exploratory plates**: 75 places, 47 portraits, 151 scene/beat
+- The slice shows **373 exploratory plates**: 110 places, 62 portraits, 181 scene/beat
   plates and 20 goods. They are horizon A, c. 1250–1230 BCE, generated on demand and
   reviewed for period detail. They are not final art and they are not in the M18
   manifest.
 - Content references `art.*` and `audio.*` IDs, never file paths. The slice's art IDs
-  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 372 files the
+  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 373 files the
   catalog serves. `assets/exploratory/` keeps the generation record and superseded
   takes, not a duplicate of every served plate.
-- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 372 current
+- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 373 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 372 verdicts: **209 pass, 163 residual, 247 named
+- `content/art-reviews.json` records all 373 verdicts: **213 pass, 160 residual, 321 named
   residual notes** (read 2026-12-16; the 2026-12-07 audit, the nineteen conflict and traveller
   plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3, the
   in-game look in §1.4, the breadth pass in §1.5, the smithy repaint of 2026-12-14, the
   nine Tarsus plates of §2.12.3, the 27 plates for Miletus, Wilusa and Aleppo of §2.12.4,
-  the full-size review of those 36 plates in §1.6 and the four terrain-matched land-road
-  plates of 2026-12-16 in §1.6). A
+  the full-size review of those 36 plates in §1.6, the four terrain-matched land-road
+  plates of 2026-12-16 in §1.6 and the 2026-12-16 repaint pass in §1.6). A
   residual is not a pass; the ledger names what still needs M18 regeneration or human sign-off.
   The verdict counts inside §1.1 and §1.2 are those passes' snapshots, not the current reading.
 - Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, **eight named
@@ -348,15 +348,48 @@ copied to `assets/exploratory/` as §3 requires; the 36 old takes are now archiv
 | Wilusa  | `hero`: triangular lateen sails, thatched roofs, medieval dress; `gate`: crenellated tower, portcullis, scrolls and quill, conical hat, boots, buckles, tiled roofs; `market`: veiled medieval dress; `shrine`: classical cornice, tiled roofs, veils; `citadel`: bound book and quill, bookshelves, paper, turban, planed stool; `landing`: two-masted ship, arched gate, paper, straw hat, tiled roofs; `night`: crenellated tower, tiled roofs, glass-paned windows, wall lamp, lettering sign, two-masted ships; `asha`: modern comb, medieval hood; `tarkas`: leather-bound book with lettering, satchel, buckles       |
 | Aleppo  | `hero`: classical pediment and columns, crenellated walls, tiled roofs; `gate`: crenellated towers, dressed stone stele with carved letters, medieval dress, boots, buckles, arched door; `market`: glass bottle, arched opening, veils, crenellated walls; `temple`: crenellated citadel, tiled roofs, veils; `citadel`: paper and quill, wall frame, tile floor, boots, buckle; `yard`: crenellated wall, modern saddle; `night`: crenellations, wall torches, glass-paned windows, boots; `abdi-milku`: metal buckle, crossguard dagger; `kuwalanaziti`: bound book, buckled satchel, buckle                              |
 
-**Status:** open. All 36 reviews now read `residual` with the named defect; the repaint through
-`pnpm art:prompt` (style v8, city name and date, anatomy rule) needs new images from the image
-tool, and that tool still answers "The image is taking too long to generate. Try again later."
-on every attempt on 2026-12-15, including one retry after the Knossos rewrite and two further
-attempts (full v8 prompt and short prompt) recorded in `docs/WORKLOG.md`. The repaint is
-blocked on the image tool. The user must decide whether to retry the tool later or accept the
-current plates; a human art sign-off is needed either way. No plate file was changed by this
-review; the old takes are archived under
-`assets/exploratory/superseded/2026-12-15-art-repaint/`.
+**Status:** open; human art sign-off is still pending. On 2026-12-15 the image tool timed out
+on every attempt, so the 36 reviews then read `residual` with the named defect (old takes
+archived under `assets/exploratory/superseded/2026-12-15-art-repaint/`). **On 2026-12-16 the
+image tool worked:** 42 takes were built with `pnpm art:prompt` (style v8 compact, city name
+and date, anatomy rule), of which 38 replaced existing plates and 1 new Carchemish night
+plate was added; 3 worse takes were rejected and their old plates kept. Four city plates now
+pass (`art.tarsus.temple`, `art.tarsus.landing`, `art.tarsus.tuwatta`, `art.miletus.iasos`);
+the other 35 installed plates stay `residual` with named defects. The generator then reached
+its limit after 42 images, so further retries wait; a human art sign-off is needed either way.
+All 42 attempts are archived under `assets/exploratory/art-2026-12-16/`, and the 38 replaced
+old plates under `assets/exploratory/superseded/2026-12-16-art-repaint/`.
+
+**The 2026-12-16 repaint pass.** Every installed take was opened at full size and reviewed
+against its new alt text:
+
+- **Installed (39):** 35 of the 36 Tarsus, Miletus, Wilusa and Aleppo city plates, two
+  Knossos plates (`hero`, `palace`), the Sibtu `art.ugarit.sibtu-need-loom` plate, and the
+  new `art.carchemish.night` plate (`carchemish-night.jpg`). The 38 replacements are
+  archived alongside the new takes; the old takes are under
+  `superseded/2026-12-16-art-repaint/`.
+- **Pass (4):** `art.tarsus.temple`, `art.tarsus.landing`, `art.tarsus.tuwatta`,
+  `art.miletus.iasos`. Every other installed plate stays `residual` with named defects in
+  `content/art-reviews.json`; the main repeats are crenellated walls, thick thatch or red
+  tiled roofs, triangular or lateen-style sails, columned or pedimented temples, paper,
+  books and quills, later hats/boots/satchel, and painted signatures.
+- **Rejected (3), old plate kept:** `art.ugarit.sibtu` (new take read nearer sixty, had
+  thatched roofs, a signature and a jointed loom), `art.knossos.record` (writing boards,
+  script and a roofed room), `art.aleppo.abdi-milku` (modern white shirt and buttons,
+  ships, buckle and crossguard). Their old reviews stand unchanged.
+- **Sibtu:** the new `art.ugarit.sibtu-need-loom` now shows a mid-thirties woman weaver, so
+  the bearded-man finding is gone, but it stays `residual` (modern button placket, jointed
+  upright frame loom rather than a warp-weighted one, doorway ship with two pale sails, one
+  triangular) and stays unrouted on Sibtu's beats.
+- **Carchemish night:** `art.emar.night` now serves Emar only; the four ambient passages and
+  the destination night passage use `art.carchemish.night`, which is `residual` (crenellated
+  wall and towers, thatched gatehouse, triangular lateen-style ferry sail, lower-corner
+  signature).
+- **After the pass:** `pnpm art:review --check` reads 373 plates, 373 reviewed, 0 problems;
+  `pnpm art:ownership:derive` and `pnpm art:ownership` pass 373/373; `pnpm art:ledger --check`
+  reads 1515 beats, 0 missing, 0 stale, debt 79 (cap 257). The image generator hit its limit
+  after 42 images, so the remaining residuals wait on a later retry, M18 regeneration or a
+  human art sign-off.
 
 **Four land-road plates (2026-12-16).** The whole-content repair pass added four
 terrain-matched plates for road beats that had borrowed city or road art:
@@ -368,19 +401,20 @@ by both `dlg.road.people:driver-parcel` beats). Each was resized to 1248×832 an
 to its day ownership band. `dry-well` passes; the other three are `residual` with named
 defects: `road-departure` has a modern-looking bag flap and buckle, `toll-table` lacks the
 board, brush and boy and shows a modern backpack, and `sealed-parcel` shows only hands and
-the parcel, with no driver or stick man. `art:review --check` reads 372 plates, 0 problems;
-`art:ownership` passes 372/372.
+the parcel, with no driver or stick man. `art:review --check` reads 373 plates, 0 problems;
+`art:ownership` passes 373/373.
 
-**Knossos plates (2026-12-15).** The Knossos prose was rewritten to the dossier's post-palace
-reality (a town around a ruin, a local lord, the old storerooms reused). Three existing plates
-still show the working palace and now read `residual` with a named defect:
-`art.knossos.hero` (a working palace court with storeroom doors and a stair between ranges;
-pre-existing rake residual also stands), `art.knossos.palace` (a working palace court with two
-scribes and storerooms) and `art.knossos.record` (a standing record room with tablets on
-shelves). The repaint needs new images from the image tool and is blocked by the same timeout
-above; the user must decide whether to retry the tool later or accept the current plates.
-`art.knossos.market`, `.workshop` and `.shrine` still fit the town and keep their existing
-verdicts.
+**Knossos plates (2026-12-15, updated 2026-12-16).** The Knossos prose was rewritten to the
+dossier's post-palace reality (a town around a ruin, a local lord, the old storerooms reused).
+On 2026-12-16 two new takes were installed: `art.knossos.hero` and `art.knossos.palace` now
+show a roofless ruin in a post-palace town, but both stay `residual` with new named defects
+(hero: a rooftop aerial, a thatched lean-to and a short-sleeved modern-style blouse; palace:
+red tiled roofs behind, wide-brimmed straw hats and short-sleeved tunics, and a surviving
+roof or lean-to). The new take for `art.knossos.record` showed writing boards, script and a
+roofed room, so it was rejected and the old take kept; `art.knossos.record` stays `residual`
+for the standing record room. The generator reached its limit after 42 images, so another
+retry waits; human art sign-off stays open. `art.knossos.market`, `.workshop` and `.shrine`
+still fit the town and keep their existing verdicts.
 
 ## 2. Art direction: one unified visual language
 
@@ -820,11 +854,12 @@ scene or person of the three cities borrows another city's plate any more: the d
 introduction, night passage, places, every dialogue beat, codex, journal and ambient
 passage now takes its own city's plate. The road and travel ambient passages still share
 the travel and land plates, as they do for every destination; their residual notes stay.
-Carchemish's night plate is still `art.emar.night`, and that residual now names Carchemish
-only. A Carchemish night plate needs a new image from the image tool or a hand-painted plate.
-The image tool still answers "The image is taking too long to generate. Try again later.", so
-it is blocked on that tool; the user must decide whether to retry the tool later, commission a
-hand-painted plate, or accept the current borrowed plate.
+**On 2026-12-16 Carchemish got its own night plate**, `art.carchemish.night`
+(`carchemish-night.jpg`, 1184×880), wired to the destination night passage and the four
+Carchemish night ambient passages; `art.emar.night` now serves Emar only and its review no
+longer mentions Carchemish or borrowing. The new Carchemish night plate reads `residual`
+with named defects (crenellated wall and towers, thatched gatehouse, triangular lateen-style
+ferry sail, painted signature in the lower corner), so human sign-off stays open.
 
 | City    | Plates                                                                                                | Pass                                              | Residual, named in `content/art-reviews.json`                                                                                                                                                  |
 | ------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

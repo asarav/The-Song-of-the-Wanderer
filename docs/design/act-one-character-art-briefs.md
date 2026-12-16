@@ -23,16 +23,16 @@ gender, face, or build is a mismatch, not a style choice. Record the mismatch in
 
 ### Sibtu plate audit (2026-12-16)
 
-| Plate                             | Finding                                  | Decision                                                                                                                                           |
-| --------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `art.ugarit.sibtu`                | Reads nearer sixty than mid-thirties     | Residual; portrait stays flagged, not a pass                                                                                                       |
-| `art.ugarit.sibtu-need-loom`      | Shows a bearded man                      | Residual; removed from `need` and `need-now`, beats rerouted to `art.ugarit.cloth-table`, `art.ugarit.sibtu-need-warp`, and `art.ugarit.workshops` |
-| `art.ugarit.sibtu-greet-loom`     | Empty loom, no wrong person              | Kept; the second beat shows the cloth                                                                                                              |
-| `art.ugarit.sibtu-settled-silver` | Hands only, no face mismatch             | Kept                                                                                                                                               |
-| Other `art.ugarit.sibtu-*` plates | Consistent with the brief at review size | Kept                                                                                                                                               |
+| Plate                             | Finding                                  | Decision                                                                                                                                                                                                                                                                                                                                        |
+| --------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `art.ugarit.sibtu`                | Reads nearer sixty than mid-thirties     | Residual; portrait stays flagged, not a pass. The 2026-12-16 retake was rejected (signature, thatched roofs, still reads near sixty) and the old plate kept.                                                                                                                                                                                    |
+| `art.ugarit.sibtu-need-loom`      | Shows a bearded man                      | Residual; removed from `need` and `need-now`, beats rerouted to `art.ugarit.cloth-table`, `art.ugarit.sibtu-need-warp`, and `art.ugarit.workshops`. The 2026-12-16 retake now shows a mid-thirties woman, but has a modern button placket, a jointed frame loom and a doorway ship with one triangular sail, so it stays residual and unrouted. |
+| `art.ugarit.sibtu-greet-loom`     | Empty loom, no wrong person              | Kept; the second beat shows the cloth                                                                                                                                                                                                                                                                                                           |
+| `art.ugarit.sibtu-settled-silver` | Hands only, no face mismatch             | Kept                                                                                                                                                                                                                                                                                                                                            |
+| Other `art.ugarit.sibtu-*` plates | Consistent with the brief at review size | Kept                                                                                                                                                                                                                                                                                                                                            |
 
-Replacement art is still blocked because image generation timed out. Use neutral plates
-until a mid-thirties Sibtu plate is generated and reviewed.
+Replacement art was generated on 2026-12-16 but the retakes stay residual, so neutral
+plates remain in use until a clean mid-thirties Sibtu plate is generated and reviewed.
 
 ## Other recurring Act I speakers
 
