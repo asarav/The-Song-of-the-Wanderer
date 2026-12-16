@@ -57,6 +57,7 @@
           "id": "go-down-to-the-harbor",
           "intent": "reveal",
           "text": "Ask the man on the quay which boat is his.",
+          "outcome": "You go down to the lower town with the names you owe.",
           "next": null
         }
       ]
@@ -70,6 +71,7 @@
           "id": "go-down-to-the-harbor",
           "intent": "reveal",
           "text": "Walk until the citadel is out of sight.",
+          "outcome": "You take the south road before the harbor wakes.",
           "next": null
         }
       ]

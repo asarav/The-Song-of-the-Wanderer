@@ -87,6 +87,18 @@ describe('Act I closeout content', () => {
     expect(index.journal.has('journal.act1.curtain-road')).toBe(true)
   })
 
+  it('gives every terminal curtain answer an outcome line, so the close is not generic', () => {
+    const curtain = index.dialogues.get('dlg.act1.curtain')
+    for (const nodeId of ['kept', 'going']) {
+      const node = curtain?.nodes[nodeId]
+      expect(node?.ending).toBe(true)
+      for (const choice of node?.choices ?? []) {
+        expect(choice.next, `${nodeId}/${choice.id} is terminal`).toBeNull()
+        expect(choice.outcome?.trim(), `${nodeId}/${choice.id} has an outcome`).toBeTruthy()
+      }
+    }
+  })
+
   it('makes the Emar refusal reachable from the opening choice', () => {
     const dialogue = index.dialogues.get('dlg.emar.temple-count')
     const open = dialogue?.nodes['open']

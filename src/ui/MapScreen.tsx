@@ -902,7 +902,7 @@ export function Map({ active }: { active: boolean }) {
                           <strong>{mode.name}</strong>
                           <span>
                             {mode.days} {mode.days === 1 ? 'day' : 'days'} · {mode.baseCost}
-                            {mode.baseCost === 1 ? ' shekel' : ' shekels'}· {mode.description}
+                            {mode.baseCost === 1 ? ' shekel' : ' shekels'} · {mode.description}
                           </span>
                         </li>
                       ))}

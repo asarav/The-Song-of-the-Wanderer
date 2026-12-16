@@ -1053,6 +1053,24 @@
   stroke-dasharray: 1.1 1.4;
 }
 
+/* The player marker is a reading, not a control: it must never swallow a click meant for
+   a building beneath it (the Miletus market square sits under the ring). */
+.map-you-mark {
+  pointer-events: none;
+}
+
+/* Keep the one-time hint clear of the lower-right caption on a wide screen. The caption
+   is hidden only while the hint is on screen; the key stays. */
+@media (min-width: 52.01rem) {
+  .game-atlas:has(.first-step-hint) .map-local-view .map-caption {
+    display: none;
+  }
+
+  .game-atlas .first-step-hint {
+    bottom: 5rem;
+  }
+}
+
 .map-compass {
   opacity: 0.84;
 }
@@ -4537,5 +4555,31 @@
 
   .game-atlas .stage-map:has(.map-world.map-local-view) .first-step-hint {
     bottom: 7.4rem;
+  }
+}
+
+/* On a phone the quarter sketch is a 3:2 sheet, not a tall slot. Stretching it to the
+   full stage height made the SVG slice off the side marks (the bench tomb at Cyprus was
+   cut and could not be opened). Keep the authored 150:100 ratio so every mark shows. */
+@media (max-width: 52rem) {
+  .map-canvas-local .map-frame {
+    width: min(100%, max(18rem, calc((100dvh - 24rem) * 1.5)));
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* On a short screen (a phone on its side, or a desktop at 200% zoom) the fixed hint and
+   key bands ate the whole stage and the quarter shrank to a thumbnail. Give the stage a
+   readable height and let the cockpit scroll to it instead. */
+@media (max-width: 52rem) and (max-height: 34rem) {
+  .game-atlas {
+    overflow-y: auto;
+  }
+
+  .game-atlas .stage-map {
+    flex: 0 0 34rem;
+    height: 34rem;
+    min-height: 34rem;
   }
 }

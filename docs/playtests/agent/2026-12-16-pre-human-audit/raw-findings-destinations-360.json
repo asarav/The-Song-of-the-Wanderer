@@ -1,0 +1,203 @@
+{
+  "findings": [],
+  "sessions": {
+    "destinations": [
+      {
+        "id": "dest.aleppo",
+        "width": 360,
+        "marks": 7,
+        "cards": [
+          "The caravan gate [speak]",
+          "The caravan yard []",
+          "The wool market [marketspeak]",
+          "The citadel []",
+          "The temple of the storm god []",
+          "The cave mouth [wild]",
+          "The cedar wood [wild]"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nAleppo\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The q"
+      },
+      {
+        "id": "dest.byblos",
+        "width": 360,
+        "marks": 4,
+        "cards": [
+          "The cedar landing [roadsspeak]",
+          "The lower market [marketspeak]",
+          "The terrace of the Lady [speak]",
+          "The cedar quarter [speak]"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nByblos\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The q"
+      },
+      {
+        "id": "dest.carchemish",
+        "width": 360,
+        "marks": 5,
+        "cards": [
+          "The river gate [speak]",
+          "The landing [speak]",
+          "The market [marketspeak]",
+          "The citadel []",
+          "The temple of the storm god [speak]"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nCarchemish\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. T"
+      },
+      {
+        "id": "dest.cyprus",
+        "width": 360,
+        "marks": 5,
+        "cards": [
+          "The copper yard [marketspeak]",
+          "The landing [roads]",
+          "The smithy [speak]",
+          "The inn [speak]",
+          "The bench tomb [wild]"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nThe Cypriot harbor\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext"
+      },
+      {
+        "id": "dest.emar",
+        "width": 360,
+        "marks": 5,
+        "cards": [
+          "The river gate [speak]",
+          "The market [marketspeak]",
+          "The river landing [roads]",
+          "The temple [speak]",
+          "The elders' court []"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nEmar\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The qua"
+      },
+      {
+        "id": "dest.hattusa",
+        "width": 360,
+        "marks": 4,
+        "cards": [
+          "The citadel gate [roadsspeak]",
+          "The lower market [marketspeak]",
+          "The tablet house [speak]",
+          "The temple court []"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nHattusa\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The "
+      },
+      {
+        "id": "dest.kadesh",
+        "width": 360,
+        "marks": 7,
+        "cards": [
+          "The north gate [roadsspeak]",
+          "The ford market [marketspeak]",
+          "The upper ford [speak]",
+          "The chariot yard [speak]",
+          "The dry canyon [wild]",
+          "The high pass [wild]",
+          "The ashlar ruin [wild]"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nKadesh\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The q"
+      },
+      {
+        "id": "dest.knossos",
+        "width": 360,
+        "marks": 4,
+        "cards": [
+          "The old palace court [roadsspeak]",
+          "The town market [marketspeak]",
+          "The wool rooms [speak]",
+          "The pillar shrine []"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nKnossos\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The "
+      },
+      {
+        "id": "dest.miletus",
+        "width": 360,
+        "marks": 5,
+        "cards": [
+          "The Lion Harbor [marketroadsspeak]",
+          "The market square [market]",
+          "The spring shrine [speak]",
+          "The potters' quarter []",
+          "The gatehouse []"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nMiletus\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The "
+      },
+      {
+        "id": "dest.mycena",
+        "width": 360,
+        "marks": 5,
+        "cards": [
+          "The Lion Gate [roadsspeak]",
+          "The house below the wall [roadsspeak]",
+          "The lower town market [marketspeak]",
+          "The grave circle [speak]",
+          "The bronze yard []"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nMycenae\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The "
+      },
+      {
+        "id": "dest.pylos",
+        "width": 360,
+        "marks": 4,
+        "cards": [
+          "The palace gate [speak]",
+          "The bay landing [marketroadsspeak]",
+          "The record room [speak]",
+          "The bay shrine []"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nPylos\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The qu"
+      },
+      {
+        "id": "dest.rhodes",
+        "width": 360,
+        "marks": 4,
+        "cards": [
+          "The twin harbor [roadsspeak]",
+          "The harbor market [market]",
+          "The harbor shrine [speak]",
+          "The ropewalk [speak]"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nRhodes\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The q"
+      },
+      {
+        "id": "dest.tarsus",
+        "width": 360,
+        "marks": 5,
+        "cards": [
+          "The east gate [roads]",
+          "The plain market [marketspeak]",
+          "The temple of the storm god []",
+          "The river landing [roads]",
+          "The weighing yard [speak]"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nTarsus\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The q"
+      },
+      {
+        "id": "dest.ugarit",
+        "width": 360,
+        "marks": 7,
+        "cards": [
+          "The market [marketspeak]",
+          "The harbor [roadsspeak]",
+          "The palace gate [speak]",
+          "The temple [speak]",
+          "The workshop quarter [speak]",
+          "The archive []",
+          "The high city []"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nUgarit\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The q"
+      },
+      {
+        "id": "dest.wilusa",
+        "width": 360,
+        "marks": 5,
+        "cards": [
+          "The west gate [speak]",
+          "The lower market [marketspeak]",
+          "The shrine above the gate []",
+          "The citadel []",
+          "The landing [roads]"
+        ],
+        "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nWilusa\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. The q"
+      }
+    ]
+  }
+}

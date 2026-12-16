@@ -20,6 +20,8 @@ import {
 
 // --- device comfort controls ---
 
+const TEXT_SIZE_EVENT = 'sotw:text-size'
+
 export function TextSizeControl() {
   const [size, setSize] = useState<TextSize>(() => {
     try {
@@ -38,10 +40,36 @@ export function TextSizeControl() {
     }
   }, [size])
 
+  // The control can stand both in the rail and on the Settings screen. Keep the two
+  // selects on the same reading when either one changes.
+  useEffect(() => {
+    const sync = (): void => {
+      try {
+        setSize(readTextSize(window.localStorage))
+      } catch {
+        // A blocked store keeps the mounted value.
+      }
+    }
+    window.addEventListener(TEXT_SIZE_EVENT, sync)
+    return () => window.removeEventListener(TEXT_SIZE_EVENT, sync)
+  }, [])
+
+  const commit = (next: TextSize): void => {
+    setSize(next)
+    // Write before the event: the other mounted control reads the device value when it
+    // syncs, and reading it after its own effect ran put the old size back.
+    try {
+      window.localStorage.setItem(TEXT_SIZE_KEY, next)
+    } catch {
+      // A blocked store must not break the control.
+    }
+    window.dispatchEvent(new CustomEvent(TEXT_SIZE_EVENT))
+  }
+
   return (
     <label className="comfort">
       <span>Text size</span>
-      <select value={size} onChange={(event) => setSize(normalizeTextSize(event.target.value))}>
+      <select value={size} onChange={(event) => commit(normalizeTextSize(event.target.value))}>
         {TEXT_SIZES.map((option) => (
           <option key={option.id} value={option.id}>
             {option.label}

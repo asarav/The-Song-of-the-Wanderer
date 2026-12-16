@@ -1093,7 +1093,14 @@ function stageDevMap(params: URLSearchParams): void {
       },
       // Only the first landing forces the screen: a reader who opens the quarter, or the
       // journal, must not be pulled back to the chart by the next store change.
-      ...(first ? { screen: 'map' as const, sceneExit: null, mapDepth: 'world' as const } : {}),
+      ...(first
+        ? {
+            screen: 'map' as const,
+            sceneExit: null,
+            sceneClosure: null,
+            mapDepth: 'world' as const,
+          }
+        : {}),
     })
   } finally {
     staging = false

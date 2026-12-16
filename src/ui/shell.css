@@ -192,7 +192,7 @@
 
 .first-step-hint {
   position: relative;
-  padding-right: 2.4rem;
+  padding-right: 2.6rem;
 }
 
 .first-step-hint strong {
@@ -529,11 +529,13 @@
   font-family: 'Trebuchet MS', system-ui, sans-serif;
   font-size: 0.58rem;
   letter-spacing: 0.03em;
+  line-height: 1.45;
   text-transform: uppercase;
   color: rgba(246, 236, 215, 0.58);
-  /* Three counts, one line: the rail is narrow, so the line is allowed to shrink
-     rather than wrap a label away from its number. */
-  white-space: nowrap;
+  /* The rail is narrow, so the three counts may take a second line instead of
+     running past the rail edge and cutting the last number. */
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* The date is one reading too; it must not break between the month and the day. */
@@ -913,7 +915,7 @@
 /* At the chart the hint takes the band between the frame's foot and the legend, so it covers
    no part of the map, the frame's edge or the legend line. The canvas keeps room for it. */
 .game-atlas .map-canvas {
-  padding-bottom: 8rem;
+  padding-bottom: 9rem;
 }
 
 .game-atlas .first-step-hint {
@@ -921,16 +923,48 @@
   z-index: 12;
   bottom: 5.5rem;
   left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
-  width: min(52rem, calc(100vw - var(--rail-w) - 2rem));
+  width: min(54rem, calc(100vw - var(--rail-w) - 2rem));
   margin: 0;
   font-size: 0.75rem;
   line-height: 1.4;
-  padding: 0.4rem 0.85rem 0.45rem;
+  padding: 0.4rem 2.6rem 0.45rem 0.85rem;
   transform: translateX(-50%);
   border: 0;
   border-left: 3px solid var(--bronze);
   background: rgba(244, 234, 213, 0.96);
   box-shadow: 0 12px 30px -24px #000;
+}
+
+/* On a ledger screen the hint sits above the reading panel in the flow of the stage.
+   Positioning it against the viewport put it under the panel, over the body text, and
+   at desktop widths pushed its Dismiss button off the right edge. */
+.game-atlas .stage-ledger {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-atlas .stage-ledger > .first-step-hint {
+  position: static;
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: auto;
+  max-width: 100rem;
+  margin: clamp(0.65rem, 1.5vw, 1.1rem) clamp(1rem, 3vw, 2.6rem) 0;
+  font-size: 0.82rem;
+  padding: 0.5rem 2.6rem 0.5rem 0.9rem;
+  transform: none;
+  border: 1px solid rgba(90, 74, 52, 0.25);
+  border-left: 3px solid var(--bronze);
+}
+
+.game-atlas .stage-ledger > .ledger-screen {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+
+.game-atlas .stage-ledger:has(> .first-step-hint) > .ledger-screen {
+  padding-top: clamp(0.65rem, 1.5vw, 1.1rem);
 }
 
 .game-atlas .feedback {
@@ -1088,17 +1122,12 @@
   }
 }
 
-@media (max-width: 36rem) {
-  .game-atlas .sidebar .where .vitals {
-    display: none;
-  }
-}
-
 .sidebar .where .place-link {
   display: inline-block;
   width: fit-content;
-  margin: 0.1rem 0 0;
-  padding: 0;
+  min-height: 1.75rem;
+  margin: 0;
+  padding: 0.2rem 0;
   border: 0;
   border-bottom: 1px solid transparent;
   background: none;
@@ -1292,7 +1321,8 @@
   transform: translateX(-50%);
 }
 
-.game-atlas:has(.map-world.has-reading) .first-step-hint {
+.game-atlas:has(.map-world.has-reading) .first-step-hint,
+.game-atlas:has(.feedback) .first-step-hint {
   opacity: 0;
   pointer-events: none;
 }

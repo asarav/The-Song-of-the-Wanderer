@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { decode } from 'jpeg-js'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 
@@ -116,6 +116,24 @@ describe('the road watch', () => {
     expect(screen.queryAllByRole('region', { name: 'A conflict' })).toHaveLength(1)
     expect(screen.queryAllByRole('button', { name: /Trip it/ })).toHaveLength(1)
     expect(screen.queryAllByRole('button', { name: /Flee/ })).toHaveLength(1)
+  })
+})
+
+describe('the reading setting in the run', () => {
+  it('stands in Settings as well as the rail, and the two move together', () => {
+    window.localStorage.clear()
+    started('m9q-text-size')
+    useGameStore.setState({ screen: 'settings', sceneExit: null, feedback: null })
+
+    render(<App />)
+
+    const selects = screen.getAllByRole('combobox', { name: 'Text size' }) as HTMLSelectElement[]
+    expect(selects.length).toBeGreaterThanOrEqual(2)
+    fireEvent.change(selects[0]!, { target: { value: 'larger' } })
+    expect(document.documentElement.dataset.textSize).toBe('larger')
+    expect(selects.every((select) => select.value === 'larger')).toBe(true)
+    fireEvent.change(selects[0]!, { target: { value: 'default' } })
+    window.localStorage.clear()
   })
 })
 

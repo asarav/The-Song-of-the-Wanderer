@@ -1,0 +1,215 @@
+{
+  "findings": [
+    {
+      "kind": "text-clipped",
+      "session": "deep-ugarit-1280",
+      "step": "roads-passage",
+      "width": 1280,
+      "detail": "DT.- \"Depart \" sw=40 cw=1 | DT.- \"Day \" sw=23 cw=1 | DT.- \"Fare\" sw=23 cw=1 | DT.- \"Hold\" sw=26 cw=1 | DT.- \"Condition\" sw=53 cw=1 | DT.- \"Depart \" sw=40 cw=1 | DT.- \"Day \" sw=23 cw=1 | DT.- \"Fare\" sw=23 cw=1 | DT.- \"Hold\" sw=26 cw=1 | DT.- \"Condition\" sw=53 cw=1"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "deep-ugarit-360",
+      "step": "world-place-card",
+      "width": 360,
+      "detail": "Ugarit, where you are 20x41"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "deep-conflict-1280",
+      "step": "roads",
+      "width": 1280,
+      "detail": "DT.- \"Depart \" sw=40 cw=1 | DT.- \"Day \" sw=23 cw=1 | DT.- \"Fare\" sw=23 cw=1 | DT.- \"Hold\" sw=26 cw=1 | DT.- \"Condition\" sw=53 cw=1 | DT.- \"Depart \" sw=40 cw=1 | DT.- \"Day \" sw=23 cw=1 | DT.- \"Fare\" sw=23 cw=1 | DT.- \"Hold\" sw=26 cw=1 | DT.- \"Condition\" sw=53 cw=1"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "deep-conflict-1280",
+      "step": "after-conflict",
+      "width": 1280,
+      "detail": "DT.- \"Depart \" sw=40 cw=1 | DT.- \"Day \" sw=23 cw=1 | DT.- \"Fare\" sw=23 cw=1 | DT.- \"Hold\" sw=26 cw=1 | DT.- \"Condition\" sw=53 cw=1 | DT.- \"Depart \" sw=40 cw=1 | DT.- \"Day \" sw=23 cw=1 | DT.- \"Fare\" sw=23 cw=1 | DT.- \"Hold\" sw=26 cw=1 | DT.- \"Condition\" sw=53 cw=1"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "deep-conflict-360",
+      "step": "world",
+      "width": 360,
+      "detail": "Ugarit, known but no open road from here 20x54 | Byblos, known but no open road from here 21x78 | Show The dry canyon and how to reach it 16x16 | Show The cave mouth and how to reach it 16x16 | Show The cedar wood and how to reach it 16x16 | Show The high pass and how to reach it 16x16 | Show The ashlar ruin and how to reach it 16x16 | Show The bench tomb and how to reach it 16x16"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "deep-conflict-360",
+      "step": "place-card",
+      "width": 360,
+      "detail": "Ugarit, known but no open road from here 20x54 | Byblos, known but no open road from here 21x78 | Show The dry canyon and how to reach it 16x16 | Show The cave mouth and how to reach it 16x16 | Show The cedar wood and how to reach it 16x16 | Show The high pass and how to reach it 16x16 | Show The ashlar ruin and how to reach it 16x16 | Show The bench tomb and how to reach it 16x16"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "deep-conflict-360",
+      "step": "roads",
+      "width": 360,
+      "detail": "Ugarit, known but no open road from here 20x54 | Byblos, known but no open road from here 21x78 | Show The dry canyon and how to reach it 16x16 | Show The cave mouth and how to reach it 16x16 | Show The cedar wood and how to reach it 16x16 | Show The high pass and how to reach it 16x16 | Show The ashlar ruin and how to reach it 16x16 | Show The bench tomb and how to reach it 16x16"
+    }
+  ],
+  "sessions": {
+    "deep-ugarit-1280-marks": [
+      "The market",
+      "The harbor",
+      "The palace gate",
+      "The temple",
+      "The workshop quarter",
+      "The archive",
+      "The high city"
+    ],
+    "note-deep-ugarit-1280": [
+      "market-buy-check: price=4 shekels money 117->113 feedback=Bought 1 grain for 4 shekels.",
+      "day-pass: dayNote=true day 90->91 purse=113 shekels",
+      "settings-save-load: saved day=94 money=113; loaded day=94 money=113; screen=map",
+      "reload-continue: {\"screen\":\"map\",\"location\":\"dest.ugarit\",\"day\":94,\"money\":113,\"pending\":null,\"journey\":null,\"purseText\":\"113 shekels\",\"placeText\":\"Ugarit\",\"dateText\":\"Year 1230 BCE · month 4 · day 5\"}"
+    ],
+    "deep-ugarit-1280-day-event": {
+      "nodes": 10,
+      "closures": ["End talk :: You end the conversation."]
+    },
+    "deep-ugarit-360-marks": [
+      "The market",
+      "The harbor",
+      "The palace gate",
+      "The temple",
+      "The workshop quarter",
+      "The archive",
+      "The high city"
+    ],
+    "note-deep-ugarit-360": [
+      "market-buy-check: price=4 shekels money 117->113 feedback=Bought 1 grain for 4 shekels.",
+      "day-pass: dayNote=true day 90->91 purse=113 shekels",
+      "settings-save-load: saved day=94 money=113; loaded day=94 money=113; screen=map",
+      "reload-continue: {\"screen\":\"map\",\"location\":\"dest.ugarit\",\"day\":94,\"money\":113,\"pending\":null,\"journey\":null,\"purseText\":\"113 shekels\",\"placeText\":\"Ugarit\",\"dateText\":\"Year 1230 BCE · month 4 · day 5\"}"
+    ],
+    "deep-ugarit-360-day-event": {
+      "nodes": 10,
+      "closures": ["End talk :: You end the conversation."]
+    },
+    "deep-ugarit-768-marks": [
+      "The market",
+      "The harbor",
+      "The palace gate",
+      "The temple",
+      "The workshop quarter",
+      "The archive",
+      "The high city"
+    ],
+    "note-deep-ugarit-768": [
+      "market-buy-check: price=4 shekels money 117->113 feedback=Bought 1 grain for 4 shekels.",
+      "day-pass: dayNote=true day 90->91 purse=113 shekels",
+      "settings-save-load: saved day=94 money=113; loaded day=94 money=113; screen=map",
+      "reload-continue: {\"screen\":\"map\",\"location\":\"dest.ugarit\",\"day\":94,\"money\":113,\"pending\":null,\"journey\":null,\"purseText\":\"113 shekels\",\"placeText\":\"Ugarit\",\"dateText\":\"Year 1230 BCE · month 4 · day 5\"}"
+    ],
+    "deep-ugarit-768-day-event": {
+      "nodes": 10,
+      "closures": ["End talk :: You end the conversation."]
+    },
+    "deep-cyprus-1280-marks": [
+      "The copper yard",
+      "The landing",
+      "The smithy",
+      "The inn",
+      "The bench tomb"
+    ],
+    "note-deep-cyprus-1280": [
+      "wild-gather: Mine: [{\"item\":\"good.copper\",\"quantity\":2},{\"item\":\"good.grain\",\"quantity\":1}] -> [{\"item\":\"good.copper\",\"quantity\":2},{\"item\":\"good.grain\",\"quantity\":1},{\"item\":\"good.sibtu-cloth\",\"quantity\":1}]; feedback=You take 3 shekels, 1 measure of Sibtu's cloth.",
+      "wild-repeat: OUTSIDE THE TOWN\n\nTHE BENCH TOMB\n\nThe robbed tomb. Someone opened this tomb before you. The grave goods are gone, but a folded cloth was missed and loose coins have slipped behind the bench.\n\nWHAT YOU CAN DO HERE\nMine\nHarvest\nBack to the to",
+      "sibtu-talk-sibtu-paid: Skip to the main screen YEAR 1230 BCE · MONTH 4 · DAY 2 Ugarit 117 shekels WEATHER Brief showers pass and the gutters run brown. HEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS Sibtu is waiting for an answer. Answer to use the other screens. Map Caravan People Journal Settings SOUND ON Text size Default Large Largest Sibtu spe",
+      "sibtu-talk-sibtu-kept: Skip to the main screen YEAR 1230 BCE · MONTH 4 · DAY 2 Ugarit 122 shekels WEATHER The hills behind the town have gone green. HEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS Sibtu is waiting for an answer. Answer to use the other screens. Map Caravan People Journal Settings SOUND ON Text size Default Large Largest Sibtu speaks"
+    ],
+    "deep-cyprus-1280-sibtu-paid": {
+      "nodes": [
+        "Sibtu speaks\n\nSIBTU\n\nA guest is offered water and bread before business, and is called by the household's word for one who has been received.\n\nThe chest is shut and the loom is going.\n\nContinue",
+        "Sibtu speaks\n\nSIBTU\n\nA guest is offered water and bread before business, and is called by the household's word for one who has been received.\n\nThe chest is shut and the loom is going.\n\n\"Sit, if you are staying,\" she says. \"The light is still better on that side. And do not look at the chest. It is not a shrine.\"\n\nAsk whether she has heard from inland.\nAsk nothing more.\nENDS CONVERSATION",
+        "Sibtu speaks\n\nSIBTU\n\nA guest is offered water and bread before business, and is called by the household's word for one who has been received.\n\n\"No. News comes to the harbor before it comes to the workshop quarter.\"\n\nContinue",
+        "Sibtu speaks\n\nSIBTU\n\nA guest is offered water and bread before business, and is called by the household's word for one who has been received.\n\n\"No. News comes to the harbor before it comes to the workshop quarter.\"\n\nShe turns the shuttle. \"If you hear anything, you will tell me before you tell the market. Not for nothing. I will owe you, and I pay what I owe.\"\n\nSay you will.\nENDS CONVERSATION"
+      ],
+      "choices": [
+        "OPEN Ask whether she has heard from inland.",
+        "OPEN Ask nothing more.Ends conversation",
+        "OPEN Say you will.Ends conversation"
+      ],
+      "closures": ["Leave Sibtu :: You end the conversation."]
+    },
+    "deep-cyprus-1280-sibtu-kept": {
+      "nodes": [
+        "Sibtu speaks\n\nSIBTU\n\nThe five shekels sit between you and the loom, and neither of you moves them. She asks nothing about the five shekels, and you say nothing about them.\n\nContinue",
+        "Sibtu speaks\n\nSIBTU\n\nThe five shekels sit between you and the loom, and neither of you moves them. She asks nothing about the five shekels, and you say nothing about them.\n\n\"You know where the door is,\" she says, and turns the shuttle. The children keep their heads down, which is worse than if they had looked.\n\n(Leave her to the loom.)\nENDS CONVERSATION"
+      ],
+      "choices": ["OPEN (Leave her to the loom.)Ends conversation"],
+      "closures": ["Leave Sibtu :: You end the conversation."]
+    },
+    "deep-cyprus-360-marks": [
+      "The copper yard",
+      "The landing",
+      "The smithy",
+      "The inn",
+      "The bench tomb"
+    ],
+    "note-deep-cyprus-360": [
+      "wild-gather: Mine: [{\"item\":\"good.copper\",\"quantity\":2},{\"item\":\"good.grain\",\"quantity\":1}] -> [{\"item\":\"good.copper\",\"quantity\":2},{\"item\":\"good.grain\",\"quantity\":1},{\"item\":\"good.sibtu-cloth\",\"quantity\":1}]; feedback=You take 3 shekels, 1 measure of Sibtu's cloth.",
+      "wild-repeat: OUTSIDE THE TOWN\n\nTHE BENCH TOMB\n\nThe robbed tomb. Someone opened this tomb before you. The grave goods are gone, but a folded cloth was missed and loose coins have slipped behind the bench.\n\nWHAT YOU CAN DO HERE\nMine\nHarvest\nBack to the to",
+      "sibtu-talk-sibtu-paid: Skip to the main screen YEAR 1230 BCE · MONTH 4 · DAY 2 Ugarit 117 shekels WEATHER Brief showers pass and the gutters run brown. HEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS Sibtu is waiting for an answer. Answer to use the other screens. Sibtu speaks SIBTU A guest is offered water and bread before business, and is called b",
+      "sibtu-talk-sibtu-kept: Skip to the main screen YEAR 1230 BCE · MONTH 4 · DAY 2 Ugarit 122 shekels WEATHER The hills behind the town have gone green. HEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS Sibtu is waiting for an answer. Answer to use the other screens. Sibtu speaks SIBTU The five shekels sit between you and the loom, and neither of you move"
+    ],
+    "deep-cyprus-360-sibtu-paid": {
+      "nodes": [
+        "Sibtu speaks\n\nSIBTU\n\nA guest is offered water and bread before business, and is called by the household's word for one who has been received.\n\nThe chest is shut and the loom is going.\n\nContinue",
+        "Sibtu speaks\n\nSIBTU\n\nA guest is offered water and bread before business, and is called by the household's word for one who has been received.\n\nThe chest is shut and the loom is going.\n\n\"Sit, if you are staying,\" she says. \"The light is still better on that side. And do not look at the chest. It is not a shrine.\"\n\nAsk whether she has heard from inland.\nAsk nothing more.\nENDS CONVERSATION",
+        "Sibtu speaks\n\nSIBTU\n\nA guest is offered water and bread before business, and is called by the household's word for one who has been received.\n\n\"No. News comes to the harbor before it comes to the workshop quarter.\"\n\nContinue",
+        "Sibtu speaks\n\nSIBTU\n\nA guest is offered water and bread before business, and is called by the household's word for one who has been received.\n\n\"No. News comes to the harbor before it comes to the workshop quarter.\"\n\nShe turns the shuttle. \"If you hear anything, you will tell me before you tell the market. Not for nothing. I will owe you, and I pay what I owe.\"\n\nSay you will.\nENDS CONVERSATION"
+      ],
+      "choices": [
+        "OPEN Ask whether she has heard from inland.",
+        "OPEN Ask nothing more.Ends conversation",
+        "OPEN Say you will.Ends conversation"
+      ],
+      "closures": ["Leave Sibtu :: You end the conversation."]
+    },
+    "deep-cyprus-360-sibtu-kept": {
+      "nodes": [
+        "Sibtu speaks\n\nSIBTU\n\nThe five shekels sit between you and the loom, and neither of you moves them. She asks nothing about the five shekels, and you say nothing about them.\n\nContinue",
+        "Sibtu speaks\n\nSIBTU\n\nThe five shekels sit between you and the loom, and neither of you moves them. She asks nothing about the five shekels, and you say nothing about them.\n\n\"You know where the door is,\" she says, and turns the shuttle. The children keep their heads down, which is worse than if they had looked.\n\n(Leave her to the loom.)\nENDS CONVERSATION"
+      ],
+      "choices": ["OPEN (Leave her to the loom.)Ends conversation"],
+      "closures": ["Leave Sibtu :: You end the conversation."]
+    },
+    "note-deep-conflict-1280": [
+      "journey: clicked Walk onAdvance one day",
+      "journey: clicked Walk onAdvance one day",
+      "journey: clicked Walk onAdvance one day",
+      "journey: clicked Walk onAdvance one day",
+      "journey: clicked Walk onAdvance one day",
+      "journey: clicked Walk onAdvance one day",
+      "journey: clicked Walk onAdvance one day"
+    ],
+    "note-deep-conflict-360": [
+      "journey: clicked Walk onAdvance one day",
+      "journey: clicked Walk onAdvance one day",
+      "journey: clicked Walk onAdvance one day",
+      "journey: clicked Walk onAdvance one day"
+    ],
+    "note-deep-resume-midscene": [
+      "resume: scene=true state={\"screen\":\"scene\",\"location\":\"dest.mycena\",\"day\":91,\"money\":40,\"pending\":\"dlg.act1.curtain:gate\",\"journey\":null,\"purseText\":\"40 shekels\",\"placeText\":\"Mycenae\",\"dateText\":\"Year 1230 BCE · month 4 · day 2\"}"
+    ],
+    "deep-resume-midscene-play": {
+      "nodes": [
+        "A scene\n\nThe road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: enormous blocks, a gate with two lions, a ramp that turns before it lets you in.\n\nContinue",
+        "A scene\n\nBehind you are the harbors and gates that let you through, and the world has not stopped for any of it — a steward counts jars, a smith argues about tin, a gate is argued shut below the wall.\n\nContinue",
+        "A scene\n\nThe road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: enormous blocks, a gate with two lions, a ramp that turns before it lets you in.\n\nBehind you are the harbors and gates that let you through, and the world has not stopped for any of it — a steward counts jars, a smith argues about tin, a gate is argued shut below the wall.\n\nYou have carried names and promises over water, through gates and past men who wanted a price. Some of what you carried was kept, some was broken, and some is still open and will keep until you come back.\n\nGo down to the harbor and find who is owed.\nTake the road south before the harbor wakes.",
+        "A scene\n\nYou go down through the lower town with the names in your head: whoever trusted you with a letter or a load, whoever is still owed a share, whoever set a tablet face down where you could see it.\n\nContinue",
+        "A scene\n\nYou go down through the lower town with the names in your head: whoever trusted you with a letter or a load, whoever is still owed a share, whoever set a tablet face down where you could see it.\n\nThere may be one name, or none. Each request was small and exact. The harbor is awake, and a man on the quay is asking after a boat.\n\nYou take stock of what the road has left you owing.\n\nAsk the man on the quay which boat is his.\nENDS CONVERSATION"
+      ],
+      "choices": [
+        "OPEN Go down to the harbor and find who is owed.",
+        "OPEN Take the road south before the harbor wakes.",
+        "OPEN Ask the man on the quay which boat is his.Ends conversation"
+      ],
+      "closures": ["End talk :: You go down to the lower town with the names you owe."]
+    }
+  }
+}

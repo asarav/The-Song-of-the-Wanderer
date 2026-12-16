@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { placeName } from '@engine/content'
 import { formatDisplayDate } from '@engine/time'
 import { useGameStore } from '@store/gameStore'
-import { NameToneControl, VolumeControl } from './ComfortControls'
+import { NameToneControl, TextSizeControl, VolumeControl } from './ComfortControls'
 import { shekels } from './units'
 
 // --- settings surface ---
@@ -17,6 +17,8 @@ export function Settings() {
         change the world.
       </p>
 
+      <h3>Reading</h3>
+      <TextSizeControl />
       <NameToneControl />
       <p className="note">
         Color names sets places in bronze and people in ink-blue wherever they are named in the

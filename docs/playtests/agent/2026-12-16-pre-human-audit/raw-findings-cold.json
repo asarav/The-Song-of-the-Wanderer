@@ -1,0 +1,261 @@
+{
+  "findings": [
+    {
+      "kind": "offscreen-control",
+      "session": "cold-360-prehuman-cold-b",
+      "step": "people",
+      "width": 360,
+      "detail": "Record x=361-454"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "opening-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "scene::A scene\n\nThe ship that brought you is al",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "scene:Hannu:Hannu speaks\n\nHANNU\n\nThe gate is closing",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "scene:Hannu:Hannu speaks\n\nHANNU\n\nHe writes. The harb",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "closure:You end the conversation.",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "map-quarter",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=221"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "map-world",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=221"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "journal",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=221"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "people",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=221"
+    },
+    {
+      "kind": "offscreen-control",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "cargo",
+      "width": 1280,
+      "detail": "Dismiss hint x=1475-1513"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "cargo",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=221"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1280-prehuman-cold-a",
+      "step": "run-settings",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=221"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "opening-scene",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "scene::A scene\n\nThe ship that brought you is al",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "scene:Hannu:Hannu speaks\n\nHANNU\n\nThe gate is closing",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "scene:Hannu:Hannu speaks\n\nHANNU\n\nHe writes. The harb",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "closure:You end the conversation.",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=209"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "map-quarter",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=216"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "map-world",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=216"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "journal",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=216"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "people",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=216"
+    },
+    {
+      "kind": "offscreen-control",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "cargo",
+      "width": 1440,
+      "detail": "Dismiss hint x=1585-1623"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "cargo",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=216"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "cold-1440-prehuman-cold-a",
+      "step": "run-settings",
+      "width": 1440,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=237 cw=216"
+    }
+  ],
+  "sessions": {
+    "cold-360-prehuman-cold-b": {
+      "width": 360,
+      "seed": "prehuman-cold-b",
+      "textSize": "default",
+      "nodes": 9,
+      "choices": 9,
+      "closures": ["Leave Hannu :: You end the conversation."],
+      "state": {
+        "screen": "map",
+        "location": "dest.ugarit",
+        "day": 0,
+        "money": 37,
+        "pending": null,
+        "journey": null,
+        "purseText": "37 shekels",
+        "placeText": "Ugarit",
+        "dateText": "Year 1230 BCE · month 1 · day 1"
+      },
+      "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nUgarit\n\n37 shekels\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. Choose a place mark to read it and plan a route. A mark with no open road is still a reading; the rest is fog. Arrow keys or W A S D move the chart.\n×\nMap of Ugarit\nUgarit\nWorld Map\nPass a day\nRest three days\n−\n300%\n+\nFIT\nUgarit\n\nClick a place or mark on the chart t"
+    },
+    "cold-768-prehuman-cold-a": {
+      "width": 768,
+      "seed": "prehuman-cold-a",
+      "textSize": "default",
+      "nodes": 9,
+      "choices": 9,
+      "closures": ["Leave Hannu :: You end the conversation."],
+      "state": {
+        "screen": "map",
+        "location": "dest.ugarit",
+        "day": 0,
+        "money": 37,
+        "pending": null,
+        "journey": null,
+        "purseText": "37 shekels",
+        "placeText": "Ugarit",
+        "dateText": "Year 1230 BCE · month 1 · day 1"
+      },
+      "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nUgarit\n\n37 shekels\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nNext step. Choose a place mark to read it and plan a route. A mark with no open road is still a reading; the rest is fog. Arrow keys or W A S D move the chart.\n×\nMap of Ugarit\n\nTHE KNOWN WORLD\n\nWORLD MAP\nUgarit\nWorld Map\nPass a day\nRest"
+    },
+    "cold-1280-prehuman-cold-a": {
+      "width": 1280,
+      "seed": "prehuman-cold-a",
+      "textSize": "default",
+      "nodes": 9,
+      "choices": 9,
+      "closures": ["Leave Hannu :: You end the conversation."],
+      "state": {
+        "screen": "map",
+        "location": "dest.ugarit",
+        "day": 0,
+        "money": 37,
+        "pending": null,
+        "journey": null,
+        "purseText": "37 shekels",
+        "placeText": "Ugarit",
+        "dateText": "Year 1230 BCE · month 1 · day 1"
+      },
+      "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nUgarit\n\n37 shekels\n\nWEATHER A cold wind works through the streets.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLarge\nLargest\nNext step. Choose a place mark to read it and plan a route. A mark with no open road is still a reading; the rest is fog. Arrow keys or W A S D move the cha"
+    },
+    "cold-1440-prehuman-cold-a": {
+      "width": 1440,
+      "seed": "prehuman-cold-a",
+      "textSize": "default",
+      "nodes": 9,
+      "choices": 9,
+      "closures": ["Leave Hannu :: You end the conversation."],
+      "state": {
+        "screen": "map",
+        "location": "dest.ugarit",
+        "day": 0,
+        "money": 37,
+        "pending": null,
+        "journey": null,
+        "purseText": "37 shekels",
+        "placeText": "Ugarit",
+        "dateText": "Year 1230 BCE · month 1 · day 1"
+      },
+      "sample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 1 · DAY 1\n\nUgarit\n\n37 shekels\n\nWEATHER A cold wind works through the streets.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLarge\nLargest\nNext step. Choose a place mark to read it and plan a route. A mark with no open road is still a reading; the rest is fog. Arrow keys or W A S D move the cha"
+    }
+  }
+}

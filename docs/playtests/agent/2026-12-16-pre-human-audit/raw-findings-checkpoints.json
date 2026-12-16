@@ -1,0 +1,2184 @@
+{
+  "findings": [
+    {
+      "kind": "network-error",
+      "session": "checkpoints",
+      "step": "runtime",
+      "detail": "404 http://127.0.0.1:51037/favicon.ico"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-ugarit-arrival",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-ugarit-arrival",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-ugarit-arrival",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-ugarit-market",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-ugarit-market",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-ugarit-market",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-sibtu-offer",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 52x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-offer",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-offer",
+      "step": "scene:Sibtu:Sibtu speaks\n\nSIBTU\n\nSibtu is at the loo",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-offer",
+      "step": "scene:Sibtu:Sibtu speaks\n\nSIBTU\n\n\"Inland. A bad year",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-offer",
+      "step": "scene:Sibtu:Sibtu speaks\n\nSIBTU\n\n\"Tomorrow. Ask me t",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-offer",
+      "step": "scene:Sibtu:Sibtu speaks\n\nSIBTU\n\n\"Now, then.\" She se",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-offer",
+      "step": "closure:The bundle is warm from the lo",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-offer",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-sibtu-paid",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-sibtu-paid",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-paid",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-sibtu-kept",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-sibtu-kept",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-kept",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-palace-errand",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-palace-errand",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-palace-errand",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-crossing-journey",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-crossing-journey",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-crossing-journey",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-road-conflict",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Pylos on the local map 40x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-road-conflict",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Pylos on the local map 40x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-road-conflict",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 5/8 · Food 1 day · Water 0 day \" sw=184 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-cyprus-arrival",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-cyprus-arrival",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-cyprus-arrival",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 6/8 · Food 2 day  · Water 0 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-cyprus-market",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-cyprus-market",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-cyprus-market",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-sibtu-news",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-sibtu-news",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-news",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 6/8 · Food 2 day  · Water 0 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-cyprus-counter",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-cyprus-counter",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-cyprus-counter",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-cyprus-letter",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-cyprus-letter",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-cyprus-letter",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-palace-seal",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-palace-seal",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-palace-seal",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-hattusa-arrival",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Hattusa on the local map 59x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-hattusa-arrival",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Hattusa on the local map 59x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-hattusa-arrival",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 5/8 · Food 6 day  · Water 2 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-emar-feast-measure",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Emar on the local map 41x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-emar-feast-measure",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Emar on the local map 41x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-feast-measure",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-emar-count-settled",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Emar on the local map 45x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-settled",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-settled",
+      "step": "scene:Bēlessunu:Bēlessunu speaks\n\nBĒLESSUNU\n\nThe elders'",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-settled",
+      "step": "scene:Bēlessunu:Bēlessunu speaks\n\nBĒLESSUNU\n\nThe eldest ",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-settled",
+      "step": "closure:You say the number the way she",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-settled",
+      "step": "scene:Bēlessunu:Bēlessunu speaks\n\nBĒLESSUNU\n\nThe eldest ",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-settled",
+      "step": "closure:You leave the court with the c",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-settled",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-emar-count-refused",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Emar on the local map 45x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-refused",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-refused",
+      "step": "scene:Bēlessunu:Bēlessunu speaks\n\nBĒLESSUNU\n\nThe elders'",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-refused",
+      "step": "scene:Bēlessunu:Bēlessunu speaks\n\nBĒLESSUNU\n\nThe eldest ",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-refused",
+      "step": "closure:You say the number the way she",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-refused",
+      "step": "scene:Bēlessunu:Bēlessunu speaks\n\nBĒLESSUNU\n\nThe eldest ",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-refused",
+      "step": "closure:You leave the court with the c",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-emar-count-refused",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-curtain-kept",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Mycenae on the local map 72x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-kept",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-kept",
+      "step": "scene::A scene\n\nThe road comes up through the A",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-kept",
+      "step": "scene::A scene\n\nYou go down through the lower t",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-kept",
+      "step": "closure:You end the conversation.",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-kept",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-curtain-road",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Mycenae on the local map 72x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-road",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-road",
+      "step": "scene::A scene\n\nThe road comes up through the A",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-road",
+      "step": "scene::A scene\n\nYou go down through the lower t",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-road",
+      "step": "closure:You end the conversation.",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-curtain-road",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-abiram-settled",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Byblos on the local map 50x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-abiram-settled",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Byblos on the local map 50x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-abiram-settled",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-abiram-defer-refuse",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Byblos on the local map 50x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-abiram-defer-refuse",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Byblos on the local map 50x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-abiram-defer-refuse",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-belet-settled",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-belet-settled",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-belet-settled",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-hannu-settled",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-hannu-settled",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-hannu-settled",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-kinyras-settled",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-kinyras-settled",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-kinyras-settled",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-sibtu-settled",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-sibtu-settled",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-sibtu-settled",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-teshub-settled",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Kadesh on the local map 55x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-teshub-settled",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Kadesh on the local map 55x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-teshub-settled",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-contract-grain",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-contract-grain",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-contract-grain",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 2/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-contract-breach",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-contract-breach",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-contract-breach",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-amnit-refuse",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-amnit-refuse",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-amnit-refuse",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-open-contract-grain",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-open-contract-grain",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Ugarit on the local map 47x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-open-contract-grain",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-ada-before-tin",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open The Cypriot harbor on the local map 156x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-ada-before-tin",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-ada-before-tin",
+      "step": "scene:Ada:Ada speaks\n\nADA\n\nThe hammer keeps its rh",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-ada-before-tin",
+      "step": "closure:She marks the day on the charc",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-ada-before-tin",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-kinyras-before-offer",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-kinyras-before-offer",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open The Cypriot harbor on the local map 142x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-kinyras-before-offer",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-abiram-deferred",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Byblos on the local map 50x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-abiram-deferred",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Byblos on the local map 50x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-abiram-deferred",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-byblos-road-present",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Byblos on the local map 50x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-byblos-road-present",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Byblos on the local map 50x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-byblos-road-present",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-kadesh-arrival",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Kadesh on the local map 55x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-kadesh-arrival",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Kadesh on the local map 55x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-kadesh-arrival",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-honor-debt",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Kadesh on the local map 60x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-honor-debt",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-honor-debt",
+      "step": "scene:Ahat-milku:Ahat-milku speaks\n\nAHAT-MILKU\n\nAhat-milk",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-honor-debt",
+      "step": "closure:Three nights on the wall. On t",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-honor-debt",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-honor-gate",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Kadesh on the local map 60x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-honor-gate",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-honor-gate",
+      "step": "scene:Ahat-milku:Ahat-milku speaks\n\nAHAT-MILKU\n\nAhat-milk",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-honor-gate",
+      "step": "closure:Three nights on the wall. On t",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-honor-gate",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-mycena-before-curtain",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Mycenae on the local map 66x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-mycena-before-curtain",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Mycenae on the local map 66x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-before-curtain",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-mycena-door",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Mycenae on the local map 72x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\nThe house is th",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\nShe does not we",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\nInside, the fir",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\nShe takes you t",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "closure:You sleep in a dead man's room",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nMorning comes through the roof ",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nThe yard is a list of small job",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nThe yard is a list of small job",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nThe yard is a list of small job",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nAt dusk the old woman sends for",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nKleitos comes to the yard at du",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nIphigenia brings the lamp out a",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nThe lamp is out and the yard is",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "closure:A week of the house passes, an",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\nThe old woman d",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\nShe dies before",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\nWhen the yard i",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\n\"Then it is don",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\nIphigenia takes",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\n\"No one knows,\"",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene:Alkmene:Alkmene speaks\n\nALKMENE\n\nThe sun is on t",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "closure:The season turns, and the hous",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nThe household is called into th",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nThe herald reads the houses tha",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nThe herald's brush moves. Alkme",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nThat night the house is loud wi",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nThe house is quiet in a way it ",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "scene::A scene\n\nYou count them on the way down:",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "closure:You go down to the harbor with",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-mycena-door",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 4 day  · Water 4 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-carchemish-arrival",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Carchemish on the local map 88x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-carchemish-arrival",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Carchemish on the local map 88x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-carchemish-arrival",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-carchemish-register",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Carchemish on the local map 97x20"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-carchemish-register",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-carchemish-register",
+      "step": "scene:Zida:Zida speaks\n\nZIDA\n\nThe bag is on the ben",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-carchemish-register",
+      "step": "scene:Zida:Zida speaks\n\nZIDA\n\nHe sets the tablet wh",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-carchemish-register",
+      "step": "scene:Zida:Zida speaks\n\nZIDA\n\n\"A name and a hand,\" ",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-carchemish-register",
+      "step": "closure:He writes the name in small, e",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-carchemish-register",
+      "step": "scene:Zida:Zida speaks\n\nZIDA\n\nZida turns the tablet",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-carchemish-register",
+      "step": "closure:You end the conversation.",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=177"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-carchemish-register",
+      "step": "after-scene",
+      "width": 1280,
+      "detail": "P.vitals \"Health 8/8 · Food 5 day  · Water 5 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-rhodes-arrival",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Rhodes on the local map 56x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-rhodes-arrival",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Rhodes on the local map 56x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-rhodes-arrival",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 5/8 · Food 0 day  · Water 0 day \" sw=189 cw=178"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-knossos-arrival",
+      "step": "load-360",
+      "width": 360,
+      "detail": "Open Knossos on the local map 61x18"
+    },
+    {
+      "kind": "tiny-target",
+      "session": "checkpoint-knossos-arrival",
+      "step": "load-768",
+      "width": 768,
+      "detail": "Open Knossos on the local map 61x18"
+    },
+    {
+      "kind": "text-clipped",
+      "session": "checkpoint-knossos-arrival",
+      "step": "load-1280",
+      "width": 1280,
+      "detail": "P.vitals \"Health 5/8 · Food 0 day  · Water 1 day\" sw=185 cw=178"
+    }
+  ],
+  "sessions": {
+    "checkpoints": [
+      {
+        "id": "ugarit-arrival",
+        "title": "Ugarit — first morning",
+        "meta": {
+          "day": 90,
+          "money": 117,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nUgarit\n\n117 shekels\n\nWEATHER The air is clear and the new leaves move in it.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\n"
+      },
+      {
+        "id": "ugarit-market",
+        "title": "Ugarit — grain bought",
+        "meta": {
+          "day": 90,
+          "money": 109,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nUgarit\n\n109 shekels\n\nWEATHER The air is clear and the new leaves move in it.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\n"
+      },
+      {
+        "id": "sibtu-offer",
+        "title": "Sibtu — at the loom",
+        "meta": {
+          "day": 90,
+          "money": 117,
+          "location": "dest.ugarit"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.ugarit",
+          "day": 90,
+          "money": 117,
+          "pending": null,
+          "journey": null,
+          "purseText": "117 shekels",
+          "placeText": "Ugarit",
+          "dateText": "Year 1230 BCE · month 4 · day 1"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.ugarit",
+          "day": 90,
+          "money": 117,
+          "pending": null,
+          "journey": null,
+          "purseText": "117 shekels",
+          "placeText": "Ugarit",
+          "dateText": "Year 1230 BCE · month 4 · day 1"
+        },
+        "nodes": 7,
+        "choices": 8,
+        "closures": ["Leave Sibtu :: The bundle is warm from the loom and heavier than it looks."],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nUgarit\n\n117 shekels\n\nWEATHER Brief showers pass and the gutters run brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nSibtu is waiting for an a"
+      },
+      {
+        "id": "sibtu-paid",
+        "title": "Sibtu — cloth sold, paid in full",
+        "meta": {
+          "day": 91,
+          "money": 117,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 2\n\nUgarit\n\n117 shekels\n\nWEATHER Brief showers pass and the gutters run brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLa"
+      },
+      {
+        "id": "sibtu-kept",
+        "title": "Sibtu — cloth kept",
+        "meta": {
+          "day": 91,
+          "money": 122,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 2\n\nUgarit\n\n122 shekels\n\nWEATHER The hills behind the town have gone green.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLarge"
+      },
+      {
+        "id": "palace-errand",
+        "title": "Palace — errand taken",
+        "meta": {
+          "day": 91,
+          "money": 117,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 2\n\nUgarit\n\n117 shekels\n\nWEATHER The hills behind the town have gone green.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLarge"
+      },
+      {
+        "id": "crossing-journey",
+        "title": "Crossing — first encounter",
+        "meta": {
+          "day": 90,
+          "money": 98,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nUgarit\n\n98 shekels\n\nWEATHER Brief showers pass and the gutters run brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLar"
+      },
+      {
+        "id": "road-conflict",
+        "title": "Road — the Argolid pass",
+        "meta": {
+          "day": 159,
+          "money": 115,
+          "location": "dest.pylos"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 6 · DAY 10\n\nPylos\n\n115 shekels\n\nWEATHER The meltemi comes down the channel every afternoon and the boats wait it out.\n\nHEALTH 5/8 · FOOD 1 DAY · WATER 0 DAYS\n\nTHIRSTY\n\nMap\nCaravan\nPeople\nJourna"
+      },
+      {
+        "id": "cyprus-arrival",
+        "title": "Cyprus — arrival",
+        "meta": {
+          "day": 95,
+          "money": 91,
+          "location": "dest.cyprus"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 6\n\nThe Cypriot harbor\n\n91 shekels\n\nWEATHER The carob trees are in leaf and the coast road smells of thyme.\n\nHEALTH 6/8 · FOOD 2 DAYS · WATER 0 DAYS\n\nTHIRSTY\n\nMap\nCaravan\nPeople\nJournal\n"
+      },
+      {
+        "id": "cyprus-market",
+        "title": "Cyprus — the copper yard",
+        "meta": {
+          "day": 99,
+          "money": 100,
+          "location": "dest.cyprus"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 10\n\nThe Cypriot harbor\n\n100 shekels\n\nWEATHER The carob trees are in leaf and the coast road smells of thyme.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSetting"
+      },
+      {
+        "id": "sibtu-news",
+        "title": "Cyprus — word from Ugarit",
+        "meta": {
+          "day": 104,
+          "money": 100,
+          "location": "dest.cyprus"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 15\n\nThe Cypriot harbor\n\n100 shekels\n\nWEATHER The carob trees are in leaf and the coast road smells of thyme.\n\nHEALTH 6/8 · FOOD 2 DAYS · WATER 0 DAYS\n\nTHIRSTY\n\nMap\nCaravan\nPeople\nJourna"
+      },
+      {
+        "id": "cyprus-counter",
+        "title": "Cyprus — counter-offer closed",
+        "meta": {
+          "day": 102,
+          "money": 136,
+          "location": "dest.cyprus"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 13\n\nThe Cypriot harbor\n\n136 shekels\n\nWEATHER The carob trees are in leaf and the coast road smells of thyme.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSetting"
+      },
+      {
+        "id": "cyprus-letter",
+        "title": "Cyprus — closing letter",
+        "meta": {
+          "day": 102,
+          "money": 124,
+          "location": "dest.cyprus"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 13\n\nThe Cypriot harbor\n\n124 shekels\n\nWEATHER The carob trees are in leaf and the coast road smells of thyme.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSetting"
+      },
+      {
+        "id": "palace-seal",
+        "title": "Cyprus — palace seal shown",
+        "meta": {
+          "day": 99,
+          "money": 100,
+          "location": "dest.cyprus"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 10\n\nThe Cypriot harbor\n\n100 shekels\n\nWEATHER The carob trees are in leaf and the coast road smells of thyme.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSetting"
+      },
+      {
+        "id": "hattusa-arrival",
+        "title": "Hattusa — arriving by the royal road",
+        "meta": {
+          "day": 103,
+          "money": 64,
+          "location": "dest.hattusa"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 14\n\nHattusa\n\n64 shekels\n\nWEATHER The high ground still holds snow and the plain under it is green.\n\nHEALTH 5/8 · FOOD 6 DAYS · WATER 2 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON"
+      },
+      {
+        "id": "emar-feast-measure",
+        "title": "Emar — the feast measure taken",
+        "meta": {
+          "day": 120,
+          "money": 20,
+          "location": "dest.emar"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nEmar\n\n20 shekels\n\nWEATHER Brief showers pass and the gutters run brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLarge"
+      },
+      {
+        "id": "emar-count-settled",
+        "title": "Emar — the temple count open",
+        "meta": {
+          "day": 120,
+          "money": 20,
+          "location": "dest.emar"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.emar",
+          "day": 120,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Emar",
+          "dateText": "Year 1230 BCE · month 5 · day 1"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.emar",
+          "day": 120,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Emar",
+          "dateText": "Year 1230 BCE · month 5 · day 1"
+        },
+        "nodes": 6,
+        "choices": 6,
+        "closures": [
+          "Leave Bēlessunu :: You say the number the way she taught it, and the yard hears the eight measures named in the open.",
+          "Leave Bēlessunu :: You leave the court with the count entered and the temple's number still its own."
+        ],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nEmar\n\n20 shekels\n\nWEATHER The hills behind the town have gone green.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nBēlessunu is waiting for an ans"
+      },
+      {
+        "id": "emar-count-refused",
+        "title": "Emar — the temple count open, refusal available",
+        "meta": {
+          "day": 120,
+          "money": 20,
+          "location": "dest.emar"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.emar",
+          "day": 120,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Emar",
+          "dateText": "Year 1230 BCE · month 5 · day 1"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.emar",
+          "day": 120,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Emar",
+          "dateText": "Year 1230 BCE · month 5 · day 1"
+        },
+        "nodes": 6,
+        "choices": 6,
+        "closures": [
+          "Leave Bēlessunu :: You say the number the way she taught it, and the yard hears the eight measures named in the open.",
+          "Leave Bēlessunu :: You leave the court with the count entered and the temple's number still its own."
+        ],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nEmar\n\n20 shekels\n\nWEATHER The hills behind the town have gone green.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nBēlessunu is waiting for an ans"
+      },
+      {
+        "id": "curtain-kept",
+        "title": "Mycenae — the curtain, names kept",
+        "meta": {
+          "day": 91,
+          "money": 40,
+          "location": "dest.mycena"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.mycena",
+          "day": 91,
+          "money": 40,
+          "pending": null,
+          "journey": null,
+          "purseText": "40 shekels",
+          "placeText": "Mycenae",
+          "dateText": "Year 1230 BCE · month 4 · day 2"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.mycena",
+          "day": 91,
+          "money": 40,
+          "pending": null,
+          "journey": null,
+          "purseText": "40 shekels",
+          "placeText": "Mycenae",
+          "dateText": "Year 1230 BCE · month 4 · day 2"
+        },
+        "nodes": 5,
+        "choices": 3,
+        "closures": ["End talk :: You end the conversation."],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 2\n\nMycenae\n\n40 shekels\n\nWEATHER The islands stand sharp and the first figs are on the trees.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nA scene is"
+      },
+      {
+        "id": "curtain-road",
+        "title": "Mycenae — the curtain, the road taken",
+        "meta": {
+          "day": 91,
+          "money": 40,
+          "location": "dest.mycena"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.mycena",
+          "day": 91,
+          "money": 40,
+          "pending": null,
+          "journey": null,
+          "purseText": "40 shekels",
+          "placeText": "Mycenae",
+          "dateText": "Year 1230 BCE · month 4 · day 2"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.mycena",
+          "day": 91,
+          "money": 40,
+          "pending": null,
+          "journey": null,
+          "purseText": "40 shekels",
+          "placeText": "Mycenae",
+          "dateText": "Year 1230 BCE · month 4 · day 2"
+        },
+        "nodes": 5,
+        "choices": 3,
+        "closures": ["End talk :: You end the conversation."],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 2\n\nMycenae\n\n40 shekels\n\nWEATHER The islands stand sharp and the first figs are on the trees.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nA scene is"
+      },
+      {
+        "id": "abiram-settled",
+        "title": "Byblos — Abiram’s tally settled",
+        "meta": {
+          "day": 120,
+          "money": 40,
+          "location": "dest.byblos"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nByblos\n\n40 shekels\n\nWEATHER Brief showers pass and the gutters run brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLar"
+      },
+      {
+        "id": "abiram-defer-refuse",
+        "title": "Byblos — Abiram refused after the defer",
+        "meta": {
+          "day": 120,
+          "money": 44,
+          "location": "dest.byblos"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nByblos\n\n44 shekels\n\nWEATHER A thunderstorm walks in over the water and the harbor goes quiet.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nT"
+      },
+      {
+        "id": "belet-settled",
+        "title": "Ugarit — Belet’s hymn settled",
+        "meta": {
+          "day": 120,
+          "money": 40,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nUgarit\n\n40 shekels\n\nWEATHER The hills behind the town have gone green.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLarge\n"
+      },
+      {
+        "id": "hannu-settled",
+        "title": "Ugarit — Hannu’s grain settled",
+        "meta": {
+          "day": 120,
+          "money": 40,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nUgarit\n\n40 shekels\n\nWEATHER Brief showers pass and the gutters run brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLar"
+      },
+      {
+        "id": "kinyras-settled",
+        "title": "Cyprus — Kinyras’ copper settled",
+        "meta": {
+          "day": 120,
+          "money": 40,
+          "location": "dest.cyprus"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nThe Cypriot harbor\n\n40 shekels\n\nWEATHER The carob trees are in leaf and the coast road smells of thyme.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\n"
+      },
+      {
+        "id": "sibtu-settled",
+        "title": "Ugarit — Sibtu’s cloth settled",
+        "meta": {
+          "day": 120,
+          "money": 40,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nUgarit\n\n40 shekels\n\nWEATHER The air is clear and the new leaves move in it.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nL"
+      },
+      {
+        "id": "teshub-settled",
+        "title": "Kadesh — Teshub’s ford settled",
+        "meta": {
+          "day": 120,
+          "money": 40,
+          "location": "dest.kadesh"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nKadesh\n\n40 shekels\n\nWEATHER The hills behind the town have gone green.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLarge\n"
+      },
+      {
+        "id": "contract-grain",
+        "title": "Ugarit — palace grain fulfilled",
+        "meta": {
+          "day": 96,
+          "money": 77,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 7\n\nUgarit\n\n77 shekels\n\nWEATHER The hills behind the town have gone green.\n\nHEALTH 2/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLarge\n"
+      },
+      {
+        "id": "contract-breach",
+        "title": "Ugarit — palace grain lapsed",
+        "meta": {
+          "day": 103,
+          "money": 6,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 14\n\nUgarit\n\n6 shekels\n\nWEATHER A thunderstorm walks in over the water and the harbor goes quiet.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nT"
+      },
+      {
+        "id": "amnit-refuse",
+        "title": "Ugarit — Amnit’s grain share refused",
+        "meta": {
+          "day": 90,
+          "money": 100,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nUgarit\n\n100 shekels\n\nWEATHER The air is clear and the new leaves move in it.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\n"
+      },
+      {
+        "id": "open-contract-grain",
+        "title": "Ugarit — the palace grain contract open",
+        "meta": {
+          "day": 90,
+          "money": 100,
+          "location": "dest.ugarit"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nUgarit\n\n100 shekels\n\nWEATHER Brief showers pass and the gutters run brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLa"
+      },
+      {
+        "id": "ada-before-tin",
+        "title": "Cyprus — Ada’s tin offer open",
+        "meta": {
+          "day": 99,
+          "money": 100,
+          "location": "dest.cyprus"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.cyprus",
+          "day": 99,
+          "money": 100,
+          "pending": null,
+          "journey": null,
+          "purseText": "100 shekels",
+          "placeText": "The Cypriot harbor",
+          "dateText": "Year 1230 BCE · month 4 · day 10"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.cyprus",
+          "day": 99,
+          "money": 100,
+          "pending": null,
+          "journey": null,
+          "purseText": "100 shekels",
+          "placeText": "The Cypriot harbor",
+          "dateText": "Year 1230 BCE · month 4 · day 10"
+        },
+        "nodes": 2,
+        "choices": 1,
+        "closures": [
+          "Leave Ada :: She marks the day on the charcoal board and goes back to the hammer."
+        ],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 10\n\nThe Cypriot harbor\n\n100 shekels\n\nWEATHER The carob trees are in leaf and the coast road smells of thyme.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 "
+      },
+      {
+        "id": "kinyras-before-offer",
+        "title": "Cyprus — Kinyras’ copper offer open",
+        "meta": {
+          "day": 99,
+          "money": 100,
+          "location": "dest.cyprus"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 10\n\nThe Cypriot harbor\n\n100 shekels\n\nWEATHER The carob trees are in leaf and the coast road smells of thyme.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSetting"
+      },
+      {
+        "id": "abiram-deferred",
+        "title": "Byblos — the tally deferred",
+        "meta": {
+          "day": 120,
+          "money": 40,
+          "location": "dest.byblos"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nByblos\n\n40 shekels\n\nWEATHER A thunderstorm walks in over the water and the harbor goes quiet.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nT"
+      },
+      {
+        "id": "byblos-road-present",
+        "title": "Byblos — the Kadesh road known",
+        "meta": {
+          "day": 120,
+          "money": 60,
+          "location": "dest.byblos"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 1\n\nByblos\n\n60 shekels\n\nWEATHER The air is clear and the new leaves move in it.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nL"
+      },
+      {
+        "id": "kadesh-arrival",
+        "title": "Kadesh — the Hattusa road known",
+        "meta": {
+          "day": 90,
+          "money": 80,
+          "location": "dest.kadesh"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nKadesh\n\n80 shekels\n\nWEATHER Brief showers pass and the gutters run brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault\nLar"
+      },
+      {
+        "id": "honor-debt",
+        "title": "Kadesh — the ford tally, the postern ahead",
+        "meta": {
+          "day": 90,
+          "money": 20,
+          "location": "dest.kadesh"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.kadesh",
+          "day": 93,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Kadesh",
+          "dateText": "Year 1230 BCE · month 4 · day 4"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.kadesh",
+          "day": 93,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Kadesh",
+          "dateText": "Year 1230 BCE · month 4 · day 4"
+        },
+        "nodes": 3,
+        "choices": 6,
+        "closures": [
+          "Leave Ahat-milku :: Three nights on the wall. On the fourth morning the watch opens the postern without being asked."
+        ],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nKadesh\n\n20 shekels\n\nWEATHER The hills behind the town have gone green.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nAhat-milku is waiting for an "
+      },
+      {
+        "id": "honor-gate",
+        "title": "Kadesh — the porter helped, the postern ahead",
+        "meta": {
+          "day": 90,
+          "money": 20,
+          "location": "dest.kadesh"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.kadesh",
+          "day": 93,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Kadesh",
+          "dateText": "Year 1230 BCE · month 4 · day 4"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.kadesh",
+          "day": 93,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Kadesh",
+          "dateText": "Year 1230 BCE · month 4 · day 4"
+        },
+        "nodes": 3,
+        "choices": 6,
+        "closures": [
+          "Leave Ahat-milku :: Three nights on the wall. On the fourth morning the watch opens the postern without being asked."
+        ],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nKadesh\n\n20 shekels\n\nWEATHER Wildflowers stand in the ditches and the bees are loud.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nAhat-milku is wa"
+      },
+      {
+        "id": "mycena-before-curtain",
+        "title": "Mycenae — before the curtain",
+        "meta": {
+          "day": 90,
+          "money": 40,
+          "location": "dest.mycena"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 1\n\nMycenae\n\n40 shekels\n\nWEATHER The islands stand sharp and the first figs are on the trees.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText "
+      },
+      {
+        "id": "mycena-door",
+        "title": "Mycenae — the door, the borrowed life",
+        "meta": {
+          "day": 121,
+          "money": 40,
+          "location": "dest.mycena"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.mycena",
+          "day": 131,
+          "money": 40,
+          "pending": null,
+          "journey": null,
+          "purseText": "40 shekels",
+          "placeText": "Mycenae",
+          "dateText": "Year 1230 BCE · month 5 · day 12"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.mycena",
+          "day": 131,
+          "money": 40,
+          "pending": null,
+          "journey": null,
+          "purseText": "40 shekels",
+          "placeText": "Mycenae",
+          "dateText": "Year 1230 BCE · month 5 · day 12"
+        },
+        "nodes": 43,
+        "choices": 44,
+        "closures": [
+          "Leave Alkmene :: You sleep in a dead man's room, and the house sleeps around you.",
+          "End talk :: A week of the house passes, and none of it is yours.",
+          "Leave Alkmene :: The season turns, and the household is called to the gate.",
+          "End talk :: You go down to the harbor with the house behind you."
+        ],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 2\n\nMycenae\n\n40 shekels\n\nWEATHER The islands stand sharp and the first figs are on the trees.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nAlkmene is"
+      },
+      {
+        "id": "carchemish-arrival",
+        "title": "Carchemish — at the ford gate",
+        "meta": {
+          "day": 123,
+          "money": 40,
+          "location": "dest.carchemish"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 4\n\nCarchemish\n\n40 shekels\n\nWEATHER Brief showers pass and the gutters run brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n\nMap\nCaravan\nPeople\nJournal\nSettings\nSOUND ON\nText size\nDefault"
+      },
+      {
+        "id": "carchemish-register",
+        "title": "Carchemish — the register open",
+        "meta": {
+          "day": 109,
+          "money": 20,
+          "location": "dest.carchemish"
+        },
+        "beforeState": {
+          "screen": "map",
+          "location": "dest.carchemish",
+          "day": 109,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Carchemish",
+          "dateText": "Year 1230 BCE · month 4 · day 20"
+        },
+        "afterState": {
+          "screen": "map",
+          "location": "dest.carchemish",
+          "day": 109,
+          "money": 20,
+          "pending": null,
+          "journey": null,
+          "purseText": "20 shekels",
+          "placeText": "Carchemish",
+          "dateText": "Year 1230 BCE · month 4 · day 20"
+        },
+        "nodes": 9,
+        "choices": 7,
+        "closures": [
+          "Leave Zida :: He writes the name in small, even wedges and presses your hand flat beside it, then blows on the clay.",
+          "Leave Zida :: You end the conversation."
+        ],
+        "textSample": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 4 · DAY 20\n\nCarchemish\n\n20 shekels\n\nWEATHER Dust comes off the interior on a dry wind and the light goes brown.\n\nHEALTH 8/8 · FOOD 5 DAYS · WATER 5 DAYS\n"
+      },
+      {
+        "id": "rhodes-arrival",
+        "title": "Rhodes — the seaward road ended",
+        "meta": {
+          "day": 148,
+          "money": 138,
+          "location": "dest.rhodes"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 5 · DAY 29\n\nRhodes\n\n138 shekels\n\nWEATHER The islands stand sharp and the first figs are on the trees.\n\nHEALTH 5/8 · FOOD 0 DAYS · WATER 0 DAYS\n\nHUNGRY\nTHIRSTY\n\nMap\nCaravan\nPeople\nJournal\nSettin"
+      },
+      {
+        "id": "knossos-arrival",
+        "title": "Knossos — the Cretan landing",
+        "meta": {
+          "day": 153,
+          "money": 128,
+          "location": "dest.knossos"
+        },
+        "nodes": 0,
+        "choices": 0,
+        "closures": [],
+        "landed": "Skip to the main screen\n\nYEAR 1230 BCE · MONTH 6 · DAY 4\n\nKnossos\n\n128 shekels\n\nWEATHER The meltemi comes down the channel every afternoon and the boats wait it out.\n\nHEALTH 5/8 · FOOD 0 DAYS · WATER 1 DAY\n\nHUNGRY\n\nMap\nCaravan\nPeople\nJourna"
+      }
+    ]
+  }
+}

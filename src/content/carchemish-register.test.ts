@@ -302,4 +302,16 @@ describe('arc.carchemish.register', () => {
     expect(row.title).toBe('The name in the register')
     expect(row.next).not.toBe('')
   })
+
+  it('gives both terminal register answers an outcome line', () => {
+    const ending = index.dialogues.get('dlg.carchemish.register.end')
+    for (const nodeId of ['settled', 'stayed']) {
+      const node = ending?.nodes[nodeId]
+      expect(node).toBeDefined()
+      for (const choice of node?.choices ?? []) {
+        expect(choice.next, `${nodeId}/${choice.id} is terminal`).toBeNull()
+        expect(choice.outcome?.trim(), `${nodeId}/${choice.id} has an outcome`).toBeTruthy()
+      }
+    }
+  })
 })

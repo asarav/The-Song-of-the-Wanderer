@@ -95,6 +95,22 @@ are in `docs/playtests/agent/2026-12-16-act-one-final/` (`00-act-one-final.md`).
 the 340 s budget). Human item sign-off, copy read, art sign-off, local-water art and a
 human play session stay open.
 
+**The 2026-12-16 pre-human Act I bug hunt landed:** a real-browser agent pass opened the cold
+start, all 44 checkpoints, all 15 destinations at 360/768/1280, deep Ugarit/Cyprus/wild/Sibtu
+runs, road journey and conflict, 1440/1920, the largest text size, 640×400 zoom, zero purse,
+contracts, held booking and market theft. It fixed 13 defects: sidebar vitals wrapping and
+phone visibility, place-link target size, hint/map/caption/feedback overlap and ledger
+Dismiss, tab wrapping, the in-run Reading control and its two-control sync, boat copy
+spacing, 360 roads overflow, phone quarter 3:2 marks, the Miletus market mark blocked by the
+player ring, the short-screen map stage, terminal outcome lines for the curtain and
+Carchemish register, devmap closure and the playtest favicon 404. Regression cases were added
+in `layout.test.ts`, `App.m9q.dom.test.tsx`, `act1-closeout.test.ts` and
+`carchemish-register.test.ts`; focused tests 52/52 and `pnpm typecheck` pass. Evidence is in
+`docs/playtests/agent/2026-12-16-pre-human-audit/` (`00-pre-human-audit.md`, checklist, raw
+findings, 325 captures). Final `pnpm check`: **55/55 gates, exit 0**, 401.9 s wall (326.1 s at
+reference speed, inside the 340 s budget). Human art sign-off, local-water art, audio owner
+sign-off, copy read and a human play session stay open.
+
 **Every destination now has its own plates
 (2026-12-15):** 27 new plates, nine each for Miletus, Wilusa and Aleppo, replace all borrowed
 scenes and people, sealed in `content/art-reviews.json`; the ledger reads 368 reviewed plates,

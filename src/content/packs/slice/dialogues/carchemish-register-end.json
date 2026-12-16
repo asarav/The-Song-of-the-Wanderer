@@ -26,6 +26,7 @@
           "id": "take-the-bag",
           "intent": "help",
           "text": "Take the bag and go south.",
+          "outcome": "You take the bag south, with the road open behind you.",
           "next": null
         }
       ]
@@ -38,6 +39,7 @@
           "id": "take-the-token",
           "intent": "help",
           "text": "Take the token and go down to the water.",
+          "outcome": "You take the token down to the water and leave the bag under the bench.",
           "next": null
         }
       ]

@@ -365,3 +365,27 @@ describe('the crossing fits one window', () => {
     expect(band).toContain('bottom: auto')
   })
 })
+
+describe('the pre-human audit fixes', () => {
+  it('lets a click pass through the active-place ring to the mark beneath it', () => {
+    // In Miletus the market square sits under "you are here"; the ring swallowed the click.
+    expect(block('.map-you-mark')).toContain('pointer-events: none')
+  })
+
+  it('keeps the one-time hint off the map caption and off the feedback toast', () => {
+    expect(CSS).toContain('.game-atlas:has(.first-step-hint) .map-local-view .map-caption')
+    expect(CSS).toContain('.game-atlas .first-step-hint { bottom: 5rem; }')
+    expect(CSS).toContain('.game-atlas:has(.feedback) .first-step-hint')
+    expect(CSS).toContain('opacity: 0')
+  })
+
+  it('gives a short screen a readable quarter instead of a thumbnail', () => {
+    expect(CSS).toContain('@media (max-width: 52rem) and (max-height: 34rem)')
+    expect(CSS).toContain('max(18rem, calc((100dvh - 24rem) * 1.5))')
+    expect(block('.game-atlas .stage-map')).toContain('flex: 0 0 34rem')
+  })
+
+  it('lets the run tabs wrap when a large text size needs a second row', () => {
+    expect(block('.tabs')).toContain('flex-wrap: wrap')
+  })
+})
