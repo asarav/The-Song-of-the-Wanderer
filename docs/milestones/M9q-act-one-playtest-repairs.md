@@ -267,8 +267,10 @@ Finding G37, from the supplementary walk (step 75a).
 - Evidence 2026-12-14: the guard would have caught it. Put the Ugarit cargo question back on the
   Knossos gate and `src/content/arrival-openings.test.ts` fails — "expected [ 'dlg.ugarit.arrival:gate', …(1) ]
   to have a length of 1 but got 2"; on the authored text it passes 3/3. Re-proven 2026-12-16 on
-  the committed tree: `pnpm -s vitest run src/content/arrival-openings.test.ts` passes 3/3
-  (2.11 s). G38 is closed by the user's decision of 2026-12-14 and is untouched.
+  the committed tree at `f72cbd7`: `pnpm -s vitest run src/content/arrival-openings.test.ts`
+  passes 4/4 (1.83 s); the fourth test, covering every destination's arrival event, was added by
+  the whole-content repair pass. G38 is closed by the user's decision of 2026-12-14 and is
+  untouched.
 
 ### M9q-T25 — A stop can be left after one node — **withdrawn**
 

@@ -717,6 +717,10 @@ Re-measured 2026-12-16 from a clean tree at `8affff0`, one run of each: the full
 (`content:lint`, `model:check`, `prose:lint`, `price:check`), which still run in `check:dev` and
 the full gate.
 
+Re-run 2026-12-16 at `f72cbd7` through the `pnpm` scripts: the full gate read **5/5 in 3.0 s
+inside the script** and the fast path read **1/1 in 2.4 s inside the script**; both ran 39 cases
+and both exited 0. The fast path again skipped the same four scans and ran only the escort tests.
+
 ## Reach analysis — 2026-12-01
 
 `pnpm coverage:reach` resolves each untried answer's whole condition conjunction through the

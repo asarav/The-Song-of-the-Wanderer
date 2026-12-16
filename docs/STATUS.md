@@ -62,9 +62,9 @@ residual notes); `dry-well` passes and three carry named residuals. Browser capt
 closing step, multi-leg card and wild card at 360 and 768 are in
 `docs/playtests/agent/2026-12-16-act-one-repair/` with report `00-act-one-repair.md`.
 Deferred payoffs and promise settling files are recorded in
-`docs/design/act-one-deferred-payoffs.md`. G37 is proven with `arrival-openings.test.ts` and
-G38 is recorded as a non-issue; the escort fast path stays available. Human items stay
-open: replacement city plates (image tool timeout), audio owner sign-off and a human Act I
+`docs/design/act-one-deferred-payoffs.md`. G37 is proven by `arrival-openings.test.ts` (4/4
+at `f72cbd7`); G38 is recorded as a non-issue; `pnpm escort:gate:fast` (1/1, 39 cases) and
+`pnpm escort:gate` (5/5, 39 cases) both pass at `f72cbd7`. Human items stay open: replacement city plates (image tool timeout), audio owner sign-off and a human Act I
 play session.
 
 **Every destination now has its own plates

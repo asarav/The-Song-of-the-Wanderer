@@ -60,7 +60,7 @@ At each of 360×640, 768×800 and 1280×800:
   and 1280×800 for overlap, clipping, unreachable controls, bounded plates, horizontal
   overflow and contrast.
 - `pnpm clarity:audit` — 0 errors, 0 warnings, 0 allowlist entries across the dialogue pack.
-- `pnpm -s vitest run src/content/arrival-openings.test.ts` — 3/3 pass (G37 evidence).
+- `pnpm -s vitest run src/content/arrival-openings.test.ts` — 3/3 pass at the cold pass; 4/4 at `f72cbd7` after the repair pass added the arrival-follow-up test (G37 evidence).
 - `pnpm escort:gate:fast` — 1/1 step, 39 cases pass.
 
 ## Limits
