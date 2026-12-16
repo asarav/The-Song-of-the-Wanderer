@@ -119,6 +119,13 @@
         },
         {
           "text": "Show him the seal you carry and ask him to read it.",
+          "conditions": {
+            "itemAtLeast": {
+              "item": "good.palace-seal",
+              "quantity": 1
+            }
+          },
+          "unavailableNote": "You have no seal to show him.",
           "effects": [
             {
               "flag": "showed.toll.harbor"

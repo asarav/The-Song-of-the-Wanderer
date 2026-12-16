@@ -16,13 +16,13 @@
         {
           "id": "ask-about-the-horses",
           "intent": "probe",
-          "text": "Ask about the horses by the gate.",
+          "text": "Ask about the horses.",
           "next": "horses"
         },
         {
           "id": "ask-about-the-gates-road",
           "intent": "probe",
-          "text": "Ask about the road through the gates.",
+          "text": "Ask about the road.",
           "next": "gates"
         },
         {
@@ -62,7 +62,7 @@
         {
           "id": "ask-about-the-gates-road-again",
           "intent": "probe",
-          "text": "Ask about the road through the gates.",
+          "text": "Ask about the road.",
           "next": "gates"
         },
         {
@@ -97,7 +97,7 @@
         {
           "id": "ask-about-the-gates-road-once-more",
           "intent": "probe",
-          "text": "Ask about the road through the gates.",
+          "text": "Ask about the road.",
           "next": "gates"
         },
         {
@@ -151,7 +151,7 @@
         {
           "id": "ask-about-the-horses-once-more",
           "intent": "probe",
-          "text": "Ask about the horses by the gate.",
+          "text": "Ask about the horses.",
           "next": "horses"
         },
         {

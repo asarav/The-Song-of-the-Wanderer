@@ -11,7 +11,7 @@
   },
   "nodes": {
     "road": {
-      "text": "The bag sits under the bench all afternoon and moves with the cart. At the evening halt the rope comes loose on its own.\n\nInside there is a folded coat, a damp wool blanket, a clay pot wrapped in cloth, and a wooden tablet with a letter cut into it and then rubbed out.",
+      "text": "The bag sits under the bench all afternoon and moves with the cart. At the evening halt the rope comes loose.\n\nInside there is a folded coat, a damp wool blanket, a clay pot wrapped in cloth, and a wooden tablet with a letter cut into it and then rubbed out.",
       "beatArt": ["art.travel.words", "art.travel.passenger"],
       "choices": [
         {
@@ -93,7 +93,7 @@
       ]
     },
     "close": {
-      "text": "The bag goes back under the bench with the coat on top of it. The man is a little better known than he was, and none of it will help at the door.",
+      "text": "The bag goes back under the bench with the coat on top of it. You have read what he left. What his mother will say is still to be heard.",
       "beatArt": ["art.travel.passenger"],
       "choices": [
         {

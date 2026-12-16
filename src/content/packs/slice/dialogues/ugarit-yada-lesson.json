@@ -44,7 +44,7 @@
   "nodes": {
     "advice": {
       "beatArt": ["art.ugarit.yada-board"],
-      "text": "He keeps the reed in his hand. \"The gate is not a door,\" he says. \"It is a question about who answers for you. Ask.\"",
+      "text": "He keeps the reed in his hand. \"The gate is not only a door,\" he says. \"It asks who will answer for you. Ask.\"",
       "choices": [
         {
           "id": "counsel-audience",
@@ -88,7 +88,7 @@
     },
     "advice-audience": {
       "beatArt": ["art.ugarit.yada-seal", "art.ugarit.palace-gate"],
-      "text": "\"A letter with a seal, or a name the palace already knows.\" He writes a mark on the board and crosses it out. \"I cannot make either of those. The merchant houses can name a man they have counted with, and the temple can say what it has seen with its own eyes. Bring me one of those and I will carry your name to the inner door myself.\"\n\nHe turns the board around. \"Until then the gate is shut, and I am the one who shuts it, and I am telling you where the hinges are.\"",
+      "text": "\"A letter with a seal, or a name the palace already knows.\" He writes a mark on the board and crosses it out. \"I cannot make either of those. The merchant houses can name a man they have counted with, and the temple can say what it has seen with its own eyes. Bring me one of those and I will carry your name to the inner door myself.\"\n\nHe turns the board around. \"Until then the gate stays shut. I am telling you what it takes to open it.\"",
       "choices": [
         {
           "id": "counsel-again-audience",
@@ -107,7 +107,7 @@
     },
     "advice-begin": {
       "beatArt": ["art.ugarit.yada", "art.ugarit.market"],
-      "text": "\"The market wants a seller, and the harbor wants hands. The temple has a singer with a hymn everyone already knows, which is how you can tell it is old.\" He sets the reed down. \"The workshop quarter has a weaver who will not ask you for anything, which is how you will know she needs it.\"\n\nHe takes the reed up again. \"Go and be seen. A stranger who sits still stays a stranger for a year.\"",
+      "text": "\"The market wants a seller, and the harbor wants hands. The temple has a singer with a hymn everyone already knows, which is how you can tell it is old.\" He sets the reed down. \"The workshop quarter has a weaver who will not ask you for anything. That is how you will know she needs help.\"\n\nHe takes the reed up again. \"Go and be seen. A stranger who sits still stays a stranger for a year.\"",
       "choices": [
         {
           "id": "counsel-again-begin",

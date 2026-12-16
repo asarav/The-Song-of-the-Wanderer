@@ -116,7 +116,7 @@
       ]
     },
     "room": {
-      "text": "She takes you to a room behind the press: a bed, a chest, and a peg with a coat on it. The coat is the one from the bag, in a different cloth.\n\n\"His room,\" she says. \"Sleep. In the morning there is work.\" She closes the door, and her steps go back toward the fire.",
+      "text": "She takes you to a room behind the press: a bed, a chest, and a peg with a coat on it. The coat on the peg is the one from the bag.\n\n\"His room,\" she says. \"Sleep. In the morning there is work.\" She closes the door, and her steps go back toward the fire.",
       "beatArt": ["art.mycenae.megaron", "art.mycena.court"],
       "choices": [
         {
@@ -167,7 +167,7 @@
     },
     "advice-bag": {
       "beatArt": ["art.mycena.court"],
-      "text": "\"It was meant to carry him,\" she says. Her hand stays on the knot. \"He went to the coast for a year of trading and did not bring the year back. The pot is honey. He never once came home with honey.\"",
+      "text": "\"It was meant to carry him,\" she says. Her hand stays on the knot. \"He went to the coast to trade for a year and did not come home when the year was over. The pot is honey. He never once came home with honey.\"",
       "choices": [
         {
           "id": "counsel-bag-stay",

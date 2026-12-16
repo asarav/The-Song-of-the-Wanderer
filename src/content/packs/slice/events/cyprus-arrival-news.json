@@ -4,6 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "News from the mainland",
+  "description": "Word comes from Ugarit that Sibtu's household has settled its account. The merchant house has heard it too.",
   "scope": {
     "destinations": ["dest.cyprus"]
   },

@@ -277,6 +277,12 @@ export function DayNote({ change }: { change: TimePassed | null }) {
       <span className="day-note-summary">{days === 1 ? 'A day passes' : `${days} days pass`}</span>
       <span className="day-note-date">{formatDisplayDate(change.to)}</span>
       {change.note ? <span className="day-note-text">{change.note}</span> : null}
+      {change.storylets?.map((storylet) => (
+        <span key={storylet.id} className="day-note-storylet">
+          <strong>{storylet.title}</strong>
+          {storylet.description ? <> {storylet.description}</> : null}
+        </span>
+      ))}
       {change.sticky ? (
         <button
           type="button"

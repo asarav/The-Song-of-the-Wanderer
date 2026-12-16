@@ -12,7 +12,7 @@
   },
   "nodes": {
     "gate": {
-      "text": "The petitioner has dust on his knees and a clay tablet wrapped in cloth. Yada has not opened the gate. \"I can read it,\" he says, \"or I can read the seal. I cannot read what is not there.\"\n\nA seal is a name pressed into wet clay and left to harden. A tablet without one is a man talking to himself.",
+      "text": "The petitioner has dust on his knees and a clay tablet wrapped in cloth. Yada has not opened the gate. \"I can read it,\" he says, \"or I can read the seal. I cannot read what is not there.\"\n\nA seal is a name pressed into wet clay and left to harden. A tablet without one is only a man's own word.",
       "beatArt": ["art.ugarit.yada", "art.ugarit.palace-gate"],
       "choices": [
         {

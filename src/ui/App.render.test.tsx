@@ -306,6 +306,57 @@ describe('the rendered interface over a seeded save', () => {
     expect(text).not.toContain('Amnit of the harbor')
   })
 
+  it('shows scene-less storylet prose in the day note after a pass', () => {
+    const state = createInitialState({
+      seed: 'visible-storylet-note',
+      location: 'dest.pylos',
+      money: 40,
+      capacity: 20,
+    })
+    state.player.flags['act1.seen.dying-man'] = true
+    state.narrative.storyletCooldowns['evt.act1.pylos.harbor'] = state.calendar.day
+    state.narrative.storyletCooldowns['evt.act1.pylos.temple'] = state.calendar.day
+    useGameStore.setState({ state, screen: 'map', timePassed: null })
+
+    useGameStore.getState().dispatch({ type: 'advanceTime', days: 1 })
+
+    const text = visibleText(render('map'))
+    expect(text).toContain('The olive press')
+    expect(text).toContain(
+      'A pressman shows the first oil on a flat stone, then asks twice what you think it is worth.',
+    )
+    expect(text).toContain('Bay water')
+    expect(text).toContain(
+      'The bay goes dark before the land does. A drum from the palace carries across the water and stops.',
+    )
+  })
+
+  it('renders a scene-less storylet without a description as a title only', () => {
+    const state = createInitialState({
+      seed: 'visible-storylet-title-only',
+      location: 'dest.ugarit',
+      money: 40,
+      capacity: 20,
+    })
+    useGameStore.setState({
+      state,
+      screen: 'map',
+      timePassed: {
+        id: 1,
+        from: 0,
+        to: 1,
+        report: null,
+        sticky: true,
+        storylets: [{ id: 'evt.test.title-only', title: 'A plain title', description: '' }],
+      },
+    })
+
+    const html = render('map')
+    expect(visibleText(html)).toContain('A plain title')
+    expect(html).not.toContain('undefined')
+    expect(html).not.toMatch(/A plain title<\/strong>\s+<\/span>/)
+  })
+
   it('renders Yada’s temple storylet from the pool, and its cooldown is not a blank scene', () => {
     const state = seeded()
     const index = useGameStore.getState().index

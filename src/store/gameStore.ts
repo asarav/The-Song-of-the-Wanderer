@@ -62,6 +62,12 @@ export interface StartOptions {
  * A calendar move the interface can show: the day before, the day now, and an id that
  * grows so two passings in a row are two events. Presentation only — never saved.
  */
+export interface StoryletNote {
+  id: string
+  title: string
+  description: string
+}
+
 export interface TimePassed {
   id: number
   from: number
@@ -70,7 +76,9 @@ export interface TimePassed {
   report: DayReport | null
   /** A plain line for a work day: pay, health spent and the day/night change. */
   note?: string
-  /** Work reports wait until the player dismisses them. */
+  /** Scene-less storylets that fired during the pass, in the order they fired. */
+  storylets?: StoryletNote[]
+  /** Work reports and storylet prose wait until the player dismisses them. */
   sticky?: boolean
 }
 
@@ -182,6 +190,23 @@ interface GameStore {
  * opens `narrative.conflict` straight from the map, and with only `pending` checked
  * the fight could never be shown or answered (C21, guard response).
  */
+function storyletNotes(events: readonly SequencedEvent[], index: ContentIndex): StoryletNote[] {
+  const seen = new Set<string>()
+  const notes: StoryletNote[] = []
+  for (const event of eventsOfType(events, 'EventFired')) {
+    if (seen.has(event.event)) continue
+    const def = index.events.get(event.event)
+    if (!def || def.kind !== 'storylet' || def.scene) continue
+    seen.add(event.event)
+    notes.push({
+      id: def.id,
+      title: def.title,
+      description: def.description?.trim() ?? '',
+    })
+  }
+  return notes
+}
+
 function screenFor(state: GameState): GameScreen {
   return state.narrative.pending || state.narrative.conflict ? 'scene' : 'map'
 }
@@ -807,6 +832,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         : answerLine && before
           ? { node: before.node, text: answerLine }
           : null
+    const storylets = storyletNotes(result.events, index)
     const workPay = eventsOfType(result.events, 'MoneyChanged').at(-1)?.delta ?? 0
     const workHealth = eventsOfType(result.events, 'HealthChanged').at(-1)?.delta ?? 0
     const workNote =
@@ -851,6 +877,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
               to,
               report: command.type === 'work' ? null : deriveDayReport(state, result.state, index),
               ...(workNote ? { note: workNote, sticky: true } : {}),
+              ...(storylets.length > 0 ? { storylets, sticky: true } : {}),
             }
           : null,
     })

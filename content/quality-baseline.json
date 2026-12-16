@@ -4862,6 +4862,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.road.sea-help.boat-in-distress",
+      "node": "after-passed/keep-the-watch-after-passed",
+      "message": "answer \"keep-the-watch-after-passed\" at node \"after-passed\" is never chosen by a scenario",
+      "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",
+      "reviewBy": "2027-06-14"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.road.sea-help.boat-in-distress",
       "node": "after/keep-the-watch-you-were-given",
       "message": "answer \"keep-the-watch-you-were-given\" at node \"after\" is never chosen by a scenario",
       "reason": "M9f generated travel decks draw variants by seed; no checked-in scenario visits every variant and alternate answer, so the road scenes are baselined as generated answers.",

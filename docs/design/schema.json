@@ -4165,6 +4165,9 @@
         "node": {
           "type": "string",
           "minLength": 1
+        },
+        "when": {
+          "$ref": "#/$defs/__schema18"
         }
       },
       "required": [

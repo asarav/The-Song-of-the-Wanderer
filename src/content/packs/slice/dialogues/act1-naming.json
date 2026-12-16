@@ -139,7 +139,7 @@
       ]
     },
     "silent": {
-      "text": "You do not answer. The yard waits, and the herald waits, and the steward starts to write something and stops.\n\nAlkmene steps forward. She has one breath to decide what this house is, and she takes it.",
+      "text": "You do not answer. The yard waits, and the herald waits, and the steward starts to write something and stops.\n\nAlkmene steps forward. She has to decide what to say for this house, and she decides quickly.",
       "beatArt": ["art.mycena.gate", "art.mycena.court"],
       "choices": [
         {
@@ -296,27 +296,29 @@
       ]
     },
     "people": {
-      "text": "You count them on the way down: a mother, a betrothed, a friend who kept a secret longer than he wanted to. The count is short and exact, and each name was asked of you by someone standing in a yard.\n\nAhead, the harbor is a line of masts, and the sea past it is gray and open. The bag is empty now, and your hands are not.",
+      "text": "You count them on the way down: a mother, a betrothed, a friend who kept a secret longer than he wanted to. The count is short and exact, and each name was asked of you by someone standing in a yard.\n\nAhead, the harbor is a line of masts, and the sea past it is gray and open. The bag is empty now, and your hands are free.",
       "beatArt": ["art.mycena.hero", "art.mycena.gate"],
       "choices": [
         {
           "id": "go-down-to-the-harbor",
           "intent": "reveal",
           "text": "Go down to the harbor.",
-          "next": null
+          "next": null,
+          "outcome": "You go down to the harbor with the house behind you."
         }
       ],
       "ending": true
     },
     "road": {
-      "text": "You leave the names in the yard where they were spoken. A road is a way of carrying them without holding them all at once, and this road is going south.\n\nThe gate closes behind you and the guard turns back to his fire. Below the wall the harbor smells of tar and fish, and the ship for the south is loading.",
+      "text": "You leave the names in the yard where they were spoken. You will carry them with you on the road south.\n\nThe gate closes behind you and the guard turns back to his fire. Below the wall the harbor smells of tar and fish, and the ship for the south is loading.",
       "beatArt": ["art.mycena.gate", "art.land.levant"],
       "choices": [
         {
           "id": "go-down-to-the-harbor-road",
           "intent": "reveal",
           "text": "Go down to the harbor.",
-          "next": null
+          "next": null,
+          "outcome": "You go down to the harbor and leave the names in the yard."
         }
       ],
       "ending": true

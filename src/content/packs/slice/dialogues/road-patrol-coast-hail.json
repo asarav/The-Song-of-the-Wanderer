@@ -27,6 +27,9 @@
           "effects": [
             {
               "money": -1
+            },
+            {
+              "flag": "patrol.bribed"
             }
           ],
           "outcome": "The speaker takes the shekel and waves the next hull forward before yours is clear.",

@@ -1,0 +1,1692 @@
+[
+  {
+    "name": "sibtu-cloth",
+    "path": "src/engine/scenarios/slice-sibtu-after-cloth-ask.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.ugarit",
+      "day": 91,
+      "money": 117,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 5,
+        "dialogue": "dlg.ugarit.sibtu.ask",
+        "speaker": "Sibtu",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Sibtu",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "act1.seen.dying-man": true,
+        "arrived.ugarit": true,
+        "sibtu.met": true,
+        "refugee.helped": true,
+        "carries.sibtu-cloth": true,
+        "sibtu.cloth-taken": true,
+        "sibtu.cloth-settled": true
+      },
+      "knownDestinations": ["dest.ugarit", "dest.cyprus"],
+      "knownRoutes": ["route.ugarit-cyprus"],
+      "journalEntries": [
+        "journal.slice.opening",
+        "journal.slice.refugee-asked",
+        "journal.slice.refugee-helped",
+        "journal.slice.sibtu-cloth-settled"
+      ],
+      "promises": [
+        {
+          "id": "promise.sibtu.cloth",
+          "character": "char.ugarit.sibtu",
+          "kind": "debt",
+          "owedBy": "player",
+          "text": "Five shekels for Sibtu’s cloth, once it is sold",
+          "openedDay": 91,
+          "status": "settled",
+          "closedDay": 91
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "go-up-the-hill",
+          "dialogue": "dlg.slice.opening",
+          "node": "shore"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "give-your-name-and",
+          "dialogue": "dlg.ugarit.arrival",
+          "node": "gate"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "go-up-the-hill",
+          "dialogue": "dlg.ugarit.arrival",
+          "node": "ledger"
+        }
+      },
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.ugarit.sibtu"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "you-are-not-from",
+          "dialogue": "dlg.ugarit.sibtu.ask",
+          "node": "greet"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-nothing-more",
+          "dialogue": "dlg.ugarit.sibtu.ask",
+          "node": "story"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "tomorrow-then",
+          "dialogue": "dlg.ugarit.sibtu.ask",
+          "node": "need"
+        }
+      },
+      {
+        "command": {
+          "type": "advanceTime",
+          "days": 1
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "i-will-take-it",
+          "dialogue": "dlg.ugarit.refugee-ask",
+          "node": "ask"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "take-the-bundle",
+          "dialogue": "dlg.ugarit.refugee-ask",
+          "node": "thanks"
+        }
+      },
+      {
+        "command": {
+          "type": "sell",
+          "item": "good.sibtu-cloth",
+          "quantity": 1
+        }
+      },
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.ugarit.sibtu"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "give-her-the-five",
+          "dialogue": "dlg.ugarit.sibtu.ask",
+          "node": "settle"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave-her-to-it",
+          "dialogue": "dlg.ugarit.sibtu.ask",
+          "node": "settled"
+        }
+      },
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.ugarit.sibtu"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-whether-she-has",
+          "dialogue": "dlg.ugarit.sibtu.ask",
+          "node": "after-cloth"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "say-you-will",
+          "dialogue": "dlg.ugarit.sibtu.ask",
+          "node": "news"
+        }
+      }
+    ]
+  },
+  {
+    "name": "ada-bench",
+    "path": "src/engine/scenarios/slice-ada-again-ask.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.cyprus",
+      "day": 99,
+      "money": 116,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 2,
+        "dialogue": "dlg.cyprus.ada.smithy",
+        "speaker": "Ada",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Ada",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "ada.tin": true
+      },
+      "knownDestinations": ["dest.ugarit", "dest.cyprus"],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.cyprus.ada"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "i-have-tin",
+          "dialogue": "dlg.cyprus.ada.smithy",
+          "node": "light"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "take-the-silver",
+          "dialogue": "dlg.cyprus.ada.smithy",
+          "node": "tin"
+        }
+      },
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.cyprus.ada"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-what-is-on",
+          "dialogue": "dlg.cyprus.ada.smithy",
+          "node": "again-tin"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave-her-to-it",
+          "dialogue": "dlg.cyprus.ada.smithy",
+          "node": "again-work"
+        }
+      }
+    ]
+  },
+  {
+    "name": "belet",
+    "path": "src/engine/scenarios/slice-belet-hymn.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.ugarit",
+      "day": 90,
+      "money": 100,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 1,
+        "dialogue": "dlg.ugarit.belet.temple",
+        "speaker": "Belet",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Belet",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "belet.hymn": true
+      },
+      "knownDestinations": ["dest.ugarit", "dest.cyprus"],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.ugarit.belet"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "what-are-you-singing",
+          "dialogue": "dlg.ugarit.belet.temple",
+          "node": "greet"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "where-did-you-hear",
+          "dialogue": "dlg.ugarit.belet.temple",
+          "node": "hymn"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave-her-the-silence",
+          "dialogue": "dlg.ugarit.belet.temple",
+          "node": "heard"
+        }
+      }
+    ]
+  },
+  {
+    "name": "kinyras",
+    "path": "src/engine/scenarios/slice-kinyras-seal.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.cyprus",
+      "day": 99,
+      "money": 100,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 1,
+        "dialogue": "dlg.cyprus.kinyras.meeting",
+        "speaker": "Kinyras",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Kinyras",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "palace.seal-shown": true
+      },
+      "knownDestinations": ["dest.ugarit", "dest.cyprus"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.seal-delivered"],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.cyprus.kinyras"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "show-him-the-seal",
+          "dialogue": "dlg.cyprus.kinyras.meeting",
+          "node": "greet"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "take-it-back",
+          "dialogue": "dlg.cyprus.kinyras.meeting",
+          "node": "seal"
+        }
+      }
+    ]
+  },
+  {
+    "name": "amnit",
+    "path": "src/engine/scenarios/slice-amnit-collection.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.cyprus",
+      "day": 95,
+      "money": 102,
+      "health": 3,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 10,
+        "dialogue": "dlg.cyprus.temple-votive",
+        "speaker": null,
+        "text": "You end the conversation.",
+        "leaveLabel": "End talk",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "act1.seen.dying-man": true,
+        "arrived.ugarit": true,
+        "amnit.met": true,
+        "amnit.harbour": true,
+        "helped.sea.boat": true,
+        "woke.master": true,
+        "took.bale": true,
+        "amnit.cyprus": true,
+        "amnit.collection-force": true,
+        "amnit.ledger-collected": true,
+        "amnit.collection-deferred": false
+      },
+      "knownDestinations": [
+        "dest.ugarit",
+        "dest.cyprus",
+        "wild.canyon",
+        "wild.cave",
+        "wild.forest",
+        "wild.mountain",
+        "wild.ruin",
+        "wild.tomb",
+        "dest.byblos"
+      ],
+      "knownRoutes": ["route.ugarit-cyprus", "route.cyprus-byblos"],
+      "journalEntries": [
+        "journal.slice.opening",
+        "journal.slice.amnit-met",
+        "journal.slice.rumour",
+        "journal.slice.quiet-night",
+        "journal.slice.first-crossing",
+        "journal.slice.cyprus-arrival",
+        "journal.slice.amnit-collection-force"
+      ],
+      "promises": [
+        {
+          "id": "promise.amnit.witness",
+          "character": "char.ugarit.amnit",
+          "kind": "promise",
+          "owedBy": "player",
+          "text": "Stand as Amnit’s witness when she collects the debt",
+          "openedDay": 94,
+          "status": "settled",
+          "closedDay": 94
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "go-up-the-hill",
+          "dialogue": "dlg.slice.opening",
+          "node": "shore"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "give-your-name-and",
+          "dialogue": "dlg.ugarit.arrival",
+          "node": "gate"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "go-up-the-hill",
+          "dialogue": "dlg.ugarit.arrival",
+          "node": "ledger"
+        }
+      },
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.ugarit.amnit"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "only-the-last-three",
+          "dialogue": "dlg.ugarit.amnit.meeting",
+          "node": "greet"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "what-is-moving-through",
+          "dialogue": "dlg.ugarit.amnit.meeting",
+          "node": "laughs"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-which-household",
+          "dialogue": "dlg.ugarit.amnit.meeting",
+          "node": "harbour"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "remember-the-name",
+          "dialogue": "dlg.ugarit.amnit.meeting",
+          "node": "sibtu"
+        }
+      },
+      {
+        "command": {
+          "type": "book",
+          "route": "route.ugarit-cyprus",
+          "service": "service.ugarit.master-packet"
+        }
+      },
+      {
+        "command": {
+          "type": "travel",
+          "route": "route.ugarit-cyprus",
+          "mode": "mode.open"
+        }
+      },
+      {
+        "command": {
+          "kind": "resolveTravel"
+        }
+      },
+      {
+        "command": {
+          "type": "advanceTime",
+          "days": 1
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "you-did-not-say",
+          "dialogue": "dlg.cyprus.amnit",
+          "node": "yard"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-about-the-debt-then",
+          "dialogue": "dlg.cyprus.amnit",
+          "node": "said-crossing"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "remember-it",
+          "dialogue": "dlg.cyprus.amnit",
+          "node": "debt"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "follow-her-to-the-yard",
+          "dialogue": "dlg.cyprus.amnit",
+          "node": "to-the-yard"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "threaten-the-yard",
+          "dialogue": "dlg.cyprus.amnit.collection",
+          "node": "yard"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "hold-the-yard",
+          "dialogue": "dlg.cyprus.amnit.collection",
+          "node": "bluff"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "let-it-close",
+          "dialogue": "dlg.cyprus.amnit.collection",
+          "node": "done"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "take-the-thanks",
+          "dialogue": "dlg.cyprus.amnit.ledger-settled",
+          "node": "force-after"
+        }
+      },
+      {
+        "command": {
+          "type": "advanceTime",
+          "days": 1
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "watch-the-smoke",
+          "dialogue": "dlg.cyprus.temple-votive",
+          "node": "shrine"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "step-back-into-the-street",
+          "dialogue": "dlg.cyprus.temple-votive",
+          "node": "smoke"
+        }
+      }
+    ]
+  },
+  {
+    "name": "byblos-cedar-debt",
+    "path": "src/engine/scenarios/m9-arc-abiram-settled.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.byblos",
+      "day": 120,
+      "money": 40,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 2,
+        "dialogue": "dlg.byblos.abiram.resolve",
+        "speaker": "Abiram",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Abiram",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "abiram.met": true,
+        "abiram.errand": true,
+        "abiram.settled": true
+      },
+      "knownDestinations": [],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.byblos.abiram"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-about-the-contract",
+          "dialogue": "dlg.byblos.abiram.meet",
+          "node": "yard"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "say-the-count-is-wrong",
+          "dialogue": "dlg.byblos.abiram.meet",
+          "node": "contract"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "take-the-tally",
+          "dialogue": "dlg.byblos.abiram.meet",
+          "node": "offer"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "go",
+          "dialogue": "dlg.byblos.abiram.meet",
+          "node": "close"
+        }
+      },
+      {
+        "command": {
+          "kind": "presentArcScene",
+          "arc": "arc.byblos.cedar-debt"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "speak-the-tally",
+          "dialogue": "dlg.byblos.abiram.resolve",
+          "node": "road"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave-him",
+          "dialogue": "dlg.byblos.abiram.resolve",
+          "node": "settled"
+        }
+      }
+    ]
+  },
+  {
+    "name": "kadesh-oath",
+    "path": "src/engine/scenarios/m9-arc-teshub-settled.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.kadesh",
+      "day": 120,
+      "money": 40,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 3,
+        "dialogue": "dlg.kadesh.teshub.settled",
+        "speaker": "Teshub-milku",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Teshub-milku",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "teshub.met": true,
+        "teshub.witness": true,
+        "teshub.settled": true,
+        "teshub.arc-closed": true
+      },
+      "knownDestinations": [],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.kadesh.teshub-milku"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-to-hear-it",
+          "dialogue": "dlg.kadesh.teshub-milku.meet",
+          "node": "ford"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "open-the-jar",
+          "dialogue": "dlg.kadesh.teshub-milku.meet",
+          "node": "case"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "come-to-the-hearing",
+          "dialogue": "dlg.kadesh.teshub-milku.meet",
+          "node": "hearing"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "go",
+          "dialogue": "dlg.kadesh.teshub-milku.meet",
+          "node": "close"
+        }
+      },
+      {
+        "command": {
+          "kind": "presentArcScene",
+          "arc": "arc.kadesh.oath"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "read-the-list-aloud",
+          "dialogue": "dlg.kadesh.teshub-milku.resolve",
+          "node": "hearing"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave-the-ford",
+          "dialogue": "dlg.kadesh.teshub-milku.resolve",
+          "node": "settled"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "carry-it",
+          "dialogue": "dlg.kadesh.teshub.settled",
+          "node": "close"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "let-the-day-close",
+          "dialogue": "dlg.kadesh.teshub.settled",
+          "node": "after"
+        }
+      }
+    ]
+  },
+  {
+    "name": "emar-count",
+    "path": "src/engine/scenarios/m9-arc-emar-count-settled.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.emar",
+      "day": 120,
+      "money": 20,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 3,
+        "dialogue": "dlg.emar.temple-count.settled",
+        "speaker": "Bēlessunu",
+        "text": "You leave the court with the count entered and the temple's number still its own.",
+        "leaveLabel": "Leave Bēlessunu",
+        "local": false
+      },
+      "feedback": "Bēlessunu is warmer with you.",
+      "flags": {
+        "emar.temple-count-carried": true,
+        "emar.count-told": true
+      },
+      "knownDestinations": [],
+      "knownRoutes": [],
+      "journalEntries": ["journal.emar.count-carried", "journal.emar.count-settled"],
+      "promises": [
+        {
+          "id": "promise.emar.count",
+          "character": "char.emar.belessunu",
+          "kind": "promise",
+          "owedBy": "player",
+          "text": "Carry the temple's count to the elders before the feast",
+          "openedDay": 120,
+          "status": "settled",
+          "closedDay": 120
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.emar.belessunu"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-what-the-count-is",
+          "dialogue": "dlg.emar.belessunu.temple",
+          "node": "greet"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "offer-to-carry-the-count",
+          "dialogue": "dlg.emar.belessunu.temple",
+          "node": "count"
+        }
+      },
+      {
+        "command": {
+          "kind": "presentArcScene",
+          "arc": "arc.emar.temple-count"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "lay-the-count",
+          "dialogue": "dlg.emar.temple-count",
+          "node": "open"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "speak-the-count",
+          "dialogue": "dlg.emar.temple-count",
+          "node": "choice"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave",
+          "dialogue": "dlg.emar.temple-count.settled",
+          "node": "settled"
+        }
+      }
+    ]
+  },
+  {
+    "name": "hannu-gate",
+    "path": "src/engine/scenarios/m9-arc-hannu-settled.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.ugarit",
+      "day": 120,
+      "money": 40,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 3,
+        "dialogue": "dlg.ugarit.hannu.settled",
+        "speaker": "Hannu",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Hannu",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "hannu.errand": true,
+        "hannu.settled": true,
+        "hannu.arc-closed": true
+      },
+      "knownDestinations": [],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.ugarit.hannu"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "i-have-a-seal",
+          "dialogue": "dlg.ugarit.hannu.gate",
+          "node": "greet"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "i-will-come",
+          "dialogue": "dlg.ugarit.hannu.gate",
+          "node": "errand"
+        }
+      },
+      {
+        "command": {
+          "kind": "presentArcScene",
+          "arc": "arc.ugarit.hannu-gate"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "offer-to-act",
+          "dialogue": "dlg.ugarit.hannu.arc",
+          "node": "open"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "carry-it-open",
+          "dialogue": "dlg.ugarit.hannu.arc",
+          "node": "choice"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave",
+          "dialogue": "dlg.ugarit.hannu.arc",
+          "node": "settled"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "carry-it",
+          "dialogue": "dlg.ugarit.hannu.settled",
+          "node": "close"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "let-the-day-close",
+          "dialogue": "dlg.ugarit.hannu.settled",
+          "node": "after"
+        }
+      }
+    ]
+  },
+  {
+    "name": "carchemish-register",
+    "path": "src/engine/scenarios/m9-arc-carchemish-register-settled.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.carchemish",
+      "day": 109,
+      "money": 20,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 2,
+        "dialogue": "dlg.carchemish.register.end",
+        "speaker": "Zida",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Zida",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "carchemish.name-entered": true,
+        "carchemish.bag-questioned": true
+      },
+      "knownDestinations": [],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "kind": "presentArcScene",
+          "arc": "arc.carchemish.register"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-about-the-register",
+          "dialogue": "dlg.carchemish.register.stop",
+          "node": "stop"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-what-the-line-needs",
+          "dialogue": "dlg.carchemish.register.stop",
+          "node": "register"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "say-the-name",
+          "dialogue": "dlg.carchemish.register.stop",
+          "node": "naming"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "take-the-bag",
+          "dialogue": "dlg.carchemish.register.end",
+          "node": "settled"
+        }
+      }
+    ]
+  },
+  {
+    "name": "carchemish-ferry",
+    "path": "src/engine/scenarios/m9l-carchemish-ferry-count.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.carchemish",
+      "day": 112,
+      "money": 20,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 2,
+        "dialogue": "dlg.carchemish.ferry-count.end",
+        "speaker": "Tiwata",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Tiwata",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "carchemish.ferry.manifest-read": true
+      },
+      "knownDestinations": [],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "kind": "presentArcScene",
+          "arc": "arc.carchemish.ferry-count"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-what-the-count-is",
+          "dialogue": "dlg.carchemish.ferry-count.stop",
+          "node": "stop"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "read-the-manifest",
+          "dialogue": "dlg.carchemish.ferry-count.stop",
+          "node": "count"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "let-the-count-stand",
+          "dialogue": "dlg.carchemish.ferry-count.stop",
+          "node": "read"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "go-up-from-the-water",
+          "dialogue": "dlg.carchemish.ferry-count.end",
+          "node": "settled"
+        }
+      }
+    ]
+  },
+  {
+    "name": "tarsus-tin",
+    "path": "src/engine/scenarios/m9l-tarsus-yard.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.tarsus",
+      "day": 108,
+      "money": 20,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 2,
+        "dialogue": "dlg.tarsus.tuwatta.yard",
+        "speaker": "Tuwatta",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Tuwatta",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {},
+      "knownDestinations": ["dest.tarsus", "dest.hattusa"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.tarsus.tin", "journal.tarsus.road"],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.tarsus.tuwatta"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-where-the-tin-comes-from",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "yard"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-what-the-court-takes",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "origin"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-what-the-plain-sends",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "court"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "go-back-to-the-balance-again",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "west"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-about-the-seal-sacks",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "yard"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-who-else-has-a-reason",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "sacks"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-about-the-court-count",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "reasons"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-what-he-needs-carried-here",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "court"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-what-if-the-counts-differ",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "sample"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "take-the-sample-after-all",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "differ"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "take-the-sack",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "accepted"
+        }
+      },
+      {
+        "command": {
+          "type": "talkTo",
+          "character": "char.tarsus.tuwatta"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-where-the-tin-comes-from",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "yard"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-what-it-is-worth-here",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "origin"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "say-you-are-not-carrying",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "worth"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave-the-worth-talk",
+          "dialogue": "dlg.tarsus.tuwatta.yard",
+          "node": "not-carrying"
+        }
+      }
+    ]
+  },
+  {
+    "name": "miletus-spring",
+    "path": "src/engine/scenarios/m9l-miletus-spring-stop.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.miletus",
+      "day": 110,
+      "money": 20,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 2,
+        "dialogue": "dlg.miletus.spring.end",
+        "speaker": "Iphianassa",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Iphianassa",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "miletus.spring-shared": true
+      },
+      "knownDestinations": [],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "kind": "presentArcScene",
+          "arc": "arc.miletus.spring"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "speak-for-the-kilns",
+          "dialogue": "dlg.miletus.spring.stop",
+          "node": "wall"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "shake-on-it",
+          "dialogue": "dlg.miletus.spring.stop",
+          "node": "shared"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "drink-and-leave",
+          "dialogue": "dlg.miletus.spring.end",
+          "node": "shared"
+        }
+      }
+    ]
+  },
+  {
+    "name": "wilusa-oath",
+    "path": "src/engine/scenarios/m9l-wilusa-oath-stop.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.wilusa",
+      "day": 110,
+      "money": 20,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 2,
+        "dialogue": "dlg.wilusa.oath.end",
+        "speaker": "Tarkas",
+        "text": "You end the conversation.",
+        "leaveLabel": "Leave Tarkas",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "wilusa.oath.checked": true
+      },
+      "knownDestinations": [],
+      "knownRoutes": [],
+      "journalEntries": ["journal.wilusa.oath"],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "kind": "presentArcScene",
+          "arc": "arc.wilusa.oath"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-the-shrine-keeper-to-read-them",
+          "dialogue": "dlg.wilusa.oath.stop",
+          "node": "stop"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "have-the-two-read-side-by-side",
+          "dialogue": "dlg.wilusa.oath.stop",
+          "node": "read"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave-the-citadel",
+          "dialogue": "dlg.wilusa.oath.stop",
+          "node": "checked"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "take-the-town-word",
+          "dialogue": "dlg.wilusa.oath.end",
+          "node": "settled"
+        }
+      }
+    ]
+  },
+  {
+    "name": "aleppo-wool",
+    "path": "src/engine/scenarios/m9l-aleppo-wool-count-01.json",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.aleppo",
+      "day": 112,
+      "money": 20,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": {
+        "id": 1,
+        "dialogue": "dlg.aleppo.wool-count",
+        "speaker": "Abdi-milku",
+        "text": "The count is written, the bales go to the storehouse, and the argument goes on in a smaller voice.",
+        "leaveLabel": "Leave Abdi-milku",
+        "local": false
+      },
+      "feedback": null,
+      "flags": {
+        "aleppo.wool.staged": true,
+        "aleppo.wool-count.settled": true
+      },
+      "knownDestinations": [],
+      "knownRoutes": [],
+      "journalEntries": ["journal.aleppo.wool"],
+      "promises": []
+    },
+    "commands": [
+      {
+        "command": {
+          "type": "visitPlace",
+          "place": "act.aleppo.market"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave-them-their-count",
+          "dialogue": "dlg.aleppo.wool-count",
+          "node": "short"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "turn-back",
+          "dialogue": "dlg.aleppo.wool-count",
+          "node": "walk-away"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-where-the-rows-were-counted",
+          "dialogue": "dlg.aleppo.wool-count",
+          "node": "both-counts"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-about-the-stair",
+          "dialogue": "dlg.aleppo.wool-count",
+          "node": "rows"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-the-steward-to-check",
+          "dialogue": "dlg.aleppo.wool-count",
+          "node": "stair"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "let-her-say-it",
+          "dialogue": "dlg.aleppo.wool-count",
+          "node": "storehouse"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "ask-for-the-share-back",
+          "dialogue": "dlg.aleppo.wool-count",
+          "node": "settled-corrected"
+        }
+      },
+      {
+        "command": {
+          "type": "chooseChoice",
+          "choiceId": "leave-them",
+          "dialogue": "dlg.aleppo.wool-count",
+          "node": "share-back"
+        }
+      }
+    ]
+  },
+  {
+    "name": "kore",
+    "location": "dest.knossos",
+    "character": "char.knossos.kore",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.knossos",
+      "day": 0,
+      "money": 40,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": {
+        "kind": "dialogue",
+        "dialogue": "dlg.knossos.kore",
+        "node": "greet"
+      },
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {},
+      "knownDestinations": ["dest.knossos"],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    }
+  },
+  {
+    "name": "echephron",
+    "location": "dest.pylos",
+    "character": "char.pylos.echephron",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.pylos",
+      "day": 0,
+      "money": 40,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": {
+        "kind": "dialogue",
+        "dialogue": "dlg.pylos.echephron",
+        "node": "greet"
+      },
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {},
+      "knownDestinations": ["dest.pylos"],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    }
+  },
+  {
+    "name": "klymenos",
+    "location": "dest.mycena",
+    "character": "char.mycena.klymenos",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.mycena",
+      "day": 0,
+      "money": 40,
+      "health": 8,
+      "food": 5,
+      "water": 5,
+      "pending": {
+        "kind": "dialogue",
+        "dialogue": "dlg.mycena.klymenos",
+        "node": "greet"
+      },
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {},
+      "knownDestinations": ["dest.mycena"],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    }
+  }
+]

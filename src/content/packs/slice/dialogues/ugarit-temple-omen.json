@@ -53,7 +53,7 @@
       ]
     },
     "answer": {
-      "text": "\"The man I wait for is not late,\" she says. \"He is early, and that is the difficulty.\" She sets the bowl down on the threshold and leaves the asking to you. The lamp burns steady.",
+      "text": "\"The man I wait for came early,\" she says. \"That is the difficulty.\" She sets the bowl down on the threshold and leaves the asking to you. The lamp burns steady.",
       "beatArt": ["art.ugarit.temple"],
       "choices": [
         {
@@ -77,7 +77,7 @@
       ]
     },
     "name": {
-      "text": "She says a name, and the name is also the word for a lamp, or a word that sounds like one. The lamp gutters. By the time you have decided what you heard, the threshold is empty and the street is only a street.",
+      "text": "She says a name that sounds like the word for a lamp. The lamp gutters. When you look again, the threshold is empty and the street is only a street.",
       "beatArt": ["art.ugarit.temple"],
       "choices": [
         {

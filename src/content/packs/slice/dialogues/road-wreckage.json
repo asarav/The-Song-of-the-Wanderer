@@ -100,7 +100,7 @@
           "next": "after-oar-left",
           "id": "lost-oar-let-pass",
           "intent": "refuse",
-          "outcome": "You let it turn away, and the name stays with you longer than the wood would."
+          "outcome": "You let it turn away. You remember the name."
         }
       ]
     },

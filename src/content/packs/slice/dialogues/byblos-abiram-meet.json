@@ -6,7 +6,7 @@
   "start": "yard",
   "nodes": {
     "yard": {
-      "text": "Abiram keeps his office in the corner of a cedar shed, where the saws are loud enough that no one outside can hear a word. He is weighing a bronze seal in his palm when you come in.\n\n\"You are the one who came in on the grain boat,\" he says. \"Good. I have a contract that needs a stranger's name on it, and a brother in Kadesh who has stopped answering letters.\"",
+      "text": "Abiram keeps his office in the corner of a cedar shed, where the saws are loud enough that no one outside can hear a word. He is weighing a bronze seal in his palm when you come in.\n\n\"You are the one who came in on the grain boat,\" he says. \"Good. I have a contract that needs a stranger's name on it, and a brother in Kadesh who has stopped answering letters. The officer from Kadesh is still waiting for an escort, and I have no one to send with him.\"",
       "beatArt": ["art.cyprus.night", "art.cyprus.inn-interior"],
       "choices": [
         {
@@ -154,7 +154,7 @@
       "beatArt": ["art.cyprus.inn-interior", "art.ugarit.amnit"]
     },
     "offer": {
-      "text": "He folds the second tally and puts it in your hand. \"The Kadesh caravan leaves at first light. My brother will be at the ford, or his tally will. Either way, you will know which of my lists is the lie.\"\n\nHe watches your hand close around the tablet and says nothing more about promises.",
+      "text": "He folds the second tally and puts it in your hand. \"The Kadesh caravan leaves at first light. My brother will be at the ford, or his tally will. Either way, you will know which of my lists is the lie.\"\n\nHe watches your hand close around the tablet and says nothing more about promises. \"The officer is still at the yard, if you mean to take the road with him.\"",
       "choices": [
         {
           "id": "take-the-tally",

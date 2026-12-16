@@ -5,7 +5,12 @@
   "speaker": "char.ugarit.sibtu",
   "counsel": {
     "ask": "Ask what she needs done, without making her say it twice.",
-    "node": "advice"
+    "node": "advice",
+    "when": {
+      "not": {
+        "flag": "sibtu.cloth-settled"
+      }
+    }
   },
   "start": "greet",
   "entries": [

@@ -153,7 +153,7 @@
       "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-offering-mat"]
     },
     "settled-forced": {
-      "text": "The court is watching, so the steward writes the line. He will not have a scene at the evening offering. The temple gets its copy, and the copy is the version the choir will learn.\n\n\"You stood where he could see you,\" Belet says. \"He will not forget that. Neither will I.\"",
+      "text": "The court is watching, so the steward writes the line. He will not make a scene at the evening offering. The temple gets its copy, and the copy is the version the choir will learn.\n\n\"You stood where he could see you,\" Belet says. \"He will not forget that. Neither will I.\"",
       "choices": [
         {
           "id": "leave-forced",

@@ -224,7 +224,17 @@ export function deriveScene(
   // not know what to do can ask. It is not a flag and not a counter — the same question is
   // there on every visit, because being lost is not a thing to spend.
   const counsel = dialogue.counsel
-  if (counsel && openingNodes(dialogue).has(pending.node) && dialogue.nodes[counsel.node]) {
+  const counselOpen =
+    counsel &&
+    openingNodes(dialogue).has(pending.node) &&
+    dialogue.nodes[counsel.node] &&
+    (!counsel.when ||
+      evaluateCondition(counsel.when, {
+        state,
+        content,
+        rng: new RngCursor(state.rng),
+      }))
+  if (counsel && counselOpen) {
     choices.push({
       index: node.choices.length,
       id: 'counsel',
@@ -379,6 +389,16 @@ export function resolveChoice(ctx: KernelContext, choiceIndex: number): string |
   const counsel = dialogue.counsel
   if (counsel && choiceIndex === node.choices.length && openingNodes(dialogue).has(pending.node)) {
     if (!dialogue.nodes[counsel.node]) return 'That question has no answer in this scene.'
+    if (
+      counsel.when &&
+      !evaluateCondition(counsel.when, {
+        state: ctx.state,
+        content: ctx.content,
+        rng: ctx.rng,
+      })
+    ) {
+      return 'That question does not come up now.'
+    }
     ctx.state.narrative.pending = { ...pending, node: counsel.node }
     ctx.events.push({ type: 'DialoguePresented', dialogue: dialogue.id, node: counsel.node })
     return null

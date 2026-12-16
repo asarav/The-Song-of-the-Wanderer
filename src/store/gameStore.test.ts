@@ -129,6 +129,40 @@ describe('game store', () => {
     expect(note?.report).toBeNull()
   })
 
+  it('carries scene-less storylet prose into the day note', () => {
+    const state = createInitialState({
+      seed: 'store-storylet-note',
+      location: 'dest.pylos',
+      money: 40,
+      capacity: 20,
+    })
+    state.player.flags['act1.seen.dying-man'] = true
+    state.narrative.storyletCooldowns['evt.act1.pylos.harbor'] = state.calendar.day
+    state.narrative.storyletCooldowns['evt.act1.pylos.temple'] = state.calendar.day
+    useGameStore.setState({ state, screen: 'map' })
+
+    useGameStore.getState().dispatch({ type: 'advanceTime', days: 1 })
+
+    const note = useGameStore.getState().timePassed
+    expect(note?.sticky).toBe(true)
+    expect(note?.storylets).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: 'evt.act1.pylos.market',
+          title: 'The olive press',
+          description:
+            'A pressman shows the first oil on a flat stone, then asks twice what you think it is worth.',
+        }),
+        expect.objectContaining({
+          id: 'evt.act1.pylos.evening',
+          title: 'Bay water',
+          description:
+            'The bay goes dark before the land does. A drum from the palace carries across the water and stops.',
+        }),
+      ]),
+    )
+  })
+
   it('attaches the daily condition report to a passing day', () => {
     const state = createInitialState({
       seed: 'store-day-report',

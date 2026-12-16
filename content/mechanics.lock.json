@@ -437,14 +437,14 @@
       "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.road.patrol.coast-hail": {
-      "hash": "c343e4cc238d8b67",
-      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
-      "updatedAt": "2026-12-06T15:41:32.608Z"
+      "hash": "4a623141371d2e8e",
+      "reason": "Act I copy pass: harbor seal choice requires a seal, patrol name requires prior contact, bribe records contact, and the sea-help refusal has its own outcome.",
+      "updatedAt": "2026-12-16T17:11:14.801Z"
     },
     "dlg.road.patrol.river-warden": {
-      "hash": "e155fbe6c814d2b8",
-      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
-      "updatedAt": "2026-12-06T15:41:32.608Z"
+      "hash": "35c7edd6480faf60",
+      "reason": "Act I copy pass: harbor seal choice requires a seal, patrol name requires prior contact, bribe records contact, and the sea-help refusal has its own outcome.",
+      "updatedAt": "2026-12-16T17:11:14.801Z"
     },
     "dlg.road.people": {
       "hash": "56c02721f00a0380",
@@ -457,9 +457,9 @@
       "updatedAt": "2026-12-08T23:00:49.083Z"
     },
     "dlg.road.sea-help.boat-in-distress": {
-      "hash": "8ee2f485b1b5539c",
-      "reason": "M9f replaces the fixed travel scripts with authored generated decks and thread-gated placement.",
-      "updatedAt": "2026-12-06T15:41:32.608Z"
+      "hash": "1adb517158aba213",
+      "reason": "Act I copy pass: harbor seal choice requires a seal, patrol name requires prior contact, bribe records contact, and the sea-help refusal has its own outcome.",
+      "updatedAt": "2026-12-16T17:11:14.801Z"
     },
     "dlg.road.sea-help.leaking-hull": {
       "hash": "60b5b229b93ac7eb",
@@ -472,9 +472,9 @@
       "updatedAt": "2026-12-06T15:41:32.608Z"
     },
     "dlg.road.toll": {
-      "hash": "529ba792463c6961",
-      "reason": "dlg.road.toll gained an answer-gate node so the clerk's answer to the fee question is its own beat (authored 2026-12-12); the fee, the boy and the clerk still read the same.",
-      "updatedAt": "2026-12-12T04:44:54.777Z"
+      "hash": "4a7c63e073070880",
+      "reason": "Act I copy pass: harbor seal choice requires a seal, patrol name requires prior contact, bribe records contact, and the sea-help refusal has its own outcome.",
+      "updatedAt": "2026-12-16T17:11:14.801Z"
     },
     "dlg.road.water": {
       "hash": "ffaa1d940f643bd4",

@@ -592,6 +592,10 @@
     "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
   },
   {
+    "flag": "patrol.bribed",
+    "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
+  },
+  {
     "flag": "patrol.counted",
     "reason": "Terminal road-variant flag: records which way one generated encounter was met; the encounter is a memory, and no later condition branches on it yet."
   },

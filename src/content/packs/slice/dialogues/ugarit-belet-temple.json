@@ -265,7 +265,7 @@
     },
     "after-mystery": {
       "beatArt": ["art.ugarit.belet-threshold", "art.ugarit.belet-lamp"],
-      "text": "The court is quiet now. The doorway is the same and the stillness in it is not.\n\n\"You came back. Good. I have stopped singing it at strangers, and the temple has noticed.\" She looks at the lamp. \"They have asked me to sing the palace version at the feast — **the third evening after the next market**. The short one.\"",
+      "text": "The court is quiet now. The doorway is the same, but the stillness inside it is different.\n\n\"You came back. Good. I have stopped singing it at strangers, and the temple has noticed.\" She looks at the lamp. \"They have asked me to sing the palace version at the feast — **the third evening after the next market**. The short one.\"",
       "choices": [
         {
           "text": "Ask what changed.",

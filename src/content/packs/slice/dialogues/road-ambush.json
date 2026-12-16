@@ -185,7 +185,7 @@
       ]
     },
     "after": {
-      "text": "The road is passable again, by coin or by work. One of them watches you longer than the others, and the quiet that follows is not the same quiet as before.",
+      "text": "The road is passable again. One of them watches you longer than the others, and the quiet that follows is uneasy.",
       "beatArt": ["art.travel.words"],
       "choices": [
         {

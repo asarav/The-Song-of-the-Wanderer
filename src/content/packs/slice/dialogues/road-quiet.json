@@ -91,7 +91,7 @@
           "next": "after-calm",
           "id": "calm-day-take-oar",
           "intent": "cost",
-          "outcome": "You row until the count and the stroke are the same thing."
+          "outcome": "You row until your stroke matches the master's count."
         },
         {
           "text": "Share the passenger's water.",
@@ -106,7 +106,7 @@
           "next": "after-calm",
           "id": "calm-day-share-water",
           "intent": "help",
-          "outcome": "You drink with the passenger, and the jar makes you two people who have shared something."
+          "outcome": "You drink with the passenger. The water is warm and tastes of the jar."
         }
       ]
     },

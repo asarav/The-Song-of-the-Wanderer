@@ -204,7 +204,12 @@ rumors and market goods.
       0 warnings; `card:check` and `story:check` pass inside `pnpm check` 53/53 (2026-12-15).
 - [ ] A persona run completes Act I through its main thread with fifteen destinations
       reachable, and the act's length is measured again. Waits on the human play session in
-      "Blocked on the user" below; the user owns it.
+      "Blocked on the user" below; the user owns it. **Agent evidence (2026-12-16, not
+      human sign-off):** the real browser run in
+      `docs/playtests/agent/2026-12-16-act-one-final/` reached all fifteen destinations from
+      a fresh Wanderer to the Act I curtain (day 328, 25 shekels, bag promise settled on day
+      318, 2 threads closed or failed); the ending card shows those real counts. The human
+      play session box stays open.
 
 ## Acceptance
 
@@ -220,8 +225,7 @@ rumors and market goods.
       Tuttu and Tuwatta name the east; `good.tin` and `contract.tarsus.tin-sample` carry it.
 - [x] Carchemish is reachable, and no route requirement names a court without a destination.
       `route.carchemish-emar` and `route.carchemish-hattusa` exist; `road:audit`, `explore:audit`,
-      `map:accuracy` and `ambient:check` pass. The acceptance box stays unticked until the full
-      check is green.
+      `map:accuracy` and `ambient:check` pass. Ticked on the green full check.
 - [ ] Knossos is a post-palace town in every scene, in its dossier and in its art. **Prose and
       dossier done; art improved but still residual:** every reachable Knossos text and the
       codex now describe the post-palace town. On 2026-12-16 new `art.knossos.hero` and

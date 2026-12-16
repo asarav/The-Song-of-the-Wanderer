@@ -310,7 +310,7 @@
           "id": "guide-favor-kept",
           "unavailableNote": "He has not offered to take the work instead of the wage.",
           "intent": "help",
-          "outcome": "He takes the silver, and the patrol lets the boat go."
+          "outcome": "He takes the favor as payment, and the patrol lets the boat go."
         },
         {
           "text": "Tell him you cannot do it.",

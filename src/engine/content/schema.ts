@@ -2236,6 +2236,8 @@ export const CounselSchema = z
     ask: z.string().min(1),
     /** The hub node the option opens. Its questions lead to the answer nodes. */
     node: z.string().min(1),
+    /** When present, the counsel option is offered only while this condition holds. */
+    when: conditionSchema.optional(),
   })
   .strict()
 

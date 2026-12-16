@@ -4,6 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "A word about the grain",
+  "description": "The merchants are talking about the palace buying grain. The talk is that the price will rise.",
   "scope": {
     "destinations": ["dest.ugarit"]
   },

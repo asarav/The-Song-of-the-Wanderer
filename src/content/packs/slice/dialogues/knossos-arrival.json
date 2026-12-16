@@ -66,7 +66,7 @@
       ]
     },
     "reads": {
-      "text": "\"The steward reads it. The lord hears it. The storeroom lives by it.\" She writes your name before you give it, then asks you to correct her. You do. The name she wrote first was the one you gave.",
+      "text": "\"The steward reads it. The lord hears it. The storeroom lives by it.\" She writes a name on the tablet, then asks you to give yours. You give it. She checks what she wrote, nods, and turns the tablet so you can see it.",
       "beatArt": ["art.knossos.palace"],
       "choices": [
         {

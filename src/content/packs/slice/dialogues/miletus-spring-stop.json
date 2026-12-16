@@ -11,7 +11,7 @@
   },
   "nodes": {
     "wall": {
-      "text": "The kilns stand against the shrine wall like two fat beehives, and the men who built them are standing beside them with their arms folded. Iphianassa has the bad grace to look pleased that you came.\n\n\"Two fires and one spring,\" says the older potter. \"We have built here since my father's time. The water runs under the wall and out again. Nothing is fouled.\"\n\n\"The water goes into the cups first,\" Iphianassa says. \"Then out again.\"",
+      "text": "Two round kilns stand against the shrine wall, and the men who built them are standing beside them with their arms folded. Iphianassa has the bad grace to look pleased that you came.\n\n\"Two fires and one spring,\" says the older potter. \"We have built here since my father's time. The water runs under the wall and out again. Nothing is fouled.\"\n\n\"The water goes into the cups first,\" Iphianassa says. \"Then out again.\"",
       "choices": [
         {
           "id": "speak-for-the-kilns",

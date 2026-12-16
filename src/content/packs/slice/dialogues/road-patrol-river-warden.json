@@ -5,37 +5,54 @@
   "start": "river-warden",
   "nodes": {
     "river-warden": {
-      "text": "At the ford a warden stands in the shallows with a spear and a tally-stick. He has watched the crossing all morning and wants the river fee before the animals are out of the water.",
+      "text": "At the harbor mouth a warden stands on the quay with a spear and a tally-stick. He has watched the channel all morning and wants the fee before the boat is let through.",
       "beatArt": ["art.travel.toll-silver"],
       "choices": [
         {
           "id": "show-the-tally-and-pay-the-river-fee",
           "intent": "cost",
-          "text": "Show the tally and pay the river fee.",
+          "text": "Show the tally and pay the fee.",
           "effects": [
             {
               "money": -1
             }
           ],
-          "outcome": "The shekel goes onto the tally-stick, and the warden steps out of the shallows.",
+          "outcome": "The shekel goes onto the tally-stick, and the warden waves you through.",
           "next": "after"
         },
         {
           "id": "name-the-wardens-man",
           "intent": "reveal",
           "text": "Name the patrol officer you dealt with before.",
+          "conditions": {
+            "any": [
+              {
+                "flag": "patrol.answered"
+              },
+              {
+                "flag": "patrol.bribed"
+              },
+              {
+                "flag": "patrol.counted"
+              },
+              {
+                "flag": "patrol.temple-claim"
+              }
+            ]
+          },
+          "unavailableNote": "You have not dealt with a patrol officer on this journey.",
           "effects": [
             {
               "flag": "patrol.known-name"
             }
           ],
-          "outcome": "You name the warden's man. He looks at you again.",
+          "outcome": "You name the patrol officer. He looks at you again.",
           "next": "after"
         }
       ]
     },
     "after": {
-      "text": "The warden lets the boat go on. He makes one mark on his tally and waves the next boat toward the bank. The current takes you around the bend.",
+      "text": "The warden lets the boat go on. He makes one mark on his tally and waves the next boat toward the quay. The channel opens ahead.",
       "beatArt": ["art.travel.patrol-leaving"],
       "choices": [
         {

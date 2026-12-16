@@ -230,7 +230,7 @@
   max-width: min(34rem, calc(100vw - clamp(10rem, 20vw, 15rem) - 2rem));
   padding: 0.6rem 1rem;
   background: var(--night);
-  color: var(--parchment);
+  color: var(--cream);
   font-size: 0.9rem;
   border-radius: 2px;
 }
@@ -239,16 +239,19 @@
   position: fixed;
   top: 1.25rem;
   left: 50%;
-  z-index: 30;
+  z-index: 70;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.2rem 0.7rem;
-  max-width: min(90vw, 30rem);
+  width: min(90vw, 30rem);
+  max-width: none;
+  box-sizing: border-box;
+  transform: translateX(-50%);
   margin: 0;
   padding: 0.6rem 1.1rem;
   background: var(--night);
-  color: var(--parchment);
+  color: var(--cream);
   border-radius: 2px;
   box-shadow: 0 0.35rem 1.2rem rgba(20, 17, 14, 0.22);
   font-size: 0.92rem;
@@ -269,6 +272,19 @@
   animation: none;
   gap: 0.35rem 0.7rem;
   padding: 0.75rem 1.1rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+}
+
+@media (max-width: 46rem) {
+  .day-note {
+    top: 0.75rem;
+    width: min(92vw, 30rem);
+  }
+
+  .day-note-sticky {
+    max-height: calc(100vh - 1.5rem);
+  }
 }
 
 .day-note-text {
@@ -279,6 +295,17 @@
 
 .day-note-dismiss {
   flex: 0 0 auto;
+}
+
+.day-note-storylet {
+  flex: 1 1 100%;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.day-note-storylet strong {
+  color: var(--bronze-bright);
+  font-weight: 600;
 }
 
 .day-note-report {
@@ -312,8 +339,8 @@
 
 .day-note-more {
   font-size: 0.8rem;
-  color: var(--parchment-deep);
-  opacity: 0.8;
+  color: var(--ink-muted);
+  opacity: 0.9;
 }
 
 .day-tick {
@@ -664,7 +691,7 @@
 @media (max-width: 46rem) {
   @media (max-width: 26rem) {
     .nav {
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
     }
   }
 }
@@ -910,6 +937,11 @@
   left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
   bottom: calc(var(--chart-gap) + 3.2rem);
   /* Above the modal wash (100) and its place card so a local outcome is read on the card. */
+  z-index: 120;
+}
+
+/* A scene fills the stage above an unstacked toast, so the outcome must sit on top of it. */
+.game-scene .feedback {
   z-index: 120;
 }
 

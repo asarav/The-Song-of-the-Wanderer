@@ -135,11 +135,11 @@ describe('dialogue openings', () => {
 })
 
 describe('standing counsel', () => {
-  function withAdvice() {
+  function withAdvice(when?: { flag: string }) {
     const adviceIndex = testContent()
     const dialogue = adviceIndex.dialogues.get('dlg.test.memory')
     if (!dialogue) throw new Error('fixture missing')
-    dialogue.counsel = { ask: 'Ask what to do.', node: 'advice' }
+    dialogue.counsel = { ask: 'Ask what to do.', node: 'advice', ...(when ? { when } : {}) }
     dialogue.nodes.advice = {
       text: 'He tells you the way of it.',
       choices: [
@@ -187,6 +187,34 @@ describe('standing counsel', () => {
     const scene = deriveScene(ctx.state, adviceIndex, ctx.content)
     expect(scene?.choices[0]).toMatchObject({ available: false })
     expect(resolveChoice(ctx, 0)).toBe('You cannot follow where this would lead.')
+  })
+
+  it('hides counsel while its when condition is unmet and rejects a press', () => {
+    const adviceIndex = withAdvice({ flag: 'test.counsel-open' })
+    const ctx = context()
+    ctx.index = adviceIndex
+    ctx.content = createDslContent(adviceIndex)
+    startDialogue(ctx, 'dlg.test.memory')
+
+    const scene = deriveScene(ctx.state, adviceIndex, ctx.content)
+    expect(scene?.choices.map((choice) => choice.id)).not.toContain('counsel')
+    expect(resolveChoice(ctx, dialogueChoiceCount(adviceIndex))).toBe(
+      'That question does not come up now.',
+    )
+    expect(ctx.state.narrative.pending?.node).toBe('first')
+  })
+
+  it('shows counsel once its when condition is met', () => {
+    const adviceIndex = withAdvice({ flag: 'test.counsel-open' })
+    const ctx = context({ flags: { 'test.counsel-open': true } })
+    ctx.index = adviceIndex
+    ctx.content = createDslContent(adviceIndex)
+    startDialogue(ctx, 'dlg.test.memory')
+
+    const scene = deriveScene(ctx.state, adviceIndex, ctx.content)
+    expect(scene?.choices.at(-1)).toMatchObject({ id: 'counsel', available: true })
+    expect(resolveChoice(ctx, dialogueChoiceCount(adviceIndex))).toBeNull()
+    expect(ctx.state.narrative.pending?.node).toBe('advice')
   })
 })
 

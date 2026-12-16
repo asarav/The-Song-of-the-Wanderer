@@ -49,7 +49,7 @@
       ]
     },
     "kept": {
-      "text": "You go down through the lower town with the names in your head: whoever trusted you with a letter or a load, whoever is still owed a share, whoever set a tablet face down where you could see it.\n\nThere may be one name, or none. Each thing asked of you was small and exact. The harbor is awake, and a man on the quay is asking after a boat.",
+      "text": "You go down through the lower town with the names in your head: whoever trusted you with a letter or a load, whoever is still owed a share, whoever set a tablet face down where you could see it.\n\nThere may be one name, or none. Each request was small and exact. The harbor is awake, and a man on the quay is asking after a boat.",
       "beatArt": ["art.mycena.court", "art.ugarit.harbour"],
       "ending": true,
       "choices": [
@@ -62,7 +62,7 @@
       ]
     },
     "going": {
-      "text": "You take the south road out of the citadel before the harbor wakes. The names stay where they were spoken, in the towns behind you, and a road is a way of keeping them without carrying them all at once.\n\nA boy runs past with a jar and keeps his eyes on the jar. Beyond the plain the sea goes south, and you have not seen the Nile mouth.",
+      "text": "You take the south road out of the citadel before the harbor wakes. The names stay where they were spoken, in the towns behind you. You carry them with you on the road south.\n\nA boy runs past with a jar and keeps his eyes on the jar. Beyond the plain the sea goes south, and you have not seen the Nile mouth.",
       "beatArt": ["art.mycena.hero", "art.mycena.market"],
       "ending": true,
       "choices": [

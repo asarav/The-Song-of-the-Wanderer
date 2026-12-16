@@ -40,5 +40,11 @@
     "hash": "a3c1b2b742f9e785",
     "date": "2026-12-13",
     "reason": "Quoted-speech pass: Ada's line about the basket is quoted, and the girl is named as Ada's daughter."
+  },
+  {
+    "id": "gate-queue-gate",
+    "hash": "64d5e8056f801b58",
+    "date": "2026-12-16",
+    "reason": "Copy pass: the seal explanation now says a tablet without a seal is only a man's own word, replacing the self-contradictory 'man talking to himself'."
   }
 ]

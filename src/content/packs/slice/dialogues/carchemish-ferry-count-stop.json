@@ -11,7 +11,7 @@
   "start": "stop",
   "nodes": {
     "stop": {
-      "text": "The cart is half off the raft and the guard has his rod on the load. He has counted twenty-one bales twice, and Tiwata's manifest says twenty-two. She holds the sheet up without looking at it, and looks at the water instead.\n\n\"The page is sealed at the fifth hour,\" she says. \"Whatever is on it then is what the carter pays for. He has crossed with me for nine years.\"",
+      "text": "The cart is half off the raft and the guard has his rod on the load. He has counted twenty-one bales twice, and Tiwata's manifest says twenty-two. She holds the sheet up without looking at it, and looks at the water instead. The carter, Kunda, stands by the oxen and says nothing.\n\n\"The page is sealed at the fifth hour,\" she says. \"Whatever is on it then is what the carter pays for. He has crossed with me for nine years.\"",
       "choices": [
         {
           "id": "ask-what-the-count-is",

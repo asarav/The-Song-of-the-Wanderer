@@ -145,7 +145,7 @@
       ]
     },
     "again": {
-      "text": "\"You again. The ingots have not learned to weigh less.\" He keeps the board under his arm, which is as close as he comes to an invitation. \"Say your business. The boy is expensive and the light is going.\"",
+      "text": "\"You again. The ingots weigh the same as they did when you first came.\" He keeps the board under his arm, which is as close as he comes to an invitation. \"Say your business. The boy is expensive and the light is going.\"",
       "choices": [
         {
           "text": "What is copper worth today?",
@@ -498,7 +498,7 @@
       "beatArt": ["art.cyprus.yard"]
     },
     "ada-errand-why": {
-      "text": "\"Because my own man would sell them on the way and tell me the boat sank.\" He taps the board. \"A stranger has less imagination.\"\n\nHe says it without heat. The arithmetic is the whole of the argument.",
+      "text": "\"Because my own man would sell them on the way and tell me the boat sank.\" He taps the board. \"A stranger has less imagination.\"\n\nHe says it without heat. The numbers are the argument.",
       "choices": [
         {
           "text": "I will take them to her.",

@@ -124,7 +124,7 @@
       "beatArt": ["art.mycena.klymenos", "art.mycena.court", "art.mycena.gate"]
     },
     "close": {
-      "text": "Klymenos cuts a mark into the blank tag and ties it to the gate post. \"The name will hold until the market closes,\" he says. \"After that, the caravan is its own problem.\"\n\nHe touches the tags at his belt and turns to the next arrival.",
+      "text": "Klymenos cuts a mark into the blank tag and ties it to the gate post. \"The mark will hold until the market closes,\" he says. \"After that, the caravan is its own problem.\"\n\nHe touches the tags at his belt and turns to the next arrival.",
       "choices": [
         {
           "id": "go-on",

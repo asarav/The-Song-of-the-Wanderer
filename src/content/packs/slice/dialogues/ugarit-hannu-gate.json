@@ -218,7 +218,7 @@
     },
     "after-answered": {
       "beatArt": ["art.ugarit.hannu-tablet", "art.ugarit.hannu-shadow"],
-      "text": "He talks around the tablet.\n\n\"You went to the wall’s shadow at the second hour and I was not there. You did as you were told, which is not the same as being trusted.\" He looks at the gate behind you. \"Do not come back with a story. Come back with **the thing itself**, or do not come back.\"",
+      "text": "He talks around the tablet.\n\n\"You went to the wall’s shadow at the second hour and I was not there. You did as you were told, which is not the same as being trusted.\" He looks at the gate behind you. \"Do not come back with a story. Come back with **the sealed tablet itself**, or do not come back.\"",
       "choices": [
         {
           "text": "Ask whether the errand is finished.",
@@ -337,7 +337,7 @@
     },
     "wants": {
       "beatArt": ["art.ugarit.hannu-seal", "art.ugarit.hannu-reed"],
-      "text": "\"A man who can carry a thing from one gate to another **without opening it**.\"\n\nHe sets the reed down at last. \"That is all I will say at this gate. If you repeat it I will say I said nothing. The wall has ears and the wall does not pay for them.\"",
+      "text": "\"A man who can carry a sealed tablet from one gate to another **without opening it**.\"\n\nHe sets the reed down at last. \"That is all I will say at this gate. If you repeat it I will say I said nothing. The wall has ears and the wall does not pay for them.\"",
       "choices": [
         {
           "text": "Say you will keep it to yourself.",

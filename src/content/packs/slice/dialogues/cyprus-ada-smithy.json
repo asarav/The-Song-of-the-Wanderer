@@ -60,7 +60,7 @@
         {
           "id": "counsel-bench",
           "intent": "probe",
-          "text": "What is the morning you named?",
+          "text": "Ask what the bench needs this morning.",
           "conditions": {
             "promiseOpen": "promise.ada.bench"
           },

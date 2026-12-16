@@ -4,6 +4,7 @@
   "contentVersion": 1,
   "kind": "storylet",
   "title": "A rumor in the market",
+  "description": "Market talk turns to the road inland and the price of grain at Emar.",
   "scope": {
     "destinations": ["dest.ugarit"]
   },

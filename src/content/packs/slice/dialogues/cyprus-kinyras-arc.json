@@ -35,7 +35,7 @@
         {
           "id": "call-the-partner",
           "intent": "reveal",
-          "text": "Send for the partner at the hill press.",
+          "text": "Send for the partner whose mark is on the seal.",
           "effects": [
             {
               "flag": "kinyras.settled"
@@ -49,7 +49,7 @@
             }
           ],
           "next": "settled",
-          "outcome": "You send a boy for the man at the hill press. Kinyras keeps his hand on the copper until the partner’s shadow crosses the door."
+          "outcome": "You send a boy for the partner whose mark is on the seal. Kinyras keeps his hand on the copper until the partner’s shadow crosses the door."
         },
         {
           "id": "cover-the-share",
@@ -130,7 +130,7 @@
       "beatArt": ["art.cyprus.copper-board"]
     },
     "settled": {
-      "text": "The seal comes open in front of the clerk. Kinyras weighs the copper twice and makes the clerk write the weight beside the partner’s lion mark rather than the partner’s name. The man from the hill press stands at the door until the count is finished. He is dusty and angry, but he is not being written down as a thief.\n\nKinyras puts the broken seal in the clerk’s hand. \"Write that down,\" he says.",
+      "text": "The seal comes open in front of the clerk. Kinyras weighs the copper twice and makes the clerk write the weight beside the partner’s lion mark rather than the partner’s name. The partner stands at the door until the count is finished. He is dusty and angry, but he is not being written down as a thief.\n\nKinyras puts the broken seal in the clerk’s hand. \"Write that down,\" he says.",
       "choices": [
         {
           "id": "leave",
@@ -154,7 +154,7 @@
       "beatArt": ["art.cyprus.copper-board", "art.cyprus.good-copper"]
     },
     "close": {
-      "text": "The yard goes back to the copper. Kinyras still holds the sealed share, and the partner’s lion mark is unbroken. Nobody in the room has been given a name to answer for.",
+      "text": "The yard goes back to the copper. Kinyras still holds the sealed share, and the partner’s lion mark is unbroken. Nobody in the room has been named as a thief.",
       "choices": [
         {
           "id": "go",

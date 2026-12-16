@@ -4199,7 +4199,7 @@
   border: 1px solid rgba(138, 90, 50, 0.5);
   border-radius: 3px;
   background: rgba(24, 20, 15, 0.92);
-  color: var(--parchment);
+  color: var(--cream);
   font-size: 0.84rem;
   transform: translateX(-50%);
 }

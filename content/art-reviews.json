@@ -612,7 +612,7 @@
         },
         {
           "passage": "dialogue:dlg.carchemish.ferry-count.stop:stop",
-          "hash": "65a37f89b8fe8589"
+          "hash": "29f2ad346ae739e5"
         },
         {
           "passage": "dialogue:dlg.carchemish.register.end:settled",
@@ -749,7 +749,7 @@
         },
         {
           "passage": "dialogue:dlg.carchemish.ferry-count.stop:stop",
-          "hash": "65a37f89b8fe8589"
+          "hash": "29f2ad346ae739e5"
         },
         {
           "passage": "dialogue:dlg.carchemish.tin-broker.market:east",
@@ -853,7 +853,7 @@
         },
         {
           "passage": "dialogue:dlg.carchemish.ferry-count.stop:stop",
-          "hash": "65a37f89b8fe8589"
+          "hash": "29f2ad346ae739e5"
         },
         {
           "passage": "dialogue:dlg.carchemish.register.stop:register",
@@ -1866,7 +1866,7 @@
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.arc:settled",
-          "hash": "e3db3dd2dda33ba7"
+          "hash": "99ee96ca062af953"
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.refused:after",
@@ -2001,7 +2001,7 @@
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.arc:settled",
-          "hash": "e3db3dd2dda33ba7"
+          "hash": "99ee96ca062af953"
         },
         {
           "passage": "dialogue:dlg.kadesh.teshub-milku.meet:hearing",
@@ -2214,7 +2214,7 @@
         },
         {
           "passage": "dialogue:dlg.byblos.abiram.meet:offer",
-          "hash": "afbe8b89f5b2ba03"
+          "hash": "d18032aeb2a86bc6"
         },
         {
           "passage": "dialogue:dlg.byblos.abiram.meet:price",
@@ -2226,7 +2226,7 @@
         },
         {
           "passage": "dialogue:dlg.byblos.abiram.meet:yard",
-          "hash": "7829897596966492"
+          "hash": "2e1efcca0d2162a6"
         },
         {
           "passage": "dialogue:dlg.byblos.abiram.resolve:road",
@@ -2254,7 +2254,7 @@
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.arc:close",
-          "hash": "199f1c8d414cb666"
+          "hash": "54a358ad8ec9fc0e"
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.arc:open",
@@ -2338,7 +2338,7 @@
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.meeting:ada-errand-why",
-          "hash": "d182547724176516"
+          "hash": "48fe9ba92a513c23"
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.meeting:offer",
@@ -2388,7 +2388,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.cyprus.kinyras.settled:told",
-          "hash": "3be27786e76c3a60"
+          "hash": "b9283e89a63e7c0c"
         }
       ],
       "verdict": "pass",
@@ -2570,7 +2570,7 @@
         },
         {
           "passage": "dialogue:dlg.byblos.abiram.meet:yard",
-          "hash": "7829897596966492"
+          "hash": "2e1efcca0d2162a6"
         },
         {
           "passage": "dialogue:dlg.byblos.abiram.resolve:road",
@@ -3300,7 +3300,7 @@
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.meeting:ada-errand-why",
-          "hash": "d182547724176516"
+          "hash": "48fe9ba92a513c23"
         },
         {
           "passage": "dialogue:dlg.cyprus.kinyras.meeting:share",
@@ -3958,7 +3958,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.faction-request:ask",
-          "hash": "85acf0316999609e"
+          "hash": "d6c4318f12a84e6f"
         },
         {
           "passage": "dialogue:dlg.ugarit.letter:letter",
@@ -4366,11 +4366,11 @@
         },
         {
           "passage": "dialogue:dlg.kadesh.ahat-milku:close",
-          "hash": "944026bc831ed84c"
+          "hash": "757b06e0f1482a0e"
         },
         {
           "passage": "dialogue:dlg.kadesh.ahat-milku:greet",
-          "hash": "4456da1303c2ce99"
+          "hash": "1b4468a367efd004"
         },
         {
           "passage": "dialogue:dlg.kadesh.ahat-milku:postern",
@@ -4490,6 +4490,14 @@
         {
           "passage": "plate:art.kadesh.ford",
           "hash": "2562668083bd879b"
+        },
+        {
+          "passage": "dialogue:dlg.kadesh.ahat-milku:greet",
+          "hash": "1b4468a367efd004"
+        },
+        {
+          "passage": "dialogue:dlg.kadesh.ahat-milku:close",
+          "hash": "757b06e0f1482a0e"
         }
       ],
       "verdict": "pass",
@@ -4506,7 +4514,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.kadesh.ahat-milku:close",
-          "hash": "944026bc831ed84c"
+          "hash": "757b06e0f1482a0e"
         },
         {
           "passage": "dialogue:dlg.kadesh.ahat-milku:escort-tiwata-why",
@@ -4514,7 +4522,7 @@
         },
         {
           "passage": "dialogue:dlg.kadesh.ahat-milku:greet",
-          "hash": "4456da1303c2ce99"
+          "hash": "1b4468a367efd004"
         },
         {
           "passage": "dialogue:dlg.kadesh.ahat-milku:postern",
@@ -4937,7 +4945,7 @@
         },
         {
           "passage": "dialogue:dlg.knossos.arrival:reads",
-          "hash": "099bf28a96e7d1ae"
+          "hash": "51e0bcb157982644"
         },
         {
           "passage": "dialogue:dlg.knossos.arrival:wool",
@@ -5259,7 +5267,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.naming:road",
-          "hash": "536e76062063059a"
+          "hash": "298222682f2bf8cd"
         },
         {
           "passage": "dialogue:dlg.carchemish.zida.gate:decides",
@@ -5553,7 +5561,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.curtain:kept",
-          "hash": "588d49cf188186f7"
+          "hash": "78606d696f95ad0c"
         },
         {
           "passage": "dialogue:dlg.act1.door:advice",
@@ -5561,7 +5569,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.door:advice-bag",
-          "hash": "93a89c0d0c654d62"
+          "hash": "9001544be6721084"
         },
         {
           "passage": "dialogue:dlg.act1.door:ask",
@@ -5577,7 +5585,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.door:room",
-          "hash": "d644921ebbdc9f8e"
+          "hash": "8e19e7537a3729a2"
         },
         {
           "passage": "dialogue:dlg.act1.naming:after",
@@ -5597,7 +5605,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.naming:silent",
-          "hash": "b29c763976304e35"
+          "hash": "752ecc9d400a5835"
         },
         {
           "passage": "dialogue:dlg.act1.naming:silent-lie",
@@ -5716,7 +5724,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.naming:people",
-          "hash": "bf18a70a95f6659b"
+          "hash": "5b08b032c641c198"
         },
         {
           "passage": "dialogue:dlg.act1.naming:read",
@@ -5724,11 +5732,11 @@
         },
         {
           "passage": "dialogue:dlg.act1.naming:road",
-          "hash": "536e76062063059a"
+          "hash": "298222682f2bf8cd"
         },
         {
           "passage": "dialogue:dlg.act1.naming:silent",
-          "hash": "b29c763976304e35"
+          "hash": "752ecc9d400a5835"
         },
         {
           "passage": "dialogue:dlg.act1.naming:silent-lie",
@@ -5756,7 +5764,7 @@
         },
         {
           "passage": "dialogue:dlg.mycena.klymenos:close",
-          "hash": "e56aa3f481d6504b"
+          "hash": "b25e2a2dfc3ee628"
         },
         {
           "passage": "dialogue:dlg.mycena.klymenos:greet",
@@ -5844,11 +5852,11 @@
         },
         {
           "passage": "dialogue:dlg.act1.curtain:going",
-          "hash": "a1108fe183a2961c"
+          "hash": "85c97c2ed9544beb"
         },
         {
           "passage": "dialogue:dlg.act1.naming:people",
-          "hash": "bf18a70a95f6659b"
+          "hash": "5b08b032c641c198"
         },
         {
           "passage": "journal:journal.act1.curtain-road",
@@ -5955,7 +5963,7 @@
         },
         {
           "passage": "dialogue:dlg.mycena.klymenos:close",
-          "hash": "e56aa3f481d6504b"
+          "hash": "b25e2a2dfc3ee628"
         },
         {
           "passage": "dialogue:dlg.mycena.klymenos:greet",
@@ -5989,7 +5997,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.act1.curtain:going",
-          "hash": "a1108fe183a2961c"
+          "hash": "85c97c2ed9544beb"
         },
         {
           "passage": "dialogue:dlg.act1.door:known",
@@ -6114,7 +6122,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.door:room",
-          "hash": "d644921ebbdc9f8e"
+          "hash": "8e19e7537a3729a2"
         },
         {
           "passage": "dialogue:dlg.act1.naming:night-taken",
@@ -6179,7 +6187,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4738b698633382cd"
+          "hash": "a2e65ff2c2ca0a67"
         },
         {
           "passage": "plate:art.opening.unloading",
@@ -7169,7 +7177,7 @@
         },
         {
           "passage": "dialogue:dlg.tarsus.tuwatta.yard:yard",
-          "hash": "214ca225616efac2"
+          "hash": "8f90c4d02d03dfad"
         },
         {
           "passage": "journal:journal.tarsus.tin",
@@ -7482,6 +7490,10 @@
         {
           "passage": "plate:art.travel.crew-bow",
           "hash": "2cf94c8fb8d827b4"
+        },
+        {
+          "passage": "dialogue:dlg.road.sea-help.boat-in-distress:after-passed",
+          "hash": "e6dee8093c76e391"
         }
       ],
       "verdict": "residual",
@@ -7904,7 +7916,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.bag:close",
-          "hash": "c3a44811eba4667f"
+          "hash": "1ae8440f93776a31"
         },
         {
           "passage": "dialogue:dlg.act1.bag:letter",
@@ -7916,7 +7928,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.bag:road",
-          "hash": "790482c8f9b37fac"
+          "hash": "aa1c14700bb74ab6"
         },
         {
           "passage": "dialogue:dlg.act1.dying-man:dies",
@@ -8034,7 +8046,7 @@
         },
         {
           "passage": "dialogue:dlg.road.patrol.river-warden:after",
-          "hash": "21ee6f9052e5cd0e"
+          "hash": "65f5c4da7ca1ca9e"
         },
         {
           "passage": "dialogue:dlg.ugarit.ilu-habdu:advice-wage",
@@ -8274,7 +8286,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.road.patrol.river-warden:river-warden",
-          "hash": "66bafe70524c36a4"
+          "hash": "86ed48d7ec8b274a"
         },
         {
           "passage": "dialogue:dlg.road.toll:gate-clerk",
@@ -8556,7 +8568,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.bag:road",
-          "hash": "790482c8f9b37fac"
+          "hash": "aa1c14700bb74ab6"
         },
         {
           "passage": "dialogue:dlg.act1.dying-man:meet",
@@ -8568,7 +8580,7 @@
         },
         {
           "passage": "dialogue:dlg.road.ambush:after",
-          "hash": "a4994bf33a90dbf6"
+          "hash": "d48d93775a65092a"
         },
         {
           "passage": "dialogue:dlg.road.ambush:held-ford",
@@ -8753,7 +8765,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.byblos.abiram.meet:offer",
-          "hash": "afbe8b89f5b2ba03"
+          "hash": "d18032aeb2a86bc6"
         },
         {
           "passage": "dialogue:dlg.byblos.abiram.meet:price",
@@ -8829,7 +8841,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.amnit.meeting:sibtu",
-          "hash": "e501c233194eebe6"
+          "hash": "127d16755ee1799e"
         },
         {
           "passage": "dialogue:dlg.ugarit.law:witness",
@@ -9063,7 +9075,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.arc:settled-forced",
-          "hash": "e23d4af296664e2c"
+          "hash": "d4a1377b6d5547e5"
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.temple:greet",
@@ -9097,7 +9109,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.settled:close",
-          "hash": "751dc01dd152d95c"
+          "hash": "7fc7453bbe67a987"
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.temple:hymn",
@@ -9157,7 +9169,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.temple:after-mystery",
-          "hash": "4f0a2cb03e8a48cb"
+          "hash": "fef64b0dda7ae959"
         },
         {
           "passage": "dialogue:dlg.ugarit.temple.hymn-short:wants",
@@ -9289,7 +9301,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.temple:after-mystery",
-          "hash": "4f0a2cb03e8a48cb"
+          "hash": "fef64b0dda7ae959"
         },
         {
           "passage": "dialogue:dlg.ugarit.temple.hymn-short:keep",
@@ -9323,7 +9335,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.arc:settled-forced",
-          "hash": "e23d4af296664e2c"
+          "hash": "d4a1377b6d5547e5"
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.temple:changed",
@@ -9886,7 +9898,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:wants",
-          "hash": "635f1b5fc43eac7d"
+          "hash": "09c091b38cc17546"
         },
         {
           "passage": "plate:art.ugarit.hannu-reed",
@@ -9908,7 +9920,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:wants",
-          "hash": "635f1b5fc43eac7d"
+          "hash": "09c091b38cc17546"
         },
         {
           "passage": "plate:art.ugarit.hannu-seal",
@@ -9972,7 +9984,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:after-answered",
-          "hash": "c077b9ce9c9ddf58"
+          "hash": "f0f10465b6be305e"
         },
         {
           "passage": "plate:art.ugarit.hannu-shadow",
@@ -10025,7 +10037,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:after-answered",
-          "hash": "c077b9ce9c9ddf58"
+          "hash": "f0f10465b6be305e"
         },
         {
           "passage": "dialogue:dlg.ugarit.hannu.gate:tablet-handed",
@@ -10068,11 +10080,11 @@
         },
         {
           "passage": "dialogue:dlg.act1.curtain:kept",
-          "hash": "588d49cf188186f7"
+          "hash": "78606d696f95ad0c"
         },
         {
           "passage": "dialogue:dlg.journey.exhaustion:stock",
-          "hash": "af3fbf1451751a42"
+          "hash": "2151afd77af490c5"
         },
         {
           "passage": "dialogue:dlg.ugarit.letter:burn",
@@ -10134,7 +10146,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4738b698633382cd"
+          "hash": "a2e65ff2c2ca0a67"
         },
         {
           "passage": "plate:art.ugarit.high",
@@ -10204,7 +10216,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4738b698633382cd"
+          "hash": "a2e65ff2c2ca0a67"
         },
         {
           "passage": "dialogue:dlg.ugarit.amnit.meeting:advice-board",
@@ -10252,7 +10264,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.amnit.meeting:sibtu",
-          "hash": "e501c233194eebe6"
+          "hash": "127d16755ee1799e"
         },
         {
           "passage": "dialogue:dlg.ugarit.law:board",
@@ -10292,7 +10304,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:advice-begin",
-          "hash": "d8668ec04e86e955"
+          "hash": "ed2be5c423e691b4"
         },
         {
           "passage": "journal:journal.slice.weighing-refused",
@@ -10414,7 +10426,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4738b698633382cd"
+          "hash": "a2e65ff2c2ca0a67"
         },
         {
           "passage": "dialogue:dlg.ugarit.archive.baskets:close",
@@ -10495,7 +10507,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.gate-queue:gate",
-          "hash": "6786dad25e0cd205"
+          "hash": "a9b207c5cec482c9"
         },
         {
           "passage": "dialogue:dlg.ugarit.gate-queue:preparing",
@@ -10515,7 +10527,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:advice-audience",
-          "hash": "e40c9396b6e77593"
+          "hash": "cf25f7a745b2f3c6"
         },
         {
           "passage": "plate:art.ugarit.palace-gate",
@@ -10532,7 +10544,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.faction-request:ask",
-          "hash": "85acf0316999609e"
+          "hash": "d6c4318f12a84e6f"
         },
         {
           "passage": "dialogue:dlg.ugarit.faction-request:what",
@@ -11067,7 +11079,7 @@
         },
         {
           "passage": "dialogue:dlg.journey.exhaustion:stock",
-          "hash": "af3fbf1451751a42"
+          "hash": "2151afd77af490c5"
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.arc:open",
@@ -11079,7 +11091,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.settled:after",
-          "hash": "675763b44e73e3a2"
+          "hash": "6dac5545ed16a0b3"
         },
         {
           "passage": "dialogue:dlg.ugarit.mystery:joke",
@@ -11087,15 +11099,15 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.temple.hymn-short:done",
-          "hash": "70ae0c34ba79bafa"
+          "hash": "b29406f808f83190"
         },
         {
           "passage": "dialogue:dlg.ugarit.temple.omen:answer",
-          "hash": "90a5d54e1f0025e7"
+          "hash": "551b657542ad2740"
         },
         {
           "passage": "dialogue:dlg.ugarit.temple.omen:name",
-          "hash": "72c982e671e8fc02"
+          "hash": "03ec7e686ba81f1e"
         },
         {
           "passage": "dialogue:dlg.ugarit.temple.omen:threshold",
@@ -11304,7 +11316,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "4738b698633382cd"
+          "hash": "a2e65ff2c2ca0a67"
         },
         {
           "passage": "dialogue:dlg.ugarit.archive.baskets:lie",
@@ -11320,7 +11332,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.gate-queue:gate",
-          "hash": "6786dad25e0cd205"
+          "hash": "a9b207c5cec482c9"
         },
         {
           "passage": "dialogue:dlg.ugarit.gate-queue:translated",
@@ -11332,7 +11344,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:advice-begin",
-          "hash": "d8668ec04e86e955"
+          "hash": "ed2be5c423e691b4"
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:asked",
@@ -11405,7 +11417,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:advice",
-          "hash": "b10459858565f367"
+          "hash": "b190685471cc4dfc"
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:greet",
@@ -11525,7 +11537,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.archive.lamp:counts",
-          "hash": "0d132a94cad4eeaf"
+          "hash": "1765071f7ee912ed"
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:lesson",
@@ -11550,7 +11562,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:advice-audience",
-          "hash": "e40c9396b6e77593"
+          "hash": "cf25f7a745b2f3c6"
         },
         {
           "passage": "dialogue:dlg.ugarit.yada.lesson:work",
@@ -11869,7 +11881,7 @@
         },
         {
           "passage": "dialogue:dlg.miletus.spring.stop:wall",
-          "hash": "c6fe61d3546be73c"
+          "hash": "448f4b491d0d3529"
         },
         {
           "passage": "dialogue:dlg.miletus.spring.stop:shared",
@@ -11929,7 +11941,7 @@
         },
         {
           "passage": "dialogue:dlg.miletus.spring.stop:wall",
-          "hash": "c6fe61d3546be73c"
+          "hash": "448f4b491d0d3529"
         },
         {
           "passage": "dialogue:dlg.miletus.spring.stop:shared",
@@ -11975,7 +11987,7 @@
         },
         {
           "passage": "dialogue:dlg.miletus.spring.stop:wall",
-          "hash": "c6fe61d3546be73c"
+          "hash": "448f4b491d0d3529"
         },
         {
           "passage": "dialogue:dlg.miletus.spring.stop:shared",

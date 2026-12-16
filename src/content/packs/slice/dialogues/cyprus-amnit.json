@@ -276,7 +276,7 @@
         {
           "id": "go-back-to-the-yard",
           "intent": "help",
-          "text": "Go back to the yard before the tide.",
+          "text": "Take your place beside her.",
           "next": null
         }
       ]

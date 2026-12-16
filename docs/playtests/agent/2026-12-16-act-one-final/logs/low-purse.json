@@ -1,0 +1,430 @@
+[
+  {
+    "step": "work",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.ugarit",
+      "day": 1,
+      "money": 3,
+      "health": 2,
+      "food": 0,
+      "water": 0,
+      "pending": {
+        "kind": "dialogue",
+        "dialogue": "dlg.ugarit.night-watch",
+        "node": "greet",
+        "event": "evt.ugarit.night-watch",
+        "place": "act.ugarit.palace-gate"
+      },
+      "conflict": null,
+      "journey": null,
+      "timePassed": {
+        "id": 1,
+        "from": 0,
+        "to": 1,
+        "report": null,
+        "note": "You worked 1 day. Pay: 3 shekels. Health: -1. Day 1 begins; night falls.",
+        "sticky": true,
+        "storylets": [
+          {
+            "id": "evt.ugarit.market-rumour",
+            "title": "A rumor in the market",
+            "description": "Market talk turns to the road inland and the price of grain at Emar."
+          }
+        ]
+      },
+      "sceneClosure": null,
+      "feedback": "Your Ugaritic improves (+3 xp).",
+      "flags": {
+        "act1.seen.dying-man": true,
+        "arrived.ugarit": true
+      },
+      "knownDestinations": ["dest.ugarit"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.opening"],
+      "promises": []
+    }
+  },
+  {
+    "step": "night-watch-answer",
+    "summary": {
+      "screen": "map",
+      "location": "dest.ugarit",
+      "day": 1,
+      "money": 3,
+      "health": 2,
+      "food": 0,
+      "water": 0,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "act1.seen.dying-man": true,
+        "arrived.ugarit": true,
+        "hannu.night-met": true
+      },
+      "knownDestinations": ["dest.ugarit"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.opening"],
+      "promises": []
+    }
+  },
+  {
+    "step": "provision-food",
+    "summary": {
+      "screen": "map",
+      "location": "dest.ugarit",
+      "day": 1,
+      "money": 1,
+      "health": 2,
+      "food": 1,
+      "water": 0,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "act1.seen.dying-man": true,
+        "arrived.ugarit": true,
+        "hannu.night-met": true
+      },
+      "knownDestinations": ["dest.ugarit"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.opening"],
+      "promises": []
+    }
+  },
+  {
+    "step": "provision-water",
+    "summary": {
+      "screen": "map",
+      "location": "dest.ugarit",
+      "day": 1,
+      "money": 1,
+      "health": 2,
+      "food": 1,
+      "water": 1,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "act1.seen.dying-man": true,
+        "arrived.ugarit": true,
+        "hannu.night-met": true,
+        "supply.free-water-day": 1
+      },
+      "knownDestinations": ["dest.ugarit"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.opening"],
+      "promises": []
+    }
+  },
+  {
+    "step": "rest",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.ugarit",
+      "day": 2,
+      "money": 1,
+      "health": 4,
+      "food": 0,
+      "water": 0,
+      "pending": {
+        "kind": "dialogue",
+        "dialogue": "dlg.ugarit.gate-queue",
+        "node": "gate",
+        "event": "evt.ugarit.day-gate-queue",
+        "place": "act.ugarit.palace-gate"
+      },
+      "conflict": null,
+      "journey": null,
+      "timePassed": {
+        "id": 2,
+        "from": 1,
+        "to": 2,
+        "report": null
+      },
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "act1.seen.dying-man": true,
+        "arrived.ugarit": true,
+        "hannu.night-met": true,
+        "supply.free-water-day": 1
+      },
+      "knownDestinations": ["dest.ugarit"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.opening"],
+      "promises": []
+    }
+  },
+  {
+    "step": "rest-answer",
+    "summary": {
+      "screen": "map",
+      "location": "dest.ugarit",
+      "day": 2,
+      "money": 1,
+      "health": 4,
+      "food": 0,
+      "water": 0,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "act1.seen.dying-man": true,
+        "arrived.ugarit": true,
+        "hannu.night-met": true,
+        "supply.free-water-day": 1
+      },
+      "knownDestinations": ["dest.ugarit"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.opening"],
+      "promises": []
+    }
+  },
+  {
+    "step": "theft",
+    "summary": {
+      "screen": "map",
+      "location": "dest.ugarit",
+      "day": 2,
+      "money": 4,
+      "health": 4,
+      "food": 0,
+      "water": 0,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": "Take from the stall: 3 shekels. No one raised a hand.",
+      "flags": {
+        "act1.seen.dying-man": true,
+        "arrived.ugarit": true,
+        "hannu.night-met": true,
+        "supply.free-water-day": 1,
+        "crime.day:crime.ugarit.market-steal": 2
+      },
+      "knownDestinations": ["dest.ugarit"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.opening"],
+      "promises": []
+    }
+  },
+  {
+    "step": "enter-wild",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.aleppo",
+      "day": 0,
+      "money": 2,
+      "health": 3,
+      "food": 0,
+      "water": 0,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {},
+      "knownDestinations": ["dest.aleppo", "wild.cave"],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    }
+  },
+  {
+    "step": "wild-action",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.aleppo",
+      "day": 0,
+      "money": 5,
+      "health": 3,
+      "food": 0,
+      "water": 0,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": "You take 3 shekels.",
+      "flags": {
+        "wild.day:wild.cave": 0
+      },
+      "knownDestinations": ["dest.aleppo", "wild.cave"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.aim-letters"],
+      "promises": []
+    }
+  },
+  {
+    "step": "open-conflict",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.ugarit",
+      "day": 0,
+      "money": 20,
+      "health": 8,
+      "food": 4,
+      "water": 4,
+      "pending": null,
+      "conflict": {
+        "encounter": "conflict.road.bandits",
+        "variant": "variant.road.watch.day",
+        "phase": "parley",
+        "round": 0,
+        "distance": 2,
+        "morale": 4,
+        "condition": 4,
+        "fledFailed": false,
+        "ended": null,
+        "log": []
+      },
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "act1.ambush.road": true
+      },
+      "knownDestinations": ["dest.ugarit", "dest.emar"],
+      "knownRoutes": ["route.ugarit-emar"],
+      "journalEntries": [],
+      "promises": []
+    }
+  },
+  {
+    "step": "fight-conflict",
+    "summary": {
+      "screen": "scene",
+      "location": "dest.ugarit",
+      "day": 0,
+      "money": 20,
+      "health": 8,
+      "food": 4,
+      "water": 4,
+      "pending": null,
+      "conflict": {
+        "encounter": "conflict.road.bandits",
+        "variant": "variant.road.watch.day",
+        "phase": "parley",
+        "round": 1,
+        "distance": 2,
+        "morale": 4,
+        "condition": 4,
+        "fledFailed": false,
+        "ended": {
+          "kind": "routed",
+          "peace": true,
+          "loot": false
+        },
+        "log": ["flee"]
+      },
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "act1.ambush.road": true
+      },
+      "knownDestinations": ["dest.ugarit", "dest.emar"],
+      "knownRoutes": ["route.ugarit-emar"],
+      "journalEntries": [],
+      "promises": []
+    }
+  },
+  {
+    "step": "leave-conflict",
+    "summary": {
+      "screen": "map",
+      "location": "dest.ugarit",
+      "day": 0,
+      "money": 20,
+      "health": 8,
+      "food": 4,
+      "water": 4,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "act1.ambush.road": true
+      },
+      "knownDestinations": ["dest.ugarit", "dest.emar"],
+      "knownRoutes": ["route.ugarit-emar"],
+      "journalEntries": [],
+      "promises": []
+    }
+  },
+  {
+    "step": "save-resume-scene",
+    "scene": {
+      "screen": "scene",
+      "location": "dest.ugarit",
+      "day": 0,
+      "money": 37,
+      "health": 8,
+      "food": 4,
+      "water": 4,
+      "pending": {
+        "kind": "dialogue",
+        "dialogue": "dlg.ugarit.sibtu.ask",
+        "node": "greet"
+      },
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "arrived.ugarit": true
+      },
+      "knownDestinations": ["dest.ugarit"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.opening"],
+      "promises": []
+    },
+    "loaded": {
+      "screen": "scene",
+      "location": "dest.ugarit",
+      "day": 0,
+      "money": 37,
+      "health": 8,
+      "food": 4,
+      "water": 4,
+      "pending": {
+        "kind": "dialogue",
+        "dialogue": "dlg.ugarit.sibtu.ask",
+        "node": "greet"
+      },
+      "conflict": null,
+      "journey": null,
+      "timePassed": null,
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "arrived.ugarit": true
+      },
+      "knownDestinations": ["dest.ugarit"],
+      "knownRoutes": [],
+      "journalEntries": ["journal.slice.opening"],
+      "promises": []
+    }
+  }
+]

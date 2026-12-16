@@ -1,0 +1,416 @@
+[
+  {
+    "step": "pylos-day-note",
+    "summary": {
+      "screen": "map",
+      "location": "dest.pylos",
+      "day": 1,
+      "money": 40,
+      "health": 8,
+      "food": 4,
+      "water": 4,
+      "pending": null,
+      "conflict": null,
+      "journey": null,
+      "timePassed": {
+        "id": 1,
+        "from": 0,
+        "to": 1,
+        "report": null,
+        "storylets": [
+          {
+            "id": "evt.act1.pylos.temple",
+            "title": "A measured offering",
+            "description": "A woman weighs her offering on a small balance before the shrine. The priest watches the beam, not the gift."
+          },
+          {
+            "id": "evt.act1.pylos.evening",
+            "title": "Bay water",
+            "description": "The bay goes dark before the land does. A drum from the palace carries across the water and stops."
+          }
+        ],
+        "sticky": true
+      },
+      "sceneClosure": null,
+      "feedback": null,
+      "flags": {
+        "act1.activity.pylos.temple": true,
+        "act1.activity.pylos.evening": true
+      },
+      "knownDestinations": ["dest.pylos"],
+      "knownRoutes": [],
+      "journalEntries": [],
+      "promises": []
+    },
+    "probes": {
+      "360": {
+        "vw": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": false,
+        "over": [],
+        "note": {
+          "left": 14,
+          "right": 346,
+          "top": 12,
+          "bottom": 235
+        },
+        "noteScroll": {
+          "top": 0,
+          "height": 223,
+          "client": 223
+        },
+        "hint": {
+          "left": 9,
+          "right": 351,
+          "width": 342,
+          "height": 64,
+          "scrollWidth": 339,
+          "clientWidth": 339,
+          "scrollHeight": 64,
+          "clientHeight": 64
+        },
+        "noteStyle": {
+          "top": "12px",
+          "transform": "matrix(1, 0, 0, 1, -165.594, 0)",
+          "zIndex": "70",
+          "overflowY": "auto",
+          "paddingTop": "12px",
+          "animation": "none"
+        },
+        "topEl": {
+          "tag": "DIV",
+          "cls": "day-note day-note-sticky",
+          "text": "A day passesYear 1230 BCE · month 1 · day 2A measu"
+        }
+      },
+      "768": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowX": false,
+        "over": [],
+        "note": {
+          "left": 144,
+          "right": 624,
+          "top": 20,
+          "bottom": 183
+        },
+        "noteScroll": {
+          "top": 0,
+          "height": 163,
+          "client": 163
+        },
+        "hint": {
+          "left": 112,
+          "right": 656,
+          "width": 544,
+          "height": 47,
+          "scrollWidth": 541,
+          "clientWidth": 541,
+          "scrollHeight": 47,
+          "clientHeight": 47
+        },
+        "noteStyle": {
+          "top": "20px",
+          "transform": "matrix(1, 0, 0, 1, -240, 0)",
+          "zIndex": "70",
+          "overflowY": "auto",
+          "paddingTop": "12px",
+          "animation": "none"
+        },
+        "topEl": {
+          "tag": "DIV",
+          "cls": "day-note day-note-sticky",
+          "text": "A day passesYear 1230 BCE · month 1 · day 2A measu"
+        }
+      },
+      "1280": {
+        "vw": 1280,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflowX": false,
+        "over": [],
+        "note": {
+          "left": 400,
+          "right": 880,
+          "top": 20,
+          "bottom": 183
+        },
+        "noteScroll": {
+          "top": 0,
+          "height": 163,
+          "client": 163
+        },
+        "hint": {
+          "left": 333,
+          "right": 1165,
+          "width": 832,
+          "height": 30,
+          "scrollWidth": 829,
+          "clientWidth": 829,
+          "scrollHeight": 35,
+          "clientHeight": 30
+        },
+        "noteStyle": {
+          "top": "20px",
+          "transform": "matrix(1, 0, 0, 1, -240, 0)",
+          "zIndex": "70",
+          "overflowY": "auto",
+          "paddingTop": "12px",
+          "animation": "none"
+        },
+        "topEl": {
+          "tag": "DIV",
+          "cls": "day-note day-note-sticky",
+          "text": "A day passesYear 1230 BCE · month 1 · day 2A measu"
+        }
+      }
+    }
+  },
+  {
+    "step": "map-place-card",
+    "probes": {
+      "360": {
+        "vw": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": {
+          "left": 9,
+          "right": 351,
+          "width": 342,
+          "height": 64,
+          "scrollWidth": 339,
+          "clientWidth": 339,
+          "scrollHeight": 64,
+          "clientHeight": 64
+        },
+        "noteStyle": null,
+        "topEl": null
+      },
+      "768": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": {
+          "left": 112,
+          "right": 656,
+          "width": 544,
+          "height": 47,
+          "scrollWidth": 541,
+          "clientWidth": 541,
+          "scrollHeight": 47,
+          "clientHeight": 47
+        },
+        "noteStyle": null,
+        "topEl": null
+      },
+      "1280": {
+        "vw": 1280,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": {
+          "left": 333,
+          "right": 1165,
+          "width": 832,
+          "height": 30,
+          "scrollWidth": 829,
+          "clientWidth": 829,
+          "scrollHeight": 35,
+          "clientHeight": 30
+        },
+        "noteStyle": null,
+        "topEl": null
+      }
+    }
+  },
+  {
+    "step": "journal",
+    "probes": {
+      "360": {
+        "vw": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": null,
+        "noteStyle": null,
+        "topEl": null
+      },
+      "768": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": null,
+        "noteStyle": null,
+        "topEl": null
+      },
+      "1280": {
+        "vw": 1280,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": null,
+        "noteStyle": null,
+        "topEl": null
+      }
+    }
+  },
+  {
+    "step": "harbour-card",
+    "probes": {
+      "360": {
+        "vw": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": {
+          "left": 9,
+          "right": 351,
+          "width": 342,
+          "height": 64,
+          "scrollWidth": 339,
+          "clientWidth": 339,
+          "scrollHeight": 64,
+          "clientHeight": 64
+        },
+        "noteStyle": null,
+        "topEl": null
+      },
+      "768": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": {
+          "left": 112,
+          "right": 656,
+          "width": 544,
+          "height": 47,
+          "scrollWidth": 541,
+          "clientWidth": 541,
+          "scrollHeight": 47,
+          "clientHeight": 47
+        },
+        "noteStyle": null,
+        "topEl": null
+      },
+      "1280": {
+        "vw": 1280,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": {
+          "left": 333,
+          "right": 1165,
+          "width": 832,
+          "height": 30,
+          "scrollWidth": 829,
+          "clientWidth": 829,
+          "scrollHeight": 35,
+          "clientHeight": 30
+        },
+        "noteStyle": null,
+        "topEl": null
+      }
+    }
+  },
+  {
+    "step": "enlarged-text",
+    "probes": {
+      "360": {
+        "vw": 360,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": {
+          "left": 11,
+          "right": 349,
+          "width": 338,
+          "height": 101,
+          "scrollWidth": 335,
+          "clientWidth": 335,
+          "scrollHeight": 101,
+          "clientHeight": 101
+        },
+        "noteStyle": null,
+        "topEl": null
+      },
+      "768": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": {
+          "left": 44,
+          "right": 724,
+          "width": 680,
+          "height": 59,
+          "scrollWidth": 677,
+          "clientWidth": 677,
+          "scrollHeight": 59,
+          "clientHeight": 59
+        },
+        "noteStyle": null,
+        "topEl": null
+      },
+      "1280": {
+        "vw": 1280,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflowX": false,
+        "over": [],
+        "note": null,
+        "noteScroll": null,
+        "hint": {
+          "left": 280,
+          "right": 1260,
+          "width": 980,
+          "height": 59,
+          "scrollWidth": 977,
+          "clientWidth": 977,
+          "scrollHeight": 59,
+          "clientHeight": 59
+        },
+        "noteStyle": null,
+        "topEl": null
+      }
+    }
+  }
+]

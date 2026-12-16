@@ -30,7 +30,7 @@
             }
           ],
           "outcome": "You toss them a rope and hold your course. They will remember the rope, or the distance.",
-          "next": "after"
+          "next": "after-passed"
         }
       ]
     },
@@ -40,6 +40,18 @@
       "choices": [
         {
           "id": "keep-the-watch-you-were-given",
+          "intent": "reveal",
+          "text": "Keep the watch you were given.",
+          "next": null
+        }
+      ]
+    },
+    "after-passed": {
+      "text": "The fishing hull falls behind. The two men are still bailing when the boat carries you out of sight. The master keeps the sail full and says nothing about the rope.",
+      "beatArt": ["art.travel.crew-bow"],
+      "choices": [
+        {
+          "id": "keep-the-watch-after-passed",
           "intent": "reveal",
           "text": "Keep the watch you were given.",
           "next": null

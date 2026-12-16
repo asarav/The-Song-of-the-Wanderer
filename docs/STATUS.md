@@ -2,10 +2,10 @@
 
 **Act I ships fifteen destinations and the whole act can be played now.** Carchemish, Tarsus,
 Aleppo, Miletus and Wilusa are all on `main`. **Miletus, Wilusa and Aleppo landed on `main` on
-2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-16 after the Act I repair pass and the art repaint pass is
-**55/55 gates in 535.3 s, exit 0** (301.6 s at reference speed, inside the 340 s budget).
-The gate reads 15 destinations and 888 entities and the suite runs 274 scenarios and 3661
-tests in 234 files, with every coverage floor held (129 engine modules).
+2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-16 after the Act I gap repair and copy pass is
+**55/55 gates in 451.3 s, exit 0** (305.0 s at reference speed, inside the 340 s budget).
+The gate reads 15 destinations and 888 entities and the suite runs 274 scenarios and 3674
+tests in 235 files, with every coverage floor held (129 engine modules).
 **Knossos is now a post-palace town in every reachable text and in its codex (2026-12-15):**
 its destination intro, old palace court, arrival, journal, events, faction and recurring people
 name a local lord and his steward, and the old fact is
@@ -78,6 +78,22 @@ at `f72cbd7`); G38 is recorded as a non-issue; `pnpm escort:gate:fast` (1/1, 39 
 `pnpm escort:gate` (5/5, 39 cases) both pass at `f72cbd7`. Human items stay open: city and
 Knossos art residuals and sign-off (image generator limit reached after 42 takes), local-water
 art, audio owner sign-off and a human Act I play session.
+**The 2026-12-16 Act I gap repair, copy/transition pass and final playtests landed:** Ada's
+smithy hub question now matches the bench ask, and the counsel engine has an optional `when`
+condition so Sibtu's stale counsel line is hidden after `sibtu.cloth-settled`. Scene-less
+storylets now show their authored title and description in a readable, dismissible day note;
+Pylos's temple and evening storylets are covered by store and rendered UI tests. The day note
+and outcome toasts use light text on their dark surfaces, the day note is centred and above
+the map HUD, the scene toast sits above the stage, the Act I naming close has its own reply,
+and the 360 enlarged-text navigation wraps instead of clipping Settings. The real browser
+pass covered all fifteen destinations from a fresh Wanderer to the Act I curtain (day 328,
+25 shekels, 2 threads closed, bag promise settled on day 318), 18 people/arc checks, a
+low-purse pressure run with work, inn, market, theft, cave, a finished road conflict and
+save/resume, and UI/night/evening probes at 360, 768 and 1280. Captures, logs and the report
+are in `docs/playtests/agent/2026-12-16-act-one-final/` (`00-act-one-final.md`). Final
+`pnpm check`: **55/55 gates, exit 0**, 451.3 s wall (305.0 s at reference speed, inside
+the 340 s budget). Human item sign-off, copy read, art sign-off, local-water art and a
+human play session stay open.
 
 **Every destination now has its own plates
 (2026-12-15):** 27 new plates, nine each for Miletus, Wilusa and Aleppo, replace all borrowed

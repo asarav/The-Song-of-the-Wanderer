@@ -13,8 +13,8 @@
   },
   "nodes": {
     "greet": {
-      "text": "The Orontes is low enough to show the ford’s stones. Ahat-milku stands in the shallows with her skirt kilted above the knee, a water jar on one hip and a notched tally in the other hand; she wipes the jar rim before she speaks.\n\n\"The chariot officer says the ford is his to tax,\" she says. \"My family has sold water here since my grandmother’s time. **He has begun charging for the same water twice**. You are going north. The gate will listen to you before it listens to me.\"",
-      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"],
+      "text": "The Orontes is low enough to show the ford’s stones. Ahat-milku stands in the shallows with her skirt kilted above the knee, a water jar on one hip and a notched tally in the other hand; she wipes the jar rim before she speaks.\n\n\"The chariot officer says the ford is his to tax,\" she says. \"My family has sold water here since my grandmother’s time. **He has begun charging for the same water twice**. You are going north. The gate will listen to you before it listens to me.\"\n\nA raft pilot waits by the stones with a pole across her shoulders. She has been waiting longer than you.\"",
+      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku", "art.kadesh.ford"],
       "choices": [
         {
           "id": "ask-what-is-wrong",
@@ -169,7 +169,7 @@
       "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"]
     },
     "close": {
-      "text": "Ahat-milku lifts the jar to her shoulder. \"The ford was here before the officer,\" she says. \"It will be here after. Tell the gate what you saw.\"\n\nShe turns back to the shallows and the next buyer.",
+      "text": "Ahat-milku lifts the jar to her shoulder. \"The ford was here before the officer,\" she says. \"It will be here after. Tell the gate what you saw.\"\n\nA porter waits under the wall with a load, and the watch at the postern has not opened it. Tiwata is still by the stones with her raft pole.\n\nShe turns back to the shallows and the next buyer.",
       "choices": [
         {
           "id": "help-the-porter",
@@ -260,7 +260,7 @@
           "unavailableNote": "No pilot is waiting at the ford."
         }
       ],
-      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku"]
+      "beatArt": ["art.kadesh.ford-low", "art.kadesh.ahat-milku", "art.kadesh.ford"]
     },
     "escort-tiwata": {
       "beatArt": ["art.kadesh.ford"],

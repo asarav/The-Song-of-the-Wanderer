@@ -11,7 +11,7 @@
   "start": "yard",
   "nodes": {
     "yard": {
-      "text": "Tuwatta sets a bronze weight on the stone balance and keeps his eyes on the pans. \"Every sack in this yard is weighed twice,\" he says. \"Once for the man who sent it and once for the man who will receive it. The difference is my work.\"",
+      "text": "Tuwatta sets a bronze weight on the stone balance and keeps his eyes on the pans. Seal sacks are stacked behind him against the wall. \"Every sack in this yard is weighed twice,\" he says. \"Once for the man who sent it and once for the man who will receive it. The difference is my work.\"",
       "choices": [
         {
           "id": "ask-where-the-tin-comes-from",
