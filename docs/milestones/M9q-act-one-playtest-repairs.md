@@ -266,16 +266,17 @@ Finding G37, from the supplementary walk (step 75a).
       fourth version of the same question.
 - Evidence 2026-12-14: the guard would have caught it. Put the Ugarit cargo question back on the
   Knossos gate and `src/content/arrival-openings.test.ts` fails — "expected [ 'dlg.ugarit.arrival:gate', …(1) ]
-  to have a length of 1 but got 2"; on the authored text it passes 3/3. G38 is waived by the
-  owner and untouched.
+  to have a length of 1 but got 2"; on the authored text it passes 3/3. Re-proven 2026-12-16 on
+  the committed tree: `pnpm -s vitest run src/content/arrival-openings.test.ts` passes 3/3
+  (2.11 s). G38 is closed by the user's decision of 2026-12-14 and is untouched.
 
 ### M9q-T25 — A stop can be left after one node — **withdrawn**
 
 Finding G38, from the supplementary walk (step 74a).
 
-- Withdrawn 2026-12-14 by the project owner. Three nodes to a verdict is the authored length of
-  the Rhodes stop, and a stop can be left from the map at any time. The row stays in `07-issues.md`
-  as testimony; nothing is repaired.
+- Withdrawn 2026-12-14 by the user's decision (project owner). Three nodes to a verdict is the
+  authored length of the Rhodes stop, and a stop can be left from the map at any time. The row
+  stays in `07-issues.md` as testimony; nothing is repaired.
 
 ### M9q-T22 — Kadesh has nowhere to buy water — **closed, not reproducible**
 

@@ -49,8 +49,8 @@ through `resolveExploreLeg`, `routeProblem` and `quoteTravel` (the checks behind
 mode is a caravan with no authored caravan service were refused on foot, which cut Aleppo and
 Carchemish off from the chart. `footMode` in `src/engine/world/unknown.ts` now picks own pace
 first (no caravan unless it is the only way), and the test passes 3/3. Carchemish's night plate
-is still `art.emar.night`. The escort gate passes both ways from a clean tree at `e226bdb`
-(2026-12-15): full 5/5 in 3.0 s (3.65 s wall), fast 1/1 in 2.7 s (3.37 s wall), 39 cases
+is still `art.emar.night`. The escort gate passes both ways from a clean tree at `8affff0`
+(2026-12-16): full 5/5 in 3.4 s (4.05 s wall), fast 1/1 in 3.0 s (3.79 s wall), 39 cases
 each; the fast path skips only `content:lint`, `model:check`, `prose:lint` and `price:check`.
 See `docs/TOOLING.md` §14.7 and `M9l-act-one-destinations.md` §"Open work".
 

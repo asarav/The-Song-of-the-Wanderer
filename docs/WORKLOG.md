@@ -9675,3 +9675,28 @@ src/content/arrival-openings.test.ts` passed 3/3 (2.68 s): each of the four auth
   and M9l T05/Open work now say all five new cities own their ambience. **The audio owner
   sign-off for each new place is still pending with the user**; local-water art stays
   blocked on the image tool. `public/art/mycena-workshop.jpg` was not touched.
+
+## 2026-12-16 — Gate-item close-out re-verified: G37 evidence and G38 user decision recorded
+
+- **G37 (Knossos arrival) proven on the clean tree at `8affff0`.** `pnpm -s vitest run
+src/content/arrival-openings.test.ts` passed **3/3** (2.11 s): the Knossos gate opens on the
+  name the steward knows, and the cargo question is Ugarit's own gate. No code changed for it.
+  `07-issues.md` row G37 and M9q-T24 now carry the command and the 3/3 result.
+- **G38 (Rhodes ropewalk stop length) closed as a non-issue by the user's decision on
+  2026-12-14.** `07-issues.md` row G38, its reading note and M9q-T25 now cite the user's
+  decision; nothing was changed in the game. Every G1–G38 row reads fixed, closed or waived,
+  and M9q has 0 unticked boxes.
+- **Other open lists stay named, not vague:** M9r statuses are closed except fault 6 (named
+  blocker, needs a replay from `sibtu-offer`); M9l open boxes are the 36 city plates, three
+  Knossos plates and Carchemish night plate (blocked on the image tool, user decides), local
+  water (image tool), the audio owner sign-off for the new city beds (still pending with the
+  user — not claimed), the M9l-T06 copy read and the human Act I play session / 1280-768 read
+  (user). M9o/M9p/M9k open boxes are tracked story/art/reference work outside the G list.
+- **Escort gate re-timed on the clean tree at `8affff0`:** `pnpm escort:gate:fast` 1/1 step,
+  39 cases, 3.0 s inside the script, **3.79 s wall**, exit 0; `pnpm escort:gate` 5/5 steps,
+  39 cases, 3.4 s inside the script, **4.05 s wall**, exit 0. The fast path skips only
+  `content:lint`, `model:check`, `prose:lint` and `price:check`; all four run in the full gate
+  and in `check:dev`. It is a loop path, not a handoff.
+- **Checks:** `pnpm art:ledger -- --check`, `pnpm art:ownership`, `pnpm docs:check`,
+  `pnpm format:check` and the G37 test all pass after this note. `public/art/mycena-workshop.jpg`
+  was not touched. Committed on local `main`, not pushed.
