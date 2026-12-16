@@ -270,6 +270,132 @@ describe('the Carchemish beds', () => {
   })
 })
 
+describe('the Miletus beds', () => {
+  it('sounds the town with its own room, day and night', () => {
+    const day = gameAudioFor({ screen: 'map', destinationId: 'dest.miletus' })
+    expect(day.ambience?.id).toBe('audio.ambient.miletus.gate')
+    const market = gameAudioFor({
+      screen: 'map',
+      destinationId: 'dest.miletus',
+      placeId: 'act.miletus.market',
+    })
+    expect(market.ambience?.id).toBe('audio.ambient.miletus.market')
+    const temple = gameAudioFor({
+      screen: 'map',
+      destinationId: 'dest.miletus',
+      placeId: 'act.miletus.shrine',
+    })
+    expect(temple.ambience?.id).toBe('audio.ambient.miletus.temple')
+    const night = gameAudioFor({ screen: 'map', destinationId: 'dest.miletus', atNight: true })
+    expect(night.ambience?.id).toBe('audio.ambient.miletus.night')
+  })
+
+  it('never borrows another port for a Miletus place', () => {
+    for (const { destination, place } of places) {
+      const chosen = gameAudioFor({ screen: 'map', destinationId: destination, placeId: place })
+      if (destination !== 'dest.miletus') continue
+      expect(chosen.ambience?.id?.startsWith('audio.ambient.miletus.')).toBe(true)
+    }
+  })
+
+  it('keeps the beds in the same loudness band as the others', () => {
+    const beds = Object.values(AUDIO).filter(
+      (asset) => asset.kind === 'ambience' && asset.id.startsWith('audio.ambient.miletus.'),
+    )
+    expect(beds.length).toBe(4)
+    for (const bed of beds) {
+      expect(bed.volume).toBeGreaterThanOrEqual(0.2)
+      expect(bed.volume).toBeLessThanOrEqual(0.3)
+      expect(bed.loop).toBe(true)
+      expect(bed.duration).toBeGreaterThanOrEqual(150)
+    }
+  })
+})
+
+describe('the Wilusa beds', () => {
+  it('sounds the town with its own room, day and night', () => {
+    const day = gameAudioFor({ screen: 'map', destinationId: 'dest.wilusa' })
+    expect(day.ambience?.id).toBe('audio.ambient.wilusa.gate')
+    const market = gameAudioFor({
+      screen: 'map',
+      destinationId: 'dest.wilusa',
+      placeId: 'act.wilusa.market',
+    })
+    expect(market.ambience?.id).toBe('audio.ambient.wilusa.market')
+    const temple = gameAudioFor({
+      screen: 'map',
+      destinationId: 'dest.wilusa',
+      placeId: 'act.wilusa.shrine',
+    })
+    expect(temple.ambience?.id).toBe('audio.ambient.wilusa.temple')
+    const night = gameAudioFor({ screen: 'map', destinationId: 'dest.wilusa', atNight: true })
+    expect(night.ambience?.id).toBe('audio.ambient.wilusa.night')
+  })
+
+  it('never borrows another port for a Wilusa place', () => {
+    for (const { destination, place } of places) {
+      const chosen = gameAudioFor({ screen: 'map', destinationId: destination, placeId: place })
+      if (destination !== 'dest.wilusa') continue
+      expect(chosen.ambience?.id?.startsWith('audio.ambient.wilusa.')).toBe(true)
+    }
+  })
+
+  it('keeps the beds in the same loudness band as the others', () => {
+    const beds = Object.values(AUDIO).filter(
+      (asset) => asset.kind === 'ambience' && asset.id.startsWith('audio.ambient.wilusa.'),
+    )
+    expect(beds.length).toBe(4)
+    for (const bed of beds) {
+      expect(bed.volume).toBeGreaterThanOrEqual(0.2)
+      expect(bed.volume).toBeLessThanOrEqual(0.3)
+      expect(bed.loop).toBe(true)
+      expect(bed.duration).toBeGreaterThanOrEqual(150)
+    }
+  })
+})
+
+describe('the Aleppo beds', () => {
+  it('sounds the town with its own room, day and night', () => {
+    const day = gameAudioFor({ screen: 'map', destinationId: 'dest.aleppo' })
+    expect(day.ambience?.id).toBe('audio.ambient.aleppo.gate')
+    const market = gameAudioFor({
+      screen: 'map',
+      destinationId: 'dest.aleppo',
+      placeId: 'act.aleppo.market',
+    })
+    expect(market.ambience?.id).toBe('audio.ambient.aleppo.market')
+    const temple = gameAudioFor({
+      screen: 'map',
+      destinationId: 'dest.aleppo',
+      placeId: 'act.aleppo.temple',
+    })
+    expect(temple.ambience?.id).toBe('audio.ambient.aleppo.temple')
+    const night = gameAudioFor({ screen: 'map', destinationId: 'dest.aleppo', atNight: true })
+    expect(night.ambience?.id).toBe('audio.ambient.aleppo.night')
+  })
+
+  it('never borrows another port for an Aleppo place', () => {
+    for (const { destination, place } of places) {
+      const chosen = gameAudioFor({ screen: 'map', destinationId: destination, placeId: place })
+      if (destination !== 'dest.aleppo') continue
+      expect(chosen.ambience?.id?.startsWith('audio.ambient.aleppo.')).toBe(true)
+    }
+  })
+
+  it('keeps the beds in the same loudness band as the others', () => {
+    const beds = Object.values(AUDIO).filter(
+      (asset) => asset.kind === 'ambience' && asset.id.startsWith('audio.ambient.aleppo.'),
+    )
+    expect(beds.length).toBe(4)
+    for (const bed of beds) {
+      expect(bed.volume).toBeGreaterThanOrEqual(0.2)
+      expect(bed.volume).toBeLessThanOrEqual(0.3)
+      expect(bed.loop).toBe(true)
+      expect(bed.duration).toBeGreaterThanOrEqual(150)
+    }
+  })
+})
+
 describe('the Tarsus beds', () => {
   it('sounds the town with its own room, day and night', () => {
     const day = gameAudioFor({ screen: 'map', destinationId: 'dest.tarsus' })

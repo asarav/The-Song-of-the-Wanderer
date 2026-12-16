@@ -133,8 +133,33 @@ The weighing yard keeps **The Name in the Clay** (`audio.music.register`): the w
 written down there, so the register's piece fits the work. The gate and the landing use **The
 River Gate**, the market **Salt and Cedar**, and the temple **A Hymn Practiced**. No gate ties
 an `audio.*` id to a destination; `src/ui/audio.routing.test.ts` now also checks that every
-Tarsus place receives a `audio.ambient.tarsus.*` bed. The horses the dossier names are left to
-the written gate; there is no horse field recording in the CC0 set.
+Tarsus place receives a `audio.ambient.tarsus.*` bed. The horses the dossier names are left to the written gate; there is no horse field recording in the CC0 set.
+
+Miletus, Wilusa and Aleppo each have their own four beds too (2026-12-16), built by the
+same pipeline from the same CC0 field recordings and generated wind and room tone:
+
+| Bed                            | Layers                          | What it is                                                               |
+| ------------------------------ | ------------------------------- | ------------------------------------------------------------------------ |
+| `audio.ambient.miletus.gate`   | harbour-water, gulls, murmur    | the cut harbour, soft gulls, a low quay gate; no port machinery          |
+| `audio.ambient.miletus.market` | crowd-murmur, harbour, brazier  | voices and pots, the sea small behind the stalls, a brazier              |
+| `audio.ambient.miletus.temple` | stone-room, wind, distant water | a walled stone court, plain wind, the harbour a hush beyond the wall     |
+| `audio.ambient.miletus.night`  | water, crickets, wind           | water against the mole, dry-field crickets, plain wind; no frogs or dogs |
+| `audio.ambient.wilusa.gate`    | strait-wind, carters, shingle   | wind off the strait over the west gate, low carters, wet shingle below   |
+| `audio.ambient.wilusa.market`  | crowd-murmur, wind, brazier     | a wool market on the ridge: voices, wind off the plain, one brazier      |
+| `audio.ambient.wilusa.temple`  | stone-room, wind, lamp hush     | a cold stone shrine inside the gate, plain wind, an oil lamp hush        |
+| `audio.ambient.wilusa.night`   | shingle-water, crickets, wind   | shingle and small water below the ridge, crickets, wind off the strait   |
+| `audio.ambient.aleppo.gate`    | dry-wind, caravans, murmur      | a dry upland gate on the caravan yard: wind, low carters, a brazier      |
+| `audio.ambient.aleppo.market`  | crowd-murmur, dry-wind, brazier | a wool market under the tell: voices, dry wind, a brazier; no water      |
+| `audio.ambient.aleppo.temple`  | stone-room, dry-wind, lamp hush | a cool stone court above the town, dry wind, an oil lamp hush            |
+| `audio.ambient.aleppo.night`   | dry-wind, crickets, camp        | dry upland wind, crickets below the tell, a small caravan camp murmur    |
+
+Place sounds follow each city's own work: Miletus maps its landing and gatehouse to `.gate`,
+its market and potters' quarter to `.market` and its spring shrine to `.temple`; Wilusa maps
+its gate, citadel and landing to `.gate`, its market to `.market` and its shrine to
+`.temple`; Aleppo maps its caravan gate, caravan yard and citadel to `.gate`, its market to
+`.market` and its temple to `.temple`. `src/ui/audio.routing.test.ts` checks each of the
+three cities day and night, every place, no borrowed bed, and the loudness band. The audio
+owner sign-off for every new place is still a human item.
 
 A bed that renders silent is a valid MP3 of the right length, so `audio:check` has no reason to
 object. The build therefore measures every bed it mixes and refuses one below −50 dBFS
@@ -150,5 +175,7 @@ and keep the other, and the change is heard at once.
 ## 7. What is still open
 
 - **An audio owner for each new place** (`docs/ASSETS.md`), which is a human sign-off item.
+  All fifteen destinations now have city beds of their own; the owner sign-off is still
+  pending for Carchemish, Tarsus, Miletus, Wilusa and Aleppo.
 - **A human listen.** The measures here are structural: phrases, sections, motifs, peaks and
   gains. Whether a piece sits well over an hour of play is a judgment no gate makes.

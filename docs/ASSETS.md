@@ -764,10 +764,13 @@ with no plate at all, and that number did not move (79 of 257).
 `pnpm audio:build` the same way §5 of `docs/design/audio.md` describes; the town no longer
 borrows a Carchemish bed. The weighing yard keeps `audio.music.register` because the weight is
 written there; the gate and landing use the road piece, the market the market piece and the
-temple the hymn. `audio:check` reads 30 assets, 0 errors, and `audio.routing.test.ts` checks
-that every Tarsus place gets a Tarsus bed. The audio owner for each new place is still a human
-sign-off item, and the horses are left to the written gate because the CC0 set has no horse
-recording.
+temple the hymn. **Miletus, Wilusa and Aleppo each have their own four beds since 2026-12-16**
+(`audio.ambient.<city>.gate`, `.market`, `.temple`, `.night`), built by the same
+`pnpm audio:build` pipeline and wired in `src/ui/audio.ts`; their day, place and night routing
+no longer falls to silence or the sea bed. `audio:check` reads 42 assets, 0 errors, and
+`audio.routing.test.ts` checks that every place of those cities gets one of its own city's
+beds day and night. The audio owner sign-off for every new place is still a human item, and
+the horses are left to the written gate because the CC0 set has no horse recording.
 
 The four repaint candidates are retained only under
 `tools/fixtures/art-ownership/quarantine/`, with their signature, metal hinges, teapot lamp,

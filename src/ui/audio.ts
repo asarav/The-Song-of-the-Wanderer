@@ -83,6 +83,21 @@ const PLACE_AMBIENCE: Record<string, string> = {
   'act.tarsus.temple': 'audio.ambient.tarsus.temple',
   'act.tarsus.harbour': 'audio.ambient.tarsus.gate',
   'act.tarsus.caravan-yard': 'audio.ambient.tarsus.market',
+  'act.miletus.landing': 'audio.ambient.miletus.gate',
+  'act.miletus.market': 'audio.ambient.miletus.market',
+  'act.miletus.shrine': 'audio.ambient.miletus.temple',
+  'act.miletus.workshop': 'audio.ambient.miletus.market',
+  'act.miletus.court': 'audio.ambient.miletus.gate',
+  'act.wilusa.gate': 'audio.ambient.wilusa.gate',
+  'act.wilusa.market': 'audio.ambient.wilusa.market',
+  'act.wilusa.shrine': 'audio.ambient.wilusa.temple',
+  'act.wilusa.citadel': 'audio.ambient.wilusa.gate',
+  'act.wilusa.landing': 'audio.ambient.wilusa.gate',
+  'act.aleppo.gate': 'audio.ambient.aleppo.gate',
+  'act.aleppo.caravan-yard': 'audio.ambient.aleppo.gate',
+  'act.aleppo.market': 'audio.ambient.aleppo.market',
+  'act.aleppo.citadel': 'audio.ambient.aleppo.gate',
+  'act.aleppo.temple': 'audio.ambient.aleppo.temple',
 }
 
 /** The bed a port uses when no finer place sound applies. */
@@ -91,6 +106,9 @@ const DESTINATION_AMBIENCE: Record<string, string> = {
   'dest.cyprus': 'audio.ambient.cyprus.yard',
   'dest.carchemish': 'audio.ambient.carchemish.gate',
   'dest.tarsus': 'audio.ambient.tarsus.gate',
+  'dest.miletus': 'audio.ambient.miletus.gate',
+  'dest.wilusa': 'audio.ambient.wilusa.gate',
+  'dest.aleppo': 'audio.ambient.aleppo.gate',
 }
 
 const NIGHT_AMBIENCE: Record<string, string> = {
@@ -98,6 +116,9 @@ const NIGHT_AMBIENCE: Record<string, string> = {
   'dest.cyprus': 'audio.ambient.cyprus.night',
   'dest.carchemish': 'audio.ambient.carchemish.night',
   'dest.tarsus': 'audio.ambient.tarsus.night',
+  'dest.miletus': 'audio.ambient.miletus.night',
+  'dest.wilusa': 'audio.ambient.wilusa.night',
+  'dest.aleppo': 'audio.ambient.aleppo.night',
 }
 
 const PREGAME_SCREENS = new Set(['title', 'new', 'prologue', 'world', 'credits'])

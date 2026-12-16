@@ -21,11 +21,13 @@ The 36 city plates, the three Knossos plates and Carchemish's night plate (`art.
 all need new images from that tool, so they stay blocked with named defects and the user as
 owner; the user must decide whether to retry the tool later or accept the current plates. The
 79-beat art debt stays within its 257 cap and needs the same tool if it is to shrink; the user
-decides whether to retry later or leave the debt. **Tarsus audio is
-its own since 2026-12-15:** four beds (`audio.ambient.tarsus.gate`, `.market`, `.temple`,
-`.night`) were built by `pnpm audio:build`, the town no longer borrows Carchemish beds, and
-`audio:check` reads 30 assets, 0 errors. The local-water art and the audio owner for each new
-place are still human sign-off items.
+decides whether to retry later or leave the debt. **All five new cities own their ambience
+since 2026-12-16:** Tarsus's four beds were built on 2026-12-15, and Miletus, Wilusa and
+Aleppo each got four beds (`audio.ambient.<city>.gate`, `.market`, `.temple`, `.night`) from
+`pnpm audio:build` on 2026-12-16 and wired in `src/ui/audio.ts`, so their day places are no
+longer silent and their nights no longer fall back to the sea bed; routing tests cover all
+three. `audio:check` reads 42 assets, 0 errors. The local-water art and the audio owner
+sign-off for each new place are still human sign-off items.
 **Every destination now has its own plates
 (2026-12-15):** 27 new plates, nine each for Miletus, Wilusa and Aleppo, replace all borrowed
 scenes and people, sealed in `content/art-reviews.json`; the ledger reads 368 reviewed plates,

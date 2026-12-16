@@ -132,12 +132,15 @@ rumors and market goods.
       plate; Carchemish has `.gate`, `.landing`, `.market`, `.citadel`, `.temple`.
 - [ ] Portraits for the new recurring cast, beat art for the arrival and the main-thread
       scenes, local water, and an audio owner for each new place. Portraits and beat art are
-      done for all five cities; Tarsus has its own four beds since 2026-12-15
-      (`audio.ambient.tarsus.gate`, `.market`, `.temple`, `.night`, built by
-      `pnpm audio:build`; `audio:check` 30 assets, 0 errors). **Open:** local-water art and an
-      audio owner for each new place; both are product calls for the user. Local-water art
-      needs a new image from the image tool if one is authored, so it is blocked on that
-      tool; the user decides whether to retry later or accept the current treatment.
+      done for all five cities; Tarsus has its own four beds since 2026-12-15 and Miletus,
+      Wilusa and Aleppo each have their own four beds since 2026-12-16
+      (`audio.ambient.<city>.gate`, `.market`, `.temple`, `.night`, built by
+      `pnpm audio:build` and wired in `src/ui/audio.ts`; `audio:check` 42 assets, 0 errors;
+      `audio.routing.test.ts` covers all three cities day and night). **Open:** local-water
+      art and an audio owner sign-off for each new place; both are product calls for the
+      user. Local-water art needs a new image from the image tool if one is authored, so it
+      is blocked on that tool; the user decides whether to retry later or accept the current
+      treatment.
 - [ ] `pnpm asset:check` and the art budget pass; no plate is reused for two cities.
       **Open on one plate: Carchemish night.** The city still uses `art.emar.night`, so one plate
       serves two cities and this box stays unticked. What was tried, in order: 1. Three generated night scenes (a lamp-lit wall, a two-hue palette, a "no metal" scene).
@@ -268,7 +271,8 @@ These need a person, not a gate:
   authored; choosing the water treatment and the sound are product calls. Local-water art
   needs a new image from the image tool if authored, so it faces the same timeout and the user
   decides whether to retry later or accept the current treatment. The audio owner is a user
-  sign-off. Tarsus has its own four beds since 2026-12-15 and no longer borrows Carchemish.
+  sign-off. All five new places have their own four beds now (Tarsus since 2026-12-15;
+  Miletus, Wilusa and Aleppo since 2026-12-16); the owner sign-off is still pending.
 - **Copy read (M9l-T06, boxes 1–3).** The gates pass, but the CONTENT §4 budget, the codex
   unlock order and the ruler-reference rules need a human read; the user owns it.
 - **Knossos and city-plate repaint (M9l-T05, T07).** The prose is corrected and the three
@@ -291,9 +295,11 @@ decide whether to retry the tool later or accept the current plates. Carchemish'
 is still `art.emar.night`; it needs the same tool or a hand-painted plate, and its
 palette-contract attempts are recorded under T05. The 79-beat art debt stays within its 257
 cap and needs the same image tool if it is to shrink; the user decides whether to retry later
-or leave the debt. **Tarsus audio no longer borrows Carchemish beds:** it has four own beds
-since 2026-12-15. Aleppo's wool-count thread is recorded; Knossos text and codex are
-post-palace. The 1280/768 read, the copy read and the human play session stay with the user.
+or leave the debt. **All five new cities own their ambience:** Tarsus got four beds on
+2026-12-15, and Miletus, Wilusa and Aleppo got four each on 2026-12-16 (42 assets in total,
+`audio:check` 0 errors). The audio owner sign-off for each new place is still pending. Aleppo's
+wool-count thread is recorded; Knossos text and codex are post-palace. The 1280/768 read, the
+copy read and the human play session stay with the user.
 
 **What is done.** The gate on the last landing is **53/53 gates in 351.6 s, exit 0** (352.1 s
 shell wall; 277.7 s at reference speed inside the 340 s budget);

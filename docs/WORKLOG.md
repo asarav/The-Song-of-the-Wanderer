@@ -9657,3 +9657,21 @@ src/content/arrival-openings.test.ts` passed 3/3 (2.68 s): each of the four auth
   changed.
 - **Status:** same as before. The plate gaps stay blocked as recorded in `docs/ASSETS.md`
   §1.6 and M9l T05/T07. `public/art/mycena-workshop.jpg` was not touched.
+
+## 2026-12-16 — Miletus, Wilusa and Aleppo get their own ambience beds
+
+- **Built:** twelve beds through `pnpm audio:build` — four each for Miletus, Wilusa and
+  Aleppo (`audio.ambient.<city>.gate`, `.market`, `.temple`, `.night`), using the Tarsus
+  pattern and the existing CC0 sources, generated wind and room tone. The build measured
+  every bed audible and wrote `assets/audio/manifest.json`; `audio:check` reads **42 assets,
+  0 errors**.
+- **Wired:** `src/ui/audio.ts` maps each city's places to its own beds, its map day to
+  `.gate` and its night to `.night`; no place falls to silence or the sea bed any more.
+  `src/ui/audio.routing.test.ts` now covers Miletus, Wilusa and Aleppo day and night, each
+  place's own bed, no borrowing, and the same loudness band (24 tests, all pass).
+- **Older beds:** the rebuild rewrote `carchemish-market.mp3` and `tarsus-gate.mp3` by a
+  loudness-pass difference; both were restored from `HEAD` so no proven bed changed.
+- **Docs:** `docs/design/audio.md` §5 lists the twelve beds; `docs/ASSETS.md`, `docs/STATUS.md`
+  and M9l T05/Open work now say all five new cities own their ambience. **The audio owner
+  sign-off for each new place is still pending with the user**; local-water art stays
+  blocked on the image tool. `public/art/mycena-workshop.jpg` was not touched.
