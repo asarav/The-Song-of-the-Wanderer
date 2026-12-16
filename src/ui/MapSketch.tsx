@@ -19,6 +19,7 @@ import {
   TERRAIN_PATHS,
 } from '../engine/geo'
 import { placeKindLabel } from './labels'
+import { nearestMarkHit } from './mapHit'
 import { closedPath, insideWall, localGround, openPath, wallGates } from './localMapGeometry'
 import {
   landmarkLabelLayout,
@@ -281,9 +282,10 @@ export function Sketch({
   }
   /**
    * A click belongs to what the player can see: the glyph or the name under the pointer,
-   * and nothing else. A disc around the mark caught clicks a hand's width away and grew
-   * with the zoom, so a click meant for the ground opened a port instead. The painted
-   * mark answers for itself; the open ground under it marks a point.
+   * or the nearest selectable mark within a 24 × 24 CSS px target around its glyph. A disc
+   * that grew with the zoom caught clicks a hand's width away, so the target is measured
+   * in screen pixels and the nearest mark wins instead of painting order. Past that box
+   * the open ground marks a point.
    */
   const takeAimedClick = (event: ReactMouseEvent<HTMLDivElement>) => {
     if (!nearestHit) return
@@ -307,6 +309,42 @@ export function Sketch({
         return
       }
     }
+
+    const svg = svgRef.current
+    const matrix = svg?.getScreenCTM()
+    if (svg && matrix) {
+      const toScreen = (mark: { x: number; y: number }): { x: number; y: number } => {
+        const point = svg.createSVGPoint()
+        point.x = mark.x
+        point.y = mark.y
+        const mapped = point.matrixTransform(matrix)
+        return { x: mapped.x, y: mapped.y }
+      }
+      const candidates: (
+        | { kind: 'place'; place: SketchPlace; x: number; y: number }
+        | { kind: 'wild'; wild: SketchLandmark; x: number; y: number }
+      )[] = []
+      if (onSelect) {
+        for (const place of places) {
+          if (selectable && !selectable.has(place.id)) continue
+          candidates.push({ kind: 'place', place, ...toScreen(place) })
+        }
+      }
+      if (!coarse && (onSelectWild || onMark)) {
+        for (const wild of landmarks ?? []) {
+          candidates.push({ kind: 'wild', wild, ...toScreen(wild) })
+        }
+      }
+      const hit = nearestMarkHit({ x: event.clientX, y: event.clientY }, candidates)
+      if (hit) {
+        event.stopPropagation()
+        if (hit.kind === 'place') onSelect?.(hit.place)
+        else if (onSelectWild) onSelectWild(hit.wild)
+        else onMark?.({ x: hit.wild.x, y: hit.wild.y })
+        return
+      }
+    }
+
     const at = chartAt(event.clientX, event.clientY)
     if (!at) return
     // Nothing under the pointer: the ground itself is the answer, so the click marks it

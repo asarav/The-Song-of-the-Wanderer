@@ -148,7 +148,7 @@ Findings E1–E6.
       (E1).
 - [ ] One heading and one button for a crime on both screens (E2); the payoff is not narrated (E3).
 - [ ] The six shekels at the postern are the porter's loss, or the escape is renamed (E4).
-- [ ] The tomb pays silver pieces, and a cloth that is not Sibtu's, or a deliberate mark (E5).
+- [x] The tomb pays silver pieces, and a cloth that is not Sibtu's, or a deliberate mark (E5). Done 2026-12-16: the tomb and ruin pay `good.textile` (generic wool cloth), and the robbed-tomb variant says "loose pieces of silver". `src/content/wild-reach.test.ts` pins both.
 - [ ] One forfeit string, one owner (E6).
 - [ ] `honor:audit` and `crime:audit` pass.
 
@@ -192,8 +192,10 @@ Only the tomb has been read.
 
 - [ ] Read every wild place's entry, gather and exit text, and the copy that names what a place
       yields.
-- [ ] Check the tomb's coin and cloth fault (E5) is not repeated elsewhere, and that no place pays
-      in a thing that does not exist in 1230 BCE.
+- [x] Check the tomb's coin and cloth fault (E5) is not repeated elsewhere, and that no place pays
+      in a thing that does not exist in 1230 BCE. Done 2026-12-16: all six wild places checked; only the
+      tomb and ruin carry cloth goods (both now `good.textile`), the other four carry none, and no
+      wild variant names coins. `src/content/wild-reach.test.ts` pins it.
 - [ ] Add the findings under `H` and queue the work here.
 
 ### M9o-T13 — Audit the remaining contracts

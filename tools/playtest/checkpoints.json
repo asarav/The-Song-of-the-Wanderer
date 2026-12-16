@@ -51,9 +51,9 @@
   {
     "id": "road-conflict",
     "title": "Road — the Argolid pass",
-    "description": "Resumed on the Pylos map, day 10 of month 6, with the road to Mycenae drawn and no scene open. The bandit ambush is a weighted road beat, so it may or may not come; no step count puts the fight at the front.",
-    "scenario": "m9-act1-road",
-    "steps": 77
+    "description": "Resumed at Pylos on day 159 with 115 silver, the Argolid road to Mycenae drawn, no scene open, and the bandit ambush still eligible.",
+    "scenario": "m9-act1-road-conflict",
+    "steps": 0
   },
   {
     "id": "cyprus-arrival",

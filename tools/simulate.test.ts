@@ -52,6 +52,7 @@ const scenarios = [
   'm9-act1-curtain',
   'm9-act1-curtain-road',
   'm9-act1-road',
+  'm9-act1-road-conflict',
   'm9-act1-honor-gate',
   'm9-act1-honor-debt',
   'm9-mycena-margin',

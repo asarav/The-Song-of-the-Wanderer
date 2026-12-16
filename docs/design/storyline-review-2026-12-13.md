@@ -342,6 +342,12 @@ Sibtu's own bundle, in a Cypriot grave — and its variant mentions "loose coins
 the bench". Coinage is seventh-century. _Rewrite:_ "loose pieces of silver", and either a distinct
 tomb cloth or a deliberate Ugarit mark that pays off her arc once.
 
+_Closed 2026-12-16 (M9o-T08, E5). The tomb and ruin now pay the generic `good.textile` ("Wool
+cloth"), not Sibtu's bundle. The sealed tomb keeps its line about a folded cloth with a trader's
+mark from Ugarit, and the robbed tomb's line reads "loose pieces of silver". The other four wild
+places have no cloth goods, and no wild place names coins. `src/content/wild-reach.test.ts` pins
+the loot and the copy._
+
 **E6 — One sentence, three owners.** The forfeit is stated in `forfeit.ts` ("Decline it and forfeit 6
 shekels."), on the answer, and in the Record (the last is deliberate, ADR-0092). _Rewrite:_ one
 string, one owner — "If you take it and do not finish, you owe Amnit 6 shekels."

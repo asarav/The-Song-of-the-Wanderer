@@ -1,0 +1,135 @@
+{
+  "id": "scenario.m9.act1-road-conflict",
+  "seed": "road-conflict-001",
+  "start": {
+    "day": 159,
+    "location": "dest.pylos",
+    "money": 115,
+    "capacity": 60,
+    "health": 5,
+    "food": 1,
+    "water": 0,
+    "inventory": [
+      {
+        "item": "good.grain",
+        "quantity": 1,
+        "costBasis": 5
+      }
+    ],
+    "languages": {
+      "lang.akkadian": {
+        "xp": 47,
+        "tier": "conversational"
+      },
+      "lang.cypriot": {
+        "xp": 2,
+        "tier": "unfamiliar"
+      },
+      "lang.ugaritic": {
+        "xp": 2,
+        "tier": "unfamiliar"
+      },
+      "lang.canaanite": {
+        "xp": 8,
+        "tier": "unfamiliar"
+      },
+      "lang.hittite": {
+        "xp": 3,
+        "tier": "unfamiliar"
+      },
+      "lang.mycenean-greek": {
+        "xp": 2,
+        "tier": "unfamiliar"
+      }
+    },
+    "knownRoutes": [
+      "route.ugarit-cyprus",
+      "route.cyprus-byblos",
+      "route.byblos-kadesh",
+      "route.kadesh-hattusa",
+      "route.hattusa-rhodes",
+      "route.rhodes-knossos",
+      "route.knossos-pylos",
+      "route.pylos-mycenae"
+    ],
+    "knownDestinations": [
+      "dest.ugarit",
+      "dest.cyprus",
+      "wild.canyon",
+      "wild.cave",
+      "wild.forest",
+      "wild.mountain",
+      "wild.ruin",
+      "wild.tomb",
+      "dest.byblos",
+      "dest.kadesh",
+      "dest.hattusa",
+      "dest.rhodes",
+      "dest.knossos",
+      "dest.pylos",
+      "dest.mycena"
+    ],
+    "flags": {
+      "act1.seen.dying-man": true,
+      "arrived.ugarit": true,
+      "amnit.met": true,
+      "amnit.harbour": true,
+      "woke.master": true,
+      "passed.sea.drowned": true,
+      "watched.steering": true,
+      "supply.free-water-day": 153,
+      "amnit.cyprus": true,
+      "amnit.collection-force": true,
+      "amnit.ledger-collected": true,
+      "amnit.collection-deferred": false,
+      "stayed.place": true,
+      "helped.sea.boat": true,
+      "took.oar": true,
+      "held.rope": true,
+      "act1.seen.byblos": true,
+      "act1.activity.byblos.temple": true,
+      "act1.activity.byblos.evening": true,
+      "found.shallows": true,
+      "filled.muddy-spring": true,
+      "act1.orontes.crossed": true,
+      "helped.road-family": true,
+      "act1.seen.kadesh": true,
+      "act1.activity.kadesh.temple": true,
+      "act1.activity.kadesh.evening": true,
+      "act1.activity.kadesh.market": true,
+      "act1.arrival.kadesh": true,
+      "act1.lion.road": true,
+      "paid.ambush.ford": true,
+      "testified.parcel-sealed": true,
+      "returned.lost-child": true,
+      "paid.ambush.narrows": true,
+      "taught.load-knot": true,
+      "act1.seen.hattusa": true,
+      "heard.shore": true,
+      "shared.water": true,
+      "act1.seen.rhodes": true,
+      "act1.arrival.rhodes": true,
+      "act1.activity.rhodes.evening": true,
+      "took.bale": true,
+      "act1.seen.knossos": true,
+      "act1.activity.knossos.temple": true,
+      "act1.activity.knossos.evening": true,
+      "act1.seen.pylos": true
+    }
+  },
+  "commands": [],
+  "assert": [
+    {
+      "path": "player.location",
+      "equals": "dest.pylos"
+    },
+    {
+      "path": "knowledge.knownRoutes",
+      "contains": "route.pylos-mycenae"
+    },
+    {
+      "path": "narrative.pending",
+      "equals": null
+    }
+  ]
+}

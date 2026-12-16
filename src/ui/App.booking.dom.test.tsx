@@ -8,7 +8,7 @@
 
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 
 import { useGameStore } from '@store/gameStore'
@@ -91,5 +91,24 @@ describe('a paid place after a resume', () => {
     const terms = document.querySelector('.road-board-terms')
     expect(terms?.textContent ?? '').toMatch(/day|days/)
     expect(terms?.textContent ?? '').toMatch(/shekels/)
+  })
+
+  it('gives up a held place from the route panel and clears the booking', () => {
+    standWithABooking('booking-cancel')
+    const before = useGameStore.getState().state
+    if (!before) throw new Error('the seeded run did not start')
+    const purse = before.player.money
+    const day = before.calendar.day
+    useGameStore.setState({ travelRoute: 'route.byblos-kadesh' })
+    render(<Roads onClose={() => undefined} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Give up your place' }))
+
+    const after = useGameStore.getState().state
+    if (!after) throw new Error('the run vanished')
+    expect(after.narrative.booking).toBeNull()
+    expect(after.player.money).toBe(purse)
+    expect(after.calendar.day).toBe(day)
+    expect(screen.queryByRole('button', { name: 'Give up your place' })).toBeNull()
   })
 })

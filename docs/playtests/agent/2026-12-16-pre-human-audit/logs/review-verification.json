@@ -1,0 +1,62 @@
+{
+  "mapHit1280": {
+    "id": "dest.hattusa",
+    "name": "Hattusa",
+    "label": "Hattusa, known but no open road from here",
+    "glyph": {
+      "w": 10.1,
+      "h": 10.1
+    },
+    "x": 661.7174072265625,
+    "y": 275.10716247558594,
+    "under": "map-route-label",
+    "clearance": 29.21386746743362,
+    "card": "cityHattusa×Route via Knossos, then Rhodes · Pylos → Knossos (4 days, by boat), then Knossos → Rhodes (3 days, by boat), then Rhodes → Hattusa (11 days). Total 18 days.First leg: P"
+  },
+  "conflict1280": {
+    "panelText": "The road watch | A road watch | The road watchA road watchOutlawsWary·Across the ground · unhurtTwo armed men share bread where the road narrows.They can still be reasoned with.Talk and payOffer silver5 silver · 91%Copper changes hands; the road opens.Persuade57%You name ",
+    "moveLabel": "Offer silver5 silver · 91%Copper changes hands; the road opens.",
+    "afterText": "The road watchA road watchOutlawsBreaking·At arm’s length · spent · grappled · off balanceTwo armed men share bread where the road narrows.The enemy is driven offStep back",
+    "stepBackLabel": "scene: A sceneThe road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: enormous blocks, a gate with two lions, a ramp that turns "
+  },
+  "booking1280": {
+    "before": "Your place aboardThe master's packet · Ugarit → The Cypriot harbor.Departs Year 1230 BCE · month 4 · day 1 · fare paid 14 shekels · plus 1 shekel at the moleBoard the boatGive up your placeGiving up a place forfeits the fare.",
+    "after": "From Ugarit · The Cyprus crossingThe Cypriot harborOpenBy seamoderate risk3 days fastest · fares from 8 shekels · plus 1 shekel toll at the gate, paid when you board← Other roads×Ways to go✓Ready!ShortBook a place, then join it. Ready or short compares purse, hold and health.WayDepartsDaysFareHoldCo",
+    "buttonGone": true,
+    "noticeGone": true,
+    "purseBefore": "98 shekels",
+    "purseAfter": "98 shekels",
+    "dateBefore": "Year 1230 BCE · month 4 · day 1",
+    "dateAfter": "Year 1230 BCE · month 4 · day 1"
+  },
+  "mapHit360": {
+    "id": "dest.hattusa",
+    "name": "Hattusa",
+    "label": "Hattusa, known but no open road from here",
+    "glyph": {
+      "w": 17.7,
+      "h": 12.9
+    },
+    "x": 296.4990234375,
+    "y": 403.4812316894531,
+    "under": "map-mark-target",
+    "clearance": 69.47963608455147,
+    "card": "cityHattusa×Route via Knossos, then Rhodes · Pylos → Knossos (4 days, by boat), then Knossos → Rhodes (3 days, by boat), then Rhodes → Hattusa (11 days). Total 18 days.First leg: P"
+  },
+  "conflict360": {
+    "panelText": "The road watch | A road watch | The road watchA road watchOutlawsWary·Across the ground · unhurtTwo armed men share bread where the road narrows.They can still be reasoned with.Talk and payOffer silver5 silver · 91%Copper changes hands; the road opens.Persuade57%You name ",
+    "moveLabel": "Offer silver5 silver · 91%Copper changes hands; the road opens.",
+    "afterText": "The road watchA road watchOutlawsBreaking·At arm’s length · spent · grappled · off balanceTwo armed men share bread where the road narrows.The enemy is driven offStep back",
+    "stepBackLabel": "scene: A sceneThe road comes up through the Argolid between olive slopes and dry stone walls, and then the citadel is above you: enormous blocks, a gate with two lions, a ramp that turns "
+  },
+  "booking360": {
+    "before": "Your place aboardThe master's packet · Ugarit → The Cypriot harbor.Departs Year 1230 BCE · month 4 · day 1 · fare paid 14 shekels · plus 1 shekel at the moleBoard the boatGive up your placeGiving up a place forfeits the fare.",
+    "after": "From Ugarit · The Cyprus crossingThe Cypriot harborOpenBy seamoderate risk3 days fastest · fares from 8 shekels · plus 1 shekel toll at the gate, paid when you board← Other roads×Ways to go✓Ready!ShortBook a place, then join it. Ready or short compares purse, hold and health.WayDepartsDaysFareHoldCo",
+    "buttonGone": true,
+    "noticeGone": true,
+    "purseBefore": "98 shekels",
+    "purseAfter": "98 shekels",
+    "dateBefore": "Year 1230 BCE · month 4 · day 1",
+    "dateAfter": "Year 1230 BCE · month 4 · day 1"
+  }
+}

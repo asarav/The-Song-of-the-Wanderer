@@ -15,7 +15,7 @@
   },
   "kind": "tomb",
   "actions": ["mine", "harvest"],
-  "goods": "good.sibtu-cloth",
+  "goods": "good.textile",
   "knowledge": "journal.act1.abiram-deferred",
   "thread": "evt.act1.wild-lion",
   "variants": [
@@ -29,7 +29,7 @@
       "id": "variant.wild.tomb.robbed",
       "weight": 1,
       "title": "The robbed tomb",
-      "text": "Someone opened this tomb before you. The grave goods are gone, but a folded cloth was missed and loose coins have slipped behind the bench."
+      "text": "Someone opened this tomb before you. The grave goods are gone, but a folded cloth was missed and loose pieces of silver have slipped behind the bench."
     }
   ],
   "provenance": {

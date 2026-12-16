@@ -2,13 +2,16 @@
 
 **Session type: agent session (not human evidence).**
 
-**Tree:** local `main` from `58692b9` plus this audit's fixes (uncommitted during the run).
-**Driver:** temporary CDP script (`tools/.prehuman-audit.ts`, deleted before the final tree) using
-the repository browser harness (`tools/ui-measure.ts`, Vite dev server, headless Chrome).
+**Tree:** local `main` at `3b51920` plus this audit's fixes and the follow-up changes (uncommitted during the run).
+**Driver:** temporary CDP scripts (`tools/.prehuman-audit.ts` for the audit and
+`tools/.tmp-review-verify.ts` for the follow-up, both deleted before the final tree) using the
+repository browser harness (`tools/ui-measure.ts`, Vite dev server, headless Chrome).
 **Input:** real mouse clicks, keyboard input, wheel/scroll, Reload and Continue. Store injection
-was used only for the conflict panel visual check and the zero-purse check, where no checkpoint
-opens in that state (same state shape as the existing DOM tests).
-**Evidence:** `raw-findings-*.json`, `captures/` (325 PNGs) and `logs/commands.md`.
+was used only for the original conflict panel visual check and the zero-purse check, where no
+checkpoint opens in that state (same state shape as the existing DOM tests). The follow-up road
+conflict and held-booking checks used real clicks only, with no store injection.
+**Evidence:** `raw-findings-*.json`, `captures/` (335 PNGs), `logs/commands.md`,
+`logs/review-verification.json` and `logs/final-check.md`.
 
 ## Scope
 
@@ -48,30 +51,60 @@ opens in that state (same state shape as the existing DOM tests).
 | 12  | Dev-only staged maps left `sceneClosure` set, so staged quarter marks did not open.                                                                                                      | Clear `sceneClosure` in the dev staging path in `gameStore.ts`.                                                                                                                                       | Destination sweep: all 15 destinations × all place cards passed after the fix.                                                                                  |
 | 13  | `playtest.html` requested `/favicon.ico` and logged a 404.                                                                                                                               | Added the favicon link to `playtest.html`.                                                                                                                                                            | `raw-findings-checkpoints.json` network-error baseline; deep re-run has no 404.                                                                                 |
 
+## Follow-up closure (2026-12-16)
+
+The non-human open and unverified items from this audit are closed in a follow-up pass. The
+human-only items were not touched.
+
+- **SVG world-mark hit targets — closed.** Added the pure helper `src/ui/mapHit.ts`
+  (`MARK_HIT_PX = 24`; square half-size 12 CSS px, nearest by Euclidean distance, deterministic
+  list-order tie-break) and updated `MapSketch.tsx` `takeAimedClick` to resolve candidates in
+  screen pixels with `getScreenCTM()`. Exact mark or label clicks still win, open ground still
+  marks a point, and keyboard focus and accessible names are unchanged. Unit tests
+  `src/ui/mapHit.test.ts` (4) and DOM tests `src/ui/MapSketch.hit.dom.test.tsx` (3; a click just
+  off a 16 px glyph opens the mark card, a click beyond the target marks the ground, and an
+  off-glyph wild landmark opens its card) pass. Real clicks at 1280 (Fit zoom, Hattusa glyph
+  10.1×10.1 px, click 7.05 px off centre) and 360 (Hattusa glyph 17.7×12.9 px, click 10.85 px
+  off centre) opened the Hattusa card from a non-mark element (`review-map-hit-1280.png`,
+  `review-map-hit-360.png`; `logs/review-verification.json`).
+- **E5 tomb and ruin loot — closed.** `wilds/tomb.json` and `wilds/ruin.json` now pay
+  `good.textile` instead of `good.sibtu-cloth`; the robbed tomb reads “loose pieces of silver”.
+  The other four wild places carry no cloth goods, and no wild place names coins. Regression
+  tests in `src/content/wild-reach.test.ts` pass; the locale catalog was rebuilt (4030 keys) and
+  `locale:check` passes 0 problems, `content:lint` 0 errors (3 existing warnings). E5 is ticked in
+  `M9o-story-shape.md`, the M9o-T12 E5 check is ticked, and the closure note is in
+  `storyline-review-2026-12-13.md`.
+- **Road conflict checkpoint — rebuilt and played with real clicks.** Added
+  `src/engine/scenarios/m9-act1-road-conflict.json` (seed `road-conflict-001`, Pylos, day 159,
+  115 silver, `route.pylos-mycenae` known, `act1.ambush.road` unset) and pointed the
+  `road-conflict` checkpoint at it, step 0. `tools/playtest.test.ts` asserts the location, route,
+  unset ambush flag and no pending scene. Checkpoints were rebuilt (44) and the scenario
+  simulation passes. Played from the checkpoint at 1280 and 360 with real clicks and no store
+  injection: The bay landing → See the roads you know → Mycenae → On your own pace; the road
+  started in own-pace mode, the scenes led by real choices to “The road watch” ambush
+  (`conflict.road.bandits`), Offer silver resolved it to “The enemy is driven off”, and Step
+  back closed the panel. Captures: `review-conflict-panel-{1280,360}.png`,
+  `review-conflict-after-{1280,360}.png`; details in `logs/review-verification.json`.
+- **Held-booking cancel — verified at 1280 and 360.** Loaded `crossing-journey`, opened Roads
+  from The harbor, picked The Cypriot harbor, and clicked Give up your place. The held-booking
+  panel and button cleared, the route list returned, and the panel notice disappeared; the
+  purse stayed 98 shekels and the day stayed month 4 day 1 (the 14-shekel fare is forfeited, not
+  refunded). Captures: `review-booking-before-{1280,360}.png`,
+  `review-booking-after-{1280,360}.png`; DOM assertion added in
+  `src/ui/App.booking.dom.test.tsx` (booking null, money and day unchanged, button gone).
+
 ## Open or not a defect
 
-- **SVG world-mark hit areas** remain 16×16 px (measured in the deep run). The chart resolves a
-  click to the nearest mark, and every mark has an accessible name, so this was recorded as open
-  polish for a human design decision rather than changed here.
 - **`DT.-` text-clipped lines** in the deep run are screen-reader-only route fact labels
   (`clientWidth=1`); not a visual defect.
 - **360 largest text** wraps the run tabs to two rows; intentional and fully visible.
 - **Short viewport (640×400)** scrolls the cockpit to the map; the map, hint and key remain
   reachable.
-- **Sibtu's cloth reward at the Cyprus bench tomb** was noted during the wild run; it is authored
-  wild loot and was left unchanged.
 - **Sibtu paid/kept post-arc talks** showed no stale work question; the counsel answer hides
   after settlement.
 - **Low purse / hungry / thirsty** at Ugarit: market buy controls disable with the reason “Your
   purse or hold allows only 0.”, “Draw water · free” stays available, and HUNGRY/THIRSTY chips
   show in the sidebar (`edge-lowpurse-trade.png`).
-- **Held booking** shows “Place held…” on the world chart and the route panel offers “Board the
-  boat” / “Give up your place” with the forfeit warning (`edge-booking-route.png`).
-- **Road conflict** was checked at 1280 and 360 by loading the `road-conflict` save state with
-  the documented conflict state (the weighted ambush did not come up on the checkpoint walk).
-  The panel rendered once, had no overflow, and an enabled move resolved to the ended state
-  (`deep-conflict-forced-*.png`). The real-click journey reached Mycenae and the Act I complete
-  card at 1280 (`deep-conflict-1280-after.png`).
 
 ## Human-only items still open
 
@@ -80,8 +113,23 @@ play session.
 
 ## Verification
 
+Original audit:
+
 - Focused regression run: `layout.test.ts`, `App.m9q.dom.test.tsx`, `act1-closeout.test.ts`,
   `carchemish-register.test.ts` — 4 files, 52 tests passed.
 - `pnpm typecheck` — pass.
-- Final `pnpm check`: **55/55 gates, exit 0**, 401.9 s wall (326.1 s at reference speed, inside
-  the 340 s budget); full output in `logs/final-check.log`.
+
+Follow-up (2026-12-16):
+
+- Focused run: `mapHit.test.ts`, `MapSketch.hit.dom.test.tsx`, `wild-reach.test.ts`,
+  `App.booking.dom.test.tsx`, `playtest.test.ts` — 5 files, 25 tests passed; with
+  `tools/simulate.test.ts` — 6 files, 308 tests passed.
+- `pnpm -s tsx tools/simulate.ts m9-act1-road-conflict` — ok; `pnpm -s playtest:build` — 44
+  checkpoints, `road-conflict (dest.pylos, day 159)`.
+- `pnpm -s tsx tools/locale.ts --write` — 4030 keys; `locale:check` 0 problems; `content:lint` 0
+  errors, 3 existing warnings.
+- G37 proof: `pnpm -s vitest run src/content/arrival-openings.test.ts` — 4/4 passed. G38 stays
+  closed as a non-issue in `07-issues.md` (user decision 2026-12-14).
+- Escort gates: `pnpm escort:gate:fast` — 1/1 step, 39 cases, exit 0; `pnpm escort:gate` — 5/5
+  steps, 39 cases, exit 0.
+- Final `pnpm check`: **55/55 gates, exit 0**, 501.4 s wall (269.1 s at reference speed, inside the 340 s budget) — full output is tracked in `logs/final-check.md`.

@@ -128,6 +128,30 @@ describe('wild places with a producer', () => {
   })
 })
 
+describe('wild loot and the tomb copy (E5)', () => {
+  it('pays generic cloth from the tomb and ruin, not Sibtu’s own bundle', () => {
+    expect(index.wilds.get('wild.tomb')?.goods).toBe('good.textile')
+    expect(index.wilds.get('wild.ruin')?.goods).toBe('good.textile')
+    for (const wild of index.wilds.values()) {
+      expect(wild.goods, wild.id).not.toBe('good.sibtu-cloth')
+    }
+    for (const id of ['wild.canyon', 'wild.cave', 'wild.forest', 'wild.mountain']) {
+      expect(index.wilds.get(id)?.goods, id).toBeUndefined()
+    }
+  })
+
+  it('calls the robbed tomb’s silver pieces, and no wild place says coins', () => {
+    const tomb = index.wilds.get('wild.tomb')
+    const robbed = tomb?.variants.find((variant) => variant.id === 'variant.wild.tomb.robbed')
+    expect(robbed?.text).toContain('loose pieces of silver')
+    for (const wild of index.wilds.values()) {
+      for (const variant of wild.variants) {
+        expect(variant.text, variant.id).not.toMatch(/\bcoins?\b/i)
+      }
+    }
+  })
+})
+
 describe('a wild place on a town’s ground', () => {
   it('walks into the bench tomb from the Cypriot harbor and gathers there', () => {
     const state = createInitialState({ seed: 'tomb-harbor', location: 'dest.cyprus' })

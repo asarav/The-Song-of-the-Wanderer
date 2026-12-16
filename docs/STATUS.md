@@ -1,5 +1,23 @@
 # Status
 
+**The 2026-12-16 pre-human audit follow-up closed all five non-human open items**
+(`docs/playtests/agent/2026-12-16-pre-human-audit/00-pre-human-audit.md`). World-map clicks now
+resolve the nearest selectable place or known landmark in screen pixels with a 24 CSS px target
+(`src/ui/mapHit.ts`, `MapSketch.tsx`), with unit and DOM tests and real clicks at 360 and 1280.
+The Cyprus bench tomb and the ashlar ruin pay generic `good.textile`; the robbed tomb says "loose
+pieces of silver"; the other wilds carry no cloth and no wild copy names coins (E5 ticked). The
+`road-conflict` checkpoint now resumes at Pylos on day 159 with the Argolid route open and
+`act1.ambush.road` unset (seed `road-conflict-001`), and the ambush was played with real clicks at
+1280 and 360. The held-booking cancel clears the booking at 1280 and 360 (98 shekels and day
+unchanged; the 14-shekel fare is forfeited). Audit evidence is tracked in `logs/final-check.md`
+and `logs/review-verification.json`. G37 is proven by `arrival-openings.test.ts` (4/4); G38 stays
+closed as a non-issue; `pnpm escort:gate:fast` (1/1, 39 cases) and `pnpm escort:gate` (5/5, 39
+cases) pass. Final `pnpm check`: **55/55 gates, exit 0**, 501.4 s wall (269.1 s at reference speed, inside
+the 340 s budget) — full output in
+`docs/playtests/agent/2026-12-16-pre-human-audit/logs/final-check.md`. Human art sign-off,
+local-water art, audio owner sign-off, copy read by a human and a human Act I play session stay
+open.
+
 **Act I ships fifteen destinations and the whole act can be played now.** Carchemish, Tarsus,
 Aleppo, Miletus and Wilusa are all on `main`. **Miletus, Wilusa and Aleppo landed on `main` on
 2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-16 after the Act I gap repair and copy pass is

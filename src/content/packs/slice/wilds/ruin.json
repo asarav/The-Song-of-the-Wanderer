@@ -15,7 +15,7 @@
   },
   "kind": "ruin",
   "actions": ["harvest", "forage"],
-  "goods": "good.sibtu-cloth",
+  "goods": "good.textile",
   "knowledge": "journal.slice.aim-house",
   "variants": [
     {

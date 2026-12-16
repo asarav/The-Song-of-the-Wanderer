@@ -64,6 +64,27 @@ describe('playtest checkpoints', () => {
     expect(failures).toEqual([])
   }, 180_000)
 
+  it('keeps the road-conflict checkpoint able to draw the Argolid ambush', async () => {
+    const index = await loadContent()
+    const checkpoint = (await definitions()).find((entry) => entry.id === 'road-conflict')
+    if (!checkpoint) throw new Error('the road-conflict checkpoint is missing')
+    const scenario = await loadScenario(checkpoint.scenario)
+    const result = runScenario(
+      {
+        ...scenario,
+        id: checkpoint.id,
+        commands: scenario.commands.slice(0, checkpoint.steps),
+        assert: [],
+      },
+      index,
+    )
+    expect(result.ok).toBe(true)
+    expect(result.finalState.player.location).toBe('dest.pylos')
+    expect(result.finalState.knowledge.knownRoutes).toContain('route.pylos-mycenae')
+    expect(result.finalState.player.flags['act1.ambush.road']).toBeFalsy()
+    expect(result.finalState.narrative.pending).toBeNull()
+  })
+
   /**
    * A card's description is a promise about the save it loads. The 2026-12-14 pass found
    * two that lied (`ugarit-arrival` said 120 silver against a purse of 117;
