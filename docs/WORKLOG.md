@@ -9648,3 +9648,12 @@ src/content/arrival-openings.test.ts` passed 3/3 (2.68 s): each of the four auth
 - **Status:** no difference from the earlier retries. The 36 city plates, the three Knossos
   plates and Carchemish's borrowed `art.emar.night` stay blocked as recorded in
   `docs/ASSETS.md` §1.6 and M9l T05/T07. `public/art/mycena-workshop.jpg` was not touched.
+
+## 2026-12-15 — Image generator retried again
+
+- **Retry:** one more `generate_image` call tried `art.tarsus.gate` with the v8 prompt from
+  `pnpm art:prompt` (`--region-key tarsus --type day --compact`). It answered "The image is
+  taking too long to generate. Try again later." No image was produced and no art file
+  changed.
+- **Status:** same as before. The plate gaps stay blocked as recorded in `docs/ASSETS.md`
+  §1.6 and M9l T05/T07. `public/art/mycena-workshop.jpg` was not touched.
