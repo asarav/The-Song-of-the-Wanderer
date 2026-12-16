@@ -8,6 +8,19 @@ who you are.
 Target platform: PC / Steam. Genre: narrative historical travel RPG with light trading
 and relationship systems. No 3D, no open-world combat, no live AI-generated story.
 
+## Screenshots
+
+Taken from the cold browser run on 2026-12-16 at 1280 × 800, from the title screen to the
+Act I curtain.
+
+| Title screen                                      | Ugarit market                                                         |
+| ------------------------------------------------- | --------------------------------------------------------------------- |
+| ![Title screen](screenshots/act-one/01-title.png) | ![Ugarit market place card](screenshots/act-one/02-ugarit-market.png) |
+
+| Amnit conversation                                                             | Act I curtain                                                           |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| ![Amnit conversation in Ugarit](screenshots/act-one/03-amnit-conversation.png) | ![Act I curtain at Mycenae](screenshots/act-one/04-act-one-curtain.png) |
+
 ## Status
 
 **Act I ships fifteen destinations and the whole act can be played now (2026-12-15).**
@@ -37,15 +50,15 @@ evidence live in one place: [`docs/STATUS.md`](docs/STATUS.md). This page does n
 them, so a number can only be wrong in one file.
 
 The inner loop `pnpm check:dev` (fast gates plus the suite without coverage) is the short
-loop. The full `pnpm check` ran **53/53 gates in 351.6 s** on 2026-12-15 (exit 0, 352.1 s
-wall including the `pnpm` start; 277.7 s at reference speed, inside the 340 s budget). Current
+loop. The full `pnpm check` ran **55/55 gates in 374.6 s** on 2026-12-16 (exit 0; 316.6 s
+at reference speed, inside the 340 s budget). Current
 counts, coverage floors, bundle size,
 accessibility totals and audit notes live only in [`docs/STATUS.md`](docs/STATUS.md).
 
-The music and ambience are exploratory and period-informed: 18 ambient beds of 140–180 s,
-eight named music cues of 156–184 s and four one-shot effects. They are not a reconstruction
-of a surviving Bronze Age melody. `pnpm audio:check` checks the 30 assets and rejects a
-looping bed under 90 seconds.
+The music and ambience are exploratory and period-informed: 30 ambient beds, eight named
+music cues and four one-shot effects. They are not a reconstruction of a surviving Bronze
+Age melody. `pnpm audio:check` checks the 42 assets and rejects a looping bed under 90
+seconds.
 
 ## Quick start
 
