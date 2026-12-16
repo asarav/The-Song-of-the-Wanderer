@@ -6,7 +6,7 @@
   "nodes": {
     "dry-well": {
       "text": "The well is dry, or the rope is gone, or both. A man sits in its shade with a cup in his hand, turning it over and over, and says, \"The next water is a day and a half east, unless there has been rain in the hills.\"\n\nThere has been little rain in the hills.",
-      "beatArt": ["art.travel.water-jar", "art.travel.wet-rope"],
+      "beatArt": ["art.travel.dry-well", "art.travel.water-jar"],
       "choices": [
         {
           "text": "Share your water with him.",
@@ -38,7 +38,7 @@
       ]
     },
     "rain-answer": {
-      "text": "\"The hills hold the sound,\" he says. \"When there is rain coming, the birds go quiet before the wind turns. Yesterday the birds were loud all morning. Today there is nothing but the wind.\"\n\nHe turns the cup over again. \"My knee says the same. The knee is older than the birds. It has been wrong before.\"\n\nHe asks for nothing. The answer is what you came for, and he gave it.",
+      "text": "\"Birds go quiet before rain,\" he says. \"Yesterday the birds were loud all morning. Today there is nothing but the wind.\"\n\nHe turns the cup over again. \"My knee aches too. The knee is older than the birds. It has been wrong before.\"\n\nHe asks for nothing. The answer is what you came for, and he gave it.",
       "beatArt": ["art.travel.water-jar", "art.travel.words", "art.travel.headland-light"],
       "choices": [
         {

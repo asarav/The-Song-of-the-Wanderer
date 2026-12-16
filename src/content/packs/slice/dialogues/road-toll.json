@@ -6,7 +6,7 @@
   "nodes": {
     "gate-clerk": {
       "text": "A low table stands across the road where it leaves the fields, and a clerk sits behind it with a cedar board and a wet brush. He reads the marks before he looks up. The fee is one shekel for a loaded animal, he says, and the same for a person walking. Behind him a boy watches to see which of you pays first.",
-      "beatArt": ["art.travel.toll-silver"],
+      "beatArt": ["art.travel.toll-table"],
       "choices": [
         {
           "text": "Pay the clerk and take the road.",
@@ -61,7 +61,7 @@
           "next": null,
           "id": "step-back-from-gate",
           "intent": "refuse",
-          "outcome": "You keep the shekel and walk on. The clerk keeps his eyes on the tablet; the boy writes nothing."
+          "outcome": "You keep your shekel and step back onto the road you came by. The clerk calls the next traveler up to the table."
         }
       ]
     },
@@ -99,7 +99,7 @@
       ]
     },
     "harbor-seal": {
-      "text": "At the harbor gate a man in a stained kilt holds a clay seal up to the light and compares it with the mark on your pass, if you have one. The fee is a quarter shekel for landing and a quarter for leaving, he says, and the harbor keeps its own count. Gulls argue over the fish racks behind him.",
+      "text": "At the harbor gate a man in a stained kilt holds up a clay seal and reads the marks on it to each traveler. \"The landing fee is one shekel,\" he says. The harbor keeps its own count. Gulls argue over the fish racks behind him.",
       "beatArt": ["art.travel.harbor-prayer"],
       "choices": [
         {

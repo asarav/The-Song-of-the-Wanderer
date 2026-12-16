@@ -329,11 +329,10 @@ describe('seeded draws across a crossing', () => {
     ...crossing,
     id: 'scenario.test.seeded-draws',
     seed: 'scenario-seed-a',
-    expectRejected: 1,
+    expectRejected: 0,
     commands: [
       { type: 'travel', route: 'route.ugarit-cyprus', mode: 'mode.open' },
-      { type: 'resolveEncounter', choice: 0 },
-      { type: 'resolveEncounter', choice: 0 },
+      { kind: 'resolveTravel' },
     ],
     assert: [{ path: 'player.location', equals: 'dest.cyprus' }],
   }

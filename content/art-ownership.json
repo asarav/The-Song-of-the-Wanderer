@@ -3,16 +3,16 @@
   "generatedFrom": {
     "catalog": "src/ui/art.ts",
     "sceneTypes": "content/art-scene-types.json",
-    "plateCount": 368,
-    "sourceDigest": "5b40d0529042f5c31351d32972566a8c",
-    "mappingDigest": "36f5fcf1ece4e45fcd0e89c8204a5ebd",
-    "catalogDigest": "568acdd30660fba7b204854ffca1e763",
-    "derivedAt": "2026-12-15"
+    "plateCount": 372,
+    "sourceDigest": "e7b265cc3c059b3299680b44ea6e51c6",
+    "mappingDigest": "529838330b0b765659b30cce123c4745",
+    "catalogDigest": "97450e63151884e95ee87972e4865e0e",
+    "derivedAt": "2026-12-16"
   },
   "types": {
     "day": {
       "label": "Outdoor daylight — streets, gates, fields, roads and open ground",
-      "count": 109,
+      "count": 113,
       "light": {
         "direction": "NE",
         "name": "light from the upper right",
@@ -90,11 +90,11 @@
       },
       "hue": {
         "mean": [
-          0.3861760120839181, 0.5147502320216502, 0.04272964244835286, 0.004710856182106058,
-          0.0020677211549117195, 0.003015969438536709, 0.033470945617350464, 0.007482507211255305,
-          0.0011657344077873016, 0.0005885482342089102, 0.0007155935878113849, 0.003126237612111165
+          0.3868838436485551, 0.5170519346177398, 0.04139268251401496, 0.004545033216595443,
+          0.001994527485711305, 0.002909520460257312, 0.032606797041232635, 0.007217639699352462,
+          0.0011244694729983706, 0.0005677146683962054, 0.0006902628413401854, 0.003015574333806345
         ],
-        "maxJSD": 1.654
+        "maxJSD": 1.6513
       }
     },
     "water": {

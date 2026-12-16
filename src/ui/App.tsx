@@ -40,7 +40,7 @@ import { Journal } from './JournalScreen'
 import { Map } from './MapScreen'
 import { People } from './PeopleScreen'
 import { RunOverScreen } from './RunOverScreen'
-import { Scene, SceneExitCard } from './SceneScreen'
+import { Scene } from './SceneScreen'
 import { Settings } from './SettingsScreen'
 import { DayNote, DedicatedScreen, Feedback, FirstSteps, Sidebar } from './Shell'
 import { Credits, Menu, NewGame, Prologue, TitleSettings, World } from './TitleScreens'
@@ -190,7 +190,6 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
         />
       </Sidebar>
       <main id="main" className={stageClass} tabIndex={-1}>
-        <SceneExitCard />
         <FirstSteps />
         {screen === 'scene' ? <Scene /> : null}
         {screen === 'map' ? <Map active /> : null}

@@ -45,7 +45,6 @@ export function PlaceCard({
   const index = useGameStore((s) => s.index)
   const placeId = useGameStore((s) => s.placeId)
   const dispatch = useGameStore((s) => s.dispatch)
-  const feedback = useGameStore((s) => s.feedback)
 
   if (!state) return null
   const destination = index.destinations.get(state.player.location)
@@ -76,8 +75,6 @@ export function PlaceCard({
           ×
         </button>
       </header>
-
-      {feedback ? <p className="place-outcome">{feedback}</p> : null}
 
       <div className="place-card-body">
         <div className="place-card-main">

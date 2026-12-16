@@ -64,7 +64,13 @@ function travelState(index: ContentIndex): GameState {
       state = next
       continue
     }
-    if (!state.narrative.pending) break
+    if (!state.narrative.pending) {
+      if (!state.narrative.journey) break
+      const advanced = reduce(state, { type: 'advanceTime', days: 1 }, index)
+      if (advanced.rejected) break
+      state = advanced.state
+      continue
+    }
     const pending = state.narrative.pending
     const dialogue = index.dialogues.get(pending.dialogue)
     const node = dialogue?.nodes[pending.node]

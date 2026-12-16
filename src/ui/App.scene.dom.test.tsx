@@ -66,7 +66,9 @@ const arrivals = [
 
 async function choose(user: ReturnType<typeof userEvent.setup>, label: string): Promise<void> {
   for (let step = 0; step < 8; step += 1) {
-    const choice = screen.queryByRole('button', { name: label })
+    const choice = screen
+      .queryAllByRole('button')
+      .find((button) => button.textContent?.trim().startsWith(label))
     if (choice) {
       await user.click(choice)
       return
@@ -113,14 +115,22 @@ describe('an authored arrival scene', () => {
 
     const after = useGameStore.getState().state
     if (!after) throw new Error('the arrival test state disappeared')
+    const closed = useGameStore.getState()
     expect(after.narrative.pending).toBeNull()
-    expect(useGameStore.getState().screen).toBe('map')
-    expect(useGameStore.getState().sceneExit?.outcome).toBe(arrival.outcome)
+    expect(closed.screen).toBe('scene')
+    expect(closed.sceneClosure?.text).toBe(arrival.outcome)
+    expect(closed.sceneExit).toBeNull()
     expect(after.knowledge.entries.filter((entry) => entry.fact === arrival.fact)).toHaveLength(1)
     expect(after.player.flags[arrival.retiredFlag]).toBeUndefined()
     expect(after.player.flags).toEqual(beforeFlags)
     expect(after.player.inventory).toEqual(beforeInventory)
     expect(after.player.money).toBe(beforeMoney)
+
+    // The closing step has one way out; pressing it returns to the map.
+    const leave = screen.getByRole('button', { name: /^(Leave |End talk)/ })
+    await user.click(leave)
+    expect(useGameStore.getState().sceneClosure).toBeNull()
+    expect(useGameStore.getState().screen).toBe('map')
   })
 })
 

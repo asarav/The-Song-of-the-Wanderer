@@ -8,6 +8,11 @@
     "lon": 36.3,
     "lat": 34.9
   },
+  "at": "dest.kadesh",
+  "localPosition": {
+    "x": 102,
+    "y": 48
+  },
   "kind": "ruin",
   "actions": ["harvest", "forage"],
   "goods": "good.sibtu-cloth",

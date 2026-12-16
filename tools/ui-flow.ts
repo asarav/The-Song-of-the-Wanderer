@@ -140,6 +140,10 @@ function flowScript(scenario: unknown): string {
           if (!moved) throw new Error('a travel conflict offered no accepted move');
           continue;
         }
+        if (st.sceneClosure) {
+          store.getState().dismissSceneClosure();
+          continue;
+        }
         const pending = state.narrative.pending;
         const travelling = Boolean(state.narrative.journey);
         const arrivalScene =
@@ -183,6 +187,7 @@ function flowScript(scenario: unknown): string {
     };
 
     const apply = (command) => {
+      if (store.getState().sceneClosure) store.getState().dismissSceneClosure();
       if (command && typeof command === 'object' && 'kind' in command) {
         if (command.kind !== 'resolveTravel') throw new Error('unknown scenario action ' + command.kind);
         resolveTravel();
@@ -219,38 +224,56 @@ function flowScript(scenario: unknown): string {
     startFresh('ui-flow-local-return');
     openingToGate();
     choose('dlg.ugarit.arrival', 'ledger', 'go-up-the-hill');
-    store.getState().visitPlace('act.ugarit.market');
+    await paint();
+    const leaveArrival = document.querySelector('.scene-closure-leave');
+    check(leaveArrival !== null, 'local-return', 'going up the hill did not close the talk with Hannu inside the scene');
+    if (leaveArrival instanceof HTMLElement) leaveArrival.click();
+    await paint();
+    check(store.getState().sceneClosure === null, 'local-return', 'leaving Hannu kept the closing step open');
+    check(store.getState().visitPlace('act.ugarit.market'), 'local-return', 'the market place card did not open after the talk with Hannu');
+    await paint();
     await paint();
     check(document.querySelector('.place-card') !== null, 'local-return', 'the market place card did not open');
     store.getState().dispatch({ type: 'talkTo', character: 'char.ugarit.amnit' });
     choose('dlg.ugarit.amnit.meeting', 'greet', 'the-palace-is-buying');
     choose('dlg.ugarit.amnit.meeting', 'contract-grain', 'i-will-bring-two');
     const local = store.getState();
-    check(local.screen === 'map', 'local-return', 'local close landed on ' + local.screen + ' instead of map');
+    check(local.screen === 'scene', 'local-return', 'local close landed on ' + local.screen + ' instead of the closing step');
     check(local.placeId === 'act.ugarit.market', 'local-return', 'local close lost the place card: ' + String(local.placeId));
     check(local.sceneExit === null, 'local-return', 'local close still showed the result card');
     check(
-      typeof local.feedback === 'string' && local.feedback.includes('Amnit writes two measures'),
+      (local.sceneClosure?.text ?? '').includes('Amnit writes two measures'),
       'local-return',
-      'local close did not print the answer outcome: ' + String(local.feedback),
+      'the closing step did not show the answer outcome: ' + String(local.sceneClosure?.text),
+    );
+    check(
+      local.sceneClosure?.leaveLabel === 'Leave Amnit',
+      'local-return',
+      'the closing step did not name the leave button: ' + String(local.sceneClosure?.leaveLabel),
     );
     await paint();
-    check(document.querySelector('.place-card') !== null, 'local-return', 'the market place card did not render after the conversation');
-    const outcome = document.querySelector('.place-outcome');
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    const closure = document.querySelector('.scene-closure');
+    check(closure !== null, 'local-return', 'the closing step did not render inside the scene');
     check(
-      (outcome?.textContent ?? '').includes('Amnit writes two measures'),
+      (closure?.textContent ?? '').includes('Amnit writes two measures'),
       'local-return',
-      'the outcome line did not render on the place surface',
+      'the closing step did not render the outcome line',
     );
-    if (outcome) {
-      const rect = outcome.getBoundingClientRect();
+    if (closure) {
+      const rect = closure.getBoundingClientRect();
       const visible = rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.left >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
-      check(visible, 'local-return', 'the outcome line is outside the viewport: ' + JSON.stringify(rect));
-      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      check(hit === outcome || (hit !== null && outcome.contains(hit)), 'local-return', 'the outcome line is covered by ' + (hit?.className ?? hit?.tagName ?? 'nothing'));
-    } else {
-      fail('local-return', 'the place card rendered no visible outcome line');
+      check(visible, 'local-return', 'the closing step is outside the viewport: ' + JSON.stringify(rect));
     }
+    const leave = document.querySelector('.scene-closure-leave');
+    if (leave instanceof HTMLElement) leave.click();
+    else fail('local-return', 'the closing step offered no leave button');
+    await paint();
+    const afterClose = store.getState();
+    check(afterClose.screen === 'map', 'local-return', 'leaving the closing step landed on ' + afterClose.screen + ' instead of map');
+    check(afterClose.placeId === 'act.ugarit.market', 'local-return', 'leaving lost the place card: ' + String(afterClose.placeId));
+    check(afterClose.sceneClosure === null, 'local-return', 'leaving kept the closing step open');
+    check(document.querySelector('.place-card') !== null, 'local-return', 'the market place card did not render after the conversation');
 
     // 3. Open quarter lands on the destination's quarter/city card.
     const opened = store.getState().openQuarter();

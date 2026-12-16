@@ -155,7 +155,7 @@
     "beatArt": ["art.aleppo.night"]
   },
   "routes": ["route.ugarit-aleppo", "route.aleppo-emar"],
-  "onArrival": "The warden counts your load before he greets you, and asks which caravan you came up with.",
+  "onArrival": "evt.aleppo.arrival",
   "provenance": {
     "confidence": "documented",
     "sources": [

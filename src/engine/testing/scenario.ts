@@ -242,7 +242,18 @@ export const SCENARIO_ACTIONS: Record<ScenarioActionKind, StepRuntime> = {
       }
       const pending = ctx.state.narrative.pending
       if (!pending) {
-        if (!ctx.state.narrative.journey) break
+        if (!ctx.state.narrative.journey) {
+          // The crossing has landed with no scene open. Run one no-op day command so the
+          // scheduler fires anything the arrival made due, as the player's next command would.
+          const flushed = reduce(ctx.state, { type: 'advanceTime', days: 0 }, index)
+          if (!flushed.rejected) {
+            ctx.state = flushed.state
+            ctx.rng = new RngCursor(ctx.state.rng)
+            events.push(...flushed.events.map((sequenced) => sequenced.event))
+            if (ctx.state.narrative.pending) continue
+          }
+          break
+        }
         continueJourney(ctx)
         continue
       }

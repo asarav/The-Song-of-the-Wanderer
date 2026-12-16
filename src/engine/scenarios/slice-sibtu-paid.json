@@ -20,7 +20,10 @@
         "item": "good.olive-oil",
         "quantity": 2
       }
-    ]
+    ],
+    "flags": {
+      "act1.seen.dying-man": true
+    }
   },
   "commands": [
     {

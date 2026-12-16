@@ -248,6 +248,97 @@ export function deriveKnownRoutes(state: GameState, index: ContentIndex): RouteV
     .filter((view): view is RouteView => view !== null)
 }
 
+export interface KnownRoutePathLeg {
+  id: string
+  from: string
+  to: string
+  fromName: string
+  toName: string
+  kind: RouteDef['kind']
+  days: number
+  open: boolean
+  reason?: string | undefined
+}
+
+export interface KnownRoutePath {
+  legs: KnownRoutePathLeg[]
+  totalDays: number
+  open: boolean
+  reason?: string | undefined
+}
+
+/**
+ * A chain of known crossings from where the traveller stands to a known destination.
+ * The chart uses the same known route graph the travel sheet uses, so a place two roads
+ * away is quoted as a route through the middle town, never as "no road".
+ */
+export function deriveKnownRoutePath(
+  state: GameState,
+  index: ContentIndex,
+  toId: string,
+): KnownRoutePath | null {
+  const start = state.player.location
+  if (start === toId) return null
+  const routes = deriveKnownRoutes(state, index)
+  const byPlace = new Map<string, RouteView[]>()
+  for (const route of routes) {
+    for (const [from, to] of [
+      [route.from, route.to],
+      [route.to, route.from],
+    ] as const) {
+      const list = byPlace.get(from) ?? []
+      list.push({
+        ...route,
+        from,
+        to,
+        fromName: from === route.from ? route.fromName : route.toName,
+        toName: to === route.to ? route.toName : route.fromName,
+      })
+      byPlace.set(from, list)
+    }
+  }
+  const queue: string[] = [start]
+  const previous = new Map<string, { place: string; route: RouteView }>()
+  const seen = new Set<string>([start])
+  while (queue.length > 0) {
+    const here = queue.shift() as string
+    for (const route of byPlace.get(here) ?? []) {
+      if (seen.has(route.to)) continue
+      seen.add(route.to)
+      previous.set(route.to, { place: here, route })
+      if (route.to === toId) {
+        const legs: KnownRoutePathLeg[] = []
+        let cursor = toId
+        while (cursor !== start) {
+          const step = previous.get(cursor)
+          if (!step) break
+          legs.unshift({
+            id: step.route.id,
+            from: step.place,
+            to: cursor,
+            fromName: step.route.fromName,
+            toName: step.route.toName,
+            kind: step.route.kind,
+            days: step.route.days,
+            open: step.route.open,
+            ...(step.route.reason ? { reason: step.route.reason } : {}),
+          })
+          cursor = step.place
+        }
+        const closed = legs.find((leg) => !leg.open)
+        return {
+          legs,
+          totalDays: legs.reduce((sum, leg) => sum + leg.days, 0),
+          open: !closed,
+          ...(closed?.reason ? { reason: closed.reason } : {}),
+        }
+      }
+      queue.push(route.to)
+    }
+  }
+  return null
+}
+
 export interface TravelQuote {
   ok: boolean
   reason?: string | undefined

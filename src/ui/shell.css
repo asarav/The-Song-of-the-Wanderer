@@ -190,8 +190,33 @@
   line-height: 1.55;
 }
 
+.first-step-hint {
+  position: relative;
+  padding-right: 2.4rem;
+}
+
 .first-step-hint strong {
   color: var(--bronze);
+}
+
+.hint-dismiss {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.35rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hint-dismiss:hover,
+.hint-dismiss:focus-visible {
+  background: rgba(143, 79, 30, 0.14);
 }
 
 .feedback {
@@ -237,6 +262,23 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--bronze-bright);
+}
+
+.day-note-sticky {
+  pointer-events: auto;
+  animation: none;
+  gap: 0.35rem 0.7rem;
+  padding: 0.75rem 1.1rem;
+}
+
+.day-note-text {
+  flex: 1 1 100%;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.day-note-dismiss {
+  flex: 0 0 auto;
 }
 
 .day-note-report {
@@ -303,6 +345,107 @@
 @media (prefers-reduced-motion: reduce) {
   .day-note {
     animation: none !important;
+  }
+}
+
+.map-click-prompt {
+  position: absolute;
+  z-index: 9;
+  top: calc(var(--chart-gap) + 4.6rem);
+  left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(90, 74, 52, 0.28);
+  border-radius: 3px;
+  background: rgba(244, 234, 213, 0.94);
+  color: #3c2d1d;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 10px 24px -20px #000;
+}
+
+.map-trip-way.is-closed,
+.map-trip-way.is-closed strong,
+.map-trip-short {
+  color: #9b2218;
+  font-weight: 600;
+}
+
+.map-trip-way.is-closed {
+  border-left: 3px solid #b3261b;
+  padding-left: 0.55rem;
+}
+
+.map-trip-short {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.map-trip-load .map-trip-short {
+  display: inline;
+}
+
+.map-landmark:hover .map-landmark-ring,
+.map-landmark:focus-visible .map-landmark-ring {
+  stroke: #3f2a17;
+  stroke-width: 1.1;
+}
+
+.map-landmark:hover .map-landmark-glyph,
+.map-landmark:focus-visible .map-landmark-glyph {
+  stroke: #3f2a17;
+}
+
+.map-landmark:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 52rem) {
+  .map-click-prompt {
+    top: 6.9rem;
+    left: 0.55rem;
+    right: 0.55rem;
+    transform: none;
+    font-size: 0.74rem;
+  }
+}
+
+/* The quarter legend gets its own band below the sketch, never over a marker. */
+.map-local-view .map-canvas {
+  padding-bottom: 7.2rem;
+}
+
+.map-local-view .map-footer {
+  right: var(--chart-gap);
+  bottom: 0.55rem;
+  left: calc(var(--rail-w) + var(--chart-gap));
+}
+
+@media (max-width: 52rem) {
+  .map-local-view .map-canvas {
+    inset: 0;
+    padding: 5.3rem 0.55rem 9.8rem;
+  }
+
+  .map-local-view .map-footer {
+    right: 0.55rem;
+    bottom: 0.55rem;
+    left: 0.55rem;
+  }
+
+  .map-local-view .map-footer .map-key {
+    max-height: none;
+    overflow: visible;
+    line-height: 1.5;
+  }
+
+  .stage:has(.map-local-view) .first-step-hint {
+    bottom: 7.2rem;
   }
 }
 

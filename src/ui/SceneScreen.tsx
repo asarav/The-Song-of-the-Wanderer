@@ -11,6 +11,7 @@ import { wildOffers } from '@engine/wild'
 import { useGameStore } from '@store/gameStore'
 import { artFor } from './art'
 import { ArtPlate } from './ArtPlate'
+import { JourneyStrip } from './RoadsScreen'
 import {
   CONFLICT_LABELS,
   DISPOSITION_LABELS,
@@ -32,48 +33,36 @@ import { shekels } from './units'
 
 // --- scene surface ---
 
-export function SceneExitCard() {
-  const exit = useGameStore((s) => s.sceneExit)
-  const onRoad = useGameStore((s) => Boolean(s.state?.narrative.journey))
-  const actClosed = useGameStore((s) => Boolean(s.state?.player.flags['act1.curtain']))
-  // A conflict is staged on the scene screen. The card must not be able to step around it.
-  const conflict = useGameStore((s) => Boolean(s.state?.narrative.conflict))
-  const pending = useGameStore((s) => Boolean(s.state?.narrative.pending))
-  const dismiss = useGameStore((s) => s.dismissSceneExit)
-  const openQuarter = useGameStore((s) => s.openQuarter)
-  if (!exit) return null
-
+/** The closing step of a terminal choice: one reply, one way out, no result card. */
+function SceneClosure() {
+  const closure = useGameStore((s) => s.sceneClosure)
+  const state = useGameStore((s) => s.state)
+  const dismiss = useGameStore((s) => s.dismissSceneClosure)
+  const section = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (closure) section.current?.focus()
+  }, [closure?.id])
+  if (!closure || !state) return null
+  const actClosed = Boolean(state.player.flags['act1.curtain'])
   return (
-    <aside className="scene-exit" aria-label="Scene result">
-      <p className="eyebrow">Scene result</p>
-      <h2>{exit.speaker ?? 'The road'}</h2>
-      {exit.outcome ? <p className="scene-exit-outcome">{exit.outcome}</p> : null}
-      {actClosed ? <p className="scene-exit-act">Act I is complete; the roads stay open.</p> : null}
-      {exit.destination && exit.destinationId && !onRoad && !conflict && !pending ? (
+    <section className="scene scene-closure" ref={section} tabIndex={-1}>
+      <JourneyStrip />
+      <h1 className="sr-only">Conversation closing</h1>
+      {closure.speaker ? <p className="speaker">{closure.speaker}</p> : null}
+      <p className="scene-closure-text">{closure.text}</p>
+      {actClosed ? <p className="note">Act I is complete; the roads stay open.</p> : null}
+      <div className="choices">
         <button
           type="button"
-          className="note scene-exit-next scene-exit-jump"
-          title={`Open the quarter of ${exit.destination} on the map`}
-          onClick={() => {
-            openQuarter()
-          }}
+          className="choice scene-closure-leave"
+          data-autofocus
+          autoFocus
+          onClick={dismiss}
         >
-          Now: {exit.destination} · open the quarter
+          {closure.leaveLabel}
         </button>
-      ) : exit.destination ? (
-        <p className="note scene-exit-next">
-          {onRoad ? 'Next' : 'Now'}: {exit.destination}
-        </p>
-      ) : null}
-      {exit.night ? (
-        <p className="note scene-exit-night">
-          Night has fallen. The day is not lost; it waits beyond this card.
-        </p>
-      ) : null}
-      <button type="button" className="btn small" onClick={dismiss}>
-        Continue
-      </button>
-    </aside>
+      </div>
+    </section>
   )
 }
 
@@ -369,21 +358,20 @@ export function Scene() {
   const choices = useRef<HTMLDivElement>(null)
   const sceneSection = useRef<HTMLElement>(null)
 
-  const scene = state ? deriveScene(state, index, createDslContent(index)) : null
+  const closure = useGameStore((s) => s.sceneClosure)
+  const scene = state && !closure ? deriveScene(state, index, createDslContent(index)) : null
   const story = useBeats(scene?.text ?? '')
   const sceneId = scene ? `${scene.dialogue}:${scene.node}` : null
-  const hasSceneExit = useGameStore((s) => Boolean(s.sceneExit))
   const answerOutcome = useGameStore((s) => s.answerOutcome)
 
   // A new scene node replaces the control the reader just used, so put focus on the
-  // scene itself rather than letting it fall to the body. If a scene-exit card is up,
-  // leave focus on the card: focusing the scene would scroll the transition out of view
-  // and make the next scene feel like a cut.
+  // scene itself rather than letting it fall to the body.
   useEffect(() => {
-    if (sceneId && !hasSceneExit) sceneSection.current?.focus()
-  }, [sceneId, hasSceneExit])
+    if (sceneId) sceneSection.current?.focus()
+  }, [sceneId])
 
   if (!state) return null
+  if (closure) return <SceneClosure />
   if (state.narrative.conflict) return <ConflictPanel />
   if (state.narrative.wild && !state.narrative.pending) return <WildPanel />
   if (!scene) return <p className="empty">Nothing is waiting.</p>
@@ -411,6 +399,7 @@ export function Scene() {
 
   return (
     <section className="scene" ref={sceneSection} tabIndex={-1}>
+      <JourneyStrip />
       <h1 className="sr-only">{scene.speakerName ? `${scene.speakerName} speaks` : 'A scene'}</h1>
       <DialogueRecorder
         dialogue={scene.dialogue}
@@ -435,7 +424,7 @@ export function Scene() {
         beatArt={beatArt}
         beatArts={scene.beatArt}
         doneArt={finalBeatArt ?? sceneArt}
-        paused={hasSceneExit}
+        paused={false}
         onDone={() => {
           if (scene) markPassageRead(passageKey.scene(scene.dialogue, scene.node))
         }}
@@ -466,6 +455,9 @@ export function Scene() {
                   onClick={() => command(choice.index)}
                 >
                   {choice.text}
+                  {choice.endsConversation ? (
+                    <small className="choice-ends">Ends conversation</small>
+                  ) : null}
                   {choice.cost ? (
                     <small className="choice-cost">{choiceCostLabel(choice.cost)}</small>
                   ) : null}

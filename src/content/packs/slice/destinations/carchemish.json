@@ -361,7 +361,7 @@
     "beatArt": ["art.emar.night"]
   },
   "routes": ["route.carchemish-emar", "route.carchemish-hattusa"],
-  "onArrival": "The gate clerk looks at your load before he looks at you, and asks which side of the river you came from.",
+  "onArrival": "evt.carchemish.arrival",
   "provenance": {
     "confidence": "documented",
     "sources": ["Bryce, The Kingdom of the Hittites (2005)", "Kuhrt, The Ancient Near East (1995)"],

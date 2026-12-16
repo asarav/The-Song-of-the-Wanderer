@@ -319,7 +319,8 @@ export function startJourney(
  * Loops because a slot may hold an event that is no longer eligible: in that case the
  * journey skips it and continues.
  */
-export function continueJourney(ctx: KernelContext): void {
+export function continueJourney(ctx: KernelContext, options: { advance?: boolean } = {}): void {
+  const advance = options.advance !== false
   const journey = ctx.state.narrative.journey
   if (!journey) return
   // A fight or a parley holds the road. No later slot may fire while it is open, or an
@@ -380,6 +381,10 @@ export function continueJourney(ctx: KernelContext): void {
     const boundary = nextLeg && currentLeg ? currentLeg.endsAt : journey.arrivesAt
     const target = Math.min(slotTarget, boundary)
     if (ctx.state.calendar.day < target) {
+      // A scene that has just closed returns the player to the crossing screen. The
+      // crossing does not spend unseen days or open the next scene by itself: the player
+      // reads the day, the distance left and the next stop, then chooses to go on.
+      if (!advance) return
       const days = target - ctx.state.calendar.day
       advanceDaysLearning(ctx, days)
       ctx.events.push({ type: 'TimeAdvanced', days, day: ctx.state.calendar.day })
@@ -389,6 +394,11 @@ export function continueJourney(ctx: KernelContext): void {
     arrive(ctx)
     return
   }
+}
+
+/** Resume a crossing after a scene without spending a day or opening the next scene. */
+export function resumeJourney(ctx: KernelContext): void {
+  continueJourney(ctx, { advance: false })
 }
 
 /**

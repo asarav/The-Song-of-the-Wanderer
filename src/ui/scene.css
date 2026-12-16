@@ -874,3 +874,57 @@ section.scene > p.scene-answer {
     max-height: 6vh;
   }
 }
+
+/* Closing step and route header: the scene keeps its own floor until one clear button. */
+.scene-closure {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.2rem 0;
+}
+
+.scene-closure-text,
+section.scene-closure > p.scene-closure-text {
+  margin: 0.8rem 0 1.4rem;
+  padding: 0.7rem 0 0.7rem 0.95rem;
+  border-left: 2px solid rgba(196, 154, 74, 0.65);
+  color: #3f2e1f;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.choice-ends {
+  display: block;
+  margin-top: 0.3rem;
+  color: #7a5c3a;
+  font-size: 0.72rem;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.journey-strip {
+  width: min(100%, 46rem);
+  margin: 0 auto 1rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(163, 122, 58, 0.4);
+  border-radius: 4px;
+  background: rgba(244, 233, 211, 0.9);
+  color: #3d2c1a;
+  font-size: 0.85rem;
+}
+
+.journey-strip p {
+  margin: 0 0 0.35rem;
+}
+
+.journey-strip progress {
+  display: block;
+  width: 100%;
+  height: 0.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-ends {
+    letter-spacing: 0.02em;
+  }
+}

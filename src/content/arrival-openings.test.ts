@@ -61,6 +61,23 @@ describe('the four arrival scenes', () => {
     expect(cargo.map((entry) => entry.key)).toHaveLength(1)
   })
 
+  it('points every destination arrival at an authored event for that place', () => {
+    for (const destination of index.destinations.values()) {
+      const id = destination.onArrival
+      if (!id) continue
+      const event = index.events.get(id)
+      expect(event, `${destination.id} names missing event ${id}`).toBeTruthy()
+      expect(event?.scope?.destinations, `${id} is not scoped to ${destination.id}`).toContain(
+        destination.id,
+      )
+      if (event?.scene) {
+        expect(index.dialogues.has(event.scene), `${id} names missing scene ${event.scene}`).toBe(
+          true,
+        )
+      }
+    }
+  })
+
   it('gives each a different first move', () => {
     for (let a = 0; a < openings.length; a += 1) {
       for (let b = a + 1; b < openings.length; b += 1) {

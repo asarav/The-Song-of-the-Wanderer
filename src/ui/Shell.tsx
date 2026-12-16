@@ -48,9 +48,9 @@ function navGroupFor(screen: GameScreen): NavGroup | undefined {
   return NAV_GROUPS.find((group) => group.screens.some((item) => item.id === screen))
 }
 
-/** Screens stay visible but unavailable while a scene forbids them. */
-function screenAvailable(state: GameState): boolean {
-  return !state.narrative.pending && !state.narrative.conflict
+/** Screens stay visible but unavailable while a scene or closing step forbids them. */
+function screenAvailable(state: GameState, closure = false): boolean {
+  return !state.narrative.pending && !state.narrative.conflict && !closure
 }
 
 export function SurvivalStrip({
@@ -135,6 +135,7 @@ export function Sidebar({
   const visitPlace = useGameStore((s) => s.visitPlace)
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
+  const closure = useGameStore((s) => Boolean(s.sceneClosure))
 
   if (!state) return null
 
@@ -159,7 +160,7 @@ export function Sidebar({
           className="place place-link"
           title={`Open ${place} on the local map`}
           aria-label={`Open ${place} on the local map`}
-          disabled={!screenAvailable(state)}
+          disabled={!screenAvailable(state, closure)}
           onClick={() => {
             openQuarter()
           }}
@@ -195,7 +196,7 @@ export function Sidebar({
         {NAV_GROUPS.map((group) => {
           // A scene holds the floor: the store already refuses to leave it, so say so
           // with the control rather than letting a click look like it worked.
-          const firstOpen = group.screens.find(() => screenAvailable(state))
+          const firstOpen = group.screens.find(() => screenAvailable(state, closure))
           return (
             <button
               key={group.id}
@@ -255,7 +256,7 @@ export function DayNote({ change }: { change: TimePassed | null }) {
   const [dismissed, setDismissed] = useState<number | null>(null)
 
   useEffect(() => {
-    if (!change) return
+    if (!change || change.sticky) return
     const timer = window.setTimeout(
       () => setDismissed(change.id),
       change.report ? DAY_REPORT_MS : DAY_NOTE_MS,
@@ -268,9 +269,23 @@ export function DayNote({ change }: { change: TimePassed | null }) {
   const days = change.to - change.from
   const report = change.report
   return (
-    <div key={change.id} className={`day-note${report ? ' day-note-report' : ''}`} role="status">
+    <div
+      key={change.id}
+      className={`day-note${report ? ' day-note-report' : ''}${change.sticky ? ' day-note-sticky' : ''}`}
+      role="status"
+    >
       <span className="day-note-summary">{days === 1 ? 'A day passes' : `${days} days pass`}</span>
       <span className="day-note-date">{formatDisplayDate(change.to)}</span>
+      {change.note ? <span className="day-note-text">{change.note}</span> : null}
+      {change.sticky ? (
+        <button
+          type="button"
+          className="btn small day-note-dismiss"
+          onClick={() => setDismissed(change.id)}
+        >
+          Dismiss
+        </button>
+      ) : null}
       {report ? (
         <>
           <span className="day-note-headline">{report.headline}</span>
@@ -296,6 +311,8 @@ export function FirstSteps() {
   const screen = useGameStore((s) => s.screen)
   const placeId = useGameStore((s) => s.placeId)
   const mapDepth = useGameStore((s) => s.mapDepth)
+  const dismissedHints = useGameStore((s) => s.dismissedHints)
+  const dismissHint = useGameStore((s) => s.dismissHint)
 
   if (!state || state.narrative.pending) return null
   if (state.player.deeds.some((deed) => deed.kind === 'travelled')) return null
@@ -305,30 +322,46 @@ export function FirstSteps() {
   const place = placeId ? destination?.places.find((entry) => entry.id === placeId) : undefined
 
   let hint: string | null = null
+  let hintKey = ''
   if (screen === 'map' && !placeId) {
+    hintKey = `map:${mapDepth}`
     hint =
       mapDepth === 'world'
-        ? 'Hover a known mark to read it. An open road is a door; a known place with no road is a reading; the rest is fog. Arrow keys or W A S D move the chart.'
+        ? 'Choose a place mark to read it and plan a route. A mark with no open road is still a reading; the rest is fog. Arrow keys or W A S D move the chart.'
         : 'The quarter is your base. Choose a building to read it; switch to the World tab to plan a crossing. Days pass only when you spend them.'
   } else if (screen === 'map' && place?.kind === 'market') {
+    hintKey = 'place:market'
     hint =
       'Buy here, sell there. Gain compares the sale with what you paid; language changes the bargain, not whether you can trade.'
   } else if (screen === 'map' && place?.kind === 'harbour') {
+    hintKey = 'place:harbour'
     hint = state.knowledge.knownRoutes.length
       ? 'Open the roads you know and choose a crossing. The fare and the first leg’s health are spent when you sail; food and water are spent as each leg of the journey ends.'
       : 'Ask the harbor master about a crossing. You need to know a route before the map offers it.'
   } else if (screen === 'map' && place) {
+    hintKey = `place:${place.id}`
     hint =
       'This reading is the whole place: its work, its people and its prices. Close the reading to choose another building.'
   } else if (screen === 'cargo') {
+    hintKey = 'cargo'
     hint =
       'Cargo is what you carry. The hold has a weight limit. Health is your strength for the road; Food and Water are the day-counts each leg spends.'
   }
 
   if (!hint) return null
+  if (dismissedHints.includes(hintKey)) return null
   return (
     <aside className="first-step-hint" aria-label="Next step">
       <strong>Next step.</strong> {hint}
+      <button
+        type="button"
+        className="hint-dismiss"
+        aria-label="Dismiss hint"
+        title="Dismiss hint"
+        onClick={() => dismissHint(hintKey)}
+      >
+        ×
+      </button>
     </aside>
   )
 }

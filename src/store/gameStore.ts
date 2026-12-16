@@ -68,6 +68,21 @@ export interface TimePassed {
   to: number
   /** What the player's conditions did over those days; null when there were none. */
   report: DayReport | null
+  /** A plain line for a work day: pay, health spent and the day/night change. */
+  note?: string
+  /** Work reports wait until the player dismisses them. */
+  sticky?: boolean
+}
+
+/** The in-scene closing step of a terminal choice; never a separate result card. */
+export interface SceneClosure {
+  id: number
+  dialogue: string
+  speaker: string | null
+  text: string
+  leaveLabel: string
+  /** True when the talk began from a place sheet; it returns there. */
+  local: boolean
 }
 
 /** Presentation only: the breath between one authored scene and whatever comes next. */
@@ -101,8 +116,12 @@ interface GameStore {
   timePassed: TimePassed | null
   /** The last accepted command, so the UI can play its one-shot sound. */
   sfx: SoundCue | null
-  /** A scene has closed; show its exit card before the next screen asks anything. */
+  /** Kept for older callers; scenes now close inside themselves with `sceneClosure`. */
   sceneExit: SceneExit | null
+  /** The closing step of the conversation the player is finishing. */
+  sceneClosure: SceneClosure | null
+  /** Help hints the player put away this run; never saved. */
+  dismissedHints: string[]
   /**
    * The line the last answer printed while its scene stayed open. An answer that returns
    * to the same node used to leave no trace on screen but the counters; now the line it
@@ -139,6 +158,8 @@ interface GameStore {
   noteDialogue: (entry: DialogueLogEntry) => void
   markPassageRead: (passage: string) => void
   dismissSceneExit: () => void
+  dismissSceneClosure: () => void
+  dismissHint: (key: string) => void
   /**
    * Put the closing card away and open the quarter of the place it names. Refused while a
    * scene must be answered, so no caller can step around a pending choice or a conflict.
@@ -149,7 +170,7 @@ interface GameStore {
   setMapPlace: (placeId: string | null) => void
   setMapDepth: (depth: MapDepth) => void
   dismissActCard: () => void
-  visitPlace: (placeId: string | null) => void
+  visitPlace: (placeId: string | null) => boolean
   dispatch: (command: Command) => void
   save: () => void
   load: () => void
@@ -525,51 +546,7 @@ function passageConfirmation(events: SequencedEvent[], index: ContentIndex): str
 
 let passages = 0
 let soundCues = 0
-let exits = 0
-
-/**
- * A scene that ends is a moment, not a cut. The card names who was speaking and what
- * their answer changed until the reader chooses to go on.
- */
-function sceneExitAfter(
-  before: GameState,
-  after: GameState,
-  index: ContentIndex,
-  previousScreen: GameScreen,
-  overnight: boolean,
-  chosen: number | null,
-  skipped: boolean,
-): SceneExit | null {
-  if (previousScreen !== 'scene') return null
-  const pending = before.narrative.pending
-  if (!pending) return null
-  // A card belongs to a scene that has closed. If the answer opened another scene, that
-  // scene owns the screen: an outcome from an earlier scene must never print over it, and
-  // this is where the "full skins" line would have leaked into a road scene.
-  const next = after.narrative.pending
-  if (next) return null
-
-  const dialogue = index.dialogues.get(pending.dialogue)
-  const node = dialogue?.nodes[pending.node]
-  if (!dialogue || !node) return null
-  const speaker = dialogue.speaker ? characterName(index, dialogue.speaker) : null
-  const destinationId = after.narrative.journey?.destination ?? after.player.location
-  const destination = index.destinations.get(destinationId)?.name ?? null
-  // An answer whose effect was skipped did not do what its line says. Do not print the
-  // success text over a refusal ("the postern opens" over "already open").
-  const picked = chosen === null || skipped ? undefined : node.choices[chosen]?.outcome
-  // The line printed is the line the answered choice carries, and nothing else: an
-  // outcome with no choice behind it is not the traveller's own.
-  const outcome = picked
-  return {
-    id: (exits += 1),
-    speaker,
-    ...(outcome ? { outcome } : {}),
-    destination,
-    destinationId: destination ? destinationId : null,
-    night: overnight,
-  }
-}
+let closures = 0
 
 export type MapDepth = 'local' | 'world'
 
@@ -581,6 +558,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
   timePassed: null,
   sfx: null,
   sceneExit: null,
+  sceneClosure: null,
+  dismissedHints: [],
   answerOutcome: null,
   nightPending: false,
   dialogueLog: [],
@@ -615,6 +594,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       timePassed: null,
       sfx: null,
       sceneExit: null,
+      sceneClosure: null,
+      dismissedHints: [],
       answerOutcome: null,
       nightPending: false,
       dialogueLog: [],
@@ -637,11 +618,28 @@ export const useGameStore = create<GameStore>((set, get) => ({
         : { readPassages: [...store.readPassages, passage] },
     ),
 
-  dismissSceneExit: () => set({ sceneExit: null }),
+  dismissSceneExit: () => set({ sceneExit: null, sceneClosure: null }),
+
+  dismissSceneClosure: () => {
+    const state = get().state
+    if (!state || !get().sceneClosure) return
+    set({
+      sceneClosure: null,
+      answerOutcome: null,
+      screen: screenAfter(state, 'scene'),
+    })
+  },
+
+  dismissHint: (key) =>
+    set((store) =>
+      store.dismissedHints.includes(key)
+        ? store
+        : { dismissedHints: [...store.dismissedHints, key] },
+    ),
 
   openQuarter: () => {
     const state = get().state
-    if (!state || mustStay(state)) return false
+    if (!state || mustStay(state) || get().sceneClosure) return false
     const destination = state.narrative.journey?.destination ?? state.player.location
     set({
       screen: 'map',
@@ -651,16 +649,18 @@ export const useGameStore = create<GameStore>((set, get) => ({
       travelRoute: null,
       feedback: null,
       sceneExit: null,
+      sceneClosure: null,
     })
     return true
   },
 
   setScreen: (screen) => {
     // A scene stays in front of you until it is answered: walking away from it used to
-    // strand the run, with no control left that could resolve it.
+    // strand the run, with no control left that could resolve it. A closing step holds
+    // the screen the same way until its one button is pressed.
     const state = get().state
-    if (state && mustStay(state) && screen !== 'scene') {
-      set({ screen: 'scene' })
+    if ((state && mustStay(state)) || get().sceneClosure) {
+      if (screen !== 'scene') set({ screen: 'scene' })
       return
     }
     // The map is the base; leaving it for another sheet forgets the selected place.
@@ -671,6 +671,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       screen,
       feedback: null,
       sceneExit: null,
+      sceneClosure: null,
       travelRoute: null,
       ...(screen === 'map' || screen === 'title' ? { placeId: null } : {}),
     })
@@ -679,11 +680,17 @@ export const useGameStore = create<GameStore>((set, get) => ({
   focusTravelRoute: (routeId) => {
     // A scene stays in front of you until it is answered, map or no map.
     const state = get().state
-    if (state && mustStay(state)) {
+    if ((state && mustStay(state)) || get().sceneClosure) {
       set({ screen: 'scene' })
       return
     }
-    set({ travelRoute: routeId, screen: 'map', feedback: null, sceneExit: null })
+    set({
+      travelRoute: routeId,
+      screen: 'map',
+      feedback: null,
+      sceneExit: null,
+      sceneClosure: null,
+    })
   },
 
   setMapPlace: (mapPlace) => set({ mapPlace }),
@@ -693,14 +700,22 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   visitPlace: (placeId) => {
     const state = get().state
-    if (!state) return
-    if (mustStay(state)) {
+    if (!state) return false
+    if (mustStay(state) || get().sceneClosure) {
       set({ screen: 'scene' })
-      return
+      return false
     }
     // One card for one building: choosing it keeps the map, and clearing it closes the
     // card without leaving the cockpit.
-    set({ screen: 'map', placeId, travelRoute: null, feedback: null, sceneExit: null })
+    set({
+      screen: 'map',
+      placeId,
+      travelRoute: null,
+      feedback: null,
+      sceneExit: null,
+      sceneClosure: null,
+    })
+    return true
   },
 
   dispatch: (command) => {
@@ -738,47 +753,69 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
     // A visit belongs to the place; changing where the player is ends it.
     const placeId = result.state.player.location === state.player.location ? get().placeId : null
-    const screen = screenAfter(result.state, get().screen)
-    const answeredIndex =
-      command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
-        ? command.choice
-        : null
-    const localClosed =
+    const before = state.narrative.pending
+    const beforeDialogue = before ? index.dialogues.get(before.dialogue) : undefined
+    const openNode = before ? beforeDialogue?.nodes[before.node] : undefined
+    const pickedChoice = !openNode
+      ? undefined
+      : command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
+        ? openNode.choices[command.choice]
+        : command.type === 'chooseChoice'
+          ? openNode.choices.find((choice) => choice.id === command.choiceId)
+          : undefined
+    const skipped = result.events.some((entry) => entry.event.type === 'EffectSkipped')
+    const terminal = Boolean(
       previousScreen === 'scene' &&
-      placeId !== null &&
-      !result.state.narrative.pending &&
-      !result.state.narrative.conflict &&
-      !result.state.narrative.journey
-    const rawExit = sceneExitAfter(
-      state,
-      result.state,
-      index,
-      previousScreen,
-      get().nightPending || to > from,
-      answeredIndex,
-      result.events.some((entry) => entry.event.type === 'EffectSkipped'),
+      before &&
+      beforeDialogue &&
+      openNode &&
+      pickedChoice &&
+      !pickedChoice.next &&
+      !pickedChoice.nextDialogue &&
+      !openNode.nextDialogue,
     )
-    // A local conversation lands back on its place card with the outcome in the status
-    // line. Only travel and act transitions keep the separate result card.
-    const sceneExit = localClosed ? null : rawExit
+    const speakerName = beforeDialogue?.speaker
+      ? characterName(index, beforeDialogue.speaker)
+      : null
+    const sceneClosure: SceneClosure | null = terminal
+      ? {
+          id: (closures += 1),
+          dialogue: before?.dialogue ?? '',
+          speaker: speakerName,
+          text:
+            !skipped && pickedChoice?.outcome ? pickedChoice.outcome : 'You end the conversation.',
+          leaveLabel: speakerName ? `Leave ${speakerName}` : 'End talk',
+          local: placeId !== null,
+        }
+      : null
+    // A terminal choice closes inside the scene. Its closing line is never printed into a
+    // place sheet or a separate result card.
+    const sceneExit = null
+    const screen = sceneClosure ? 'scene' : screenAfter(result.state, get().screen)
     /*
      * An answer whose scene stays open still says what it did. The line it carries is the
      * one the reader gets; without it a job on the work list changed a counter and left the
      * prose saying the press still leaks.
      */
-    const answered =
-      command.type === 'chooseDialogue' || command.type === 'resolveEncounter'
-        ? command.choice
-        : null
-    const before = state.narrative.pending
-    const openNode = before ? index.dialogues.get(before.dialogue)?.nodes[before.node] : undefined
-    const answerLine =
-      answered === null || !openNode ? undefined : openNode.choices[answered]?.outcome
-    const answerOutcome = answerLine && before ? { node: before.node, text: answerLine } : null
-    const localOutcome =
-      localClosed && rawExit?.outcome && answeredIndex !== null ? rawExit.outcome : null
+    const answerLine = !terminal ? pickedChoice?.outcome : undefined
+    const answerOutcome =
+      answerLine && result.state.narrative.pending
+        ? {
+            node: result.state.narrative.pending.node,
+            text: answerLine,
+          }
+        : answerLine && before
+          ? { node: before.node, text: answerLine }
+          : null
+    const workPay = eventsOfType(result.events, 'MoneyChanged').at(-1)?.delta ?? 0
+    const workHealth = eventsOfType(result.events, 'HealthChanged').at(-1)?.delta ?? 0
+    const workNote =
+      command.type === 'work'
+        ? `You worked ${command.days} ${command.days === 1 ? 'day' : 'days'}. Pay: ${workPay} ${
+            workPay === 1 ? 'shekel' : 'shekels'
+          }. Health: ${workHealth}. Day ${to} begins; night falls.`
+        : undefined
     const confirmation = [
-      localOutcome,
       survivalConfirmation(result.events),
       wildConfirmation(result.events, index),
       grainConfirmation(result.events),
@@ -799,9 +836,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state: result.state,
       screen,
       placeId,
-      // A scene opening clears any card left from an earlier one; otherwise the card
-      // stays until the reader dismisses it or moves screen.
-      sceneExit: sceneExit ?? (result.state.narrative.pending ? null : get().sceneExit),
+      sceneExit,
+      sceneClosure,
       answerOutcome,
       nightPending,
       feedback: confirmation.length > 0 ? confirmation.join(' ') : null,
@@ -813,7 +849,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
               id: (passages += 1),
               from,
               to,
-              report: deriveDayReport(state, result.state, index),
+              report: command.type === 'work' ? null : deriveDayReport(state, result.state, index),
+              ...(workNote ? { note: workNote, sticky: true } : {}),
             }
           : null,
     })
@@ -843,6 +880,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       timePassed: null,
       sfx: null,
       sceneExit: null,
+      sceneClosure: null,
+      dismissedHints: [],
       answerOutcome: null,
       nightPending: false,
       dialogueLog: [],
@@ -863,6 +902,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       timePassed: null,
       sfx: null,
       sceneExit: null,
+      sceneClosure: null,
       answerOutcome: null,
       nightPending: false,
       dialogueLog: [],

@@ -2,10 +2,10 @@
 
 **Act I ships fifteen destinations and the whole act can be played now.** Carchemish, Tarsus,
 Aleppo, Miletus and Wilusa are all on `main`. **Miletus, Wilusa and Aleppo landed on `main` on
-2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-16 is
-**55/55 gates in 730.1 s, exit 0** (343.7 s at reference speed, 3.7 s over the 340 s budget
-on a loaded host). The gate reads 15 destinations and 888 entities and the suite runs 274
-scenarios and 3648 tests in 234 files, with every coverage floor held (129 engine modules).
+2026-12-15**, beside Carchemish and Tarsus (2026-12-14). The full gate on 2026-12-16 after the Act I repair pass is
+**55/55 gates in 374.6 s, exit 0** (316.6 s at reference speed, inside the 340 s budget).
+The gate reads 15 destinations and 888 entities and the suite runs 274 scenarios and 3660
+tests in 234 files, with every coverage floor held (129 engine modules).
 **Knossos is now a post-palace town in every reachable text and in its codex (2026-12-15):**
 its destination intro, old palace court, arrival, journal, events, faction and recurring people
 name a local lord and his steward, and the old fact is
@@ -48,6 +48,25 @@ README cold browser pass. Cold real-browser evidence is in
 `docs/playtests/agent/2026-12-16-cold-act-one/` (24 screenshots at 360, 768 and 1280; report
 `00-cold-act-one.md`). Blocked or human items stay as named: replacement Sibtu art
 (`generate_image` timeout), audio owner sign-off, and a human Act I play session.
+**The 2026-12-16 Act I whole-content repair pass landed:** terminal scenes close inside the
+scene with a closing step and one button (`Leave Amnit`, `End talk`), a visible and
+accessible "Ends conversation" tag, no "Scene result" card, no top toast for dialogue
+results and no dialogue in place sheets; dialogue and event copy is plain and literal,
+terms are named before use and every choice names a concrete action. A due scene now waits
+behind an open scene in the scheduler, ending a scene does not force the next day, work
+shows a sticky note of pay, health and day, arrival follow-ups exist for every destination,
+help hints dismiss and persist, multi-leg routes show legs and totals, wild map landmarks
+open a place card, and route shortfalls show in red with the missing goods named. Four
+terrain-matched land-road plates were added (372 plates total, 209 pass, 163 residual, 247
+residual notes); `dry-well` passes and three carry named residuals. Browser captures of the
+closing step, multi-leg card and wild card at 360 and 768 are in
+`docs/playtests/agent/2026-12-16-act-one-repair/` with report `00-act-one-repair.md`.
+Deferred payoffs and promise settling files are recorded in
+`docs/design/act-one-deferred-payoffs.md`. G37 is proven with `arrival-openings.test.ts` and
+G38 is recorded as a non-issue; the escort fast path stays available. Human items stay
+open: replacement city plates (image tool timeout), audio owner sign-off and a human Act I
+play session.
+
 **Every destination now has its own plates
 (2026-12-15):** 27 new plates, nine each for Miletus, Wilusa and Aleppo, replace all borrowed
 scenes and people, sealed in `content/art-reviews.json`; the ledger reads 368 reviewed plates,

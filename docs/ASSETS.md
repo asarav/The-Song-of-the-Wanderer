@@ -12,18 +12,19 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
   reviewed for period detail. They are not final art and they are not in the M18
   manifest.
 - Content references `art.*` and `audio.*` IDs, never file paths. The slice's art IDs
-  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 368 files the
+  resolve through `src/ui/art.ts`; `public/art/` contains exactly the 372 files the
   catalog serves. `assets/exploratory/` keeps the generation record and superseded
   takes, not a duplicate of every served plate.
-- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 368 current
+- Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 372 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 368 verdicts: **210 pass, 158 residual, 240 named
-  residual notes** (read 2026-12-15; the 2026-12-07 audit, the nineteen conflict and traveller
+- `content/art-reviews.json` records all 372 verdicts: **209 pass, 163 residual, 247 named
+  residual notes** (read 2026-12-16; the 2026-12-07 audit, the nineteen conflict and traveller
   plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3, the
   in-game look in §1.4, the breadth pass in §1.5, the smithy repaint of 2026-12-14, the
-  nine Tarsus plates of §2.12.3, the 27 plates for Miletus, Wilusa and Aleppo of §2.12.4 and
-  the full-size review of those 36 plates in §1.6). A
+  nine Tarsus plates of §2.12.3, the 27 plates for Miletus, Wilusa and Aleppo of §2.12.4,
+  the full-size review of those 36 plates in §1.6 and the four terrain-matched land-road
+  plates of 2026-12-16 in §1.6). A
   residual is not a pass; the ledger names what still needs M18 regeneration or human sign-off.
   The verdict counts inside §1.1 and §1.2 are those passes' snapshots, not the current reading.
 - Exploratory audio ships in `public/audio/`: ten 140–180 second ambience beds, **eight named
@@ -356,6 +357,19 @@ blocked on the image tool. The user must decide whether to retry the tool later 
 current plates; a human art sign-off is needed either way. No plate file was changed by this
 review; the old takes are archived under
 `assets/exploratory/superseded/2026-12-15-art-repaint/`.
+
+**Four land-road plates (2026-12-16).** The whole-content repair pass added four
+terrain-matched plates for road beats that had borrowed city or road art:
+`art.travel.road-departure` (`travel-road-departure.jpg`, used by `dlg.road.departure:road-short`
+and `:road-long`), `art.travel.dry-well` (`travel-dry-well.jpg`, used by both
+`dlg.road.water:dry-well` beats), `art.travel.toll-table` (`travel-toll-table.jpg`, used by
+`dlg.road.toll:gate-clerk`) and `art.travel.sealed-parcel` (`travel-sealed-parcel.jpg`, used
+by both `dlg.road.people:driver-parcel` beats). Each was resized to 1248×832 and colour-tuned
+to its day ownership band. `dry-well` passes; the other three are `residual` with named
+defects: `road-departure` has a modern-looking bag flap and buckle, `toll-table` lacks the
+board, brush and boy and shows a modern backpack, and `sealed-parcel` shows only hands and
+the parcel, with no driver or stick man. `art:review --check` reads 372 plates, 0 problems;
+`art:ownership` passes 372/372.
 
 **Knossos plates (2026-12-15).** The Knossos prose was rewritten to the dossier's post-palace
 reality (a town around a ruin, a local lord, the old storerooms reused). Three existing plates

@@ -8,6 +8,11 @@
     "lon": 36.6,
     "lat": 33.9
   },
+  "at": "dest.kadesh",
+  "localPosition": {
+    "x": 104,
+    "y": 32
+  },
   "kind": "mountain",
   "actions": ["mine", "forage"],
   "variants": [

@@ -2426,6 +2426,34 @@ export const ART: Record<string, ArtAsset> = {
     src: file('travel-harbor-prayer.jpg'),
     alt: 'A shipmaster bows his head over a small clay lamp while crew stand still around him, a low coast beyond.',
   },
+  'art.travel.road-departure': {
+    id: 'art.travel.road-departure',
+    kind: 'scene',
+    horizon: 'A',
+    src: file('travel-road-departure.jpg'),
+    alt: 'A traveler with a shoulder bag walks a dusty road out of a mudbrick town between low houses and walls, hills and trees beyond under a pale morning sky.',
+  },
+  'art.travel.dry-well': {
+    id: 'art.travel.dry-well',
+    kind: 'scene',
+    horizon: 'A',
+    src: file('travel-dry-well.jpg'),
+    alt: 'A stone-built well with a wooden windlass beam stands on cracked dry ground beside an olive tree and a clay cup on its rim, a dusty road running past a dry field and low hills under a clear sky.',
+  },
+  'art.travel.toll-table': {
+    id: 'art.travel.toll-table',
+    kind: 'scene',
+    horizon: 'A',
+    src: file('travel-toll-table.jpg'),
+    alt: 'A low wooden table stands on a reed mat beside a slow river, a clay bowl and sticks on the table, one man standing behind it and a traveler with a pack facing him.',
+  },
+  'art.travel.sealed-parcel': {
+    id: 'art.travel.sealed-parcel',
+    kind: 'scene',
+    horizon: 'A',
+    src: file('travel-sealed-parcel.jpg'),
+    alt: 'Two hands press a lump of clay onto a cloth-wrapped parcel tied with cord on a wooden table beside a reed stylus, a round clay seal and a plastered wall in a courtyard behind.',
+  },
 
   /*
    * Conflict plates. Each variant has its own meeting plate; the encounter adds a fight

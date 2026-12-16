@@ -9,7 +9,7 @@
 
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 
 import { useGameStore } from '@store/gameStore'
@@ -59,5 +59,51 @@ describe('the current-place map card', () => {
     expect(lead).not.toContain('\n')
     expect(lead).not.toMatch(/\s{2,}/)
     expect(screen.getByRole('heading', { name: 'Ugarit' })).toBeTruthy()
+  })
+
+  it('dismisses the first-step hint and keeps it away', () => {
+    useGameStore.getState().start({ seed: 'hint-dismiss' })
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('the seeded run did not start')
+    state.narrative.pending = null
+    useGameStore.setState({
+      state,
+      screen: 'map',
+      mapDepth: 'world',
+      placeId: null,
+    })
+
+    render(<App />)
+    expect(document.querySelector('.first-step-hint')).not.toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss hint' }))
+
+    expect(document.querySelector('.first-step-hint')).toBeNull()
+    expect(useGameStore.getState().dismissedHints).toContain('map:world')
+  })
+
+  it('names every leg of a known route that passes through a middle town', () => {
+    useGameStore.getState().start({ seed: 'map-multi-leg' })
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('the seeded run did not start')
+    state.narrative.pending = null
+    state.player.location = 'dest.ugarit'
+    state.knowledge.knownDestinations = ['dest.ugarit', 'dest.cyprus', 'dest.byblos']
+    state.knowledge.knownRoutes = ['route.ugarit-cyprus', 'route.cyprus-byblos']
+    useGameStore.setState({
+      state,
+      screen: 'map',
+      mapDepth: 'world',
+      mapPlace: 'dest.byblos',
+      placeId: null,
+    })
+
+    render(<App />)
+
+    const card = document.querySelector('.map-place-card')?.textContent ?? ''
+    expect(card).toContain('Route via The Cypriot harbor')
+    expect(card).toContain('The Cypriot harbor → Byblos')
+    expect(card).toContain('Total')
+    expect(card).toContain('First leg: Ugarit → The Cypriot harbor.')
   })
 })

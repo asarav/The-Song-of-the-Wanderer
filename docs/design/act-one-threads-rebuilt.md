@@ -336,6 +336,12 @@ end on one button; each ending asks what the traveller does next and answers it 
 **O1 and O2 are decided and implemented.** The decision and its reason are recorded once, in
 `docs/design/storyline-review-2026-12-13.md` §"O1 and O2, decided"; this page does not repeat them.
 
+**Deferred payoffs are recorded (2026-12-16).** Act I outcomes that remain open for a later
+act, and every `promise.*` record with its settling file, are listed in
+`docs/design/act-one-deferred-payoffs.md` so a future writer can pay them off without
+re-reading the dialogue files. This page's §3 names the concrete example: Belet's written
+line carried to the palace returns in Act II.
+
 **The sweep is done.** `prose:lint` counts "did / does / do not + verb" in narration, skips quoted
 speech, and fails on any hit outside `NEGATIVE_ACTION_ALLOWED`: 403 found, 399 rewritten, 4 kept with a
 one-line reason each, 0 findings. This section owns those totals; every other page points here. The 403

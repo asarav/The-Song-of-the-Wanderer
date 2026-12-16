@@ -798,6 +798,29 @@ function TravelMap({ view }: { view: TravelMapView }) {
   )
 }
 
+/** The route header kept in front of the player while a scene plays out on the road. */
+export function JourneyStrip() {
+  const state = useGameStore((s) => s.state)
+  const index = useGameStore((s) => s.index)
+  if (!state || !state.narrative.journey) return null
+  const view = deriveJourney(state, index)
+  const map = deriveTravelMap(state, index)
+  if (!view || !map) return null
+  const percent = Math.round(map.progress * 100)
+  const next = map.nextStop ? `Next: ${map.nextStop}` : 'Destination in sight'
+  return (
+    <aside className="journey-strip" aria-label="Route progress">
+      <p>
+        <strong>{view.routeName}</strong> · Day {map.day.current} of {map.day.total} ·{' '}
+        {map.daysRemaining} {map.daysRemaining === 1 ? 'day' : 'days'} left · {next}
+      </p>
+      <progress max={100} value={percent} aria-label={`Progress: ${percent}% of the crossing`}>
+        {percent}%
+      </progress>
+    </aside>
+  )
+}
+
 export function Journey() {
   const state = useGameStore((s) => s.state)
   const index = useGameStore((s) => s.index)
@@ -831,7 +854,8 @@ export function Journey() {
             grain={view.grain}
           />
           <p className="note">
-            The crossing pauses when something happens. Answer the scene and the boat goes on.
+            The crossing pauses when something happens. End the scene, then choose your next step
+            here; no day passes until you do.
           </p>
         </div>
         <RoadDay atSea={atSea} />
@@ -895,7 +919,7 @@ function RoadDay({ atSea }: { atSea: boolean }) {
         onClick={() => dispatch({ type: 'advanceTime', days: 1 })}
       >
         {on}
-        <small>On to the next stop</small>
+        <small>Advance one day</small>
       </button>
       <div className="road-action-grid">
         {options.map((option) => (

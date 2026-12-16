@@ -1,8 +1,8 @@
 /**
- * The closing card's destination is a door, not a label.
+ * A terminal choice closes inside the scene, not on a separate result card.
  *
- * It opens the quarter of the place the scene left you in. While a journey is still under
- * way the name stays a note, because the quarter on the map is not the next destination.
+ * The closing step shows the reply, marks the choice, and holds the screen until its one
+ * button is pressed. No other screen or place can open under it.
  */
 
 // @vitest-environment jsdom
@@ -29,71 +29,52 @@ beforeAll(() => {
 
 afterEach(() => {
   cleanup()
-  useGameStore.setState({ screen: 'title', state: null, feedback: null, sceneExit: null })
+  useGameStore.setState({
+    screen: 'title',
+    state: null,
+    feedback: null,
+    sceneExit: null,
+    sceneClosure: null,
+  })
 })
 
-describe('the closing card', () => {
-  it('opens the quarter of the place the scene left you in', async () => {
-    const state = createInitialState({ seed: 'exit-jump', location: 'dest.ugarit' })
-    state.narrative.pending = null
+function closureState(seed: string) {
+  const state = createInitialState({ seed, location: 'dest.ugarit' })
+  state.narrative.pending = null
+  state.narrative.conflict = null
+  return state
+}
+
+describe('the closing step', () => {
+  it('shows the outcome and one button, and returns to the map when pressed', async () => {
+    const state = closureState('closure-dismiss')
     useGameStore.setState({
       state,
       screen: 'scene',
       feedback: null,
-      placeId: 'act.ugarit.market',
-      mapDepth: 'world',
-      sceneExit: {
+      placeId: null,
+      sceneClosure: {
         id: 1,
+        dialogue: 'dlg.road.water',
         speaker: 'Tiro',
-        destination: 'Ugarit',
-        destinationId: 'dest.ugarit',
-        night: false,
+        text: 'You go on with full skins.',
+        leaveLabel: 'Leave Tiro',
+        local: false,
       },
     })
     render(<App />)
     const user = userEvent.setup()
 
-    await user.click(screen.getByRole('button', { name: /open the quarter/i }))
+    expect(screen.getByText('You go on with full skins.')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Leave Tiro' }))
 
     const store = useGameStore.getState()
-    expect(store.state?.player.location).toBe('dest.ugarit')
+    expect(store.sceneClosure).toBeNull()
     expect(store.screen).toBe('map')
-    expect(store.mapDepth).toBe('local')
-    expect(store.mapPlace).toBe('dest.ugarit')
-    expect(store.placeId).toBeNull()
-    expect(store.sceneExit).toBeNull()
   })
 
-  it('does not offer the jump while a choice is pending', () => {
-    const state = createInitialState({ seed: 'exit-pending', location: 'dest.ugarit' })
-    state.narrative.conflict = null
-    state.narrative.pending = {
-      kind: 'dialogue',
-      dialogue: 'dlg.ugarit.amnit.meeting',
-      node: 'greet',
-    }
-    useGameStore.setState({
-      state,
-      screen: 'scene',
-      feedback: null,
-      sceneExit: {
-        id: 4,
-        speaker: 'Tiro',
-        destination: 'Ugarit',
-        destinationId: 'dest.ugarit',
-        night: false,
-      },
-    })
-    render(<App />)
-    expect(screen.queryByRole('button', { name: /open the quarter/i })).toBeNull()
-    expect(screen.getByText(/Now: Ugarit/)).toBeTruthy()
-    expect(useGameStore.getState().openQuarter()).toBe(false)
-    expect(useGameStore.getState().screen).toBe('scene')
-  })
-
-  it('does not offer the jump while a conflict is staged', () => {
-    const state = createInitialState({ seed: 'exit-conflict', location: 'dest.ugarit' })
-    state.narrative.pending = null
+  it('holds the screen and the sidebar until the closing step is dismissed', () => {
+    const state = closureState('closure-hold')
     state.narrative.conflict = {
       encounter: 'conflict.ugarit.guards',
       variant: 'variant.ugarit-guards.harbour',
@@ -110,37 +91,61 @@ describe('the closing card', () => {
       state,
       screen: 'scene',
       feedback: null,
-      sceneExit: {
-        id: 3,
-        speaker: 'Tiro',
-        destination: 'Ugarit',
-        destinationId: 'dest.ugarit',
-        night: false,
+      placeId: 'act.ugarit.market',
+      sceneClosure: {
+        id: 2,
+        dialogue: 'dlg.road.water',
+        speaker: null,
+        text: 'You end the conversation.',
+        leaveLabel: 'End talk',
+        local: true,
       },
     })
     render(<App />)
-    expect(screen.queryByRole('button', { name: /open the quarter/i })).toBeNull()
-    expect(screen.getByText(/Now: Ugarit/)).toBeTruthy()
-    // The sidebar cannot offer a second way out of the staged conflict.
-    expect(
-      screen.getByRole<HTMLButtonElement>('button', { name: /Open Ugarit on the local map/ })
-        .disabled,
-    ).toBe(true)
+    expect(screen.getByRole('button', { name: 'End talk' })).toBeTruthy()
     expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Map' }).disabled).toBe(true)
+    useGameStore.getState().setScreen('journal')
+    expect(useGameStore.getState().screen).toBe('scene')
+    useGameStore.getState().visitPlace('act.ugarit.market')
+    expect(useGameStore.getState().placeId).toBe('act.ugarit.market')
     expect(useGameStore.getState().openQuarter()).toBe(false)
     expect(useGameStore.getState().screen).toBe('scene')
   })
 
-  it('keeps the destination a note while the journey is still under way', () => {
-    const state = createInitialState({ seed: 'exit-road', location: 'dest.ugarit' })
-    state.narrative.pending = null
+  it('returns to the place it was opened from when the talk was local', async () => {
+    const state = closureState('closure-local')
+    useGameStore.setState({
+      state,
+      screen: 'scene',
+      feedback: null,
+      placeId: 'act.ugarit.market',
+      sceneClosure: {
+        id: 3,
+        dialogue: 'dlg.ugarit.amnit.meeting',
+        speaker: 'Amnit',
+        text: 'She marks the board and goes back to the scales.',
+        leaveLabel: 'Leave Amnit',
+        local: true,
+      },
+    })
+    render(<App />)
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Leave Amnit' }))
+    const store = useGameStore.getState()
+    expect(store.sceneClosure).toBeNull()
+    expect(store.screen).toBe('map')
+    expect(store.placeId).toBe('act.ugarit.market')
+  })
+
+  it('shows the journey strip while a crossing is under way', () => {
+    const state = closureState('closure-road')
     state.narrative.journey = {
       route: 'route.ugarit-cyprus',
       mode: 'boat',
       origin: 'dest.ugarit',
       destination: 'dest.cyprus',
       departedAt: 1,
-      arrivesAt: 2,
+      arrivesAt: 3,
       slots: [],
       nextSlot: 0,
       legs: [],
@@ -150,16 +155,17 @@ describe('the closing card', () => {
       state,
       screen: 'scene',
       feedback: null,
-      sceneExit: {
-        id: 2,
-        speaker: 'Tiro',
-        destination: 'Cyprus',
-        destinationId: 'dest.cyprus',
-        night: false,
+      sceneClosure: {
+        id: 4,
+        dialogue: 'dlg.road.water',
+        speaker: null,
+        text: 'You go on.',
+        leaveLabel: 'End talk',
+        local: false,
       },
     })
     render(<App />)
-    expect(screen.queryByRole('button', { name: /open the quarter/i })).toBeNull()
-    expect(screen.getByText(/Next: Cyprus/)).toBeTruthy()
+    expect(screen.getByText(/Next:/)).toBeTruthy()
+    expect(screen.getByText(/days left/)).toBeTruthy()
   })
 })

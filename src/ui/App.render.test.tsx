@@ -678,31 +678,28 @@ describe('the rendered interface over a seeded save', () => {
     expect(tag).not.toContain('harbour')
   })
 
-  it('shows the closing card in the reading column, not as a lid over the screens', () => {
+  it('closes a terminal talk inside the scene, with no separate result card', () => {
     const state = seeded()
     state.player.location = 'dest.ugarit'
     state.player.flags['act1.curtain'] = true
     useGameStore.setState({
       state,
-      sceneExit: {
+      sceneClosure: {
         id: 99,
+        dialogue: 'dlg.road.water',
         speaker: 'Shipti',
-        destination: 'The Cypriot harbor',
-        destinationId: null,
-        night: false,
+        text: 'You go on with full skins.',
+        leaveLabel: 'Leave Shipti',
+        local: false,
       },
     })
-
-    useGameStore.setState({ screen: 'map' })
-    const html = render('map')
-    expect(visibleText(html)).toContain('Scene result')
-    expect(visibleText(html)).toContain('Shipti')
-    expect(visibleText(html)).toContain('The Cypriot harbor')
-    expect(visibleText(html)).toContain('Act I is complete')
-    expect(visibleText(html)).toContain('Keep walking')
-    expect(visibleText(html)).toContain('Act I is complete; the roads stay open. The Nile is next.')
-    expect(visibleText(html)).not.toContain('A night, and keep your cargo where you can see it.')
-    // No modal attributes and no full-screen backdrop: the nav and the screen stay live.
+    const html = render('scene')
+    const text = visibleText(html)
+    expect(text).not.toContain('Scene result')
+    expect(text).toContain('Shipti')
+    expect(text).toContain('You go on with full skins.')
+    expect(text).toContain('Leave Shipti')
+    expect(text).toContain('Act I is complete; the roads stay open.')
     expect(html).not.toContain('aria-modal')
     expect(html).not.toContain('scene-exit-backdrop')
   })

@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "speaker": "char.ugarit.tiro",
   "counsel": {
-    "ask": "Ask what the crossing wants from a person.",
+    "ask": "Ask what the crossing costs.",
     "node": "advice"
   },
   "start": "greet",
@@ -456,11 +456,11 @@
       ]
     },
     "aim-revise": {
-      "text": "Tiro sets the splice down. \"Changing an errand is not free,\" he says. \"Not to me. I will remember that you asked me to hold the boat while you decided again. The harbor will too.\"\n\nHe waits. The cost is not silver; it is the way he will hold you afterward.",
+      "text": "Tiro sets the splice down. \"You already chose your aim,\" he says. \"If you change it now, I will remember that you changed your mind.\"\n\nHe waits for your answer. His trust in you falls when you give it.",
       "beatArt": ["art.ugarit.tiro", "art.ugarit.mole"],
       "choices": [
         {
-          "text": "Make the crossing pay.",
+          "text": "Change your aim: earn the crossing fare by working aboard.",
           "conditions": {
             "not": {
               "flag": "aim.crossing"
@@ -505,10 +505,10 @@
           "next": null,
           "id": "aim-revise-crossing",
           "intent": "cost",
-          "outcome": "You make the crossing pay."
+          "outcome": "You choose to work for the crossing fare. Tiro trusts you less for changing your aim."
         },
         {
-          "text": "Learn what the scribes write.",
+          "text": "Change your aim: learn what the scribes write.",
           "conditions": {
             "not": {
               "flag": "aim.letters"
@@ -553,10 +553,10 @@
           "next": null,
           "id": "aim-revise-letters",
           "intent": "cost",
-          "outcome": "You learn what the scribes write."
+          "outcome": "You choose to learn what the scribes write. Tiro trusts you less for changing your aim."
         },
         {
-          "text": "Find a house that will stand for me.",
+          "text": "Change your aim: find a household that will take you in.",
           "conditions": {
             "not": {
               "flag": "aim.house"
@@ -601,7 +601,7 @@
           "next": null,
           "id": "aim-revise-house",
           "intent": "cost",
-          "outcome": "Tiro takes the cost out of your standing and names a house that might stand for you."
+          "outcome": "You choose to find a household that will take you in. Tiro trusts you less for changing your aim."
         },
         {
           "text": "Leave it as it is.",

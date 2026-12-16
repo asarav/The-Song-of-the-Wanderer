@@ -22,7 +22,7 @@ import {
 import { comprehensionFor, tierRank } from '../culture'
 import { markArcPresented, type GameState } from '../state'
 import type { KernelContext } from '../kernel'
-import { continueJourney } from './journey'
+import { resumeJourney } from './journey'
 
 /**
  * What an answer asks of the traveller before it is taken. Presentation says it beside
@@ -49,6 +49,8 @@ export interface SceneChoiceView {
   available: boolean
   reason?: string | undefined
   cost?: SceneChoiceCost | undefined
+  /** True when this answer leaves the conversation; the interface marks it. */
+  endsConversation: boolean
   /**
    * What declining the contract this answer takes would forfeit, in the same words the
    * Record uses. Present only on an answer that offers a contract with a forfeit (C38).
@@ -212,6 +214,7 @@ export function deriveScene(
           ? undefined
           : (choice.unavailableNote ?? 'You cannot follow where this would lead.'),
         cost: choiceCost(choice.effects, index),
+        endsConversation: !choice.next && !choice.nextDialogue && !node.nextDialogue,
         forfeit: offerForfeit(state, index, content, choice.effects),
       },
     ]
@@ -228,6 +231,9 @@ export function deriveScene(
       intent: 'probe',
       text: counsel.ask,
       available: true,
+      endsConversation:
+        !dialogue.nodes[counsel.node]?.nextDialogue &&
+        !dialogue.nodes[counsel.node]?.choices.some((choice) => choice.next || choice.nextDialogue),
     })
   }
 
@@ -333,7 +339,7 @@ function endScene(ctx: KernelContext): void {
     ctx.events.push({ type: 'DialogueEnded', dialogue: pending.dialogue })
     makeDeferredSceneDueTomorrow(ctx, pending.dialogue)
   }
-  continueJourney(ctx)
+  resumeJourney(ctx)
 }
 
 /**

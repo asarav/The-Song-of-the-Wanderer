@@ -9,7 +9,10 @@
     "capacity": 40,
     "health": 8,
     "knownRoutes": ["route.carchemish-emar", "route.carchemish-hattusa"],
-    "knownDestinations": ["dest.carchemish", "dest.emar", "dest.hattusa"]
+    "knownDestinations": ["dest.carchemish", "dest.emar", "dest.hattusa"],
+    "flags": {
+      "carchemish.seen.arrival": true
+    }
   },
   "commands": [
     {

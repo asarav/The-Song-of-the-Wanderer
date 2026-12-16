@@ -48,7 +48,7 @@
       "beatArt": ["art.aleppo.hero"]
     },
     "count": {
-      "text": "\"The tax is set,\" he says. \"The count is not. A cart is counted once by the treaty and twice by the gate, and the second count is called a tax.\" He writes a number on his board and keeps his face flat.",
+      "text": "\"The tax is set by the treaty,\" he says. \"A fixed sum for a man and a fixed sum for a load. I write down what passes the gate, and the king reads my tablet at the end of the season.\" He writes a number on his board and keeps his face flat.",
       "choices": [
         {
           "id": "ask-who-reads-the-count",
@@ -73,7 +73,7 @@
       "beatArt": ["art.aleppo.hero"]
     },
     "readers": {
-      "text": "\"The king of Halab reads it, and the king in Hattusa reads it a season later,\" he says. \"By then the cart is three valleys away and the number is all that is left of it.\"",
+      "text": "\"The king of Halab reads it,\" he says. \"Halab is this city, Aleppo. The king in Hattusa reads the tablet a season later. By then the cart is three valleys away and the number is all that is left of it.\"",
       "choices": [
         {
           "id": "ask-about-the-treaty",
@@ -91,7 +91,7 @@
       "beatArt": ["art.aleppo.hero"]
     },
     "treaty": {
-      "text": "He turns the board so you can see the columns. \"The treaty of the king with the king of Halab. Soldiers, tribute, and a gate that counts what passes. I read it here so that the market may hear it.\"",
+      "text": "He turns the board so you can see the columns. \"The treaty between the king in Hattusa and the king of Halab, Aleppo, sets soldiers, tribute, and this gate's count. I read it here so the market hears it.\"",
       "choices": [
         {
           "id": "ask-what-the-market-thinks",
@@ -109,12 +109,12 @@
       "beatArt": ["art.aleppo.hero"]
     },
     "market-thinks": {
-      "text": "\"The market thinks a tax counted twice is a tax,\" he says. \"It is not wrong. It is also not the clause.\" He sets the board down against the gate post, finished with the conversation.",
+      "text": "\"The market thinks the tax is too high,\" he says. \"The market is not wrong. The clause sets the sum, and I collect it.\" He sets the board down against the gate post, finished with the conversation.",
       "choices": [
         {
           "id": "leave-him-the-clause",
           "intent": "help",
-          "text": "Leave him the clause and go in.",
+          "text": "Leave him and go in to the market.",
           "next": null
         },
         {
@@ -217,7 +217,7 @@
       "beatArt": ["art.aleppo.hero"]
     },
     "where-king": {
-      "text": "\"In the citadel, above the elders' benches,\" he says, and points with his chin at the mound. \"A man who wants to hear the order read needs business there, or an elder to carry his name.\"",
+      "text": "\"In the citadel, above the elders' benches,\" he says, and points with his chin at the mound. \"A man who wants to hear the order read needs business there, or an elder who will speak for him.\"",
       "choices": [
         {
           "id": "go-in",

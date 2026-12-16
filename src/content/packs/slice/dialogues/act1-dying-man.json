@@ -24,7 +24,7 @@
         {
           "id": "call-from-the-path",
           "intent": "probe",
-          "text": "Ask what he wants from the path.",
+          "text": "Call out and ask if he needs help.",
           "next": "meet",
           "outcome": "He answers with the breath he has left."
         }
@@ -94,7 +94,7 @@
       ]
     },
     "dies": {
-      "text": "He dies before the light goes. You put the bag on your shoulder and close his eyes with your thumb.\n\nOn the road behind you the rocks keep the day's heat. The bag is lighter than it should be, and the knot in the rope is not one you tied.",
+      "text": "He dies before the light goes. You put the bag on your shoulder and close his eyes with your thumb.\n\nOn the road behind you the rocks keep the day's heat. The bag is lighter than a full pack should be, and the knot in its rope is one you never tied.",
       "beatArt": ["art.travel.dying-man", "art.land.levant"],
       "choices": [
         {
@@ -187,7 +187,7 @@
       "beatArt": ["art.act1.bag-carried", "art.act1.gate-guard-bag"]
     },
     "left": {
-      "text": "You walk on with empty hands. The road bends, the reeds close over the place where he was lying, and the afternoon goes on being an afternoon.\n\nYou never learn whether anyone found him.",
+      "text": "You walk on with empty hands. The road bends, the reeds close over the place where he was lying, and the afternoon stays warm.\n\nYou never learn whether anyone found him.",
       "ending": true,
       "choices": [
         {

@@ -53,7 +53,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.act1.dying-man:left",
-          "hash": "db163ab880fc1d36"
+          "hash": "c4815d1a9d376415"
         }
       ],
       "verdict": "residual",
@@ -73,7 +73,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.act1.dying-man:left",
-          "hash": "db163ab880fc1d36"
+          "hash": "c4815d1a9d376415"
         }
       ],
       "verdict": "residual",
@@ -5265,7 +5265,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.dying-man:dies",
-          "hash": "17c143c49cb1166b"
+          "hash": "3e7a9aed3612468a"
         },
         {
           "passage": "dialogue:dlg.act1.dying-man:promise",
@@ -6290,7 +6290,6 @@
           "passage": "dialogue:dlg.cyprus.copper-offer:done",
           "hash": "4ab2d4aeab71e8ac"
         },
-
         {
           "passage": "dialogue:dlg.ugarit.faction-request:what",
           "hash": "26838389005973d0"
@@ -7307,7 +7306,7 @@
         },
         {
           "passage": "dialogue:dlg.road.departure:road-long-after",
-          "hash": "f5ce2dda21d4ddf5"
+          "hash": "9b612bc13c8978c4"
         },
         {
           "passage": "dialogue:dlg.road.people:after-starving",
@@ -7359,7 +7358,7 @@
         },
         {
           "passage": "dialogue:dlg.road.people:after-parcel",
-          "hash": "4f562ff769652cf2"
+          "hash": "b2c18887c7fb7100"
         },
         {
           "passage": "dialogue:dlg.road.people:driver-parcel",
@@ -7507,6 +7506,23 @@
       ],
       "date": "2026-12-11"
     },
+    "art.travel.dry-well": {
+      "depicts": "A stone-built well with a wooden windlass beam stands on cracked dry ground beside an olive tree and a clay cup on its rim, a dusty road running past a dry field and low hills under a clear sky.",
+      "excludes": ["text or lettering", "water in the well", "a chimney or tiled roof", "a boat"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.road.water:dry-well",
+          "hash": "250efe042af1aa93"
+        },
+        {
+          "passage": "plate:art.travel.dry-well",
+          "hash": "e43699a9bbbe2090"
+        }
+      ],
+      "verdict": "pass",
+      "residuals": [],
+      "date": "2026-12-16"
+    },
     "art.travel.dying-man": {
       "depicts": "A dying man sits propped against a pale rock face beside a dusty road out of a mudbrick town: a bearded man in a wrapped linen tunic with his palms bound in a stained cloth and one leg wet, a rope-tied cloth bag at his knee. Two barefoot travellers in plain tunics stand over him, one crouching, with a clay water jar and a folded cloak on the ground, a round stone cistern and an olive tree down the road, flat roofs and dry hills beyond.",
       "excludes": [
@@ -7522,7 +7538,7 @@
       "reviewedAgainst": [
         {
           "passage": "dialogue:dlg.act1.dying-man:dies",
-          "hash": "17c143c49cb1166b"
+          "hash": "3e7a9aed3612468a"
         },
         {
           "passage": "dialogue:dlg.act1.dying-man:meet",
@@ -7678,7 +7694,7 @@
         },
         {
           "passage": "dialogue:dlg.road.toll:harbor-seal",
-          "hash": "61fde11202bbd747"
+          "hash": "6350816af55f3c90"
         },
         {
           "passage": "plate:art.travel.harbor-prayer",
@@ -7718,7 +7734,7 @@
         },
         {
           "passage": "dialogue:dlg.road.water:rain-answer",
-          "hash": "11839bc783bdb9a3"
+          "hash": "10048a48cccb1332"
         },
         {
           "passage": "journal:journal.slice.quiet-night",
@@ -7919,7 +7935,7 @@
         },
         {
           "passage": "dialogue:dlg.act1.dying-man:dies",
-          "hash": "17c143c49cb1166b"
+          "hash": "3e7a9aed3612468a"
         },
         {
           "passage": "dialogue:dlg.act1.dying-man:meet",
@@ -8106,6 +8122,51 @@
       "residuals": [],
       "date": "2026-12-13"
     },
+    "art.travel.road-departure": {
+      "depicts": "A traveler with a shoulder bag walks a dusty road out of a mudbrick town between low houses and walls, hills and trees beyond under a pale morning sky.",
+      "excludes": [
+        "text or lettering",
+        "a chimney or tiled roof",
+        "a lateen sail",
+        "a crowded market"
+      ],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.road.departure:road-short",
+          "hash": "64306e221a8f4ab3"
+        },
+        {
+          "passage": "dialogue:dlg.road.departure:road-long",
+          "hash": "0acbcb42b08f2cc6"
+        },
+        {
+          "passage": "plate:art.travel.road-departure",
+          "hash": "f31a31de1583619d"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": ["the traveler's shoulder bag has a flap and strap buckle that read as modern"],
+      "date": "2026-12-16"
+    },
+    "art.travel.sealed-parcel": {
+      "depicts": "Two hands press a lump of clay onto a cloth-wrapped parcel tied with cord on a wooden table beside a reed stylus, a round clay seal and a plastered wall in a courtyard behind.",
+      "excludes": ["text or lettering", "a metal clasp or lock", "a boat", "a modern pen"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.road.people:driver-parcel",
+          "hash": "3bd5d0853e95337c"
+        },
+        {
+          "passage": "plate:art.travel.sealed-parcel",
+          "hash": "bfd9a09d698e2f68"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the image shows only the hands and parcel, not the driver or the man with the stick"
+      ],
+      "date": "2026-12-16"
+    },
     "art.travel.seasick": {
       "depicts": "At dusk a bare-headed man doubles over the boat's rail seen from behind and slightly above, his linen tunic rucked at the shoulders and a wool cloth hanging from his belt, a crewman's hand on his back, a clay water jug on the deck and a rope coil at his foot.",
       "excludes": [
@@ -8243,6 +8304,25 @@
       "residuals": [],
       "date": "2026-12-12"
     },
+    "art.travel.toll-table": {
+      "depicts": "A low wooden table stands on a reed mat beside a slow river, a clay bowl and sticks on the table, one man standing behind it and a traveler with a pack facing him.",
+      "excludes": ["text or lettering", "a lateen sail", "a bridge", "a modern coin"],
+      "reviewedAgainst": [
+        {
+          "passage": "dialogue:dlg.road.toll:gate-clerk",
+          "hash": "37145f0a28508ba7"
+        },
+        {
+          "passage": "plate:art.travel.toll-table",
+          "hash": "227d85c2a0f762de"
+        }
+      ],
+      "verdict": "residual",
+      "residuals": [
+        "the traveler's pack reads as a modern backpack, and the clerk's cedar board, wet brush and watching boy are not shown"
+      ],
+      "date": "2026-12-16"
+    },
     "art.travel.two-boats": {
       "depicts": "Two planked boats meet bow to bow on calm green water, a basket of figs in the near hull, a bare-headed young man with short dark hair poling the far boat, a flat-roofed mudbrick town and palms on the far shore.",
       "excludes": [
@@ -8323,7 +8403,7 @@
         },
         {
           "passage": "dialogue:dlg.road.water:rain-answer",
-          "hash": "11839bc783bdb9a3"
+          "hash": "10048a48cccb1332"
         },
         {
           "passage": "dialogue:dlg.road.water:spring-filled",
@@ -8567,7 +8647,7 @@
         },
         {
           "passage": "dialogue:dlg.road.water:rain-answer",
-          "hash": "11839bc783bdb9a3"
+          "hash": "10048a48cccb1332"
         },
         {
           "passage": "dialogue:dlg.road.water:spring-sick",
@@ -8584,6 +8664,10 @@
         {
           "passage": "plate:art.travel.words",
           "hash": "74acb5299c8ca5bc"
+        },
+        {
+          "passage": "dialogue:dlg.road.people:driver-parcel",
+          "hash": "3bd5d0853e95337c"
         }
       ],
       "verdict": "residual",
@@ -8998,7 +9082,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.belet.temple:greet",
-          "hash": "3e8a76f2d739e9f9"
+          "hash": "9974681eee99134a"
         },
         {
           "passage": "dialogue:dlg.ugarit.temple.hymn-short:lamps",
@@ -10005,7 +10089,6 @@
           "passage": "dialogue:dlg.journey.exhaustion:stock",
           "hash": "af3fbf1451751a42"
         },
-
         {
           "passage": "dialogue:dlg.ugarit.letter:burn",
           "hash": "2739bb9667eadb14"
@@ -10297,7 +10380,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.tiro.passage:aim-revise",
-          "hash": "3eb3769632354ad7"
+          "hash": "75428ee8368083a3"
         },
         {
           "passage": "dialogue:dlg.ugarit.tiro.passage:guide-hired",
@@ -11073,7 +11156,7 @@
         },
         {
           "passage": "dialogue:dlg.ugarit.tiro.passage:aim-revise",
-          "hash": "3eb3769632354ad7"
+          "hash": "75428ee8368083a3"
         },
         {
           "passage": "dialogue:dlg.ugarit.tiro.passage:guide-hired",
@@ -12364,19 +12447,19 @@
         },
         {
           "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:count",
-          "hash": "7bc2d27ef216bea2"
+          "hash": "c0c566642e1f3a7b"
         },
         {
           "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:readers",
-          "hash": "c76ba31f23c9b65a"
+          "hash": "a3ca766ed7635e80"
         },
         {
           "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:treaty",
-          "hash": "5a42bd59100b4b2f"
+          "hash": "67aacdf910a547e1"
         },
         {
           "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:market-thinks",
-          "hash": "532937b8e57fdaf0"
+          "hash": "9e80e7ab86ef0487"
         },
         {
           "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:paid",
@@ -12640,7 +12723,7 @@
         },
         {
           "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:where-king",
-          "hash": "0476931acc1e22f3"
+          "hash": "a61b029fc7416da3"
         }
       ],
       "verdict": "residual",

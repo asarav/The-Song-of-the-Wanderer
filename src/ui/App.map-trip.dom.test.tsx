@@ -113,4 +113,27 @@ describe('the trip card when one way reaches the mark', () => {
     expect(rows[1]!.split(boatReason).length - 1).toBe(1)
     expect(document.body.textContent ?? '').not.toContain('Neither way reaches this mark')
   })
+
+  it('marks the shortfall in red when the supplies do not cover the way', () => {
+    standOnTheWorldChart()
+    const state = useGameStore.getState().state
+    if (!state) throw new Error('the run vanished')
+    state.player.food = 0
+    state.player.water = 0
+    render(<App />)
+
+    const frame = document.querySelector('.map-canvas-world .map-frame')
+    if (!frame) throw new Error('the world chart did not render')
+    fireEvent.click(frame, { clientX: 18, clientY: 2 })
+
+    const marks = Array.from(document.querySelectorAll('.map-trip-short')).map(
+      (entry) => entry.textContent ?? '',
+    )
+    expect(
+      marks.some(
+        (text) => text.includes('Missing') && text.includes('food') && text.includes('water'),
+      ),
+    ).toBe(true)
+    expect(marks.some((text) => text.includes('Short for this way:'))).toBe(true)
+  })
 })

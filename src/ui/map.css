@@ -4435,3 +4435,107 @@
 .map-canvas-local .map-building-door-shape {
   fill: rgba(52, 37, 23, 0.75);
 }
+
+/* --- Act I whole-content pass: prompt, shortfalls, wild cue, reserved quarter legend --- */
+.map-click-prompt {
+  position: absolute;
+  z-index: 9;
+  top: calc(var(--chart-gap) + 4.6rem);
+  left: calc(var(--rail-w) + (100vw - var(--rail-w)) / 2);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(90, 74, 52, 0.28);
+  border-radius: 3px;
+  background: rgba(244, 234, 213, 0.94);
+  color: #3c2d1d;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 10px 24px -20px #000;
+}
+
+.map-trip-way.is-closed,
+.map-trip-way.is-closed strong,
+.map-trip-short {
+  color: #9b2218;
+  font-weight: 600;
+}
+
+.map-trip-way.is-closed {
+  border-left: 3px solid #b3261b;
+  padding-left: 0.55rem;
+}
+
+.map-trip-short {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.map-trip-load .map-trip-short {
+  display: inline;
+}
+
+.map-landmark:hover .map-landmark-ring,
+.map-landmark:focus-visible .map-landmark-ring {
+  stroke: #3f2a17;
+  stroke-width: 1.1;
+}
+
+.map-landmark:hover .map-landmark-glyph,
+.map-landmark:focus-visible .map-landmark-glyph {
+  stroke: #3f2a17;
+}
+
+.map-landmark:focus-visible {
+  outline: none;
+}
+
+.first-step-hint .hint-dismiss {
+  pointer-events: auto;
+}
+
+.map-world.map-local-view .map-canvas {
+  padding-bottom: 7.2rem;
+}
+
+.map-world.map-local-view .map-footer {
+  right: var(--chart-gap);
+  bottom: 0.55rem;
+  left: calc(var(--rail-w) + var(--chart-gap));
+}
+
+@media (max-width: 52rem) {
+  .map-click-prompt {
+    top: 6.9rem;
+    left: 0.55rem;
+    right: 0.55rem;
+    transform: none;
+    font-size: 0.74rem;
+  }
+
+  .map-world.map-local-view .map-canvas {
+    inset: 0;
+    padding: 5.3rem 0.55rem 9.8rem;
+  }
+
+  .map-world.map-local-view .map-footer {
+    right: 0.55rem;
+    bottom: 0.55rem;
+    left: 0.55rem;
+  }
+
+  .map-world.map-local-view .map-footer .map-key {
+    display: flex;
+    max-height: none;
+    overflow: visible;
+    line-height: 1.5;
+  }
+
+  .game-atlas .stage-map:has(.map-world.map-local-view) .first-step-hint {
+    bottom: 7.4rem;
+  }
+}

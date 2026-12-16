@@ -137,6 +137,66 @@ describe('applying an event', () => {
   })
 })
 
+describe('a scene queues behind the open one', () => {
+  it('holds a due scene until the scene in front of the player closes', () => {
+    const base = index.events.get('evt.test.arrival')
+    if (!base?.scene) throw new Error('fixture arrival missing')
+    const id = 'evt.test.queued-scene'
+    index.events.set(id, {
+      ...base,
+      id,
+      once: false,
+      priority: 5,
+      place: 'anywhere',
+      conditions: { all: [] },
+      effects: [],
+    })
+    const at = state()
+    const other = index.dialogues.get('dlg.test.fellow-traveller')
+    if (!other) throw new Error('fixture dialogue missing')
+    at.narrative.pending = { kind: 'dialogue', dialogue: other.id, node: other.start }
+    const ctx = context(at)
+    const event = index.events.get(id)
+    if (!event) throw new Error('queued event missing')
+    // An already queued copy for a later day must not stop the due day being queued now.
+    at.world.scheduled.push({ event: id, dueDay: 1, source: 'test' })
+
+    expect(applyEvent(ctx, event)).toEqual({ presented: false })
+    expect(at.narrative.pending.dialogue).toBe(other.id)
+    expect(at.world.scheduled).toContainEqual({ event: id, dueDay: 0, source: 'queued' })
+    expect(at.world.scheduled).toContainEqual({ event: id, dueDay: 1, source: 'test' })
+
+    at.narrative.pending = null
+    fireDue(context(at))
+    expect(at.narrative.pending).toMatchObject({ dialogue: base.scene })
+  })
+
+  it('does not fire a due scene over one that is still open', () => {
+    const base = index.events.get('evt.test.arrival')
+    if (!base?.scene) throw new Error('fixture arrival missing')
+    const id = 'evt.test.waiting-scene'
+    index.events.set(id, {
+      ...base,
+      id,
+      once: false,
+      priority: 4,
+      place: 'anywhere',
+      conditions: { all: [] },
+      effects: [],
+    })
+    const at = state()
+    const other = index.dialogues.get('dlg.test.fellow-traveller')
+    if (!other) throw new Error('fixture dialogue missing')
+    at.narrative.pending = { kind: 'dialogue', dialogue: other.id, node: other.start }
+    at.world.scheduled.push({ event: id, dueDay: 0, source: 'test' })
+
+    fireDue(context(at))
+
+    expect(at.narrative.pending.dialogue).toBe(other.id)
+    expect(at.world.scheduled.some((entry) => entry.event === id)).toBe(true)
+  })
+})
+
 describe('a scene needs a stage', () => {
   /** One due scene, staged anywhere, on the fixture dialogue. */
   function dueAnywhereScene(): { id: string; dialogue: string } {

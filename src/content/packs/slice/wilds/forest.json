@@ -8,6 +8,11 @@
     "lon": 36.2,
     "lat": 36.8
   },
+  "at": "dest.aleppo",
+  "localPosition": {
+    "x": 104,
+    "y": 30
+  },
   "kind": "forest",
   "actions": ["forage", "hunt"],
   "variants": [
@@ -15,7 +20,7 @@
       "id": "variant.wild.forest.day",
       "weight": 2,
       "title": "Under the pines",
-      "text": "The forest is loud with cicadas and nothing else."
+      "text": "Cedar and pine cover the slope above the town. The road out of Aleppo ends at a footpath that enters the wood."
     },
     {
       "id": "variant.wild.forest.dusk",

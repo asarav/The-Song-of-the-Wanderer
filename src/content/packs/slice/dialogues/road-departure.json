@@ -78,7 +78,7 @@
     },
     "road-short": {
       "text": "The gate is still open, and the guard knows the road is short. He waves you through without looking at your load. Beyond the wall the road runs between fields, and the next village is in sight from the gate.",
-      "beatArt": ["art.travel.cargo-lashing"],
+      "beatArt": ["art.travel.road-departure"],
       "choices": [
         {
           "text": "Ask the guard which road is quickest.",
@@ -114,10 +114,10 @@
     },
     "road-long": {
       "text": "You buy bread for two days and stow it in the pack. The gate guard asks where the road ends and writes the answer down. Outside, the road runs straight for a while, then bends out of sight behind a hill.",
-      "beatArt": ["art.travel.master-pays"],
+      "beatArt": ["art.travel.road-departure"],
       "choices": [
         {
-          "text": "Tell the guard the true road.",
+          "text": "Tell the guard the name of the town you walk to.",
           "effects": [
             {
               "food": 2
@@ -143,7 +143,7 @@
       ]
     },
     "road-long-after": {
-      "text": "The first night comes with the road still ahead and the pack lighter than it was at the gate. A carter going the same way offers you a place on the cart for the morning.",
+      "text": "The first night comes with the road still ahead and your bread half eaten. A carter going the same way offers you a place on the cart for the morning.",
       "beatArt": ["art.travel.bread-boy"],
       "choices": [
         {

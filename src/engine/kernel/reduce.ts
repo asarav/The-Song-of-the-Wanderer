@@ -976,7 +976,7 @@ export function reduce(state: GameState, command: Command, index: ContentIndex):
    * the crossing.
    */
   if (
-    (type === 'advanceTime' || type === 'rest') &&
+    (type === 'advanceTime' || type === 'rest' || type === 'work') &&
     ctx.state.calendar.day === dayBefore + 1 &&
     !ctx.state.narrative.pending
   ) {

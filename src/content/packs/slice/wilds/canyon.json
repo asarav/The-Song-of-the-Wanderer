@@ -8,6 +8,11 @@
     "lon": 35.4,
     "lat": 33.6
   },
+  "at": "dest.kadesh",
+  "localPosition": {
+    "x": 104,
+    "y": 66
+  },
   "kind": "canyon",
   "actions": ["hunt", "forage"],
   "knowledge": "journal.slice.aim-crossing",

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { ContentIndex, GateDef, RouteDef, RouteServiceDef } from '../content'
 import { createInitialState, type GameState } from '../state'
 import { testContent } from '../testing'
-import { deriveRoute, quoteTravel, routeProblem, routeTolls } from './routes'
+import { deriveKnownRoutePath, deriveRoute, quoteTravel, routeProblem, routeTolls } from './routes'
 
 const index = testContent()
 const route = index.routes.get('route.ugarit-cyprus')
@@ -70,6 +70,36 @@ function caravanRoute(
   local.routes.set(route.id, route)
   return { index: local, route }
 }
+
+describe('known route path', () => {
+  it('chains known crossings through a middle town and totals the days', () => {
+    const local = testContent()
+    const cyprus = local.destinations.get('dest.cyprus')
+    const base = local.routes.get('route.ugarit-inland')
+    if (!cyprus || !base) throw new Error('test content missing')
+    local.destinations.set('dest.far', { ...cyprus, id: 'dest.far', name: 'Far port' })
+    local.routes.set('route.cyprus-far', {
+      ...base,
+      id: 'route.cyprus-far',
+      name: 'The far road',
+      kind: 'road',
+      from: 'dest.cyprus',
+      to: 'dest.far',
+      modes: [{ ...base.modes[0]!, id: 'mode.walking', days: 4 }],
+    })
+    const at = state({
+      location: 'dest.ugarit',
+      knownRoutes: ['route.ugarit-cyprus', 'route.cyprus-far'],
+    })
+
+    const path = deriveKnownRoutePath(at, local, 'dest.far')
+
+    expect(path?.legs.map((leg) => leg.id)).toEqual(['route.ugarit-cyprus', 'route.cyprus-far'])
+    expect(path?.totalDays).toBe(7)
+    expect(path?.open).toBe(true)
+    expect(deriveKnownRoutePath(at, local, 'dest.ugarit')).toBeNull()
+  })
+})
 
 describe('route corridor', () => {
   it('derives segments, waypoints and risk rather than a bare edge', () => {

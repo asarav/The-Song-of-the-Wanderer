@@ -126,6 +126,7 @@ export function Sketch({
   onMark,
   onProbe,
   onHoverLandmark,
+  onSelectWild,
   scale,
   labelScale = 1,
   markScale = 1,
@@ -148,6 +149,8 @@ export function Sketch({
   onProbe?: ((point: { x: number; y: number } | null) => void) | undefined
   /** A wild place under the pointer or keyboard focus, for the chart's reading. */
   onHoverLandmark?: ((mark: SketchLandmark | null) => void) | undefined
+  /** A known wild place chosen on the chart; its card names the approach from a town. */
+  onSelectWild?: ((mark: SketchLandmark) => void) | undefined
   scale?: MapScaleView
   viewBox?: string
   preserveAspectRatio?: string
@@ -295,11 +298,12 @@ export function Sketch({
       }
     }
     const wildId = target?.closest('[data-wild-id]')?.getAttribute('data-wild-id')
-    if (wildId && onMark) {
+    if (wildId && (onSelectWild || onMark)) {
       const wild = (landmarks ?? []).find((mark) => mark.id === wildId)
       if (wild) {
         event.stopPropagation()
-        onMark({ x: wild.x, y: wild.y })
+        if (onSelectWild) onSelectWild(wild)
+        else onMark?.({ x: wild.x, y: wild.y })
         return
       }
     }
@@ -892,8 +896,23 @@ export function Sketch({
             data-wild-id={mark.id}
             className={`map-landmark is-${mark.kind}`}
             transform={`translate(${mark.x} ${mark.y}) scale(${glyphScale}) translate(${-mark.x} ${-mark.y})`}
+            role={onSelectWild ? 'button' : undefined}
+            tabIndex={onSelectWild ? 0 : undefined}
+            aria-label={onSelectWild ? `Show ${mark.name} and how to reach it` : mark.name}
             onMouseEnter={onHoverLandmark ? () => onHoverLandmark(mark) : undefined}
             onMouseLeave={onHoverLandmark ? () => onHoverLandmark(null) : undefined}
+            onFocus={onHoverLandmark ? () => onHoverLandmark(mark) : undefined}
+            onBlur={onHoverLandmark ? () => onHoverLandmark(null) : undefined}
+            onClick={onSelectWild && !nearestHit ? () => onSelectWild(mark) : undefined}
+            onKeyDown={
+              onSelectWild
+                ? (event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return
+                    event.preventDefault()
+                    onSelectWild(mark)
+                  }
+                : undefined
+            }
           >
             <title>{mark.name}</title>
             <path d={landmarkRing(mark.x, mark.y)} className="map-landmark-ring" />

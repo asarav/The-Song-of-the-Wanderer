@@ -6,8 +6,18 @@
     "location": "dest.ugarit",
     "money": 40,
     "capacity": 20,
-    "languages": { "lang.akkadian": { "xp": 25, "tier": "basic" } },
-    "inventory": [{ "item": "good.olive-oil", "quantity": 2 }],
+    "languages": {
+      "lang.akkadian": {
+        "xp": 25,
+        "tier": "basic"
+      }
+    },
+    "inventory": [
+      {
+        "item": "good.olive-oil",
+        "quantity": 2
+      }
+    ],
     "knownDestinations": ["dest.ugarit"],
     "knownRoutes": [],
     "health": 8
@@ -31,7 +41,10 @@
       "node": "ledger",
       "choiceId": "go-up-the-hill"
     },
-    { "type": "work", "days": 1 },
+    {
+      "type": "work",
+      "days": 1
+    },
     {
       "type": "chooseChoice",
       "dialogue": "dlg.act1.dying-man",
@@ -62,18 +75,57 @@
       "node": "left",
       "choiceId": "walk-on-faster"
     },
-    { "type": "work", "days": 7 },
-    { "type": "rest", "days": 2 },
-    { "type": "rest", "days": 2 },
-    { "type": "work", "days": 7 },
-    { "type": "rest", "days": 2 },
-    { "type": "rest", "days": 2 },
-    { "type": "work", "days": 7 },
-    { "type": "rest", "days": 2 },
-    { "type": "provision", "supply": "food", "quantity": 5 },
-    { "type": "provision", "supply": "water", "quantity": 5 },
-    { "type": "sell", "item": "good.olive-oil", "quantity": 2 },
-    { "type": "talkTo", "character": "char.ugarit.amnit" },
+    {
+      "type": "work",
+      "days": 7
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
+    {
+      "type": "work",
+      "days": 7
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
+    {
+      "type": "work",
+      "days": 7
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 5
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 5
+    },
+    {
+      "type": "sell",
+      "item": "good.olive-oil",
+      "quantity": 2
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.amnit"
+    },
     {
       "type": "chooseChoice",
       "dialogue": "dlg.ugarit.amnit.meeting",
@@ -86,8 +138,15 @@
       "node": "contract-grain",
       "choiceId": "i-will-bring-two"
     },
-    { "type": "buy", "item": "good.grain", "quantity": 2 },
-    { "type": "talkTo", "character": "char.ugarit.hannu" },
+    {
+      "type": "buy",
+      "item": "good.grain",
+      "quantity": 2
+    },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.hannu"
+    },
     {
       "type": "chooseChoice",
       "dialogue": "dlg.ugarit.hannu.gate",
@@ -100,7 +159,10 @@
       "node": "grain-delivered",
       "choiceId": "take-the-grain-silver"
     },
-    { "type": "talkTo", "character": "char.ugarit.tiro" },
+    {
+      "type": "talkTo",
+      "character": "char.ugarit.tiro"
+    },
     {
       "type": "chooseChoice",
       "dialogue": "dlg.ugarit.tiro.passage",
@@ -118,73 +180,187 @@
       "route": "route.ugarit-cyprus",
       "service": "service.ugarit.merchant-sailing"
     },
-    { "type": "travel", "route": "route.ugarit-cyprus", "mode": "mode.coastal" },
-    { "kind": "resolveTravel" },
+    {
+      "type": "travel",
+      "route": "route.ugarit-cyprus",
+      "mode": "mode.coastal"
+    },
+    {
+      "kind": "resolveTravel"
+    },
     {
       "type": "book",
       "route": "route.cyprus-byblos",
       "service": "service.cyprus.byblos-packet"
     },
-    { "type": "travel", "route": "route.cyprus-byblos", "mode": "mode.coastal" },
-    { "kind": "resolveTravel" },
-    { "type": "provision", "supply": "food", "quantity": 2 },
-    { "type": "provision", "supply": "water", "quantity": 2 },
-    { "type": "rest", "days": 2 },
+    {
+      "type": "travel",
+      "route": "route.cyprus-byblos",
+      "mode": "mode.coastal"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 2
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 2
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
     {
       "type": "book",
       "route": "route.byblos-kadesh",
       "service": "service.byblos.caravan"
     },
-    { "type": "travel", "route": "route.byblos-kadesh", "mode": "mode.caravan" },
-    { "kind": "resolveTravel" },
-    { "type": "provision", "supply": "food", "quantity": 2 },
-    { "type": "provision", "supply": "water", "quantity": 2 },
-    { "type": "rest", "days": 2 },
+    {
+      "type": "travel",
+      "route": "route.byblos-kadesh",
+      "mode": "mode.caravan"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 2
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 2
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
     {
       "type": "book",
       "route": "route.kadesh-hattusa",
       "service": "service.kadesh.royal-road"
     },
-    { "type": "travel", "route": "route.kadesh-hattusa", "mode": "mode.caravan" },
-    { "kind": "resolveTravel" },
-    { "type": "provision", "supply": "food", "quantity": 2 },
-    { "type": "provision", "supply": "water", "quantity": 2 },
-    { "type": "rest", "days": 2 },
+    {
+      "type": "travel",
+      "route": "route.kadesh-hattusa",
+      "mode": "mode.caravan"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 2
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 2
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
     {
       "type": "book",
       "route": "route.hattusa-rhodes",
       "service": "service.hattusa.seaward"
     },
-    { "type": "travel", "route": "route.hattusa-rhodes", "mode": "mode.road-sea" },
-    { "kind": "resolveTravel" },
-    { "type": "provision", "supply": "food", "quantity": 2 },
-    { "type": "provision", "supply": "water", "quantity": 2 },
-    { "type": "rest", "days": 2 },
+    {
+      "type": "travel",
+      "route": "route.hattusa-rhodes",
+      "mode": "mode.road-sea"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 2
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 2
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
     {
       "type": "book",
       "route": "route.rhodes-knossos",
       "service": "service.rhodes.knossos-packet"
     },
-    { "type": "travel", "route": "route.rhodes-knossos", "mode": "mode.coastal" },
-    { "kind": "resolveTravel" },
-    { "type": "provision", "supply": "food", "quantity": 2 },
-    { "type": "provision", "supply": "water", "quantity": 2 },
-    { "type": "rest", "days": 2 },
+    {
+      "type": "travel",
+      "route": "route.rhodes-knossos",
+      "mode": "mode.coastal"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "provision",
+      "supply": "food",
+      "quantity": 2
+    },
+    {
+      "type": "provision",
+      "supply": "water",
+      "quantity": 2
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
+    {
+      "type": "work",
+      "days": 5
+    },
+    {
+      "type": "rest",
+      "days": 2
+    },
     {
       "type": "book",
       "route": "route.knossos-pylos",
       "service": "service.knossos.pylos-packet"
     },
-    { "type": "travel", "route": "route.knossos-pylos", "mode": "mode.coastal" },
-    { "kind": "resolveTravel" },
-    { "type": "work", "days": 3 },
+    {
+      "type": "travel",
+      "route": "route.knossos-pylos",
+      "mode": "mode.coastal"
+    },
+    {
+      "kind": "resolveTravel"
+    },
+    {
+      "type": "work",
+      "days": 3
+    },
     {
       "type": "book",
       "route": "route.pylos-mycenae",
       "service": "service.pylos.argolid-caravan"
     },
-    { "type": "travel", "route": "route.pylos-mycenae", "mode": "mode.caravan" },
-    { "kind": "resolveTravel" },
+    {
+      "type": "travel",
+      "route": "route.pylos-mycenae",
+      "mode": "mode.caravan"
+    },
+    {
+      "kind": "resolveTravel"
+    },
     {
       "type": "chooseChoice",
       "dialogue": "dlg.act1.curtain",
@@ -199,9 +375,22 @@
     }
   ],
   "assert": [
-    { "path": "player.location", "equals": "dest.mycena" },
-    { "path": "player.flags.act1.curtain", "equals": true },
-    { "path": "knowledge.knownRoutes", "contains": "route.pylos-mycenae" },
-    { "target": "events", "path": "types", "contains": "JourneyArrived" }
+    {
+      "path": "player.location",
+      "equals": "dest.mycena"
+    },
+    {
+      "path": "player.flags.act1.curtain",
+      "equals": true
+    },
+    {
+      "path": "knowledge.knownRoutes",
+      "contains": "route.pylos-mycenae"
+    },
+    {
+      "target": "events",
+      "path": "types",
+      "contains": "JourneyArrived"
+    }
   ]
 }

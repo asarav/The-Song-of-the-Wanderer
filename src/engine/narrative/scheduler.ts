@@ -133,6 +133,23 @@ export function applyEvent(
   event: EventDef,
   options: { presentScene?: boolean } = {},
 ): { presented: boolean } {
+  // An open scene owns the screen. A due scene waits in the queue until the player closes
+  // the scene in front of them; it must never replace that scene mid-conversation.
+  if (
+    options.presentScene !== false &&
+    event.scene &&
+    ctx.state.narrative.pending &&
+    ctx.state.narrative.pending.dialogue !== event.scene
+  ) {
+    const day = ctx.state.calendar.day
+    if (
+      !ctx.state.world.scheduled.some((entry) => entry.event === event.id && entry.dueDay <= day)
+    ) {
+      ctx.state.world.scheduled.push({ event: event.id, dueDay: day, source: 'queued' })
+    }
+    return { presented: false }
+  }
+
   // `once` is not re-entered: a scheduled entry that fires twice is a content bug, and the
   // cooldown record is what makes the second refusal visible instead of silent.
   if (event.once && lastFiredDay(ctx.state, event.id) !== undefined) {
@@ -211,6 +228,9 @@ export function stageableNow(state: GameState, event: EventDef, index: ContentIn
 export function fireDue(ctx: SchedulerContext): void {
   runPendingPropagations(ctx)
   deliverRumors(ctx)
+  // A pending scene or conflict holds the floor. Due events stay queued and fire on the
+  // first command after the scene closes, in their stable order.
+  if (ctx.state.narrative.pending || ctx.state.narrative.conflict) return
 
   for (let chain = 0; chain < MAX_CHAIN; chain += 1) {
     const due = dueScheduled(ctx.state, ctx.index)

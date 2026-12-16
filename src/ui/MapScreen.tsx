@@ -15,6 +15,7 @@ import {
   type MapPlaceView,
   type ThreadView,
 } from '@engine/views'
+import { deriveKnownRoutePath, type KnownRoutePath } from '@engine/world'
 import { useGameStore } from '@store/gameStore'
 import { artFor } from './art'
 import { ArtPlate } from './ArtPlate'
@@ -106,6 +107,7 @@ export function Map({ active }: { active: boolean }) {
   const actCardDismissed = useGameStore((s) => s.actCardDismissed)
   const dismissActCard = useGameStore((s) => s.dismissActCard)
   const [markedPoint, setMarkedPoint] = useState<{ x: number; y: number } | null>(null)
+  const [selectedWild, setSelectedWild] = useState<SketchLandmark | null>(null)
   // Each sheet remembers the place it was opened from, so opening another place closes it
   // without an effect: the sheet simply stops matching. `'map'` is the key for a passage
   // opened from the world side, where there is no quarter place yet.
@@ -396,6 +398,7 @@ export function Map({ active }: { active: boolean }) {
   const places = world.places
   const chosen = chosenPlace ? places.find((place) => place.id === chosenPlace) : undefined
   const chosenRoute = chosen ? routeTo.get(chosen.id) : undefined
+  const chosenPath = chosen && !chosenRoute ? deriveKnownRoutePath(state, index, chosen.id) : null
   // A price at a port the traveller has never traded in is knowledge they do not have;
   // the hint says so instead of reading the market's truth.
   const hint =
@@ -448,13 +451,21 @@ export function Map({ active }: { active: boolean }) {
     placeId &&
     !localWild &&
     !chosen &&
+    !selectedWild &&
     !sceneExit &&
     !marketOpen &&
     !roadsOpen &&
     !travelRoute,
   )
   const wildCardOpen = Boolean(
-    active && localWild && !chosen && !sceneExit && !marketOpen && !roadsOpen && !travelRoute,
+    active &&
+    localWild &&
+    !chosen &&
+    !selectedWild &&
+    !sceneExit &&
+    !marketOpen &&
+    !roadsOpen &&
+    !travelRoute,
   )
   const readMark = hoveredMark ?? (placeCardOpen ? undefined : localSelected)
   const readPlace = hoveredPlace
@@ -619,7 +630,7 @@ export function Map({ active }: { active: boolean }) {
 
   return (
     <section
-      className={`${active ? 'map-world' : 'map-world map-world-passive'}${inspection ? ' has-reading' : ''}`}
+      className={`${active ? 'map-world' : 'map-world map-world-passive'} map-${scale}-view${inspection ? ' has-reading' : ''}`}
       style={{ '--world-label-inverse': 1 / worldZoom } as CSSProperties}
       aria-label="The map"
     >
@@ -798,11 +809,18 @@ export function Map({ active }: { active: boolean }) {
             markedPoint={readingMark ?? undefined}
             onHover={setHoveredPlace}
             onHoverLandmark={setHoveredLandmark}
+            onSelectWild={(mark) => {
+              setSelectedWild(mark)
+              setMarkedPoint(null)
+              setChosenPlace(null)
+              visitPlace(null)
+            }}
             onMark={(point) => {
               // First the mark, then the plan: a click anywhere fixes the point and opens
               // the card, and the card is what spends the days. A click on a mark is
               // resolved by the chart before this, so a port still opens its own card.
               setMarkedPoint(point)
+              setSelectedWild(null)
               setChosenPlace(null)
               // The card of the last scene would otherwise hold the chart: the click is
               // the player saying they are done with that moment, and the trip card is
@@ -813,7 +831,13 @@ export function Map({ active }: { active: boolean }) {
         </div>
       ) : null}
 
-      {active && !chosen && !sceneExit && !marketOpen && !roadsOpen && trip ? (
+      {scale === 'world' && active ? (
+        <p className="map-click-prompt" role="note">
+          Click a place or mark on the chart to plan a route.
+        </p>
+      ) : null}
+
+      {active && !chosen && !selectedWild && !sceneExit && !marketOpen && !roadsOpen && trip ? (
         <Dialog labelledBy="map-trip-title" onClose={closeTrip}>
           <section className="map-trip" aria-describedby="map-trip-load">
             <header className="place-card-head">
@@ -848,6 +872,18 @@ export function Map({ active }: { active: boolean }) {
                     <strong>{mode === 'foot' ? 'On foot' : 'By boat'}</strong>
                     <span>
                       {open ? wayLine(quote) : (quote.reason ?? 'no way')}
+                      {open && (quote.shortFood > 0 || quote.shortWater > 0) ? (
+                        <span className="map-trip-short">
+                          <span aria-hidden="true">⚠ </span>Missing{' '}
+                          {[
+                            quote.shortFood > 0 ? `${quote.shortFood} food` : null,
+                            quote.shortWater > 0 ? `${quote.shortWater} water` : null,
+                          ]
+                            .filter(Boolean)
+                            .join(' and ')}
+                          .
+                        </span>
+                      ) : null}
                       {quote.note ? <em className="map-trip-note">{quote.note}</em> : null}
                     </span>
                   </li>
@@ -899,6 +935,19 @@ export function Map({ active }: { active: boolean }) {
 
             <p className="map-trip-load" id="map-trip-load">
               {`You carry ${state.player.food} ${state.player.food === 1 ? 'day' : 'days'} of food and ${state.player.water} of water.`}
+              {planned && (trip[planned].shortFood > 0 || trip[planned].shortWater > 0) ? (
+                <span className="map-trip-short">
+                  {' '}
+                  <span aria-hidden="true">⚠ </span>Short for this way:{' '}
+                  {[
+                    trip[planned].shortFood > 0 ? `${trip[planned].shortFood} food` : null,
+                    trip[planned].shortWater > 0 ? `${trip[planned].shortWater} water` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' and ')}
+                  .
+                </span>
+              ) : null}
               {planned
                 ? ''
                 : trip.foot.reason === trip.boat.reason
@@ -1095,20 +1144,40 @@ export function Map({ active }: { active: boolean }) {
         </Dialog>
       ) : null}
 
-      {active && chosen && !sceneExit && !marketOpen && !roadsOpen ? (
+      {active && selectedWild && !chosen && !marketOpen && !roadsOpen ? (
+        <Dialog labelledBy="map-place-title" onClose={() => setSelectedWild(null)}>
+          <WildPlaceCard
+            wild={selectedWild}
+            onClose={() => setSelectedWild(null)}
+            onOpenQuarter={(destinationId) => {
+              setSelectedWild(null)
+              setChosenPlace(destinationId)
+            }}
+            onEnter={() => {
+              setSelectedWild(null)
+              dispatch({ type: 'enterWild', place: selectedWild.id })
+            }}
+          />
+        </Dialog>
+      ) : null}
+
+      {active && chosen && !selectedWild && !sceneExit && !marketOpen && !roadsOpen ? (
         <Dialog labelledBy="map-place-title" onClose={() => setChosenPlace(null)}>
           <MapPlaceCard
             place={chosen}
             here={here}
             current={chosen.id === state.player.location}
             route={chosenRoute}
+            path={chosenPath}
             hint={hint}
             threads={returning.slice(0, TOWN_BOARD_LIMIT)}
             hiddenThreads={Math.max(0, returning.length - TOWN_BOARD_LIMIT)}
-            onPassage={() => {
-              if (!chosenRoute) return
+            onPassage={(routeId) => {
+              const id = routeId ?? chosenRoute?.id
+              if (!id) return
+              setChosenPlace(null)
               setRoadsOpenAt(sheetPlace)
-              focusTravelRoute(chosenRoute.id)
+              focusTravelRoute(id)
             }}
             onQuarter={() => {
               setChosenPlace(null)
@@ -1207,11 +1276,100 @@ function plainIntro(text: string): string {
     .trim()
 }
 
+function WildPlaceCard({
+  wild,
+  onOpenQuarter,
+  onEnter,
+  onClose,
+}: {
+  wild: SketchLandmark
+  onOpenQuarter: (destinationId: string) => void
+  onEnter: () => void
+  onClose: () => void
+}) {
+  const state = useGameStore((s) => s.state)
+  const index = useGameStore((s) => s.index)
+  if (!state) return null
+  const def = index.wilds.get(wild.id)
+  const anchorId = def?.at
+  const anchor = anchorId ? index.destinations.get(anchorId) : undefined
+  const current = Boolean(anchorId && anchorId === state.player.location)
+  const path = anchorId && !current ? deriveKnownRoutePath(state, index, anchorId) : null
+  return (
+    <aside className="map-card map-place-card" aria-label={`${wild.name} on the map`}>
+      <header className="place-card-head">
+        <div>
+          <p className="place-context">{wildKindLabel(wild.kind)}</p>
+          <h2 id="map-place-title">{wild.name}</h2>
+        </div>
+        <button
+          type="button"
+          className="dialog-close"
+          aria-label="Close"
+          title="Close"
+          data-autofocus
+          onClick={onClose}
+        >
+          ×
+        </button>
+      </header>
+      <div className="map-place-grid">
+        <div className="map-place-main">
+          {!anchor ? (
+            <p className="note">No town has an authored approach to this place yet.</p>
+          ) : current ? (
+            <>
+              <p className="place-lead">
+                {wild.name} lies on the ground of {anchor?.name ?? 'this town'}. You are there now.
+              </p>
+              <p className="note">Walk out and go in; no time passes on the quarter.</p>
+            </>
+          ) : path && path.legs.length > 0 ? (
+            <>
+              <p className="map-card-road">
+                <strong>Known route to {anchor?.name ?? 'the town'}</strong> ·{' '}
+                {path.open
+                  ? `${path.legs.map((leg) => `${leg.fromName} → ${leg.toName} (${leg.days} ${leg.days === 1 ? 'day' : 'days'}${leg.kind === 'sea' ? ', by boat' : ''})`).join(', then ')}. Total ${path.totalDays} days.`
+                  : `Closed: ${path.reason ?? 'one leg is not open.'}`}
+              </p>
+              <p className="note">
+                Reach {anchor?.name ?? 'the town'} first, then walk to {wild.name} from its quarter.
+              </p>
+            </>
+          ) : (
+            <p className="note">
+              {wild.name} lies near {anchor?.name ?? 'a town'}. You know no open route there yet.
+            </p>
+          )}
+        </div>
+        <figure className="map-place-figure" aria-hidden="true">
+          <WildPlate kind={wild.kind} />
+        </figure>
+      </div>
+      <div className="actions">
+        {current ? (
+          <button type="button" className="btn primary" onClick={onEnter}>
+            Walk to {wild.name}
+          </button>
+        ) : path?.open && anchorId ? (
+          <button type="button" className="btn primary" onClick={() => onOpenQuarter(anchorId)}>
+            Route to {anchor?.name ?? 'the town'}
+          </button>
+        ) : null}
+        <button type="button" className="btn" onClick={onClose}>
+          Close
+        </button>
+      </div>
+    </aside>
+  )
+}
+
 function MapPlaceCard({
   place,
   here,
   current,
   route,
+  path,
   hint,
   threads,
   hiddenThreads,
@@ -1224,10 +1382,11 @@ function MapPlaceCard({
   here: string
   current: boolean
   route?: SketchRoute | undefined
+  path?: KnownRoutePath | null | undefined
   hint: TradeHintView | null
   threads: ThreadView[]
   hiddenThreads: number
-  onPassage: () => void
+  onPassage: (routeId?: string) => void
   onQuarter: () => void
   /** Set out toward this place, when no road you know runs to it. */
   onTravel: () => void
@@ -1267,10 +1426,41 @@ function MapPlaceCard({
                 ? `${route.days} ${route.days === 1 ? 'day' : 'days'} from ${here}`
                 : (route.reason ?? 'This road is closed')}
             </p>
+          ) : path && path.legs.length > 0 ? (
+            <>
+              <p className="map-card-road">
+                <strong>
+                  {path.legs.length > 1
+                    ? `Route via ${path.legs
+                        .slice(0, -1)
+                        .map((leg) => leg.toName)
+                        .join(', then ')}`
+                    : 'Known route'}
+                </strong>{' '}
+                ·{' '}
+                {path.legs
+                  .map(
+                    (leg) =>
+                      `${leg.fromName} → ${leg.toName} (${leg.days} ${leg.days === 1 ? 'day' : 'days'}${leg.kind === 'sea' ? ', by boat' : ''})`,
+                  )
+                  .join(', then ')}
+                . Total {path.totalDays} days.
+              </p>
+              {path.open ? (
+                <p className="note">
+                  First leg: {path.legs[0]?.fromName} → {path.legs[0]?.toName}.
+                </p>
+              ) : (
+                <p className="map-trip-short">
+                  <span aria-hidden="true">⚠ </span>
+                  Closed: {path.reason ?? 'one leg is not open.'}
+                </p>
+              )}
+            </>
           ) : (
             <>
               <p className="note">
-                No road you know runs from {here} to {place.name}. Ask at the harbor and among
+                No known route runs from {here} to {place.name}. Ask at the harbor and among
                 travelers, or set out toward it: the chart takes the nearest road and coast.
               </p>
               {/* A known place with no drawn road is still somewhere a traveller can head
@@ -1366,13 +1556,29 @@ function MapPlaceCard({
 
           <div className="actions map-place-actions">
             {current ? (
-              <button type="button" className="btn small" onClick={onQuarter}>
-                Walk this place
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="btn small"
+                  title="Opens the local map only. No time passes."
+                  onClick={onQuarter}
+                >
+                  View {place.name} quarter — no time passes
+                </button>
+                <p className="note">This only opens the local map. No time passes.</p>
+              </>
             ) : null}
             {route?.open ? (
-              <button type="button" className="btn small" onClick={onPassage}>
+              <button type="button" className="btn small" onClick={() => onPassage()}>
                 Choose a passage
+              </button>
+            ) : path?.open && path.legs[0] ? (
+              <button
+                type="button"
+                className="btn small"
+                onClick={() => onPassage(path.legs[0]?.id)}
+              >
+                Plan first leg: {path.legs[0].fromName} → {path.legs[0].toName}
               </button>
             ) : null}
           </div>

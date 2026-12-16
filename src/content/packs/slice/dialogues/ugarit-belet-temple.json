@@ -27,7 +27,7 @@
   "nodes": {
     "greet": {
       "beatArt": ["art.ugarit.belet-doorway"],
-      "text": "She stops singing when your shadow falls across the threshold. The temple is cold and the lamps are low. \"If you have come to look, look from the doorway. If you have come to buy, the oil is behind me. The goddess needs the lamp lit more than she needs your silver.\" Her back stays to you. \"The steward wants a copy of the line. A copy is not a singing.\"",
+      "text": "She stops singing when your shadow falls across the threshold. The temple is cold and the lamps are low. \"If you have come to look, look from the doorway. If you have come to buy, the oil is behind me. The goddess needs the lamp lit more than she needs your silver.\" Her back stays to you. \"The steward wants the words of the line written down. I told him a written copy will not sing for him.\"",
       "choices": [
         {
           "text": "What are you singing?",
@@ -376,9 +376,9 @@
         {
           "id": "ask-why-the-goddess-will-not-notice",
           "intent": "probe",
-          "text": "Ask what the goddess does notice.",
+          "text": "Ask why the lamps need good oil.",
           "next": null,
-          "outcome": "\"The lamps,\" she says, and nothing else."
+          "outcome": "\"Good oil burns clean,\" she says. \"Bad oil smokes and the flame goes out.\""
         }
       ]
     }
