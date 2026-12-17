@@ -6,19 +6,19 @@
   "start": "open",
   "nodes": {
     "open": {
-      "text": "The hymn is still in the air when the temple steward comes to the court. He has the written text in one hand and a wax board in the other. \"The name is in the hymn,\" he says. \"The name stays in the hymn.\"\n\nBelet stands very still. The singer’s lamp has been turned down, not out, and the court smells of oil and cold stone.",
+      "text": "Belet stands in the temple court with her drum against her hip. The steward holds a wax board, and the scribe has already cut the first line into it.\n\n\"The name stays in the hymn,\" the steward says. \"The temple keeps the copy.\" Belet looks at you. \"Once he copies it, the choir sings his copy and I am not needed. If I sing it now, the court hears my sister's line in my voice, and I lose my seat at the feast. I have until the scribe finishes the line.\"",
       "beatArt": ["art.ugarit.temple", "art.ugarit.belet-threshold"],
       "choices": [
         {
           "id": "ask-what-is-at-stake",
           "intent": "probe",
-          "text": "Ask what the temple does with a line that is copied.",
+          "text": "Ask what happens when the temple copies the line.",
           "next": "choice"
         },
         {
           "id": "offer-to-act",
           "intent": "help",
-          "text": "Offer to sing the line before the steward decides.",
+          "text": "Step up beside Belet before the scribe finishes.",
           "next": "choice"
         },
         {
@@ -30,12 +30,12 @@
       ]
     },
     "choice": {
-      "text": "The steward holds the wax board flat against his chest. The scribe has already cut the first line into it. Belet stands with the drum against her hip, and the court waits to hear which version will be sung.\n\n\"A copy can be corrected a word at a time,\" Belet says. \"A singing cannot. He can take the name out of a copy and no one will hear where it was.\"",
+      "text": "The steward holds the wax board flat against his chest. The scribe has cut the first line into it. Belet stands with the drum against her hip, and the temple court waits to hear which version will be sung.\n\n\"Choose now,\" Belet says. \"If I sing it before he writes, the court hears my sister's line in my voice, and I keep the song but lose my seat at the feast. If he copies it, the name stays in the temple text, and I keep my seat but never sing it again. There is a third way: the written line can go to the palace in your hand. The temple will remember who took it.\"",
       "choices": [
         {
           "id": "sing-the-line",
           "intent": "reveal",
-          "text": "Sing the line where the court can hear it.",
+          "text": "Sing the line now, before the scribe writes it.",
           "effects": [
             {
               "flag": "belet.settled"
@@ -53,11 +53,11 @@
         {
           "id": "pay-for-the-copy",
           "intent": "bargain",
-          "text": "Pay the scribe to copy the line.",
+          "text": "Let the steward copy it, and keep Belet's seat.",
           "conditions": {
             "moneyAtLeast": 3
           },
-          "unavailableNote": "You do not have enough silver for this.",
+          "unavailableNote": "You do not have the three shekels the scribe asks.",
           "effects": [
             {
               "money": -3
@@ -70,32 +70,29 @@
             }
           ],
           "next": "settled-copied",
-          "outcome": "You put three shekels in the scribe’s hand. He writes the line onto the board without looking at Belet."
+          "outcome": "You put three shekels in the scribe's hand. He writes the line onto the board without looking at Belet."
         },
         {
-          "id": "hold-the-court",
+          "id": "carry-the-line",
           "intent": "cost",
-          "text": "Stand in the court until the steward agrees to a copy.",
+          "text": "Carry the written line to the palace yourself.",
           "effects": [
-            {
-              "health": -2
-            },
             {
               "flag": "belet.settled"
             },
             {
-              "flag": "belet.force"
+              "flag": "belet.carried"
             },
             {
               "relationship": {
                 "character": "char.ugarit.belet",
                 "dimension": "trust",
-                "delta": -1
+                "delta": 1
               }
             }
           ],
-          "next": "settled-forced",
-          "outcome": "You stand in the court until the steward agrees to a copy."
+          "next": "settled-carried",
+          "outcome": "You fold the written line into your sleeve. The steward watches you do it."
         },
         {
           "id": "give-way",
@@ -129,7 +126,7 @@
       "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-offering-mat"]
     },
     "settled": {
-      "text": "The court hears the line in Belet’s voice, and the steward has to keep it in the hymn because there is nothing written for him to correct. She sings it that night and the choir follows her.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
+      "text": "Belet sings the line before the scribe can write it. The temple court hears her sister's line in her voice. The steward writes her name in the margin and says, \"You are not needed at the feast.\"\n\n\"I keep the song,\" she says. \"He cannot copy it back into her mouth.\"",
       "choices": [
         {
           "id": "leave",
@@ -138,10 +135,10 @@
           "next": null
         }
       ],
-      "beatArt": ["art.ugarit.temple", "art.ugarit.belet-lamp"]
+      "beatArt": ["art.ugarit.temple", "art.ugarit.belet-drum"]
     },
     "settled-copied": {
-      "text": "The steward writes the line on the wax board and has it copied into the temple text. Belet stands with the choir that night and lets the others carry the name, which is how the temple keeps it.\n\n\"The next feast will be different,\" she says. \"Different is not the same as better.\"",
+      "text": "The steward copies the line into the temple text. Belet keeps her seat at the feast, and the choir learns the copy. She will not sing the line again.\n\n\"The name stays with the temple,\" she says. \"I keep my seat, and I give up my sister's voice. I chose that.\"",
       "choices": [
         {
           "id": "leave-copied",
@@ -152,20 +149,8 @@
       ],
       "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-offering-mat"]
     },
-    "settled-forced": {
-      "text": "The court is watching, so the steward writes the line. He will not make a scene at the evening offering. The temple gets its copy, and the copy is the version the choir will learn.\n\n\"You stood where he could see you,\" Belet says. \"He will not forget that. Neither will I.\"",
-      "choices": [
-        {
-          "id": "leave-forced",
-          "intent": "reveal",
-          "text": "Leave it settled.",
-          "next": null
-        }
-      ],
-      "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-doorway"]
-    },
     "refused": {
-      "text": "The steward takes the wax board away. The hymn is sung as written. Belet’s voice is steady through the line, and afterward she stays by the lamp.\n\nThe lamp is still burning when you leave.",
+      "text": "The steward takes the wax board. The scribe writes the line as the temple has always sung it. Belet keeps her seat at the feast, and her sister's line goes into the archive without a singer.\n\n\"I still have the feast,\" she says. \"That is all I still have of her.\"",
       "choices": [
         {
           "id": "leave-anyway",
@@ -177,7 +162,7 @@
       "beatArt": ["art.ugarit.belet-threshold", "art.ugarit.belet-doorway"]
     },
     "close": {
-      "text": "The court returns to its business. Belet holds the drum, and the last line is still in the air.",
+      "text": "The temple court returns to its business. Belet holds the drum, and the last line is still in the air.",
       "choices": [
         {
           "id": "go",
@@ -187,13 +172,25 @@
         }
       ],
       "beatArt": ["art.ugarit.belet-threshold"]
+    },
+    "settled-carried": {
+      "text": "You take the written line before the steward can file it. The temple court watches you leave with it, and the steward marks your face in his memory.\n\n\"The line goes to the palace in your hand,\" Belet says. \"The temple will remember who took it. So will I.\"",
+      "choices": [
+        {
+          "id": "leave-carried",
+          "intent": "reveal",
+          "text": "Leave it settled.",
+          "next": null
+        }
+      ],
+      "beatArt": ["art.ugarit.belet-wall", "art.ugarit.belet-offering-mat"]
     }
   },
   "scene": {
-    "goal": "Keep the name in the hymn from becoming a lie",
-    "obstacle": "The temple steward can lose her place with one word to the palace",
-    "turn": "The steward offers to have the line copied out instead of sung",
-    "stakes": "Her place in the temple, her sister’s memory, and whether a name can be unsung.",
+    "goal": "Keep her sister's line from being copied away from her",
+    "obstacle": "The steward has a wax board and a scribe ready to write the line for the temple",
+    "turn": "The steward offers to copy the line, and the copy will replace Belet at the feast",
+    "stakes": "Her seat at the feast, her sister's memory, and who carries the written line",
     "want": "the-name",
     "callback": "flag:belet.oil"
   },
@@ -215,24 +212,24 @@
         "choice": "sing-the-line",
         "family": "speech",
         "reads": "the hymn and the people who know it",
-        "cost": "her place in the choir",
-        "consequence": "the line is sung and the court hears the name"
+        "cost": "her seat at the feast",
+        "consequence": "the line is sung in her voice and the court hears it"
       },
       {
         "node": "choice",
         "choice": "pay-for-the-copy",
         "family": "silver",
         "reads": "three shekels for the scribe",
-        "cost": "the price of a new lamp",
-        "consequence": "the line is copied and the hymn is changed quietly"
+        "cost": "her sister's voice at the feast",
+        "consequence": "the line is copied and she keeps her seat"
       },
       {
         "node": "choice",
-        "choice": "hold-the-court",
+        "choice": "carry-the-line",
         "family": "force",
-        "reads": "your presence and the steward’s fear of a scene",
-        "cost": "the steward’s goodwill",
-        "consequence": "the copy is made, but the temple remembers the pressure"
+        "reads": "your hand and the palace road",
+        "cost": "the temple's goodwill",
+        "consequence": "the written line leaves the temple in your keeping"
       }
     ],
     "preparation": [

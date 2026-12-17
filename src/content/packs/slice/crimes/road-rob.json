@@ -1,7 +1,7 @@
 {
   "id": "crime.levant.road-rob",
-  "title": "Take the grain from the quay",
-  "text": "Take a measure of grain from a moored boat at the harbor quay, and be gone before the tally.",
+  "title": "Take the grain from the cart",
+  "text": "Take a measure of grain from a cart left on the quay or the road, and be gone before the tally.",
   "kind": "rob",
   "faction": "faction.kadesh.chariots",
   "wilds": ["canyon", "mountain", "forest"],
@@ -26,7 +26,7 @@
     "notes": "A road robbery, written for the slice; the chariots are a plausible response."
   },
   "offer": {
-    "risk": "If anyone is watching, the chariots are called and the Ugarit merchants take note.",
+    "risk": "If anyone is watching, the harbor watch answers and the Ugarit merchants take note.",
     "payoff": "1 measure of grain."
   },
   "destinations": ["dest.ugarit"],

@@ -36,7 +36,7 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "no-answer-for-the-lamp",
+      "choiceId": "leave-her-to-it",
       "dialogue": "dlg.ugarit.belet.temple",
       "node": "greet"
     }

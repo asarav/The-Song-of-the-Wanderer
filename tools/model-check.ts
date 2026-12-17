@@ -586,8 +586,10 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
       continue
     }
 
-    // Advice answers the question and stops. If counsel could pay, unlock, schedule or
-    // promise anything, the help line would become a route through the thread.
+    // Advice answers the question and stops. If counsel could pay, schedule or
+    // promise anything, the help line would become a route through the thread. A route
+    // that an answer explains (Tiro's crossing) is unlocked by that answer; the plan
+    // requires every branch that explains the crossing to open it on the map.
     const seenNodes = new Set<string>()
     const queue = [counsel.node]
     while (queue.length > 0) {
@@ -607,7 +609,9 @@ export function checkModel(index: ContentIndex, terminals: TerminalFlag[] = []):
         }
         for (const effect of effectList(choice.effects)) {
           const keys = Object.keys(effect)
-          const pure = keys.every((key) => key === 'relationship' || key === 'knowledge')
+          const pure = keys.every(
+            (key) => key === 'relationship' || key === 'knowledge' || key === 'unlockRoute',
+          )
           if (!pure) {
             add(
               'error',

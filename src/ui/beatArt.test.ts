@@ -122,16 +122,15 @@ describe('beat art', () => {
     }
   })
 
-  it('illustrates the opening beat by beat, five presses before the first choice', () => {
+  it('illustrates the opening beat by beat, three presses before the first choice', () => {
     const opening = beats.filter(
       (beat) =>
         beat.key.startsWith('dialogue:dlg.slice.opening:') && !beat.key.includes(':language:'),
     )
     expect(opening.every((beat) => Boolean(beat.art))).toBe(true)
     expect(new Set(opening.map((beat) => beat.art)).size).toBe(opening.length)
-    // The shore passage is five paced beats. A player reaches the first decision in five
-    // presses, which is the M9q repair of a nine-press opening (2026-12-14).
+    // The shore passage is three paced beats after the 2026-12-17 opening cut.
     const shore = opening.filter((beat) => beat.key.startsWith('dialogue:dlg.slice.opening:shore:'))
-    expect(shore).toHaveLength(5)
+    expect(shore).toHaveLength(3)
   })
 })

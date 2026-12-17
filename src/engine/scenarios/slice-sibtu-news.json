@@ -99,7 +99,7 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "leave-her-to-it",
+      "choiceId": "thank-come-back",
       "dialogue": "dlg.ugarit.sibtu.ask",
       "node": "settled"
     },

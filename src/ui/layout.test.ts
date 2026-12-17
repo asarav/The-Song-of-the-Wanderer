@@ -60,13 +60,15 @@ describe('viewport layout', () => {
     expect(focused).toMatch(/top: \d/)
   })
 
-  it('bounds the picture inside its column while leaving its ratio to the image', () => {
+  it('shows the whole picture inside its column while leaving its ratio to the image', () => {
     const plate = block('.art-plate')
     expect(plate).toContain('width: 100%')
     expect(plate).toContain('height: auto')
-    expect(plate).toContain('max-height: min(44svh, 28rem)')
-    expect(plate).toContain('object-fit: cover')
-    expect(CSS).toContain('grid-template-columns: minmax(0, clamp(12rem, 27vw, 27rem))')
+    expect(plate).toContain('max-height: none')
+    expect(plate).toContain('object-fit: contain')
+    expect(plate).not.toContain('object-fit: cover')
+    expect(CSS).not.toContain('max-height: min(44svh, 28rem)')
+    expect(CSS).toContain('grid-template-columns: minmax(0, clamp(16rem, 38vw, 36rem))')
   })
 
   it('scrolls the scene itself on narrow screens instead of clipping its end', () => {
@@ -75,7 +77,7 @@ describe('viewport layout', () => {
     expect(CSS).toContain('@media (max-width: 64rem) { .stage-scene .scene {')
     expect(CSS).toContain('.stage-scene .scene > .story { flex: 0 0 auto; overflow-y: visible;')
     expect(CSS).toContain(
-      '.stage-scene .beat-art .art-plate { width: 100%; height: auto; max-height: min(28svh, 14rem);',
+      '.stage-scene .beat-art .art-plate { width: 100%; height: auto; max-height: none;',
     )
   })
 

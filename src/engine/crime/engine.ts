@@ -133,8 +133,11 @@ export function commitCrime(ctx: CrimeContext, id: string): CrimeResult {
 
     const def = ctx.content.conflict(entry.response.encounter)
     if (def) {
-      const opened = openConflict({ state, rng: ctx.rng }, def, (condition) =>
-        holds(ctx, condition as Condition),
+      const opened = openConflict(
+        { state, rng: ctx.rng },
+        def,
+        (condition) => holds(ctx, condition as Condition),
+        entry.response.variant,
       )
       state.narrative.conflict = opened.state
       ctx.events.push({

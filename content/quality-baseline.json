@@ -164,6 +164,24 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.act1.dying-man",
+      "node": "reconsider/go-back-to-him",
+      "message": "answer \"go-back-to-him\" at node \"reconsider\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.dying-man",
+      "node": "reconsider/leave-for-good",
+      "message": "answer \"leave-for-good\" at node \"reconsider\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.act1.dying-man",
       "node": "refused/take-the-bag-without-the-promise",
       "message": "answer \"take-the-bag-without-the-promise\" at node \"refused\" is never chosen by a scenario",
       "reason": "The Act I thread rewrite split the Sibtu, Abiram and dying-man scenes into new dialogues, so their old answers are gone and their new ones are untried; re-baselined to the current content. Road-danger answers are unchanged.",
@@ -1352,6 +1370,15 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.cyprus.ada.smithy",
+      "node": "blade/thank-her-for-showing",
+      "message": "answer \"thank-her-for-showing\" at node \"blade\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.ada.smithy",
       "node": "contract-copper-paid/take-the-tally",
       "message": "answer \"take-the-tally\" at node \"contract-copper-paid\" is never chosen by a scenario",
       "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
@@ -1401,6 +1428,15 @@
       "message": "answer \"leave-her-to-it\" at node \"answer\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.amnit.ledger-settled",
+      "node": "answer/thank-her",
+      "message": "answer \"thank-her\" at node \"answer\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
     },
     {
       "tool": "coverage:choices",
@@ -1779,6 +1815,24 @@
       "message": "answer \"shrug\" at node \"knot\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.harbour.net",
+      "node": "ruined/ask-if-she-is-all-right",
+      "message": "answer \"ask-if-she-is-all-right\" at node \"ruined\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.cyprus.harbour.net",
+      "node": "saved/ask-if-she-is-all-right",
+      "message": "answer \"ask-if-she-is-all-right\" at node \"saved\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
     },
     {
       "tool": "coverage:choices",
@@ -5924,24 +5978,6 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.arrival",
-      "node": "ledger/ask-where-a-person",
-      "message": "answer \"ask-where-a-person\" at node \"ledger\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.arrival",
-      "node": "ledger/first-archive",
-      "message": "answer \"first-archive\" at node \"ledger\" is never chosen by a scenario",
-      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
-      "reviewBy": "2027-06-14"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.arrival",
       "node": "ledger/first-market",
       "message": "answer \"first-market\" at node \"ledger\" is never chosen by a scenario",
       "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
@@ -5951,10 +5987,10 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.arrival",
-      "node": "seal/first-archive",
-      "message": "answer \"first-archive\" at node \"seal\" is never chosen by a scenario",
-      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
-      "reviewBy": "2027-06-14"
+      "node": "seal/ask-where-a-person",
+      "message": "answer \"ask-where-a-person\" at node \"seal\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
     },
     {
       "tool": "coverage:choices",
@@ -5969,35 +6005,8 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.arrival",
-      "node": "seal/first-workshop",
-      "message": "answer \"first-workshop\" at node \"seal\" is never chosen by a scenario",
-      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
-      "reviewBy": "2027-06-14"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.arrival",
       "node": "silence/ask-where-a-person",
       "message": "answer \"ask-where-a-person\" at node \"silence\" is never chosen by a scenario",
-      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
-      "reviewBy": "2027-06-14"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.arrival",
-      "node": "silence/first-archive",
-      "message": "answer \"first-archive\" at node \"silence\" is never chosen by a scenario",
-      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
-      "reviewBy": "2027-06-14"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.arrival",
-      "node": "silence/first-workshop",
-      "message": "answer \"first-workshop\" at node \"silence\" is never chosen by a scenario",
       "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
       "reviewBy": "2027-06-14"
     },
@@ -6032,15 +6041,6 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.arrival",
-      "node": "work/first-workshop",
-      "message": "answer \"first-workshop\" at node \"work\" is never chosen by a scenario",
-      "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
-      "reviewBy": "2027-06-14"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.arrival",
       "node": "work/remember-it",
       "message": "answer \"remember-it\" at node \"work\" is never chosen by a scenario",
       "reason": "Post-gate first-step choices open the matching market, archive and workshop scenes; the browser flow gate ui:flow exercises all three, while the linear scenarios keep the cold exit.",
@@ -6050,10 +6050,10 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.belet.arc",
-      "node": "choice/hold-the-court",
-      "message": "answer \"hold-the-court\" at node \"choice\" is never chosen by a scenario",
-      "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
-      "reviewBy": "2027-05-31"
+      "node": "choice/carry-the-line",
+      "message": "answer \"carry-the-line\" at node \"choice\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
     },
     {
       "tool": "coverage:choices",
@@ -6095,17 +6095,17 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.belet.arc",
-      "node": "settled-copied/leave-copied",
-      "message": "answer \"leave-copied\" at node \"settled-copied\" is never chosen by a scenario",
-      "reason": "The paid and forced endings of dlg.ugarit.belet.arc are terminal reveal nodes reached only by a scene that has no scripted scenario yet; the T08 session reached the sung ending only.",
-      "reviewBy": "2027-06-01"
+      "node": "settled-carried/leave-carried",
+      "message": "answer \"leave-carried\" at node \"settled-carried\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
     },
     {
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.ugarit.belet.arc",
-      "node": "settled-forced/leave-forced",
-      "message": "answer \"leave-forced\" at node \"settled-forced\" is never chosen by a scenario",
+      "node": "settled-copied/leave-copied",
+      "message": "answer \"leave-copied\" at node \"settled-copied\" is never chosen by a scenario",
       "reason": "The paid and forced endings of dlg.ugarit.belet.arc are terminal reveal nodes reached only by a scene that has no scripted scenario yet; the T08 session reached the sung ending only.",
       "reviewBy": "2027-06-01"
     },
@@ -6126,6 +6126,15 @@
       "message": "answer \"do-you-need-oil\" at node \"again-hymn\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
+    },
+    {
+      "tool": "coverage:choices",
+      "rule": "untried-answer",
+      "entity": "dlg.ugarit.belet.temple",
+      "node": "copy/what-are-you-singing",
+      "message": "answer \"what-are-you-singing\" at node \"copy\" is never chosen by a scenario",
+      "reason": "Playtest fixes moved archive/workshop first steps under the arrival work node, removed old Belet answers, and added Sibtu thanks choices covered by scenarios.",
+      "reviewBy": "2027-06-15"
     },
     {
       "tool": "coverage:choices",
@@ -6297,15 +6306,6 @@
       "message": "answer \"leave-him-to-his\" at node \"after-burned\" is never chosen by a scenario",
       "reason": "Alternate conversational answer kept for player expression; no M9 Act I scenario exercises this branch.",
       "reviewBy": "2027-05-31"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.ugarit.hannu.gate",
-      "node": "again/ask-about-the-letter",
-      "message": "answer \"ask-about-the-letter\" at node \"again\" is never chosen by a scenario",
-      "reason": "The Act I errand offers, counsel answers and handovers are new authored answers; story:audit owns their reach and the contract scenarios cover the paid paths.",
-      "reviewBy": "2027-06-04"
     },
     {
       "tool": "coverage:choices",

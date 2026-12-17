@@ -6,25 +6,25 @@
   "start": "close",
   "nodes": {
     "close": {
-      "text": "The last line of the hymn is the one Belet sang. The court hears it, the palace hears it, and Belet keeps her place.",
+      "text": "The hymn is over. The court has the line it asked for, and Belet still has her place at the feast.",
       "choices": [
         {
           "id": "carry-it",
           "intent": "reveal",
-          "text": "Take the copied line with you.",
+          "text": "Stand until the court rises.",
           "effects": [
             {
               "flag": "belet.arc-closed"
             }
           ],
           "next": "after",
-          "outcome": "The line is in your hand before the court stands."
+          "outcome": "You stand until the court rises."
         }
       ],
       "beatArt": ["art.ugarit.belet-drum"]
     },
     "after": {
-      "text": "The hymn is sung with the line Belet kept, and Belet keeps her place.",
+      "text": "The temple doors open. Belet stays by the lamps, and the feast waits.",
       "choices": [
         {
           "id": "let-the-day-close",

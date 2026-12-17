@@ -12,7 +12,8 @@
 import type { ContentIndex, DestinationDef, RouteDef, TravelModeDef } from '../content'
 import type { GameState } from '../state'
 import { groundAt, project, type TerrainKind, type WaterKind } from '../geo'
-import { journeyFare, unchartedRouteProblem } from './routes'
+import { cargoWeight } from '../economy'
+import { exertionOf, journeyFare, quoteTravel, routeTolls, unchartedRouteProblem } from './routes'
 import { foodReserve, grainInHold, planLegs, plannedDays } from './survival'
 
 export type UnknownMode = 'foot' | 'boat'
@@ -61,6 +62,8 @@ export interface ExploreQuote {
   shortWater: number
   /** The fare this way charges at the rail, in shekels, before tolls. */
   fare: number
+  /** Why this way cannot be set out now, though the leg resolves; null when it can. */
+  blocker: string | null
   reason?: string
   /** The leg reaches a landfall on the way, not the mark itself. */
   stopsShort?: boolean
@@ -131,17 +134,38 @@ export function quoteExplore(
         shortFood: 0,
         shortWater: 0,
         fare: 0,
+        blocker: null,
         reason: resolution.reason,
+      }
+    }
+    const travelMode = resolution.mode
+    const fare = journeyFare(state, travelMode)
+    const tolls = routeTolls(state, resolution.route, index).reduce(
+      (sum, toll) => sum + toll.amount,
+      0,
+    )
+    const travel = quoteTravel(state, resolution.route.id, travelMode.id, index, 0, false)
+    let blocker: string | null = null
+    if (!travel.ok) {
+      if (fare + tolls > state.player.money) {
+        blocker = `Fare and tolls come to ${fare + tolls} ${fare + tolls === 1 ? 'shekel' : 'shekels'}; you have ${state.player.money}.`
+      } else if (state.player.health < exertionOf(travelMode)) {
+        blocker = `This passage costs ${exertionOf(travelMode)} health; you have ${state.player.health}. Rest first.`
+      } else if (cargoWeight(state, index) > travelMode.capacity) {
+        blocker = 'Your cargo is too heavy for this passage.'
+      } else {
+        blocker = travel.reason ?? 'You cannot take this way now.'
       }
     }
     return {
       mode,
       landfall: resolution.landfall.name,
       landfallId: resolution.landfall.id,
-      days: plannedDays(state, resolution.route, resolution.mode),
+      days: plannedDays(state, resolution.route, travelMode),
       leagues: resolution.route.distance ? Math.round(resolution.route.distance) : null,
-      fare: journeyFare(state, resolution.mode),
-      ...passageCost(state, resolution.route, resolution.mode),
+      fare,
+      blocker,
+      ...passageCost(state, resolution.route, travelMode),
       ...(resolution.stoppedShort ? { stopsShort: true } : {}),
       ...(resolution.note ? { note: resolution.note } : {}),
     }
@@ -412,6 +436,7 @@ function routeBetween(
   index: ContentIndex,
   landfall: DestinationDef,
   mode: UnknownMode,
+  requireOpen = true,
 ): RouteDef | null {
   const here = state.player.location
   for (const route of index.routes.values()) {
@@ -419,7 +444,7 @@ function routeBetween(
     const other = route.from === here ? route.to : route.from
     if (other !== landfall.id) continue
     if (mode === 'boat' ? route.kind !== 'sea' : route.kind === 'sea') continue
-    if (unchartedRouteProblem(state, route, index) !== null) continue
+    if (requireOpen && unchartedRouteProblem(state, route, index) !== null) continue
     return route
   }
   return null
@@ -467,6 +492,11 @@ export function resolveUnknown(
   // of the sea.
   const route = routeBetween(state, index, landfall, mode)
   if (!route) {
+    const closed = routeBetween(state, index, landfall, mode, false)
+    if (closed) {
+      const problem = unchartedRouteProblem(state, closed, index)
+      if (problem) return { reason: problem }
+    }
     const block = crossingBlock(start, end, mode)
     const blocked = crossingReason(start, end, mode)
     // The mark is out of reach of this mode, but the way toward it may not be: walk to the

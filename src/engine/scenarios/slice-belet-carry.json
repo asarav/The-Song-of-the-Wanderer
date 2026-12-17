@@ -36,9 +36,15 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "carry-it-as-a-duty",
+      "choiceId": "ask-what-the-copy-does",
       "dialogue": "dlg.ugarit.belet.temple",
       "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-to-the-lamp",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "copy"
     }
   ],
   "assert": [

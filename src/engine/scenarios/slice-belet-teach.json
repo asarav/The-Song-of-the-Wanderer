@@ -36,9 +36,21 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "teach-me-and-i-will-test",
+      "choiceId": "what-are-you-singing",
       "dialogue": "dlg.ugarit.belet.temple",
       "node": "greet"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "where-did-you-hear",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "hymn"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "leave-her-the-silence",
+      "dialogue": "dlg.ugarit.belet.temple",
+      "node": "heard"
     }
   ],
   "assert": [

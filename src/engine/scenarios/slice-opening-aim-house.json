@@ -38,9 +38,15 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "first-workshop",
+      "choiceId": "ask-where-a-person",
       "dialogue": "dlg.ugarit.arrival",
       "node": "ledger"
+    },
+    {
+      "type": "chooseChoice",
+      "choiceId": "first-workshop",
+      "dialogue": "dlg.ugarit.arrival",
+      "node": "work"
     },
     {
       "type": "chooseChoice",

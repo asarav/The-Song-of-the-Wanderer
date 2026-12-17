@@ -870,5 +870,9 @@
   {
     "flag": "aleppo.wool-count.left",
     "reason": "Terminal Aleppo flag: records that the traveller left the square before the count was settled, the failure ending of the Aleppo wool-count thread."
+  },
+  {
+    "flag": "belet.carried",
+    "reason": "Act II promise: the traveller carries the copied line to the palace; ends the Act I choice without another dialogue entry."
   }
 ]

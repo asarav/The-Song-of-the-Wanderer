@@ -75,11 +75,44 @@ export const FIGHT_MOVE_LINES: Record<FightMove, string> = {
   ranged: 'You throw from the road between you.',
   guard: 'You keep your guard and wait for it.',
   trip: 'You hook its ankle and pull.',
-  grapple: 'You seize its shield arm and hold on.',
+  grapple: 'You seize its arm and hold on.',
   disarm: 'You twist its grip until the weapon turns.',
   distract: 'You draw its eye to the wrong hand.',
   shove: 'You drive it back along the road.',
   terrain: 'You use the ground under both of you.',
+}
+
+/** The same authored lines when the enemy is a person, not an animal. */
+const FIGHT_MOVE_LINES_PERSON: Record<FightMove, string> = {
+  feint: 'You offer a false opening and watch your opponent lean the wrong way.',
+  strike: 'You strike at the opening your opponent has left.',
+  sand: 'You throw a handful of dust into your opponent’s face.',
+  ranged: 'You throw from the road between you.',
+  guard: 'You keep your guard and wait.',
+  trip: 'You hook your opponent’s ankle and pull.',
+  grapple: 'You seize your opponent’s arm and hold on.',
+  disarm: 'You twist your opponent’s grip until the weapon turns.',
+  distract: 'You draw your opponent’s eye to the wrong hand.',
+  shove: 'You drive your opponent back along the road.',
+  terrain: 'You use the ground under both of you.',
+}
+
+const PERSON_FIGHT_LABELS: Partial<Record<FightMove, string>> = {
+  trip: 'Trip your opponent',
+  grapple: 'Grapple your opponent',
+  disarm: 'Disarm your opponent',
+  distract: 'Distract your opponent',
+  shove: 'Drive them back',
+}
+
+function fightMoveLine(move: FightMove, def: ConflictDef): string {
+  return def.enemy.kind === 'person' ? FIGHT_MOVE_LINES_PERSON[move] : FIGHT_MOVE_LINES[move]
+}
+
+function fightMoveLabel(move: FightMove, def: ConflictDef): string {
+  return def.enemy.kind === 'person'
+    ? (PERSON_FIGHT_LABELS[move] ?? FIGHT_MOVE_LABELS[move])
+    : FIGHT_MOVE_LABELS[move]
 }
 
 /** Where a fight is: a wild kind, a crossing or an ordinary road. */
@@ -92,6 +125,15 @@ const TERRAIN_LINES: Record<WildKind, string> = {
   mountain: 'You set a shelf of rock moving under it.',
   cave: 'You tip a lamp stand across its path.',
   tomb: 'You pull a shelf of grave goods down on it.',
+  ruin: 'You shove a cracked wall stone loose.',
+}
+
+const TERRAIN_LINES_PERSON: Record<WildKind, string> = {
+  forest: 'You hook a low branch and pull your opponent off balance.',
+  canyon: 'You turn a loose stone under your opponent’s foot.',
+  mountain: 'You set a shelf of rock moving under your opponent.',
+  cave: 'You tip a lamp stand across your opponent’s path.',
+  tomb: 'You pull a shelf of grave goods down on your opponent.',
   ruin: 'You shove a cracked wall stone loose.',
 }
 
@@ -224,9 +266,12 @@ export function fightRefusal(
 
 function terrainLine(def: ConflictDef, wild?: string | null): string {
   const setting = fightSetting(def, wild)
-  return WILD_KINDS.includes(setting as WildKind)
-    ? TERRAIN_LINES[setting as WildKind]
-    : FIGHT_MOVE_LINES.terrain
+  const person = def.enemy.kind === 'person'
+  if (WILD_KINDS.includes(setting as WildKind)) {
+    const kind = setting as WildKind
+    return person ? TERRAIN_LINES_PERSON[kind] : TERRAIN_LINES[kind]
+  }
+  return person ? FIGHT_MOVE_LINES_PERSON.terrain : FIGHT_MOVE_LINES.terrain
 }
 
 function terrainStatus(def: ConflictDef, wild?: string | null): EnemyStatus | null {
@@ -252,8 +297,8 @@ export function fightOptions(
     const reason = fightRefusal(conflict, def, move, bodyOf(ctx.state), wild)
     return {
       move,
-      label: FIGHT_MOVE_LABELS[move],
-      line: move === 'terrain' ? terrainLine(def, wild) : FIGHT_MOVE_LINES[move],
+      label: fightMoveLabel(move, def),
+      line: move === 'terrain' ? terrainLine(def, wild) : fightMoveLine(move, def),
       chance: reason ? 0 : fightChance(ctx, move),
       available: reason === null,
       reason: reason ?? '',
@@ -410,7 +455,11 @@ export function pickVariant(
   ctx: ConflictContext,
   def: ConflictDef,
   holds: (condition: unknown) => boolean,
+  preferred?: string,
 ): string {
+  if (preferred && def.variants.some((variant) => variant.id === preferred)) {
+    return preferred
+  }
   const eligible = def.variants.filter((variant) => !variant.when || holds(variant.when))
   const pool = eligible.length > 0 ? eligible : def.variants
   const picked = ctx.rng.weightedPick(
@@ -426,8 +475,9 @@ export function openConflict(
   ctx: ConflictContext,
   def: ConflictDef,
   holds: (condition: unknown) => boolean,
+  preferred?: string,
 ): OpenResult {
-  const variant = pickVariant(ctx, def, holds)
+  const variant = pickVariant(ctx, def, holds, preferred)
   return {
     variant,
     state: {
@@ -462,7 +512,7 @@ export function conflictLine(state: ConflictState, def: ConflictDef): string {
  * Resolve one move. Returns false when the move was refused, so no die was cast and
  * the same state replays to the same answer.
  */
-export function resolveConflictMove(
+function resolveConflictMoveCore(
   ctx: ConflictContext,
   def: ConflictDef,
   move: ConflictMove,
@@ -484,6 +534,7 @@ export function resolveConflictMove(
     if (move === 'around') {
       ctx.state.calendar.day += def.crossing.aroundDays
       conflict.ended = { kind: 'routed', peace: true, loot: false }
+      conflict.log.push('result:around:done')
       return true
     }
     // A ford that refused once is a ford the traveller has learned: every failed try raises
@@ -500,6 +551,7 @@ export function resolveConflictMove(
     ctx.state.player.money -= def.crossing.acrossCost
     if (ctx.rng.chance('encounters', chance)) {
       conflict.ended = { kind: 'routed', peace: true, loot: false }
+      conflict.log.push('result:across:hit')
       return true
     }
     // A river does not pursue. A failed ford costs one health and the scene stays a crossing,
@@ -507,6 +559,7 @@ export function resolveConflictMove(
     // failed ford opened a fight and the water answered as an enemy, which could spend the
     // whole health track on one leg (C36).
     spendHealth(ctx.state, -CONFLICT_ODDS.crossing.acrossFailHealth, sceneFloor(ctx.state))
+    conflict.log.push('result:across:miss')
     return true
   }
 
@@ -516,9 +569,11 @@ export function resolveConflictMove(
       ctx.state.player.money -= def.bribe.silver
       ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'bargained')
       conflict.ended = { kind: 'routed', peace: true, loot: false }
+      conflict.log.push('result:bribe:hit')
       return true
     }
     // A refused purse is not taken. The offer itself ends the talking.
+    conflict.log.push('result:bribe:miss')
     beginViolence(ctx)
     enemyAnswers(ctx, def, conflict)
     return true
@@ -529,8 +584,10 @@ export function resolveConflictMove(
     if (ctx.rng.chance('encounters', chance)) {
       conflict.ended = { kind: 'routed', peace: true, loot: false }
       ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'bargained')
+      conflict.log.push(`result:${move}:hit`)
       return true
     }
+    conflict.log.push(`result:${move}:miss`)
     beginViolence(ctx)
     enemyAnswers(ctx, def, conflict)
     return true
@@ -543,10 +600,12 @@ export function resolveConflictMove(
     if (ctx.rng.chance('encounters', chanceBetween(CONFLICT_ODDS.flee.base, scale))) {
       conflict.ended = { kind: 'routed', peace: true, loot: false }
       ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, 'refused')
+      conflict.log.push('result:flee:escaped')
       return true
     }
     // A failed flee forces the fight: the parley is over, and there is no second run.
     conflict.fledFailed = true
+    conflict.log.push('result:flee:failed')
     beginViolence(ctx)
     enemyAnswers(ctx, def, conflict)
     return true
@@ -555,6 +614,7 @@ export function resolveConflictMove(
   if (move === 'fight') {
     const deed = conflictHonorDeed(def)
     if (deed) ctx.state.player.honor = honorAfterDeed(ctx.state.player.honor, deed)
+    conflict.log.push('result:fight:start')
     beginViolence(ctx)
     enemyAnswers(ctx, def, conflict)
     return true
@@ -562,7 +622,9 @@ export function resolveConflictMove(
 
   // A fight move. Its refusal was checked before the round advanced.
   const entry = oddsOf(move as FightMove)
-  if (ctx.rng.chance('encounters', fightChance(ctx, move as FightMove))) {
+  const landed = ctx.rng.chance('encounters', fightChance(ctx, move as FightMove))
+  conflict.log.push(`result:${move}:${landed ? 'hit' : 'miss'}`)
+  if (landed) {
     conflict.morale = Math.max(0, conflict.morale - entry.morale)
     conflict.condition = Math.max(0, conflict.condition - entry.condition)
     if (entry.distance) {
@@ -583,6 +645,53 @@ export function resolveConflictMove(
     return true
   }
   enemyAnswers(ctx, def, conflict)
+  return true
+}
+
+/**
+ * Resolve one move. Returns false when the move was refused, so no die was cast and
+ * the same state replays to the same answer. On success, one `exchange:` marker is
+ * added to the log: every result the screen needs for the last-exchange panel is
+ * recorded there, so the view never recalculates a die or hides a cost.
+ */
+export function resolveConflictMove(
+  ctx: ConflictContext,
+  def: ConflictDef,
+  move: ConflictMove,
+): boolean {
+  const conflict = ctx.state.narrative.conflict
+  if (!conflict || conflict.ended) return false
+  const before = {
+    health: ctx.state.player.health,
+    morale: conflict.morale,
+    condition: conflict.condition,
+    distance: conflict.distance,
+    logLength: conflict.log.length,
+  }
+  const resolved = resolveConflictMoveCore(ctx, def, move)
+  if (!resolved) return false
+  const added = conflict.log.slice(before.logLength)
+  const resultLine = [...added].reverse().find((line) => line.startsWith('result:'))
+  const result = resultLine?.split(':')[2] ?? 'done'
+  const enemyLine = [...added].reverse().find((line) => line.startsWith('enemy:'))
+  const enemy = enemyLine ? enemyLine.slice(6) : 'none'
+  const statuses = added
+    .filter((line) => line.startsWith('status:'))
+    .map((line) => line.split(':')[1] ?? '')
+    .filter(Boolean)
+  conflict.log.push(
+    [
+      'exchange',
+      move,
+      result,
+      enemy,
+      conflict.morale - before.morale,
+      conflict.condition - before.condition,
+      ctx.state.player.health - before.health,
+      conflict.distance - before.distance,
+      statuses.join('+') || 'none',
+    ].join(':'),
+  )
   return true
 }
 

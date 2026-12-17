@@ -78,6 +78,12 @@ describe('the first aims', () => {
     expect(ctx.state.narrative.pending?.node).toBe('ledger')
     const gateChoices = deriveScene(ctx.state, index, ctx.content)?.choices.map((c) => c.id)
     expect(gateChoices).toEqual(
+      expect.arrayContaining(['go-up-the-hill', 'first-market', 'ask-where-a-person']),
+    )
+    choose(ctx, 'ask-where-a-person')
+    expect(ctx.state.narrative.pending?.node).toBe('work')
+    const workChoices = deriveScene(ctx.state, index, ctx.content)?.choices.map((c) => c.id)
+    expect(workChoices).toEqual(
       expect.arrayContaining(['first-market', 'first-archive', 'first-workshop']),
     )
   })
@@ -97,6 +103,7 @@ describe('the first aims', () => {
   it('opens the archive scene for the letters aim and the workshop scene for the house aim', () => {
     const archive = context()
     atGate(archive)
+    choose(archive, 'ask-where-a-person')
     choose(archive, 'first-archive')
     expect(archive.state.player.flags['aim.letters']).toBe(true)
     expect(archive.state.narrative.pending?.dialogue).toBe('dlg.ugarit.yada.lesson')
@@ -104,6 +111,7 @@ describe('the first aims', () => {
 
     const workshop = context()
     atGate(workshop)
+    choose(workshop, 'ask-where-a-person')
     choose(workshop, 'first-workshop')
     expect(workshop.state.player.flags['aim.house']).toBe(true)
     expect(workshop.state.narrative.pending?.dialogue).toBe('dlg.ugarit.sibtu.ask')

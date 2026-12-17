@@ -744,7 +744,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'place',
     horizon: 'A',
     src: file('ugarit-workshops.jpg'),
-    alt: 'A craft yard under a reed shade at Ugarit: a bare-chested potter shapes a red jar on a low wooden turntable, a woman weaves at an upright loom hung with clay weights, a barefoot boy presses flat loaves beside a domed bread oven, and stacked jars stand against a plastered wall.',
+    alt: 'A craft yard under a reed shade at Ugarit: a bare-chested potter crouches at a low wooden turntable shaping a red jar, a dark-haired woman weaves at an upright loom hung with clay weights, a barefoot boy kneels beside a domed kiln with clay pieces, stacked jars stand against a plastered wall and a woven basket rests on the ground.',
   },
 
   'art.cyprus.copper-board': {
@@ -1008,7 +1008,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('ugarit-cloth-amends.jpg'),
-    alt: 'Over the shoulder of an elderly white-haired weaver, her weathered hands pressed flat on a folded cloth at a loom bench, the warp and hanging clay weights soft behind, a clay jar on the floor.',
+    alt: 'Over the shoulder of Sibtu, a dark-haired weaver in her mid-thirties wearing a striped head-cloth, her blue-stained hands pressed flat on a folded undyed cloth at a loom bench, the warp and hanging clay weights soft behind her, a clay jug on the floor.',
   },
   'art.ugarit.cloth-refused': {
     id: 'art.ugarit.cloth-refused',
@@ -1022,28 +1022,28 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('ugarit-cloth-missing.jpg'),
-    alt: 'Seen from behind the empty upright loom past its hanging warp and clay weights, an elderly weaver in a head-cloth faces the viewer, a rolled cloth and a loose cloth on the bench before her, a clay jar and small jug at the frame edges.',
+    alt: 'Seen past the empty upright loom with hanging warp and round clay weights, Sibtu, a dark-haired weaver in her mid-thirties in a striped head-cloth and long undyed wool dress, stands with her back turned and blue-stained hands at her sides, a wooden chest open on the bench before her, a clay jar and small jug at the edges.',
   },
   'art.ugarit.cloth-settle': {
     id: 'art.ugarit.cloth-settle',
     kind: 'scene',
     horizon: 'A',
     src: file('ugarit-cloth-settle.jpg'),
-    alt: 'From the height of the loom beam, a gray-haired weaver in a head-cloth and long dress sits on a stone block with a folded cloth in both hands, a basket of raw wool, a clay jug and a worn shoe at her feet.',
+    alt: 'In a plastered weaving room in Ugarit, Sibtu, a dark-haired weaver in her mid-thirties in a striped head-cloth and long undyed wool dress, sits beside an upright warp-weighted loom holding flat silver pieces in her blue-stained hands, a clay jug at her feet and the loom behind her.',
   },
   'art.ugarit.cloth-settled': {
     id: 'art.ugarit.cloth-settled',
     kind: 'scene',
     horizon: 'A',
     src: file('ugarit-cloth-settled.jpg'),
-    alt: 'A gray-haired woman in a fringed tunic counts flat cut pieces of silver out of a shallow wooden box on a plank table, seen from just above the table, a knife at the edge, two clay jugs beside her and a bare-warped loom behind in shadow.',
+    alt: 'Sibtu, a dark-haired weaver in her mid-thirties in a striped head-cloth and long undyed wool dress with blue-stained hands, stands at a plank table counting silver pieces into a slatted wooden chest, a bare-warped upright loom behind her in shadow and a clay jug beside the table.',
   },
   'art.ugarit.cloth-kept': {
     id: 'art.ugarit.cloth-kept',
     kind: 'scene',
     horizon: 'A',
     src: file('ugarit-cloth-kept.jpg'),
-    alt: 'A gray-haired woman in a head-cloth holds a heddle rod at an upright loom strung with clay weights, seen from the side, two barefoot children in plain belted tunics standing in the bright doorway behind her, a jar and a basket at the frame edges.',
+    alt: 'Sibtu, a dark-haired weaver in her mid-thirties in a striped head-cloth and long undyed wool dress, stands at an upright warp-weighted loom and holds a heddle rod with blue-stained hands, seen from the side, two barefoot children in plain belted tunics standing in the bright doorway behind her, a clay jar and a woven basket on the floor.',
   },
   'art.ugarit.cloth-after': {
     id: 'art.ugarit.cloth-after',
@@ -1269,7 +1269,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('travel-dying-man.jpg'),
-    alt: 'A dying man sits propped against a pale rock face beside a dusty road out of a mudbrick town: a bearded man in a wrapped linen tunic with his palms bound in a stained cloth and one leg wet, a rope-tied cloth bag at his knee. Two barefoot travellers in plain tunics stand over him, one crouching, with a clay water jar and a folded cloak on the ground, a round stone cistern and an olive tree down the road, flat roofs and dry hills beyond.',
+    alt: 'A dying man sits propped against a pale rock face beside a dusty road out of a mudbrick town: a bearded man in a wrapped linen tunic with his palms bound in a stained cloth and one leg wet, a rope-tied cloth bag at his knee. Two barefoot travelers in plain tunics stand over him, one crouching, with a clay water jar and a folded cloak on the ground, a round stone cistern and an olive tree down the road, flat roofs and dry hills beyond.',
   },
   'art.travel.empty-sea': {
     id: 'art.travel.empty-sea',
@@ -2523,7 +2523,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('conflict-bandits-fight.jpg'),
-    alt: 'A road ambush in the dry Levantine hills: two bare-headed, barefoot bandits in ragged knee-length woollen tunics with rope belts close in with bronze-tipped spears, a traveler braces a wooden staff, a loaded donkey pulls away, thorn scrub and a low dry stone wall.',
+    alt: 'A road ambush in the dry Levantine hills, seen from the traveler’s side: two bare-headed, barefoot bandits in ragged knee-length woollen tunics with rope belts stand side by side facing the viewer, each holding one bronze-tipped spear upright, a loaded gray donkey with pack bundles pulling away behind them, thorn scrub and a low dry stone wall.',
   },
   'art.conflict.bandits.aftermath': {
     id: 'art.conflict.bandits.aftermath',
@@ -2537,7 +2537,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('conflict-guards-fight.jpg'),
-    alt: 'A scuffle at a Levantine town gate: two bare-headed guards in knee-length fringed linen tunics and leather belts with bronze-tipped spears close on a traveler in a dust-colored cloak who shields his head, a clay jar knocked over and spilling and dust in the lantern light.',
+    alt: 'A scuffle in a narrow stone lane in Ugarit at dusk: two bare-headed guards in knee-length fringed linen tunics and rope belts hold one bronze-tipped spear each and close on a hooded traveler in a dust-colored cloak who raises both hands to shield his head, a clay jar knocked over and spilling on the paving stones, a clay oil lamp burning in a wall bracket.',
   },
   'art.conflict.guards.aftermath': {
     id: 'art.conflict.guards.aftermath',
@@ -2586,7 +2586,7 @@ export const ART: Record<string, ArtAsset> = {
     kind: 'scene',
     horizon: 'A',
     src: file('conflict-guards-gate-fight.jpg'),
-    alt: 'A fight inside a Levantine gate passage at night: two bare-headed guards in fringed linen tunics and rope belts brace bronze-tipped spears across the doorway, a traveler crouches behind his raised forearm, a clay lamp on the wall throws their shadows on plaster and a basket of onions is spilled.',
+    alt: 'A fight inside a Levantine gate passage at night, seen from the traveler’s side: two bare-headed guards in fringed linen tunics and rope belts stand side by side, each holding one bronze-tipped spear upright, a clay oil lamp on the wall throws their shadows on plaster and two baskets of onions sit spilled on the paving stones.',
   },
   'art.conflict.guards.gate.aftermath': {
     id: 'art.conflict.guards.gate.aftermath',

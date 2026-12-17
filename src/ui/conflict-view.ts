@@ -37,6 +37,22 @@ export const CONFLICT_LABELS: Record<string, string> = {
   across: 'Cross the ford',
 }
 
+const PERSON_CONFLICT_LABELS: Partial<Record<ConflictMove, string>> = {
+  trip: 'Trip your opponent',
+  grapple: 'Grapple your opponent',
+  disarm: 'Disarm your opponent',
+  distract: 'Distract your opponent',
+  shove: 'Drive them back',
+}
+
+/** The visible action label, with a person named as a person and an animal as "it". */
+export function conflictLabel(move: ConflictMove, def: ConflictDef): string {
+  if (def.enemy.kind === 'person' && PERSON_CONFLICT_LABELS[move]) {
+    return PERSON_CONFLICT_LABELS[move] as string
+  }
+  return CONFLICT_LABELS[move] ?? move
+}
+
 export type EnemyStance = 'Wary' | 'Holding' | 'Shaken' | 'Breaking' | 'Fighting' | 'Wounded'
 
 /** Who the enemy is in the eyes of the road. */
@@ -263,4 +279,94 @@ export function parleyCost(move: ConflictMove, def: ConflictDef): string {
   if (move === 'around') return `${def.crossing?.aroundDays ?? 0} days`
   if (move === 'across') return `${def.crossing?.acrossCost ?? 0} silver`
   return ''
+}
+
+export interface ConflictExchange {
+  move: string
+  result: string
+  enemy: string | null
+  moraleDelta: number
+  conditionDelta: number
+  healthDelta: number
+  distanceDelta: number
+  statuses: string[]
+}
+
+/** The latest move's recorded outcome, read straight from the conflict log. */
+export function lastExchange(state: ConflictState): ConflictExchange | null {
+  for (let index = state.log.length - 1; index >= 0; index -= 1) {
+    const line = state.log[index]
+    if (!line?.startsWith('exchange:')) continue
+    const parts = line.split(':')
+    if (parts.length < 9) continue
+    return {
+      move: parts[1] ?? '',
+      result: parts[2] ?? '',
+      enemy: parts[3] && parts[3] !== 'none' ? parts[3] : null,
+      moraleDelta: Number(parts[4] ?? 0),
+      conditionDelta: Number(parts[5] ?? 0),
+      healthDelta: Number(parts[6] ?? 0),
+      distanceDelta: Number(parts[7] ?? 0),
+      statuses: parts[8] && parts[8] !== 'none' ? parts[8].split('+') : [],
+    }
+  }
+  return null
+}
+
+/** Plain sentences for the last-exchange panel: what landed, what changed, what answered. */
+export function lastExchangeLines(exchange: ConflictExchange, def: ConflictDef): string[] {
+  const person = def.enemy.kind === 'person'
+  const enemy = person ? 'your opponent' : 'the animal'
+  const they = person ? 'They' : 'It'
+  const label = conflictLabel(exchange.move as ConflictMove, def)
+  const lines: string[] = []
+  if (exchange.move === 'fight') {
+    lines.push(person ? 'You drew on them.' : 'You drew on it.')
+  } else if (exchange.move === 'flee') {
+    lines.push(
+      exchange.result === 'escaped' ? 'You broke away.' : 'You tried to break away and failed.',
+    )
+  } else if (exchange.move === 'around') {
+    lines.push(`You took the long way around (${label}).`)
+  } else if (exchange.move === 'across') {
+    lines.push(exchange.result === 'hit' ? 'You crossed the water.' : 'The water held.')
+  } else {
+    const parley =
+      exchange.move === 'bribe' || exchange.move === 'persuade' || exchange.move === 'intimidate'
+    if (exchange.result === 'hit') {
+      lines.push(parley ? `${label} worked.` : `${label} landed.`)
+    } else if (exchange.result === 'miss') {
+      lines.push(parley ? `${label} did not work.` : `${label} missed.`)
+    } else {
+      lines.push(`${label}: ${exchange.result}.`)
+    }
+  }
+  for (const status of exchange.statuses) {
+    const clean = status.replace('-', ' ')
+    if (clean === 'prone') lines.push(`${they} ${person ? 'are' : 'is'} down.`)
+    else if (clean === 'grappled') lines.push(`You have hold of ${enemy}.`)
+    else if (clean === 'disarmed') lines.push(`${they} lost the weapon.`)
+    else if (clean === 'off balance') lines.push(`${they} ${person ? 'are' : 'is'} off balance.`)
+    else if (clean === 'burning') lines.push(`The fire is under ${enemy}.`)
+    else lines.push(`${they} ${person ? 'are' : 'is'} ${clean}.`)
+  }
+  if (exchange.conditionDelta < 0) {
+    lines.push(`${they} lost ${Math.abs(exchange.conditionDelta)} condition.`)
+  }
+  if (exchange.moraleDelta < 0) {
+    lines.push(`${they} lost ${Math.abs(exchange.moraleDelta)} morale.`)
+  }
+  if (exchange.enemy === 'attacks') {
+    lines.push(`${they} counterattacked.`)
+  } else if (exchange.enemy === 'closes') {
+    lines.push(`${they} closed the distance.`)
+  } else if (exchange.enemy === 'begs') {
+    lines.push(`${they} begged for quarter.`)
+  } else if (exchange.enemy === 'runs') {
+    lines.push(`${they} broke and ran.`)
+  }
+  if (exchange.healthDelta < 0) {
+    lines.push(`You lost ${Math.abs(exchange.healthDelta)} health.`)
+  }
+  return lines
 }

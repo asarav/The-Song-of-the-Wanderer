@@ -117,7 +117,7 @@
     },
     "refused": {
       "text": "You tell him a stranger’s word will not carry that far, and that the house will find someone at the gate. He nods, and takes the rebuke without argument.\n\nThen he pushes the bag across the ground with two fingers, and says the way again, slower, and waits with his hand on it.",
-      "beatArt": ["art.land.reeds", "art.travel.empty-sea"],
+      "beatArt": ["art.travel.dying-man", "art.land.levant"],
       "choices": [
         {
           "id": "take-the-bag-without-the-promise",
@@ -154,13 +154,7 @@
           "id": "leave-him-to-the-road",
           "intent": "refuse",
           "text": "Leave him and the bag on the road.",
-          "effects": [
-            {
-              "journal": {
-                "entry": "journal.act1.dying-man-left"
-              }
-            }
-          ],
+          "effects": [],
           "next": "left",
           "outcome": "You walk on with your eyes on the road ahead."
         }
@@ -187,23 +181,59 @@
       "beatArt": ["art.act1.bag-carried", "art.act1.gate-guard-bag"]
     },
     "left": {
-      "text": "You walk on with empty hands. The road bends, the reeds close over the place where he was lying, and the afternoon stays warm.\n\nYou never learn whether anyone found him.",
+      "text": "You walk on with empty hands. The road bends, and the reeds close over the place where he was lying. The afternoon stays warm.\n\nYou can still hear the road behind you. You can turn back, or keep walking.",
       "ending": true,
       "choices": [
         {
           "id": "walk-on-faster",
           "intent": "deflect",
-          "text": "Walk on faster.",
-          "next": null
+          "text": "Walk on and leave him behind.",
+          "next": null,
+          "effects": [
+            {
+              "journal": {
+                "entry": "journal.act1.dying-man-left"
+              }
+            }
+          ],
+          "outcome": "You walk on and leave him behind."
         },
         {
           "id": "go-back-and-look",
           "intent": "help",
           "text": "Go back and look.",
-          "next": null
+          "next": "reconsider",
+          "outcome": "You stop and look back down the road."
         }
       ],
       "beatArt": ["art.act1.road-empty-hands", "art.act1.road-unfound"]
+    },
+    "reconsider": {
+      "text": "You stop and look back. He is still there beside the rock, one hand on the rope-tied bag, his breath shallow. The road is empty in both directions.\n\nYou can go back to him, or walk on and leave him for good.",
+      "beatArt": ["art.act1.road-empty-hands", "art.act1.road-unfound"],
+      "choices": [
+        {
+          "id": "go-back-to-him",
+          "intent": "help",
+          "text": "Go back to him.",
+          "next": "promise",
+          "outcome": "You walk back and kneel beside him again."
+        },
+        {
+          "id": "leave-for-good",
+          "intent": "refuse",
+          "text": "Leave him for good.",
+          "effects": [
+            {
+              "journal": {
+                "entry": "journal.act1.dying-man-left"
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "You walk on without looking back."
+        }
+      ]
     }
   },
   "provenance": {

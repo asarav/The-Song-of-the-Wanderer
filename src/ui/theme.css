@@ -355,7 +355,7 @@ code {
 
 .story-beat {
   display: grid;
-  grid-template-columns: minmax(0, clamp(12rem, 27vw, 27rem)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, clamp(16rem, 38vw, 36rem)) minmax(0, 1fr);
   gap: 1rem 1.2rem;
   align-items: start;
   animation: beat-in 0.28s ease-out;
@@ -382,9 +382,9 @@ code {
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(44svh, 28rem);
+  max-height: none;
   margin-inline: 0;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   border-radius: 2px;
   border: 1px solid var(--line);
@@ -405,7 +405,7 @@ code {
 .art-plate-portrait {
   width: auto;
   max-width: min(100%, 26rem);
-  max-height: min(44svh, 28rem);
+  max-height: none;
   margin-inline: auto;
   object-fit: contain;
 }

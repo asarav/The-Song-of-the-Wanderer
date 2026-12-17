@@ -269,7 +269,8 @@ Finding G37, from the supplementary walk (step 75a).
   to have a length of 1 but got 2"; on the authored text it passes 3/3. Re-proven 2026-12-16 on
   the committed tree at `f72cbd7`: `pnpm -s vitest run src/content/arrival-openings.test.ts`
   passes 4/4 (1.83 s); the fourth test, covering every destination's arrival event, was added by
-  the whole-content repair pass. G38 is closed by the user's decision of 2026-12-14 and is
+  the whole-content repair pass. Re-proven on 2026-12-17 on the playtest-fix tree: `pnpm -s vitest
+run src/content/arrival-openings.test.ts` passes 4/4 (2.23 s), exit 0. G38 is closed by the user's decision of 2026-12-14 and is
   untouched.
 
 ### M9q-T25 — A stop can be left after one node — **withdrawn**

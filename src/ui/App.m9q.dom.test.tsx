@@ -114,7 +114,7 @@ describe('the road watch', () => {
 
     // G32: a second copy made a press land on a stale panel and do nothing.
     expect(screen.queryAllByRole('region', { name: 'A conflict' })).toHaveLength(1)
-    expect(screen.queryAllByRole('button', { name: /Trip it/ })).toHaveLength(1)
+    expect(screen.queryAllByRole('button', { name: /Trip your opponent/ })).toHaveLength(1)
     expect(screen.queryAllByRole('button', { name: /Flee/ })).toHaveLength(1)
   })
 })

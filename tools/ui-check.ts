@@ -55,14 +55,14 @@ export const PICTURE_DECLARATIONS: Record<string, Record<string, string>> = {
   '.art-plate': {
     width: '100%',
     height: 'auto',
-    'max-height': 'min(44svh, 28rem)',
-    'object-fit': 'cover',
+    'max-height': 'none',
+    'object-fit': 'contain',
   },
   '.art-plate-place': { width: '100%' },
   '.art-plate-portrait': {
     width: 'auto',
     'max-width': 'min(100%, 26rem)',
-    'max-height': 'min(44svh, 28rem)',
+    'max-height': 'none',
     'object-fit': 'contain',
   },
   '.art-plate-good': { width: '100%' },

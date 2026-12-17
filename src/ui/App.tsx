@@ -40,6 +40,7 @@ import { Journal } from './JournalScreen'
 import { Map } from './MapScreen'
 import { People } from './PeopleScreen'
 import { RunOverScreen } from './RunOverScreen'
+import { CrimeResultCard } from './CrimeResultCard'
 import { Scene } from './SceneScreen'
 import { Settings } from './SettingsScreen'
 import { DayNote, DedicatedScreen, Feedback, FirstSteps, Sidebar } from './Shell'
@@ -55,6 +56,7 @@ export { Market } from './MarketScreen'
 export function App({ failure = contentFailure() }: { failure?: string | null } = {}) {
   const state = useGameStore((s) => s.state)
   const screen = useGameStore((s) => s.screen)
+  const crimeResult = useGameStore((s) => s.crimeResult)
   const index = useGameStore((s) => s.index)
   const placeId = useGameStore((s) => s.placeId)
   const timePassed = useGameStore((s) => s.timePassed)
@@ -190,29 +192,35 @@ export function App({ failure = contentFailure() }: { failure?: string | null } 
         />
       </Sidebar>
       <main id="main" className={stageClass} tabIndex={-1}>
-        <FirstSteps />
-        {screen === 'scene' ? <Scene /> : null}
-        {screen === 'map' ? <Map active /> : null}
-        {screen === 'journal' ? (
-          <DedicatedScreen label="Journal">
-            <Journal />
-          </DedicatedScreen>
-        ) : null}
-        {screen === 'characters' ? (
-          <DedicatedScreen label="People">
-            <People />
-          </DedicatedScreen>
-        ) : null}
-        {screen === 'cargo' ? (
-          <DedicatedScreen label="Cargo">
-            <Cargo />
-          </DedicatedScreen>
-        ) : null}
-        {screen === 'settings' ? (
-          <DedicatedScreen label="Settings">
-            <Settings />
-          </DedicatedScreen>
-        ) : null}
+        {crimeResult ? (
+          <CrimeResultCard />
+        ) : (
+          <>
+            <FirstSteps />
+            {screen === 'scene' ? <Scene /> : null}
+            {screen === 'map' ? <Map active /> : null}
+            {screen === 'journal' ? (
+              <DedicatedScreen label="Journal">
+                <Journal />
+              </DedicatedScreen>
+            ) : null}
+            {screen === 'characters' ? (
+              <DedicatedScreen label="People">
+                <People />
+              </DedicatedScreen>
+            ) : null}
+            {screen === 'cargo' ? (
+              <DedicatedScreen label="Cargo">
+                <Cargo />
+              </DedicatedScreen>
+            ) : null}
+            {screen === 'settings' ? (
+              <DedicatedScreen label="Settings">
+                <Settings />
+              </DedicatedScreen>
+            ) : null}
+          </>
+        )}
       </main>
       {actCardOpen ? null : <Feedback />}
       {actCardOpen ? null : <DayNote change={timePassed} />}

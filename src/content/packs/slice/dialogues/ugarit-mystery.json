@@ -6,7 +6,7 @@
   "start": "recognize",
   "nodes": {
     "recognize": {
-      "text": "She is waiting in the doorway of the temple with her hands still.\n\n\"I have been singing the same line for **three days**. Ninshubur. And then you come in from the harbor with that face, and I stop being able to sing it.\" She stands in the doorway. \"Tell me what you know, and tell me plainly. I have had enough of people being careful with me.\"",
+      "text": "Belet is waiting in the doorway of the temple with her hands still.\n\n\"I have sung the same line for **three days**. Ninshubur. My sister learned it from a trader from the north. He said it was a man's name, then would not explain. Now the steward wants it written down, and I need to know what I am singing before I give it to him. Tell me plainly.\"",
       "choices": [
         {
           "text": "It is a name from the east. A messenger's name.",
@@ -45,7 +45,7 @@
       ]
     },
     "east": {
-      "text": "\"**A servant of the lady of the evening**. A messenger.\" She says it slowly, testing it. \"That is what the trader said, and then he would not say more, and I have been singing it at strangers ever since.\" She looks at her hands. \"My sister would have liked you. She liked people who answered.\"",
+      "text": "\"**A servant of the lady of the evening**. A messenger.\" She says it slowly, testing it. \"That is what the trader said, and then he would not say more. My sister would have liked you. She liked people who answered.\"",
       "choices": [
         {
           "text": "Ask what she expects.",
@@ -57,7 +57,7 @@
       "ending": true
     },
     "never": {
-      "text": "\"No. But the hymn knows you, and I would like to know how.\"\n\nShe says it as a question. That is somehow worse. \"You are not the first stranger I have sung it at. You are the first who did not ask me to sing it again.\"",
+      "text": "\"No. But the hymn knows your face, and I would like to know how.\"\n\nShe says it as a question. That is somehow worse. \"You are not the first stranger I have sung it at. You are the first who did not ask me to sing it again.\"",
       "choices": [
         {
           "text": "Say nothing.",
@@ -68,7 +68,7 @@
       ]
     },
     "want": {
-      "text": "\"I want to know whether the name is older than the man wearing it. If it is, it is a hymn. If it is not, it is a joke, and I have been made part of it.\" She folds her arms. \"My sister is dead a year and I am still arguing with a word. You may think that is foolish. I do not.\"",
+      "text": "\"I want to know whether Ninshubur is a god's name, a messenger's name, or only the name the northern trader gave us. If it is his name, then my sister sang a trader's name at her funeral, and I need to know that before I sing it at the feast.\" She folds her arms. \"My sister is dead a year and I am still arguing with a word. You may think that is foolish. I do not.\"",
       "choices": [
         {
           "text": "I cannot answer that.",
@@ -114,10 +114,10 @@
     "notes": "The theonym is documented. The recognition scene is fiction: no line asserts an identity with the traveler or with any later figure."
   },
   "scene": {
-    "goal": "Find out why the name follows her",
-    "obstacle": "She cannot prove what she suspects",
-    "turn": "She names the trader and the funeral",
-    "stakes": "Her sister's memory",
+    "goal": "Find out what the name Ninshubur means before the feast",
+    "obstacle": "Belet cannot prove whether it is a god's name or the trader's name",
+    "turn": "She names the northern trader and the funeral",
+    "stakes": "Her sister's memory and the line she will sing at the feast",
     "want": "the-name",
     "callback": "flag:belet.hymn"
   }

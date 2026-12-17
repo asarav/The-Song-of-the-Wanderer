@@ -132,6 +132,22 @@
           "text": "Leave her to it.",
           "intent": "deflect",
           "next": null
+        },
+        {
+          "id": "thank-her",
+          "intent": "help",
+          "text": "Thank her, and leave.",
+          "next": null,
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.ugarit.amnit",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "You thank her, and leave the tally board in her hands."
         }
       ],
       "beatArt": ["art.cyprus.inn-interior", "art.cyprus.good-copper"]

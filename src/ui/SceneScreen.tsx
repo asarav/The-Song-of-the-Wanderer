@@ -13,14 +13,16 @@ import { artFor } from './art'
 import { ArtPlate } from './ArtPlate'
 import { JourneyStrip } from './RoadsScreen'
 import {
-  CONFLICT_LABELS,
   DISPOSITION_LABELS,
   conflictCue,
   conflictFacts,
   conflictGroups,
+  conflictLabel,
   conflictPlate,
   conflictPortrait,
   dispositionOf,
+  lastExchange,
+  lastExchangeLines,
   parleyCost,
   parleyLine,
   stanceOf,
@@ -104,6 +106,10 @@ function ConflictPanel() {
   const portrait = conflictPortrait(def)
   const groups = conflictGroups(conflict, def)
   const disposition = dispositionOf(def)
+  const exchange = lastExchange(conflict)
+  const exchangeLines = exchange ? lastExchangeLines(exchange, def) : []
+  const signed = (value: number | undefined): string =>
+    !value ? '' : value < 0 ? `−${Math.abs(value)}` : `+${value}`
 
   // A parley's refusal is the engine's, plus the one price the engine checks only
   // when the move resolves. The fight's refusals come from its own options.
@@ -174,10 +180,71 @@ function ConflictPanel() {
             </div>
           </div>
           <p className="scene-text">{variant?.text ?? ''}</p>
+          {def.crossing ? null : (
+            <div className="conflict-meters" aria-label="Enemy condition and morale">
+              <div className="conflict-meter">
+                <span className="conflict-meter-label">Condition</span>
+                <span
+                  className="conflict-meter-track"
+                  role="meter"
+                  aria-label="Enemy condition"
+                  aria-valuemin={0}
+                  aria-valuemax={def.enemy.condition}
+                  aria-valuenow={conflict.condition}
+                >
+                  <span
+                    className="conflict-meter-fill"
+                    style={{
+                      width: `${Math.max(0, Math.min(100, (conflict.condition / def.enemy.condition) * 100))}%`,
+                    }}
+                  />
+                </span>
+                {exchange && exchange.conditionDelta ? (
+                  <small className="conflict-meter-delta">{signed(exchange.conditionDelta)}</small>
+                ) : null}
+              </div>
+              <div className="conflict-meter">
+                <span className="conflict-meter-label">Morale</span>
+                <span
+                  className="conflict-meter-track"
+                  role="meter"
+                  aria-label="Enemy morale"
+                  aria-valuemin={0}
+                  aria-valuemax={def.enemy.morale}
+                  aria-valuenow={conflict.morale}
+                >
+                  <span
+                    className="conflict-meter-fill"
+                    style={{
+                      width: `${Math.max(0, Math.min(100, (conflict.morale / def.enemy.morale) * 100))}%`,
+                    }}
+                  />
+                </span>
+                {exchange && exchange.moraleDelta ? (
+                  <small className="conflict-meter-delta">{signed(exchange.moraleDelta)}</small>
+                ) : null}
+              </div>
+            </div>
+          )}
           {conflict.ended ? (
             <p className="conflict-line">{conflictLine(conflict, def)}</p>
           ) : cue ? (
             <p className="conflict-cue">{cue}</p>
+          ) : null}
+          {conflict.fledFailed ? (
+            <p className="conflict-fled-failed" role="status">
+              Your attempt to break away failed. There is no second run from this fight.
+            </p>
+          ) : null}
+          {exchange && exchangeLines.length > 0 ? (
+            <section className="conflict-exchange" aria-label="Last exchange">
+              <h3>Last exchange</h3>
+              <ul>
+                {exchangeLines.map((line, index) => (
+                  <li key={index}>{line}</li>
+                ))}
+              </ul>
+            </section>
           ) : null}
           {conflict.ended ? (
             <div className="conflict-actions">
@@ -237,7 +304,7 @@ function ConflictPanel() {
                         onClick={() => dispatch({ type: 'conflictMove', move })}
                       >
                         <span className="conflict-action-head">
-                          <span>{CONFLICT_LABELS[move] ?? move}</span>
+                          <span>{conflictLabel(move, def)}</span>
                           {meta ? <span className="conflict-action-meta">{meta}</span> : null}
                         </span>
                         {line ? <small className="conflict-action-line">{line}</small> : null}
@@ -335,6 +402,9 @@ function CrimeOffers({ offers }: { offers: readonly CrimeOfferView[] }) {
           <span className="note">
             {crime.requirement ? `Requires: ${crime.requirement}. ` : ''}
             Risk: {crime.risk} Payoff: {crime.payoff}
+          </span>
+          <span className="crime-witness">
+            <strong>{crime.witnessNow}</strong>
           </span>
           <button
             type="button"

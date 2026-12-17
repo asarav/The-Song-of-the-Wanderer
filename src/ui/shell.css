@@ -162,7 +162,7 @@
 
 .stage {
   padding: 3rem 2.5rem 5rem;
-  max-width: 70rem;
+  max-width: 88rem;
   /* Lets the reader collapse on the width it actually has, in rem, not just on the
      viewport, so increased text size is measured too. */
   container-type: inline-size;
@@ -1346,10 +1346,10 @@
 
 .stage-scene .beat-art .art-plate {
   width: 100%;
-  height: 100%;
+  height: auto;
   min-height: 0;
-  max-height: min(32svh, 20rem);
-  object-fit: cover;
+  max-height: none;
+  object-fit: contain;
 }
 
 @media (max-width: 64rem) {
@@ -1369,7 +1369,7 @@
   .stage-scene .beat-art .art-plate {
     width: 100%;
     height: auto;
-    max-height: min(28svh, 14rem);
+    max-height: none;
     object-fit: contain;
   }
 }
@@ -1406,7 +1406,7 @@
 }
 
 .stage-scene .story-beat {
-  grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
 }
 
 @media (max-width: 64rem) {
@@ -1644,4 +1644,33 @@
 
 :is(.stage .panel, .scene, .map-journey .panel, .dialog-panel) :is(.art-plate, .travel-map) {
   border-color: var(--reading-line);
+}
+
+/* Trip-card blockers, refused dispatch and explicit map-place ways. */
+.map-trip-blocker {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--terracotta);
+  font-weight: 600;
+}
+.map-trip-refusal {
+  margin: 0.75rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--terracotta);
+  color: var(--cream);
+  background: rgba(176, 96, 72, 0.18);
+}
+.map-place-ways {
+  list-style: none;
+  margin: 0.6rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.map-place-ways li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }

@@ -6,7 +6,7 @@
   "start": "close",
   "nodes": {
     "close": {
-      "text": "The hymn ends. Belet sets the drum down and faces the wall. The name stays in the palace’s version of the hymn.",
+      "text": "The hymn ends. Belet sets the drum down and faces the wall. The steward has his copied line, and Belet has lost her place in the temple court.",
       "choices": [
         {
           "id": "carry-it",
@@ -18,13 +18,13 @@
             }
           ],
           "next": "after",
-          "outcome": "The court files out past you."
+          "outcome": "You stand until the drum is set down."
         }
       ],
       "beatArt": ["art.ugarit.belet-drum"]
     },
     "after": {
-      "text": "The hymn was sung as written, and she gave up the argument to keep her place.",
+      "text": "The court empties. Belet stays by the drum, and the feast goes on without her.",
       "choices": [
         {
           "id": "let-the-day-close",

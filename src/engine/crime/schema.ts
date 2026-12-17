@@ -36,6 +36,8 @@ export const CrimeResponseSchema = z
     encounter: z.string().min(1),
     /** The rival whose favour this answer opens, if any. */
     rival: z.string().min(1).optional(),
+    /** The authored guard variant that answers this crime, when one fits it best. */
+    variant: z.string().min(1).optional(),
   })
   .strict()
 

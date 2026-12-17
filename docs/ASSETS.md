@@ -18,8 +18,8 @@ promoted. It complements `TOOLING.md` §10 and `DATA_MODEL.md`.
 - Every `ArtAsset` carries its ADR-0010 horizon (`A`, `B` or `C`). All 373 current
   exploratory records are horizon A; `art.test.ts` rejects a missing or invalid horizon,
   a missing file, and an unreferenced file in `public/art/`.
-- `content/art-reviews.json` records all 373 verdicts: **213 pass, 160 residual, 321 named
-  residual notes** (read 2026-12-16; the 2026-12-07 audit, the nineteen conflict and traveller
+- `content/art-reviews.json` records all 373 verdicts: **214 pass, 159 residual, 318 named
+  residual notes** (read 2026-12-17; the 2026-12-07 audit, the nineteen conflict and traveller
   plates of 2026-12-10, the 149 plates replaced on 2026-12-12, the re-seal in §1.3, the
   in-game look in §1.4, the breadth pass in §1.5, the smithy repaint of 2026-12-14, the
   nine Tarsus plates of §2.12.3, the 27 plates for Miletus, Wilusa and Aleppo of §2.12.4,
@@ -415,6 +415,40 @@ roofed room, so it was rejected and the old take kept; `art.knossos.record` stay
 for the standing record room. The generator reached its limit after 42 images, so another
 retry waits; human art sign-off stays open. `art.knossos.market`, `.workshop` and `.shrine`
 still fit the town and keep their existing verdicts.
+
+### 1.7 Playtest repaint pass — 2026-12-17
+
+A full-size look at the playtest's named plates found five wrongly passed plates and
+three fresh repaints. The record is in `content/art-reviews.json` and the hashes were
+re-derived after every change.
+
+- **`art.conflict.guards.fight` passed with a malformed guard.** The earlier take had one
+  guard holding two spears and the central man with an extra arm. The new take shows two
+  guards in fringed linen tunics, one spear each, two arms and two legs each, and a hooded
+  traveller with two arms raised to his hood; the clay jar is spilled on the lane.
+- **`art.conflict.guards.gate.fight` passed with one guard and a spare spear.** The old
+  take had one guard holding two spears and a third shaft in the air. The new take is a
+  first-person view of two guards at the night gate, one spear each, two onion baskets
+  spilled and a clay wall lamp.
+- **`art.conflict.bandits.fight` passed with three bandits and no traveller.** The new
+  take is a first-person view of exactly two bandits, one spear each, with a loaded grey
+  donkey pulling away behind them.
+- **The Sibtu plates passed with the wrong woman.** `art.ugarit.cloth-settle`,
+  `art.ugarit.cloth-settled`, `art.ugarit.cloth-kept`, `art.ugarit.cloth-missing` and
+  `art.ugarit.cloth-amends` showed a gray-haired elderly weaver instead of Sibtu. All five
+  now show the mid-thirties dark-haired Sibtu in her striped head-cloth and undyed dress
+  with blue-stained hands. `art.ugarit.sibtu-need-loom` stays residual and unrouted.
+- **`art.ugarit.workshops` passed with a floating basket.** The new take rests the woven
+  basket on the ground beside the loom and keeps the potter, weaver and boy with two arms
+  and two legs each.
+- **Byblos dialogue plates remapped.** `byblos-abiram-meet` and `byblos-abiram-resolve`
+  had used Cyprus and Ugarit plates; they now use Byblos plates.
+- **Full-size checklist (use before every `pass`):** open the served file at full size,
+  count every figure's arms, hands, legs, feet and weapons, check props are held or
+  resting on a surface, compare age, hair and clothing with the canonical character
+  record, confirm the picture shows the exact beat, prop or person, reject signatures and
+  modern objects, then update `depicts`/`residuals`, rehash `reviewedAgainst`, re-derive
+  ownership bands and check the alt text uses US spelling.
 
 ## 2. Art direction: one unified visual language
 

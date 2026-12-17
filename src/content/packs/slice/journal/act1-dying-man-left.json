@@ -1,0 +1,13 @@
+{
+  "id": "journal.act1.dying-man-left",
+  "pack": "pack.slice",
+  "contentVersion": 1,
+  "title": "The man on the road",
+  "text": "I left a dying man beside the road with his bag. His name was Alkimos, and he asked me to carry it to his mother in Mycenae. I walked on with empty hands. I left before anyone came, and I have not heard whether someone found him.",
+  "provenance": {
+    "confidence": "fictional",
+    "sources": [],
+    "notes": "Recorded when the traveller leaves the dying man for good."
+  },
+  "beatArt": ["art.act1.road-empty-hands"]
+}

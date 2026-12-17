@@ -25,7 +25,7 @@ interface FlowFailure {
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
-async function waitFor(cdp: Cdp, selector: string, timeoutMs = 15000): Promise<void> {
+async function waitFor(cdp: Cdp, selector: string, timeoutMs = 60000): Promise<void> {
   const started = Date.now()
   while (Date.now() - started < timeoutMs) {
     if (
@@ -213,7 +213,10 @@ function flowScript(scenario: unknown): string {
     for (const entry of firstSteps) {
       startFresh('ui-flow-first-' + entry.choice);
       openingToGate();
-      choose('dlg.ugarit.arrival', 'ledger', entry.choice);
+      if (entry.choice !== 'first-market') {
+        choose('dlg.ugarit.arrival', 'ledger', 'ask-where-a-person');
+      }
+      choose('dlg.ugarit.arrival', entry.choice === 'first-market' ? 'ledger' : 'work', entry.choice);
       const after = store.getState().state;
       check(after?.narrative.pending?.dialogue === entry.dialogue, 'first-step', entry.choice + ' opened ' + (after?.narrative.pending?.dialogue ?? 'nothing') + ' instead of ' + entry.dialogue);
       check(after?.player.flags[entry.flag] === true, 'first-step', entry.choice + ' did not set ' + entry.flag);

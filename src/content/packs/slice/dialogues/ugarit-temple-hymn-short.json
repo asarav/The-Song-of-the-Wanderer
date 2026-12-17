@@ -6,7 +6,7 @@
   "start": "lamps",
   "nodes": {
     "lamps": {
-      "text": "The temple is empty except for the lamps and Belet. She stands where the singer stands, with her hands loose at her sides, and she waits until you are inside. \"The feast is close,\" she says. \"The palace sent its version. Four lines shorter. I am to sing that one.\"",
+      "text": "The temple is empty except for the lamps and Belet. She stands by the singer’s lamp with her hands loose at her sides. \"The feast is close,\" she says. \"The steward wants the palace’s short version of my sister’s hymn. Four lines shorter. Once the temple has the line copied, the temple owns it and I am no longer needed. If I sing the long one, I keep her name and lose my seat at the feast.\"",
       "beatArt": ["art.ugarit.belet-doorway"],
       "choices": [
         {
@@ -30,7 +30,7 @@
       ]
     },
     "wants": {
-      "text": "\"The short one is easier,\" she says. \"The long one is my sister's. I do not know whether that is a reason to sing it or a reason to leave it.\" She looks at the lamps. \"Ask me again after you have heard them.\"",
+      "text": "\"The short one is easier,\" she says. \"The long one is my sister’s. I do not know whether that is a reason to sing it or a reason to leave it.\" She looks at the lamps. \"Ask me again after you have heard them.\"",
       "beatArt": ["art.ugarit.belet-lamp"],
       "choices": [
         {
@@ -43,7 +43,7 @@
       "ending": true
     },
     "both": {
-      "text": "She sings the short version first, flat and careful. Then she sings the long one, and the four missing lines come back around the name Ninshubur. When she stops, the lamps are the only sound.",
+      "text": "She sings the short version first, flat and careful. Then she sings the long one, and the four missing lines come back around the name Ninshubur, the name the northern trader claimed as his. When she stops, the lamps are the only sound.",
       "beatArt": ["art.ugarit.belet-drum"],
       "choices": [
         {
@@ -85,7 +85,7 @@
       ]
     },
     "choice": {
-      "text": "Belet waits with her hands still. \"Well?\"",
+      "text": "Belet waits with her hands still. \"Well? If I sing the short one, I keep my seat at the feast and my sister’s line goes out of the temple. If I sing the long one, the court hears her line and the steward takes my seat.\"",
       "beatArt": ["art.ugarit.belet-cloth"],
       "choices": [
         {
@@ -138,7 +138,7 @@
       ]
     },
     "keep": {
-      "text": "She nods once. \"The long one, then. If the temple asks, I will say the name would not leave the hymn.\" She turns back to the kettle.",
+      "text": "She nods once. \"The long one, then. I keep her name and lose my place at the feast.\" She turns back to the kettle.",
       "beatArt": ["art.ugarit.belet-threshold"],
       "choices": [
         {

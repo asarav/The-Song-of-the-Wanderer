@@ -98,35 +98,19 @@
         {
           "text": "Go to the market scale and ask about work.",
           "effects": [
-            { "flag": "aim.crossing" },
-            { "journal": { "entry": "journal.slice.aim-crossing" } }
+            {
+              "flag": "aim.crossing"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.aim-crossing"
+              }
+            }
           ],
           "nextDialogue": "dlg.ugarit.amnit.meeting",
           "id": "first-market",
           "intent": "reveal",
           "outcome": "You make the crossing pay."
-        },
-        {
-          "text": "Go to the archive and ask for a lesson.",
-          "effects": [
-            { "flag": "aim.letters" },
-            { "journal": { "entry": "journal.slice.aim-letters" } }
-          ],
-          "nextDialogue": "dlg.ugarit.yada.lesson",
-          "id": "first-archive",
-          "intent": "reveal",
-          "outcome": "You go to learn what the scribes write."
-        },
-        {
-          "text": "Go to the workshop quarter and ask about cloth.",
-          "effects": [
-            { "flag": "aim.house" },
-            { "journal": { "entry": "journal.slice.aim-house" } }
-          ],
-          "nextDialogue": "dlg.ugarit.sibtu.ask",
-          "id": "first-workshop",
-          "intent": "reveal",
-          "outcome": "You go to find a house that will stand for you."
         },
         {
           "text": "Ask where a person can find work.",
@@ -148,35 +132,19 @@
         {
           "text": "Go to the market scale and ask about work.",
           "effects": [
-            { "flag": "aim.crossing" },
-            { "journal": { "entry": "journal.slice.aim-crossing" } }
+            {
+              "flag": "aim.crossing"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.aim-crossing"
+              }
+            }
           ],
           "nextDialogue": "dlg.ugarit.amnit.meeting",
           "id": "first-market",
           "intent": "reveal",
           "outcome": "You make the crossing pay."
-        },
-        {
-          "text": "Go to the archive and ask for a lesson.",
-          "effects": [
-            { "flag": "aim.letters" },
-            { "journal": { "entry": "journal.slice.aim-letters" } }
-          ],
-          "nextDialogue": "dlg.ugarit.yada.lesson",
-          "id": "first-archive",
-          "intent": "reveal",
-          "outcome": "You go to learn what the scribes write."
-        },
-        {
-          "text": "Go to the workshop quarter and ask about cloth.",
-          "effects": [
-            { "flag": "aim.house" },
-            { "journal": { "entry": "journal.slice.aim-house" } }
-          ],
-          "nextDialogue": "dlg.ugarit.sibtu.ask",
-          "id": "first-workshop",
-          "intent": "reveal",
-          "outcome": "You go to find a house that will stand for you."
         },
         {
           "text": "Ask where a person can find work.",
@@ -198,8 +166,14 @@
         {
           "text": "Go to the market scale and ask about work.",
           "effects": [
-            { "flag": "aim.crossing" },
-            { "journal": { "entry": "journal.slice.aim-crossing" } }
+            {
+              "flag": "aim.crossing"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.aim-crossing"
+              }
+            }
           ],
           "nextDialogue": "dlg.ugarit.amnit.meeting",
           "id": "first-market",
@@ -207,26 +181,10 @@
           "outcome": "You make the crossing pay."
         },
         {
-          "text": "Go to the archive and ask for a lesson.",
-          "effects": [
-            { "flag": "aim.letters" },
-            { "journal": { "entry": "journal.slice.aim-letters" } }
-          ],
-          "nextDialogue": "dlg.ugarit.yada.lesson",
-          "id": "first-archive",
-          "intent": "reveal",
-          "outcome": "You go to learn what the scribes write."
-        },
-        {
-          "text": "Go to the workshop quarter and ask about cloth.",
-          "effects": [
-            { "flag": "aim.house" },
-            { "journal": { "entry": "journal.slice.aim-house" } }
-          ],
-          "nextDialogue": "dlg.ugarit.sibtu.ask",
-          "id": "first-workshop",
-          "intent": "reveal",
-          "outcome": "You go to find a house that will stand for you."
+          "text": "Ask where a person can find work.",
+          "next": "work",
+          "id": "ask-where-a-person",
+          "intent": "probe"
         }
       ]
     },
@@ -234,16 +192,16 @@
       "text": "\"Work is the **harbor**, or the market, or the loom. If you can write, the scribes at the gate will fight over you and then underpay you.\" He picks up the bread, looks at it, and puts it down again. \"They always underpay you.\"",
       "choices": [
         {
-          "text": "Say you will remember it.",
-          "next": null,
-          "id": "remember-it",
-          "intent": "reveal"
-        },
-        {
           "text": "Go to the market scale and ask about work.",
           "effects": [
-            { "flag": "aim.crossing" },
-            { "journal": { "entry": "journal.slice.aim-crossing" } }
+            {
+              "flag": "aim.crossing"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.aim-crossing"
+              }
+            }
           ],
           "nextDialogue": "dlg.ugarit.amnit.meeting",
           "id": "first-market",
@@ -253,8 +211,14 @@
         {
           "text": "Go to the archive and ask for a lesson.",
           "effects": [
-            { "flag": "aim.letters" },
-            { "journal": { "entry": "journal.slice.aim-letters" } }
+            {
+              "flag": "aim.letters"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.aim-letters"
+              }
+            }
           ],
           "nextDialogue": "dlg.ugarit.yada.lesson",
           "id": "first-archive",
@@ -264,13 +228,25 @@
         {
           "text": "Go to the workshop quarter and ask about cloth.",
           "effects": [
-            { "flag": "aim.house" },
-            { "journal": { "entry": "journal.slice.aim-house" } }
+            {
+              "flag": "aim.house"
+            },
+            {
+              "journal": {
+                "entry": "journal.slice.aim-house"
+              }
+            }
           ],
           "nextDialogue": "dlg.ugarit.sibtu.ask",
           "id": "first-workshop",
           "intent": "reveal",
           "outcome": "You go to find a house that will stand for you."
+        },
+        {
+          "text": "Say you will remember it.",
+          "next": null,
+          "id": "remember-it",
+          "intent": "reveal"
         }
       ]
     }

@@ -483,10 +483,42 @@
       "beatArt": ["art.ugarit.cloth-settled", "art.ugarit.sibtu-settled-silver"],
       "choices": [
         {
-          "text": "Leave her to it.",
+          "id": "thank-come-back",
+          "intent": "help",
+          "text": "Thank her, and say you will come back.",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.ugarit.sibtu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
           "next": null,
+          "outcome": "She nods once and turns back to the loom."
+        },
+        {
+          "id": "thank-and-leave",
+          "intent": "help",
+          "text": "Thank her, and leave.",
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.ugarit.sibtu",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "next": null,
+          "outcome": "She listens to the door close behind you."
+        },
+        {
           "id": "leave-her-to-it",
-          "intent": "deflect"
+          "intent": "deflect",
+          "text": "(Say nothing, and leave her to it.)",
+          "next": null
         }
       ],
       "art": "art.ugarit.cloth-settled"
@@ -598,7 +630,7 @@
       ]
     },
     "need-now": {
-      "beatArt": ["art.ugarit.cloth-table", "art.ugarit.workshops"],
+      "beatArt": ["art.ugarit.cloth-table", "art.ugarit.cloth-tied"],
       "text": "\"Now, then.\" She sets the shuttle down and lifts a bundle from under the loom.\n\n\"Sell it at the market. What it fetches is what I am owed, and the rest is yours for the carrying. Do not tell the quarter I gave it to you easy.\"",
       "choices": [
         {

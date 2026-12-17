@@ -78,13 +78,24 @@
           "id": "counsel-again-toll",
           "intent": "probe",
           "text": "Ask something else.",
-          "next": "advice"
+          "next": "advice",
+          "effects": [
+            {
+              "unlockRoute": "route.ugarit-cyprus"
+            }
+          ]
         },
         {
           "id": "counsel-leave-toll",
           "intent": "deflect",
           "text": "Leave him to the rope.",
-          "next": null
+          "next": null,
+          "effects": [
+            {
+              "unlockRoute": "route.ugarit-cyprus"
+            }
+          ],
+          "outcome": "Tiro takes the route as known and turns back to his rope."
         }
       ],
       "resolves": "gate.ugarit-crossing-toll"
@@ -97,13 +108,24 @@
           "id": "counsel-again-work",
           "intent": "probe",
           "text": "Ask something else.",
-          "next": "advice"
+          "next": "advice",
+          "effects": [
+            {
+              "unlockRoute": "route.ugarit-cyprus"
+            }
+          ]
         },
         {
           "id": "counsel-leave-work",
           "intent": "deflect",
           "text": "Leave him to the rope.",
-          "next": null
+          "next": null,
+          "effects": [
+            {
+              "unlockRoute": "route.ugarit-cyprus"
+            }
+          ],
+          "outcome": "Tiro takes the route as known and turns back to his rope."
         }
       ]
     },

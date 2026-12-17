@@ -63,7 +63,8 @@ taking the blame and leaving town are all still open.
     "places": ["act.ugarit.high-city"],
     "response": {
       "encounter": "conflict.ugarit.guards",
-      "rival": "faction.hattusa.court"
+      "rival": "faction.hattusa.court",
+      "variant": "variant.ugarit-guards.gate"
     },
     "when": null,
     "wilds": ["forest", "ruin"],

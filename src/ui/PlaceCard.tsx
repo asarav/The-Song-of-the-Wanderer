@@ -193,15 +193,17 @@ export function PlaceCard({
               <h3>Other work</h3>
               <div className="actions place-actions">
                 {view.crimes.map((crime) => (
-                  <button
-                    key={crime.id}
-                    type="button"
-                    className="btn small crime"
-                    title={`${crime.text} ${crime.requirement ? `Requires: ${crime.requirement}. ` : ''}Risk: ${crime.risk} Payoff: ${crime.payoff}`}
-                    onClick={() => dispatch({ type: 'crime', entry: crime.id })}
-                  >
-                    <span className="crime-tag">Crime</span> {crime.title}
-                  </button>
+                  <div key={crime.id} className="crime-offer-row">
+                    <button
+                      type="button"
+                      className="btn small crime"
+                      title={`${crime.text} ${crime.requirement ? `Requires: ${crime.requirement}. ` : ''}Risk: ${crime.risk} Payoff: ${crime.payoff}`}
+                      onClick={() => dispatch({ type: 'crime', entry: crime.id })}
+                    >
+                      <span className="crime-tag">Crime</span> {crime.title}
+                    </button>
+                    <span className="crime-witness">{crime.witnessNow}</span>
+                  </div>
                 ))}
               </div>
             </section>

@@ -357,7 +357,8 @@ section.scene > p.scene-answer {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: cover;
+  max-height: none;
+  object-fit: contain;
 }
 
 .conflict-head {
@@ -701,7 +702,7 @@ section.scene > p.scene-answer {
   }
 
   .conflict-art .art-plate {
-    max-height: 12vh;
+    max-height: none;
   }
 
   .scene.conflict {
@@ -759,7 +760,7 @@ section.scene > p.scene-answer {
   }
 
   .conflict-art .art-plate {
-    max-height: 10vh;
+    max-height: none;
   }
 
   .conflict-action {
@@ -871,7 +872,7 @@ section.scene > p.scene-answer {
 
 @media (max-width: 380px) {
   .conflict-art .art-plate {
-    max-height: 6vh;
+    max-height: none;
   }
 }
 
@@ -927,4 +928,112 @@ section.scene-closure > p.scene-closure-text {
   .choice-ends {
     letter-spacing: 0.02em;
   }
+}
+
+/* Crime witness state, conflict meters, last-exchange feedback and result card. */
+.crime-witness {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+.crime-offer-row {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+}
+.conflict-meters {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.6rem 0;
+  max-width: 24rem;
+}
+.conflict-meter {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+.conflict-meter-track {
+  display: block;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--parchment-deep);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.conflict-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--terracotta);
+}
+.conflict-meter-delta {
+  color: var(--terracotta);
+  font-weight: 700;
+  text-align: right;
+}
+.conflict-exchange {
+  margin: 0.75rem 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: rgba(26, 25, 23, 0.55);
+}
+.conflict-exchange h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bronze-bright);
+}
+.conflict-exchange ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.2rem;
+}
+.conflict-fled-failed {
+  margin: 0.65rem 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--terracotta);
+  color: var(--cream);
+  background: rgba(176, 96, 72, 0.18);
+}
+.crime-result {
+  max-width: 42rem;
+  margin: 8vh auto 0;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--parchment);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.55);
+}
+.crime-result h2 {
+  margin: 0.2rem 0 0.6rem;
+}
+.crime-result-text {
+  color: var(--ink-muted);
+}
+.crime-result-facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0 1.25rem;
+}
+.crime-result-facts > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.crime-result-facts dt {
+  color: var(--bronze-bright);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.crime-result-facts dd {
+  margin: 0;
 }

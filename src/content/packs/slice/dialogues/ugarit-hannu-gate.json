@@ -32,8 +32,8 @@
   ],
   "nodes": {
     "greet": {
-      "beatArt": ["art.ugarit.hannu-gate"],
-      "text": "Hannu remembers faces better than names. Yours is familiar and he cannot place it, which is worse than being a stranger. He has a board in front of him and a lamp that smokes, and he turns the board a little as you stop. \"If you are selling, **the market is up the hill**. If you are complaining, I am the wrong desk.\"",
+      "beatArt": ["art.ugarit.hannu-gate", "art.ugarit.hannu-sealed"],
+      "text": "Hannu remembers faces better than names. Yours is familiar and he cannot place it, which is worse than being a stranger. He has a board in front of him and a lamp that smokes, and he turns the board a little as you stop. \"If you are selling, **the market is up the hill**. If you are complaining, I am the wrong desk.\"\n\nHe keeps one hand on a **sealed tablet** half hidden under the board. \"The palace needs a carrier for a letter to Cyprus. I need a man who will not open it. That is the other business at this desk.\"",
       "choices": [
         {
           "text": "I need the palace's ear.",
@@ -121,7 +121,7 @@
           "intent": "reveal"
         },
         {
-          "text": "Has the palace a letter for Cyprus?",
+          "text": "Ask about the sealed tablet for Cyprus.",
           "next": "letter-shipti",
           "id": "ask-about-the-letter",
           "intent": "probe"
@@ -207,12 +207,6 @@
           "next": "passing",
           "id": "only-passing",
           "intent": "reveal"
-        },
-        {
-          "text": "Has the palace a letter for Cyprus?",
-          "next": "letter-shipti",
-          "id": "ask-about-the-letter",
-          "intent": "probe"
         }
       ]
     },

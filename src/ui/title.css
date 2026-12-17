@@ -194,8 +194,8 @@
   flex-direction: column;
   justify-content: center;
   min-height: 100vh;
-  max-width: 50rem;
-  padding: 4.5rem 1.75rem 4rem;
+  max-width: 72rem;
+  padding: 4.5rem 2rem 4rem;
   color: var(--cream);
 }
 
@@ -204,8 +204,29 @@
 }
 
 .title-shell .panel {
+  width: 100%;
   padding: 1.75rem 1.9rem 1.9rem;
   border-radius: 6px;
+}
+
+/* The way in is the last row of the form and stays pinned inside it on a wide screen. */
+@media (min-width: 52.01rem) {
+  .title-shell .form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .title-shell .form > .actions {
+    position: sticky;
+    z-index: 5;
+    bottom: 0;
+    justify-content: flex-end;
+    margin: 0.35rem -0.4rem -0.4rem;
+    padding: 0.85rem 0.4rem 0.4rem;
+    border-top: 1px solid rgba(196, 154, 74, 0.32);
+    background: rgba(24, 21, 18, 0.94);
+  }
 }
 
 /* The title settings panel holds five controls and a way back; keep it inside a laptop
@@ -515,7 +536,7 @@
 }
 
 .prologue-shell {
-  max-width: 52rem;
+  max-width: 76rem;
 }
 
 .prologue-art {
@@ -523,12 +544,17 @@
 }
 
 .prologue-art .art-plate {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
   border: 1px solid rgba(196, 154, 74, 0.3);
   border-radius: 2px;
 }
 
 .prologue-beat {
-  margin: 0;
+  max-width: 68ch;
+  margin: 0 auto;
   font-size: 1.12rem;
   line-height: 1.72;
 }
@@ -620,8 +646,8 @@
 }
 
 .prologue-art .art-plate {
-  max-height: min(34vh, 20rem);
-  object-fit: cover;
+  max-height: none;
+  object-fit: contain;
 }
 
 .prologue-actions {

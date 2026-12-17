@@ -45,7 +45,7 @@ describe('Act I character art consistency', () => {
       expect.arrayContaining(['art.ugarit.cloth-table', 'art.ugarit.sibtu-need-warp']),
     )
     expect(dialogue?.nodes['need-now']?.beatArt).toEqual(
-      expect.arrayContaining(['art.ugarit.cloth-table', 'art.ugarit.workshops']),
+      expect.arrayContaining(['art.ugarit.cloth-table', 'art.ugarit.cloth-tied']),
     )
   })
 

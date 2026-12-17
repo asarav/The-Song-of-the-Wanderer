@@ -16,7 +16,8 @@
   },
   "response": {
     "encounter": "conflict.ugarit.guards",
-    "rival": "faction.hattusa.court"
+    "rival": "faction.hattusa.court",
+    "variant": "variant.ugarit-guards.gate"
   },
   "places": ["act.ugarit.high-city"],
   "provenance": {

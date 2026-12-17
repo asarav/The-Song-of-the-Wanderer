@@ -46,5 +46,17 @@
     "hash": "64d5e8056f801b58",
     "date": "2026-12-16",
     "reason": "Copy pass: the seal explanation now says a tablet without a seal is only a man's own word, replacing the self-contradictory 'man talking to himself'."
+  },
+  {
+    "id": "temple-hymn",
+    "hash": "1133a81c476b0024",
+    "date": "2026-12-17",
+    "reason": "Playtest fix: Belet hymn names the temple of El, the sister, Ninshubur and the northern trader; the mystery question is stated plainly."
+  },
+  {
+    "id": "mystery-never",
+    "hash": "aaea3a94b10b1975",
+    "date": "2026-12-17",
+    "reason": "Playtest fix: Belet hymn names the temple of El, the sister, Ninshubur and the northern trader; the mystery question is stated plainly."
   }
 ]

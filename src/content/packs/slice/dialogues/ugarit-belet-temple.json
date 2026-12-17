@@ -27,21 +27,27 @@
   "nodes": {
     "greet": {
       "beatArt": ["art.ugarit.belet-doorway"],
-      "text": "She stops singing when your shadow falls across the threshold. The temple is cold and the lamps are low. \"If you have come to look, look from the doorway. If you have come to buy, the oil is behind me. The goddess needs the lamp lit more than she needs your silver.\" Her back stays to you. \"The steward wants the words of the line written down. I told him a written copy will not sing for him.\"",
+      "text": "She stops singing when your shadow crosses the threshold. The temple is cold and the lamps are low. \"If you came to buy, the oil is behind me. If you came to look, look from the doorway. I sing for the lady of the evening in the temple of El. My sister's line is the one the steward wants written down. A written line belongs to the temple, and if he copies it the choir sings his copy and I am not needed. I have one evening to decide what happens to her line.\" Her back stays to you.",
       "choices": [
         {
-          "text": "What are you singing?",
+          "text": "Ask about the line she is singing.",
+          "next": "hymn",
+          "id": "what-are-you-singing",
+          "intent": "probe",
           "effects": [
             {
               "flag": "belet.hymn"
             }
-          ],
-          "next": "hymn",
-          "id": "what-are-you-singing",
+          ]
+        },
+        {
+          "text": "Ask what happens when the steward copies it.",
+          "next": "copy",
+          "id": "ask-what-the-copy-does",
           "intent": "probe"
         },
         {
-          "text": "Do you need oil for the lamps?",
+          "text": "Offer oil for the lamps.",
           "conditions": {
             "itemAtLeast": {
               "item": "good.olive-oil",
@@ -75,80 +81,6 @@
           "outcome": "You hand over the olive oil. Six shekels weigh in your hand."
         },
         {
-          "text": "I came to look. And I will answer to the name this city gives me.",
-          "effects": [
-            {
-              "takeStance": {
-                "stance": "embraced",
-                "reason": "In Belet's temple you agreed to answer to the name the city gives."
-              }
-            },
-            {
-              "relationship": {
-                "character": "char.ugarit.belet",
-                "dimension": "trust",
-                "delta": 1
-              }
-            }
-          ],
-          "next": null,
-          "id": "carry-it-as-a-duty",
-          "intent": "reveal",
-          "outcome": "She hears the words and sets the lamp where you can see it."
-        },
-        {
-          "text": "I came to look, not to be named by a lamp.",
-          "effects": [
-            {
-              "takeStance": {
-                "stance": "rejected",
-                "reason": "In Belet's temple you refused to let the lamp name you."
-              }
-            },
-            {
-              "relationship": {
-                "character": "char.ugarit.belet",
-                "dimension": "trust",
-                "delta": -1
-              }
-            }
-          ],
-          "next": null,
-          "id": "a-person-whatever-the-lamp",
-          "intent": "deflect",
-          "outcome": "She lets the words stand and turns back to the hymn."
-        },
-        {
-          "text": "I came to look. Tell me what the temple means by a name.",
-          "effects": [
-            {
-              "takeStance": {
-                "stance": "investigating",
-                "reason": "In Belet's temple you asked what the temple means by a name."
-              }
-            }
-          ],
-          "next": null,
-          "id": "teach-me-and-i-will-test",
-          "intent": "probe",
-          "outcome": "She considers the question and leaves the answer to you."
-        },
-        {
-          "text": "I came to look. The answer comes later.",
-          "effects": [
-            {
-              "takeStance": {
-                "stance": "undecided",
-                "reason": "In Belet's temple you had no answer yet."
-              }
-            }
-          ],
-          "next": null,
-          "id": "no-answer-for-the-lamp",
-          "intent": "deflect",
-          "outcome": "She nods once at the unfinished answer and sings the next line."
-        },
-        {
           "text": "(Leave.)",
           "next": null,
           "id": "leave-her-to-it",
@@ -159,7 +91,7 @@
     },
     "again-hymn": {
       "beatArt": ["art.ugarit.belet-cloth"],
-      "text": "\"You again.\" She is folding the same cloth along the same crease. \"I have not found another verse, if that is what you came for. I have found three versions of the same line and none of them can be sung.\"",
+      "text": "\"You again.\" She is folding the same cloth along the same crease. \"The steward still wants his copy. I still have until the feast to decide what my sister's line is worth to me.\"",
       "choices": [
         {
           "text": "It is still only a name.",
@@ -210,7 +142,7 @@
       ]
     },
     "again-oil": {
-      "beatArt": ["art.ugarit.belet-altar-fire", "art.ugarit.sibtu-again-stool"],
+      "beatArt": ["art.ugarit.belet-altar-fire", "art.ugarit.belet-incense"],
       "text": "The jar is gone and the lamps are still burning. She looks at you for a long moment.\n\n\"You are becoming reliable. I am not sure it suits a traveler.\" She moves a stool with her foot, which is as close as she comes to asking you to stay.",
       "choices": [
         {
@@ -265,7 +197,7 @@
     },
     "after-mystery": {
       "beatArt": ["art.ugarit.belet-threshold", "art.ugarit.belet-lamp"],
-      "text": "The court is quiet now. The doorway is the same, but the stillness inside it is different.\n\n\"You came back. Good. I have stopped singing it at strangers, and the temple has noticed.\" She looks at the lamp. \"They have asked me to sing the palace version at the feast — **the third evening after the next market**. The short one.\"",
+      "text": "The temple court is quiet now. The doorway is the same, but the stillness inside it is different.\n\n\"You came back. Good. I have stopped singing it at strangers, and the steward has noticed.\" She looks at the lamp. \"He wants me to sing the palace version at the feast, **the third evening after the next market**. The short one. My sister's line will be in the temple's copy, and I will not sing it again.\"",
       "choices": [
         {
           "text": "Ask what changed.",
@@ -294,8 +226,8 @@
       ]
     },
     "hymn": {
-      "beatArt": ["art.ugarit.belet-incense", "art.ugarit.belet-drum"],
-      "text": "\"A hymn to the lady of the evening. My grandmother's version, which is longer and worse than the palace's.\" She sings four lines under her breath, then stops on the last one. \"There is a name in it that does not belong to this city. **Ninshubur**.\"\n\nShe waits for you to say something, and when you do not, she adds, quieter: \"My sister sang it at the funeral. I thought it was grief, making a word strange. It has been a year and the word is still strange.\"",
+      "beatArt": ["art.ugarit.belet-lamp"],
+      "text": "\"A hymn to the lady of the evening. My sister's version. She sang it at her funeral, and the temple of El has kept the lamp for it since. There is a name in it: **Ninshubur**. A trader from the north came down with a jar of bad wine and a good story. He said the name as a man's name, not a god's, then would not say it again. My sister gave him a cup, and I have been singing the word ever since.\"",
       "choices": [
         {
           "text": "Where did you hear it?",
@@ -327,7 +259,7 @@
     },
     "heard": {
       "beatArt": ["art.ugarit.belet-wine-jar", "art.ugarit.belet-cup-pour"],
-      "text": "\"From **a trader who came down from the north** with a jar of bad wine and a good story. He said it the way you say a man's name, not a god's. Then he would not say it again.\"\n\nShe looks at the door, and then at you, and then at the door again. \"My sister gave him a cup and he gave her a name. That is all I know. If you find him, **do not tell him I have been singing it**.\"",
+      "text": "\"He came down from the north with a jar of bad wine and a good story. He said it the way you say a man's name, not a god's. Then he would not say it again.\"\n\nShe looks at the door, and then at you, and then at the door again. \"My sister gave him a cup and he gave her a name. That is all I know. If you find him, **do not tell him I have been singing it**.\"",
       "choices": [
         {
           "text": "(Say nothing.)",
@@ -381,6 +313,29 @@
           "outcome": "\"Good oil burns clean,\" she says. \"Bad oil smokes and the flame goes out.\""
         }
       ]
+    },
+    "copy": {
+      "beatArt": ["art.ugarit.belet-threshold"],
+      "text": "She turns from the lamp. \"Once he copies it, the copy belongs to the temple. The choir learns his copy, and I keep my seat at the feast only if I sing what he writes. If I sing it now, the court hears my sister's line in my voice, and I lose my seat. Both choices cost me something. I will not let him choose for me.\"",
+      "choices": [
+        {
+          "text": "Ask about the line she is singing.",
+          "next": "hymn",
+          "id": "what-are-you-singing",
+          "intent": "probe",
+          "effects": [
+            {
+              "flag": "belet.hymn"
+            }
+          ]
+        },
+        {
+          "text": "(Leave her to the lamp.)",
+          "next": null,
+          "id": "leave-her-to-the-lamp",
+          "intent": "deflect"
+        }
+      ]
     }
   },
   "provenance": {
@@ -389,10 +344,10 @@
     "notes": "Belet is invented. The theonym is attested; the trader's story, the sister and the recognition are fiction and assert no identity."
   },
   "scene": {
-    "goal": "Hear the hymn and learn the name",
-    "obstacle": "Belet's grief and the temple's short version",
-    "turn": "She admits her sister sang it at the funeral",
-    "stakes": "The feast and her sister's memory",
+    "goal": "Decide what happens to her sister's line before the steward copies it",
+    "obstacle": "The steward wants a written copy, and a written line belongs to the temple",
+    "turn": "The scribe writes the copy while the steward waits; the copied line will replace her singing at the feast.",
+    "stakes": "Her place at the feast and her sister's memory",
     "want": "the-feast",
     "callback": "journal:journal.slice.opening"
   }

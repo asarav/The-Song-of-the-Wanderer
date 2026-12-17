@@ -107,6 +107,7 @@ export function Map({ active }: { active: boolean }) {
   const actCardDismissed = useGameStore((s) => s.actCardDismissed)
   const dismissActCard = useGameStore((s) => s.dismissActCard)
   const [markedPoint, setMarkedPoint] = useState<{ x: number; y: number } | null>(null)
+  const [tripRefusal, setTripRefusal] = useState<string | null>(null)
   const [selectedWild, setSelectedWild] = useState<SketchLandmark | null>(null)
   // Each sheet remembers the place it was opened from, so opening another place closes it
   // without an effect: the sheet simply stops matching. `'map'` is the key for a passage
@@ -592,14 +593,18 @@ export function Map({ active }: { active: boolean }) {
   // The days, food and water come from the same leg plan the command runs, so the price
   // on the mark is the price paid.
   const wayLine = exploreQuoteLine
-  const canWalk = Boolean(trip && trip.foot.days !== null)
-  const canSail = Boolean(trip && trip.boat.days !== null)
+  const canWalk = Boolean(trip && trip.foot.days !== null && !trip.foot.blocker)
+  const canSail = Boolean(trip && trip.boat.days !== null && !trip.boat.blocker)
   let planned: 'foot' | 'boat' | null = null
   if (canWalk && canSail) {
     planned = (trip?.foot.days ?? 0) <= (trip?.boat.days ?? 0) ? 'foot' : 'boat'
   } else if (canWalk) {
     planned = 'foot'
   } else if (canSail) {
+    planned = 'boat'
+  } else if (trip?.foot.days !== null) {
+    planned = 'foot'
+  } else if (trip?.boat.days !== null) {
     planned = 'boat'
   }
   // A sea leg is not one boat: the crossing has its own modes, each with a fare and a
@@ -621,11 +626,21 @@ export function Map({ active }: { active: boolean }) {
     setRoadsOpenAt(sheetPlace)
     focusTravelRoute(boatRouteDef.id)
   }
-  const closeTrip = (): void => setMarkedPoint(null)
+  const closeTrip = (): void => {
+    setMarkedPoint(null)
+    setTripRefusal(null)
+  }
   const setOut = (mode: 'foot' | 'boat'): void => {
     if (!markedPoint) return
+    const before = useGameStore.getState().state
     dispatch({ type: 'explore', x: markedPoint.x, y: markedPoint.y, mode })
-    setMarkedPoint(null)
+    const after = useGameStore.getState()
+    if (after.state !== before) {
+      setMarkedPoint(null)
+      setTripRefusal(null)
+      return
+    }
+    setTripRefusal(after.feedback ?? 'That way cannot be taken now.')
   }
 
   return (
@@ -820,6 +835,7 @@ export function Map({ active }: { active: boolean }) {
               // the card, and the card is what spends the days. A click on a mark is
               // resolved by the chart before this, so a port still opens its own card.
               setMarkedPoint(point)
+              setTripRefusal(null)
               setSelectedWild(null)
               setChosenPlace(null)
               // The card of the last scene would otherwise hold the chart: the click is
@@ -872,6 +888,9 @@ export function Map({ active }: { active: boolean }) {
                     <strong>{mode === 'foot' ? 'On foot' : 'By boat'}</strong>
                     <span>
                       {open ? wayLine(quote) : (quote.reason ?? 'no way')}
+                      {open && quote.blocker ? (
+                        <span className="map-trip-blocker">{quote.blocker}</span>
+                      ) : null}
                       {open && (quote.shortFood > 0 || quote.shortWater > 0) ? (
                         <span className="map-trip-short">
                           <span aria-hidden="true">⚠ </span>Missing{' '}
@@ -955,6 +974,12 @@ export function Map({ active }: { active: boolean }) {
                   : ` Neither way reaches this mark. On foot: ${trip.foot.reason} By boat: ${trip.boat.reason} Pick a point closer to a known road or coast.`}
             </p>
 
+            {tripRefusal ? (
+              <p className="map-trip-refusal" role="alert">
+                {tripRefusal}
+              </p>
+            ) : null}
+
             <div className="map-trip-actions">
               {/* The way the chart would take leads, so a player who does not care which
                   it is can press the first button and go. */}
@@ -965,7 +990,7 @@ export function Map({ active }: { active: boolean }) {
                     type="button"
                     className={`btn${planned === mode ? ' map-trip-go' : ''}`}
                     disabled={mode === 'foot' ? !canWalk : !canSail}
-                    title={trip[mode].reason}
+                    title={trip[mode].blocker ?? trip[mode].reason}
                     onClick={() => setOut(mode)}
                   >
                     {mode === 'foot' ? 'Set out on foot' : 'Set out by boat'}
@@ -1392,6 +1417,8 @@ function MapPlaceCard({
   onTravel: () => void
   onClose: () => void
 }) {
+  const index = useGameStore((s) => s.index)
+  const routeDef = route ? index.routes.get(route.id) : undefined
   return (
     <aside className="map-card map-place-card" aria-label={`${place.name} on the map`}>
       <header className="place-card-head">
@@ -1420,12 +1447,29 @@ function MapPlaceCard({
                 : 'You are standing here. Its roads, its market and its people are the ground under you.'}
             </p>
           ) : route ? (
-            <p className="map-card-road">
-              <strong>{route.name}</strong> ·{' '}
-              {route.open
-                ? `${route.days} ${route.days === 1 ? 'day' : 'days'} from ${here}`
-                : (route.reason ?? 'This road is closed')}
-            </p>
+            <>
+              <p className="map-card-road">
+                <strong>{route.name}</strong> ·{' '}
+                {route.open
+                  ? `${route.days} ${route.days === 1 ? 'day' : 'days'} from ${here}`
+                  : (route.reason ?? 'This road is closed')}
+              </p>
+              {route.open && routeDef ? (
+                <ul className="map-place-ways">
+                  {routeDef.modes.map((mode) => (
+                    <li key={mode.id}>
+                      <span>
+                        <strong>{routeDef.kind === 'sea' ? 'By sea' : 'By road'}</strong> ·{' '}
+                        {mode.name} · {mode.days} {mode.days === 1 ? 'day' : 'days'}
+                      </span>
+                      <button type="button" className="btn small" onClick={() => onPassage()}>
+                        Choose a passage
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </>
           ) : path && path.legs.length > 0 ? (
             <>
               <p className="map-card-road">

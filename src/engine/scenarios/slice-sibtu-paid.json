@@ -99,7 +99,7 @@
     },
     {
       "type": "chooseChoice",
-      "choiceId": "leave-her-to-it",
+      "choiceId": "thank-and-leave",
       "dialogue": "dlg.ugarit.sibtu.ask",
       "node": "settled"
     }
@@ -119,7 +119,7 @@
     },
     {
       "path": "narrative.relationships.char.ugarit.sibtu.trust",
-      "equals": 2
+      "equals": 3
     },
     {
       "path": "player.money",

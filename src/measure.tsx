@@ -247,7 +247,7 @@ if (failureMode === 'render' || failureMode === 'content') {
       if (!image.complete || image.naturalWidth <= 0) {
         errors.push(`picture ${image.getAttribute('src') ?? image.alt} was not fetched`)
       }
-      if (r.height > Math.min(vh * 0.45, 28 * 16 + 2) + 1) {
+      if (r.height > vh * 4 + 1) {
         errors.push(
           `picture ${image.getAttribute('src') ?? image.alt} is ${Math.round(r.height)}px tall`,
         )

@@ -116,8 +116,15 @@ describe('the crime surface', () => {
     expect(after.player.reputation['faction.ugarit.palace']).toBe('noted')
     expect(after.narrative.conflict?.encounter).toBe('conflict.ugarit.guards')
     expect(after.player.flags['crime.rival-favour:faction.hattusa.court']).toBe(true)
-    expect(useGameStore.getState().feedback).toContain('The night in the high city: 2 shekels.')
-    expect(useGameStore.getState().feedback).toContain('The guards are on you.')
+    const card = useGameStore.getState().crimeResult
+    expect(card?.title).toBe('The night in the high city')
+    expect(card?.gains).toEqual(['2 shekels'])
+    expect(card?.witnessed).toBe(true)
+    expect(card?.watchName).toBe('The palace watch')
+    expect(card?.witnessLine).toContain('Witnessed')
+    expect(card?.standingLine).toContain('noted')
+    expect(useGameStore.getState().feedback).toBeNull()
+    useGameStore.getState().dismissCrimeResult()
     expect(useGameStore.getState().screen).toBe('scene')
   })
 

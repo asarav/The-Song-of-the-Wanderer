@@ -76,10 +76,13 @@ describe('cold Act I flow', () => {
       arrival?.nodes.ledger?.choices.find((choice) => choice.id === 'first-market')?.nextDialogue,
     ).toBe('dlg.ugarit.amnit.meeting')
     expect(
-      arrival?.nodes.ledger?.choices.find((choice) => choice.id === 'first-archive')?.nextDialogue,
+      arrival?.nodes.ledger?.choices.find((choice) => choice.id === 'ask-where-a-person')?.next,
+    ).toBe('work')
+    expect(
+      arrival?.nodes.work?.choices.find((choice) => choice.id === 'first-archive')?.nextDialogue,
     ).toBe('dlg.ugarit.yada.lesson')
     expect(
-      arrival?.nodes.ledger?.choices.find((choice) => choice.id === 'first-workshop')?.nextDialogue,
+      arrival?.nodes.work?.choices.find((choice) => choice.id === 'first-workshop')?.nextDialogue,
     ).toBe('dlg.ugarit.sibtu.ask')
   })
 })

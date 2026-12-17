@@ -54,7 +54,7 @@
       "id": "variant.ugarit-guards.gate",
       "weight": 1,
       "title": "The palace watch",
-      "text": "The captain of the palace watch, and the gate he holds.",
+      "text": "The captain of the palace watch, and the lane he holds.",
       "art": "art.conflict.guards.gate",
       "fightArt": "art.conflict.guards.gate.fight",
       "aftermathArt": "art.conflict.guards.gate.aftermath",

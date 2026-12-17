@@ -21,7 +21,12 @@ import { reduce } from '@engine/kernel'
 import { deserialize, SaveError, serialize } from '@engine/save'
 import { DEFAULT_DIFFICULTY, runOver, type Difficulty, type GameState } from '@engine/state'
 import { formatDisplayDate } from '@engine/time'
-import { deriveDayReport, type DayReport } from '@engine/views'
+import {
+  crimeResultView,
+  deriveDayReport,
+  type CrimeResultView,
+  type DayReport,
+} from '@engine/views'
 import { project } from '@engine/geo'
 import { wildsAlong } from '@engine/wild'
 import { loadContentIndex } from './content'
@@ -120,6 +125,8 @@ interface GameStore {
   state: GameState | null
   screen: GameScreen
   feedback: string | null
+  /** The acknowledgement card for a crime just committed; never saved. */
+  crimeResult: CrimeResultView | null
   /** The last time a command moved the calendar forward; never part of a save. */
   timePassed: TimePassed | null
   /** The last accepted command, so the UI can play its one-shot sound. */
@@ -167,6 +174,7 @@ interface GameStore {
   markPassageRead: (passage: string) => void
   dismissSceneExit: () => void
   dismissSceneClosure: () => void
+  dismissCrimeResult: () => void
   dismissHint: (key: string) => void
   /**
    * Put the closing card away and open the quarter of the place it names. Refused while a
@@ -580,6 +588,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   state: null,
   screen: 'title',
   feedback: null,
+  crimeResult: null,
   timePassed: null,
   sfx: null,
   sceneExit: null,
@@ -616,6 +625,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state: started.state,
       screen: screenFor(started.state),
       feedback: null,
+      crimeResult: null,
       timePassed: null,
       sfx: null,
       sceneExit: null,
@@ -652,6 +662,17 @@ export const useGameStore = create<GameStore>((set, get) => ({
       sceneClosure: null,
       answerOutcome: null,
       screen: screenAfter(state, 'scene'),
+    })
+  },
+
+  dismissCrimeResult: () => {
+    const card = get().crimeResult
+    if (!card) return
+    const state = get().state
+    set({
+      crimeResult: null,
+      screen: card.watchEncounter && state?.narrative.conflict ? 'scene' : 'map',
+      ...(card.watchEncounter ? {} : { placeId: null, feedback: null }),
     })
   },
 
@@ -853,11 +874,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
       promiseConfirmation(result.events, index),
       contractConfirmation(result.events, index),
       powerConfirmation(result.events, index),
-      crimeConfirmation(result.events, index, result.state),
       routeConfirmation(result.events, index),
       passageConfirmation(result.events, index),
     ].filter((line): line is string => Boolean(line))
 
+    const crimeCard = crimeResultView(result.events, index, result.state)
     set({
       state: result.state,
       screen,
@@ -866,6 +887,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       sceneClosure,
       answerOutcome,
       nightPending,
+      crimeResult: crimeCard,
       feedback: confirmation.length > 0 ? confirmation.join(' ') : null,
       sfx: { id: (soundCues += 1), command: command.type },
       // Only a command that actually moved the clock reports a passing; a load does not.
@@ -904,6 +926,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       feedback: stale
         ? 'The scene this journey was waiting on is no longer in the story. The road goes on.'
         : null,
+      crimeResult: null,
       timePassed: null,
       sfx: null,
       sceneExit: null,
@@ -926,6 +949,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state: null,
       screen: 'title',
       feedback: null,
+      crimeResult: null,
       timePassed: null,
       sfx: null,
       sceneExit: null,

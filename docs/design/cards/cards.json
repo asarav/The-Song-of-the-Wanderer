@@ -1129,9 +1129,9 @@
   },
   "dlg.ugarit.belet.arc": {
     "who": "Belet, the traveller",
-    "nodes": ["open", "choice", "settled", "refused", "close"],
-    "wants": "Belet: The feast sung properly",
-    "knows": "The temple steward can lose her place with one word to the palace",
+    "nodes": ["open", "choice", "settled", "settled-copied", "settled-carried", "refused", "close"],
+    "wants": "Belet: to keep her sister’s line in the hymn and her place at the feast",
+    "knows": "The temple steward wants the line copied; once copied the temple owns it and Belet is no longer needed",
     "conceals": "how much of the outcome they have already decided before the traveller speaks",
     "wontSay": "a promise they cannot write down, or thanks they would have to mean",
     "changes": [
@@ -1146,13 +1146,9 @@
       {
         "effect": "money",
         "text": "silver changes hands"
-      },
-      {
-        "effect": "health",
-        "text": "the answer costs reserve"
       }
     ],
-    "understand": "The steward offers to have the line copied out instead of sung",
+    "understand": "The steward offers to have the line copied out instead of sung; Belet can sing it now, let it be copied, carry it to the palace, or give way",
     "voice": "Liturgical cadence in ordinary speech; sudden bluntness; grief held under work.",
     "forbidden": "a problem solved by a speech alone; a local who exists only to explain the road"
   },

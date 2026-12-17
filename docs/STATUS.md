@@ -1,3 +1,14 @@
+**The 2026-12-17 playtest fix plan is in the tree.** Layout now pins the title actions
+below `Choose the road`, uses desktop width and shows whole plates without cover cropping.
+Story fixes cover Belet's temple and arc, Hannu's sealed tablet, the dying man's reconsider
+path and missing journal entry, Sibtu's thanks, the daytime three-beat opening, the shorter
+arrival gate and Tiro's advice route unlock. Crime now shows deterministic witness state
+and a `CrimeResultCard`; conflicts show person-aware labels, meters and last-exchange
+feedback; the map names real blockers and keeps a refused trip open. Art repaints replaced
+the malformed guards fight, gate fight, bandit fight, five wrong-woman Sibtu plates and the
+workshop plate; Byblos dialogue uses Byblos plates. G37 stays proven by
+`src/content/arrival-openings.test.ts` (4/4) and G38 stays closed as a non-issue.
+
 # Status
 
 **The 2026-12-16 pre-human audit follow-up closed all five non-human open items**

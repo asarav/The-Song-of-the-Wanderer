@@ -431,6 +431,22 @@
           "next": null,
           "id": "leave-her-to-it",
           "intent": "deflect"
+        },
+        {
+          "id": "thank-her-for-showing",
+          "intent": "help",
+          "text": "Thank her for showing you.",
+          "next": null,
+          "effects": [
+            {
+              "relationship": {
+                "character": "char.cyprus.ada",
+                "dimension": "trust",
+                "delta": 1
+              }
+            }
+          ],
+          "outcome": "You thank her for showing you the blade, and she grunts and turns back to work."
         }
       ]
     },

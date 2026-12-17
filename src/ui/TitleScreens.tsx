@@ -384,20 +384,6 @@ export function NewGame() {
           <small>The same seed and the same choices tell the same story.</small>
         </label>
 
-        {/*
-         * The way in comes before the choices. At 1280 x 800 with the largest text the
-         * form is taller than the window, and a player who cannot see "Step ashore"
-         * without scrolling reads the page as broken (G13, 2026-12-14).
-         */}
-        <div className="actions">
-          <button type="submit" className="btn primary">
-            Step ashore
-          </button>
-          <button type="button" className="btn" onClick={() => setScreen('title')}>
-            Back
-          </button>
-        </div>
-
         <fieldset className="difficulty">
           <legend>Choose the road</legend>
           <p className="note">
@@ -431,6 +417,20 @@ export function NewGame() {
         </fieldset>
 
         <TextSizeControl />
+
+        {/*
+         * The way in sits last, pinned to the bottom of the form. At 1280 x 800 with the
+         * largest text the form is taller than the window, so a sticky action row keeps
+         * "Step ashore" and "Back" in reach (G13, 2026-12-14). On phones it is a fixed bar.
+         */}
+        <div className="actions">
+          <button type="submit" className="btn primary">
+            Step ashore
+          </button>
+          <button type="button" className="btn" onClick={() => setScreen('title')}>
+            Back
+          </button>
+        </div>
       </form>
     </main>
   )

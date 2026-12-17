@@ -138,6 +138,13 @@
           "next": "done",
           "id": "leave-her-to-it",
           "intent": "deflect"
+        },
+        {
+          "id": "ask-if-she-is-all-right",
+          "intent": "help",
+          "text": "Ask if she is all right.",
+          "next": null,
+          "outcome": "You ask if she is all right, and she nods without looking up."
         }
       ]
     },
@@ -150,6 +157,13 @@
           "next": "done",
           "id": "leave-her-to-it",
           "intent": "deflect"
+        },
+        {
+          "id": "ask-if-she-is-all-right",
+          "intent": "help",
+          "text": "Ask if she is all right.",
+          "next": null,
+          "outcome": "You ask if she is all right, and she nods without looking up."
         }
       ]
     },
