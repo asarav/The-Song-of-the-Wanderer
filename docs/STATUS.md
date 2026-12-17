@@ -8,6 +8,13 @@ feedback; the map names real blockers and keeps a refused trip open. Art repaint
 the malformed guards fight, gate fight, bandit fight, five wrong-woman Sibtu plates and the
 workshop plate; Byblos dialogue uses Byblos plates. G37 stays proven by
 `src/content/arrival-openings.test.ts` (4/4) and G38 stays closed as a non-issue.
+The 2026-12-17 deep playtest fixed five more content faults (opening tally-board man,
+Aleppo's duplicate tablet question and belt tablet, Miletus's premature tin question,
+Tarsus's unnamed tin, and Sibtu's unasked assertion), refreshed locale and art-review
+hashes, and updated the `coverage:choices` baseline and `mechanics.lock.json` for the
+removed Miletus choice. Final clean `pnpm check`: **55/55 gates, exit 0**, 464.5 s wall
+(315.7 s at reference speed, inside the 340 s budget), with `test:coverage` passing; G37
+re-run 4/4 and `pnpm escort:gate:fast` 1/1 (39 cases) pass.
 
 # Status
 

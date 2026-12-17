@@ -3449,15 +3449,6 @@
       "tool": "coverage:choices",
       "rule": "untried-answer",
       "entity": "dlg.miletus.iasos.landing",
-      "node": "list/ask-where-the-tin-goes",
-      "message": "answer \"ask-where-the-tin-goes\" at node \"list\" is never chosen by a scenario",
-      "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",
-      "reviewBy": "2027-06-12"
-    },
-    {
-      "tool": "coverage:choices",
-      "rule": "untried-answer",
-      "entity": "dlg.miletus.iasos.landing",
       "node": "list/sign-and-go",
       "message": "answer \"sign-and-go\" at node \"list\" is never chosen by a scenario",
       "reason": "The Act I landing adds Miletus, Wilusa, Aleppo and Carchemish's own scenes; their answers are new and the earlier baseline entries for removed drafts are retired.",

@@ -642,9 +642,9 @@
       "updatedAt": "2026-12-14T23:47:34.972Z"
     },
     "dlg.miletus.iasos.landing": {
-      "hash": "f07e8b5856dfa611",
-      "reason": "The kernel gains visitPlace: a scenario or the interface can walk into one place of the town and open the scene staged there, which is the first command to name a place directly.",
-      "updatedAt": "2026-12-14T23:47:34.972Z"
+      "hash": "7d644fe458a63719",
+      "reason": "Removed the premature Miletus landing tin question; the tin question remains reachable through the cargo answer.",
+      "updatedAt": "2026-12-17T04:07:23.407Z"
     },
     "dlg.miletus.iphianassa.shrine": {
       "hash": "daaee22f6e5693fe",

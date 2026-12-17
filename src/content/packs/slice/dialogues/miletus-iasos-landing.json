@@ -26,12 +26,6 @@
           "next": "cargo"
         },
         {
-          "id": "ask-where-the-tin-goes",
-          "intent": "probe",
-          "text": "Ask where the tin on the quay is going.",
-          "next": "tin"
-        },
-        {
           "id": "sign-and-go",
           "intent": "help",
           "text": "Give your name and go up into the town.",

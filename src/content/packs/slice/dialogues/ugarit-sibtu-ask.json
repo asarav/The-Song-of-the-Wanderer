@@ -203,7 +203,7 @@
       "beatArt": ["art.ugarit.sibtu-greet-loom", "art.ugarit.cloth-refused"],
       "choices": [
         {
-          "text": "You are not from the city.",
+          "text": "Ask what brought her to the city.",
           "effects": [
             {
               "flag": "sibtu.met"

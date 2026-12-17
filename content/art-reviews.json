@@ -6015,7 +6015,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "c68a742639777d39"
+          "hash": "1f8f2d76ff810559"
         }
       ],
       "verdict": "pass",
@@ -6993,7 +6993,7 @@
         },
         {
           "passage": "dialogue:dlg.tarsus.tuwatta.yard:yard",
-          "hash": "8f90c4d02d03dfad"
+          "hash": "b6559b89593dbd51"
         },
         {
           "passage": "journal:journal.tarsus.tin",
@@ -9852,7 +9852,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "c68a742639777d39"
+          "hash": "1f8f2d76ff810559"
         },
         {
           "passage": "dialogue:dlg.ugarit.letter:burn",
@@ -9914,7 +9914,7 @@
         },
         {
           "passage": "dialogue:dlg.slice.opening:shore",
-          "hash": "c68a742639777d39"
+          "hash": "1f8f2d76ff810559"
         }
       ],
       "verdict": "pass",
@@ -12219,7 +12219,7 @@
         },
         {
           "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:gate",
-          "hash": "51827d94a0731f90"
+          "hash": "9cd01830f70dd621"
         },
         {
           "passage": "dialogue:dlg.aleppo.kuwalanaziti.gate:market-thinks",
